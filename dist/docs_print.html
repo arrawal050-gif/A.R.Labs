@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Naag Language Complete Manual v1.0</title>
+  <style>
+    @page { size: A4; margin: 15mm; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; line-height: 1.5; font-size: 10.5pt; }
+    h1 { color: #0369a1; border-bottom: 2px solid #0ea5e9; padding-bottom: 6px; margin-top: 0; }
+    h2 { color: #0f172a; margin-top: 18px; border-left: 4px solid #0ea5e9; padding-left: 8px; }
+    code, pre { font-family: Consolas, monospace; background: #f1f5f9; border-radius: 4px; }
+    code { padding: 1px 4px; }
+    pre { padding: 8px 10px; border: 1px solid #cbd5e1; white-space: pre-wrap; font-size: 9.5pt; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.5pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    th { background: #e0f2fe; }
+  </style>
+</head>
+<body>
+  <h1>Naag Programming Language (NVM v1.0) — Complete Manual</h1>
+  <p><strong>Author:</strong> Anuj Rawal (A.R. Labs) &nbsp;|&nbsp; <strong>Architecture:</strong> C++17 Compiler + .ngc Bytecode + Stack VM</p>
+  <h2>1. Installation &amp; CLI Commands</h2>
+  <pre>nvm &lt;file.ng&gt;          Compile &amp; run a .ng file directly
+nvm compile &lt;file.ng&gt;  Compile .ng into .ngc binary bytecode (NAAG header)
+nvm run &lt;file.ngc&gt;     Execute compiled .ngc bytecode
+nvm debug &lt;file.ng&gt;    Interactive CLI debugger (b, c, n, s, p, vars, stack)
+nvm fix &lt;file.ng&gt;      Auto-fix common syntax errors
+nvm                    Launch Interactive Naag Playground (REPL)</pre>
+  <h2>2. Core Keywords &amp; Operators</h2>
+  <table>
+    <tr><th>Keyword / Operator</th><th>Purpose</th></tr>
+    <tr><td><code>shuru { ... } khatam</code></td><td>Optional program entry &amp; exit boundaries</td></tr>
+    <tr><td><code>dikha(expr)</code> / <code>puch(prompt)</code></td><td>Print to stdout / read line from stdin</td></tr>
+    <tr><td><code>sahi</code> / <code>galat</code> / <code>khali</code></td><td>Boolean true, false, and null literals</td></tr>
+    <tr><td><code>agar</code> / <code>nahi_to</code> / <code>warna</code></td><td>If / else-if / else conditionals</td></tr>
+    <tr><td><code>jab_tak</code> / <code>har_ek x in list</code> / <code>bar_bar N</code></td><td>While, for-each, and counted repeat loops</td></tr>
+    <tr><td><code>bas_kar</code> / <code>agla</code></td><td>Break and continue inside loops</td></tr>
+    <tr><td><code>kaam name(a, b) { ... wapas x }</code></td><td>Function declaration and return</td></tr>
+    <tr><td><code>try { ... } pakdo err { ... }</code></td><td>Runtime exception catching</td></tr>
+    <tr><td><code>+ - * / % ** == != &gt; &lt; &gt;= &lt;= and or not</code></td><td>Arithmetic, power, comparison, and logic operators</td></tr>
+    <tr><td><code>number(x)</code>, <code>text(x)</code>, <code>lambai(x)</code>, <code>jodo(l, i)</code>, <code>sort_karo(l)</code>, <code>random_num(a, b)</code></td><td>Built-in conversion, list, and random helpers</td></tr>
+  </table>
+  <h2>3. Standard Library Modules (<code>lao "module"</code>)</h2>
+  <table>
+    <tr><th>Module</th><th>Functions</th></tr>
+    <tr><td><code>math_box</code></td><td><code>total(list)</code>, <code>average(list)</code>, <code>sabse_bada(list)</code>, <code>sabse_chhota(list)</code>, <code>power(b, e)</code>, <code>root(n)</code></td></tr>
+    <tr><td><code>file_box</code></td><td><code>file_padho(path)</code>, <code>file_likho(path, text)</code>, <code>file_jodo(path, text)</code></td></tr>
+    <tr><td><code>table</code></td><td><code>csv_kholo(path)</code>, <code>rows_gino(tbl)</code>, <code>filter_bada(tbl, col, min)</code>, <code>table_dikhao(tbl)</code>, <code>csv_save(tbl, path)</code></td></tr>
+    <tr><td><code>web</code></td><td><code>static_folder(dir)</code>, <code>html_bhejo(file, dict)</code>, <code>json_bhejo(val)</code>, <code>route_get(p, fn)</code>, <code>route_post(p, fn)</code>, <code>site_chalao(port)</code>, <code>http_get(url)</code>, <code>http_post(url, body)</code></td></tr>
+    <tr><td><code>game</code></td><td><code>game_window(w, h, title, bg)</code>, <code>player_banao(x, y, w, h, c)</code>, <code>gravity_lagao(g, j)</code>, <code>platform_banao(...)</code>, <code>coin_banao(...)</code>, <code>enemy_banao(...)</code>, <code>camera_follow(p)</code>, <code>game_chalao()</code></td></tr>
+    <tr><td><code>ml_box</code></td><td><code>train_regression(X, y)</code>, <code>predict_regression(m, x)</code>, <code>train_knn(X, y, k)</code>, <code>predict_knn(m, pt)</code>, <code>kmeans_cluster(X, k, ep)</code>, <code>neural_banao(i, h, o, lr)</code>, <code>neural_train(n, X, Y, ep)</code>, <code>neural_predict(n, x)</code></td></tr>
+    <tr><td><code>ai_box</code></td><td><code>ai_local_pucho(model, prompt)</code> (Ollama / llama-server), <code>ai_gemini_pucho(api_key, prompt)</code></td></tr>
+  </table>
+  <h2>4. Quick Example</h2>
+  <pre>lao "ml_box"
+X = [[0,0], [0,1], [1,0], [1,1]]
+Y = [[0], [1], [1], [0]]
+net = neural_banao(2, 6, 1, 0.25)
+neural_train(net, X, Y, 3000)
+dikha(neural_predict(net, [1, 0]))</pre>
+</body>
+</html>

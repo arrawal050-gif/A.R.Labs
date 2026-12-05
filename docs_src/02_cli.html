@@ -1,0 +1,23 @@
+<section id="cli" class="doc-section">
+  <div class="eyebrow">02 // SETUP &amp; TOOLING</div>
+  <h2>Installation &amp; CLI Commands</h2>
+  <p>Download the pre-built binary for your OS from the <a href="naag.html#downloads" style="color:var(--cyan)">Downloads page</a>:</p>
+  <ul>
+    <li><strong>Windows (64-bit / 32-bit):</strong> Run <code>NaagSetup-1.0-win64.exe</code> (or <code>install_naag.bat</code>) — adds <code>nvm</code> to <code>PATH</code>, associates <code>.ng</code> files, and installs the VS Code / Antigravity extension.</li>
+    <li><strong>Linux (x86_64):</strong> <code>tar -xzf naag-nvm-1.0-linux-x64.tar.gz &amp;&amp; sudo mv nvm /usr/local/bin/</code></li>
+    <li><strong>macOS (Universal):</strong> <code>tar -xzf naag-nvm-1.0-macos.tar.gz &amp;&amp; xattr -d com.apple.quarantine ./nvm &amp;&amp; sudo mv nvm /usr/local/bin/</code></li>
+  </ul>
+  <table class="doc-table">
+    <thead>
+      <tr><th>Command</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>nvm app.ng</code></td><td>Compile in memory and run immediately.</td></tr>
+      <tr><td><code>nvm compile app.ng</code></td><td>Compile <code>app.ng</code> into binary <code>app.ngc</code>.</td></tr>
+      <tr><td><code>nvm run app.ngc</code></td><td>Execute pre-compiled <code>.ngc</code> bytecode directly.</td></tr>
+      <tr><td><code>nvm debug app.ng</code></td><td>Start interactive CLI debugger (<code>b</code>, <code>c</code>, <code>n</code>, <code>s</code>, <code>p</code>, <code>vars</code>, <code>stack</code>).</td></tr>
+      <tr><td><code>nvm fix app.ng</code></td><td>Auto-repair missing quotes, parentheses, braces, or <code>khatam</code>.</td></tr>
+      <tr><td><code>nvm</code></td><td>Launch the interactive <code>naag&gt; </code> playground (REPL).</td></tr>
+    </tbody>
+  </table>
+</section>

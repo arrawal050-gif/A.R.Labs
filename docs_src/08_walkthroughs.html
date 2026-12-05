@@ -1,0 +1,45 @@
+<section id="walkthroughs" class="doc-section">
+  <div class="eyebrow">08 // COMPLETE EXAMPLES</div>
+  <h2>25-Line Mario Game &amp; Full-Stack Web App</h2>
+  <p>Try the 25-line Mario-style platformer right inside the browser Playground or run it natively via <code>nvm 06_mario_game.ng</code>:</p>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>06_mario_game.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    lao "game"
+    game_window(640, 360, "Naag Mario", "#5c94fc")
+    p = player_banao(50, 220, 28, 38, "#e52521")
+    gravity_lagao(0.6, 12.5)
+    camera_follow(p)
+
+    platform_banao(0, 310, 800, 50, "#43b047")
+    platform_banao(180, 230, 130, 20, "#b86f28")
+    platform_banao(380, 170, 130, 20, "#b86f28")
+    coin_banao(235, 195, 10)
+    coin_banao(445, 135, 25)
+    enemy_banao(280, 278, 30, 32, 160, 2)
+
+    game_chalao()
+} khatam</pre>
+  </div>
+
+  <h3>Full-Stack Web App (<code>lao "web"</code>)</h3>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>fullstack_server.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    lao "web"
+    static_folder("public")
+
+    kaam home_page(req) {
+        html_bhejo("index.html", {"title": "A.R. Labs", "naam": "Anuj"})
+    }
+
+    kaam api_status(req) {
+        json_bhejo({"status": "online", "engine": "Naag NVM v1.0"})
+    }
+
+    route_get("/", home_page)
+    route_get("/api/status", api_status)
+    site_chalao(8085)
+} khatam</pre>
+  </div>
+</section>

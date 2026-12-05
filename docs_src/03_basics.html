@@ -1,0 +1,37 @@
+<section id="basics" class="doc-section">
+  <div class="eyebrow">03 // SYNTAX &amp; TYPES</div>
+  <h2>Basics &amp; Data Types</h2>
+  <p>
+    Every Naag program can be wrapped in <code>shuru { ... } khatam</code>, or written directly without boilerplate for quick scripts.
+    Comments start with <code>//</code>. Strings automatically interpolate <code>{var}</code> without needing an <code>f"..."</code> prefix!
+  </p>
+  <table class="doc-table">
+    <thead>
+      <tr><th>Type</th><th>Example</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>number</code></td><td><code>42</code>, <code>3.14</code></td><td>64-bit floating-point; whole integers print cleanly without <code>.0</code>.</td></tr>
+      <tr><td><code>text</code></td><td><code>"Namaste {naam}"</code></td><td>UTF-8 string with escape sequences and auto <code>{var}</code> interpolation.</td></tr>
+      <tr><td><code>list</code></td><td><code>[10, "Indore", sahi]</code></td><td>Dynamic array; supports <code>arr[i]</code>, <code>arr[i] = val</code>, <code>lambai(arr)</code>, <code>jodo(arr, x)</code>.</td></tr>
+      <tr><td><code>dict</code></td><td><code>{"naam": "Anuj", "age": 21}</code></td><td>Key-value map; supports <code>d["naam"]</code> and <code>d["city"] = "Indore"</code>.</td></tr>
+      <tr><td>Boolean / Null</td><td><code>sahi</code>, <code>galat</code>, <code>khali</code></td><td>Truthiness: <code>0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>galat</code>, <code>khali</code> are falsy.</td></tr>
+    </tbody>
+  </table>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>basics.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">// Variables, lists, dicts, and auto-interpolation
+shuru {
+    naam = "Anuj"
+    age = 21
+    is_dev = sahi
+    nothing = khali
+
+    skills = ["C++17", "Naag"]
+    jodo(skills, "AI")
+
+    profile = {"naam": naam, "city": "Indore"}
+    dikha("Hello {naam}! Skills: " + skills)
+    dikha("City: " + profile["city"] + " | Dev: " + is_dev)
+} khatam</pre>
+  </div>
+</section>

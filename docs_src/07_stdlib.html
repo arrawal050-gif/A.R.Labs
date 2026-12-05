@@ -1,0 +1,102 @@
+<section id="stdlib" class="doc-section">
+  <div class="eyebrow">07 // STANDARD LIBRARY (lao)</div>
+  <h2>Standard Library Reference</h2>
+  <p>Import any built-in C++ native module using <code>lao "module_name"</code>.</p>
+
+  <h3 id="mod-math">7.1 <code>lao "math_box"</code></h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>total(list)</code></td><td>Sum of all numeric elements in <code>list</code>.</td></tr>
+      <tr><td><code>average(list)</code></td><td>Arithmetic mean of numeric elements in <code>list</code>.</td></tr>
+      <tr><td><code>sabse_bada(list)</code> / <code>sabse_chhota(list)</code></td><td>Maximum / minimum number in <code>list</code>.</td></tr>
+      <tr><td><code>power(base, exp)</code> / <code>root(num)</code></td><td>Exponentiation and square root.</td></tr>
+      <tr><td><code>random_num(min, max)</code></td><td>Core builtin returning a random integer/number in <code>[min, max]</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="mod-file">7.2 <code>lao "file_box"</code> &amp; <code>lao "json_box"</code></h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>file_padho(path)</code></td><td>Read entire file as <code>text</code>.</td></tr>
+      <tr><td><code>file_likho(path, content)</code></td><td>Overwrite file with <code>content</code>.</td></tr>
+      <tr><td><code>file_jodo(path, content)</code></td><td>Append <code>content</code> to file.</td></tr>
+      <tr><td><code>json_padho(json_str)</code> / <code>json_likho(val)</code></td><td>Parse JSON string into Naag <code>dict</code>/<code>list</code> and serialize back to JSON.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="mod-table">7.3 <code>lao "table"</code> (CSV Engine)</h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>csv_kholo(path)</code></td><td>Load CSV file into a Naag table object.</td></tr>
+      <tr><td><code>rows_gino(tbl)</code></td><td>Return number of data rows in <code>tbl</code>.</td></tr>
+      <tr><td><code>filter_bada(tbl, col_name, min_val)</code></td><td>Return a new table where <code>col_name &gt; min_val</code>.</td></tr>
+      <tr><td><code>table_dikhao(tbl)</code></td><td>Print an aligned ASCII box table to the terminal.</td></tr>
+      <tr><td><code>csv_save(tbl, path)</code></td><td>Export table back to a CSV file.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="mod-web">7.4 <code>lao "web"</code> (HTTP Server &amp; Client)</h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>static_folder(dir)</code></td><td>Serve <code>.html</code>, <code>.css</code>, <code>.js</code>, and images with MIME types.</td></tr>
+      <tr><td><code>route_get(path, fn)</code> / <code>route_post(path, fn)</code></td><td>Bind a <code>kaam</code> handler (optionally receiving <code>req</code> dict) to a route.</td></tr>
+      <tr><td><code>html_bhejo(file, data_dict)</code></td><td>Render HTML file replacing <code>{{key}}</code> placeholders from <code>data_dict</code>.</td></tr>
+      <tr><td><code>json_bhejo(val)</code></td><td>Send an <code>application/json</code> response.</td></tr>
+      <tr><td><code>site_chalao(port)</code></td><td>Start the built-in Winsock2 / POSIX HTTP server on <code>port</code>.</td></tr>
+      <tr><td><code>http_get(url)</code> / <code>http_post(url, body)</code></td><td>Make outbound HTTP/HTTPS requests.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="mod-game">7.5 <code>lao "game"</code> (Win32 GDI 60 FPS Engine)</h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>game_window(w, h, title, bg_color)</code></td><td>Initialize double-buffered 60 FPS window.</td></tr>
+      <tr><td><code>player_banao(x, y, w, h, color)</code></td><td>Create player with physics &amp; score.</td></tr>
+      <tr><td><code>gravity_lagao(strength, jump_force)</code></td><td>Enable gravity + Arrows/WASD/Space controls.</td></tr>
+      <tr><td><code>platform_banao(x, y, w, h, color)</code></td><td>Add solid platform with AABB collision.</td></tr>
+      <tr><td><code>coin_banao(x, y, points)</code></td><td>Add collectible coin.</td></tr>
+      <tr><td><code>enemy_banao(x, y, w, h, patrol, speed)</code></td><td>Add patrolling enemy (stomp from top to defeat).</td></tr>
+      <tr><td><code>camera_follow(player)</code> / <code>game_chalao()</code></td><td>Enable horizontal camera scroll &amp; run game loop.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="mod-ml">7.6 <code>lao "ml_box"</code> (Machine Learning &amp; Neural Nets)</h3>
+  <table class="doc-table">
+    <thead><tr><th>Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>train_regression(X, y)</code> / <code>predict_regression(m, x)</code></td><td>1D &amp; multi-feature linear regression.</td></tr>
+      <tr><td><code>train_knn(X_2d, y, k)</code> / <code>predict_knn(m, pt)</code></td><td>K-Nearest Neighbors classifier (Euclidean distance).</td></tr>
+      <tr><td><code>kmeans_cluster(X_2d, k, epochs)</code></td><td>Unsupervised K-Means returning <code>centroids</code> and <code>labels</code>.</td></tr>
+      <tr><td><code>neural_banao(in, hid, out, lr)</code></td><td>Create MLP neural network (Xavier init, tanh/sigmoid).</td></tr>
+      <tr><td><code>neural_train(net, X, Y, epochs)</code> / <code>neural_predict(net, x)</code></td><td>Train via backpropagation and run forward inference.</td></tr>
+    </tbody>
+  </table>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>math_demo.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    lao "math_box"
+    nums = [10, 25, 40, 15]
+    dikha("Total: " + total(nums))
+    dikha("Average: " + average(nums))
+    dikha("2^8 = " + power(2, 8))
+    dikha("sqrt(144) = " + root(144))
+} khatam</pre>
+  </div>
+
+  <h3 id="mod-ai">7.7 <code>lao "ai_box"</code> &amp; Extra Modules</h3>
+  <table class="doc-table">
+    <thead><tr><th>Module / Function</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>ai_local_pucho(model, prompt)</code></td><td>Query local Ollama (<code>:11434</code>) or llama-server (<code>:9931</code>).</td></tr>
+      <tr><td><code>ai_gemini_pucho(api_key, prompt)</code></td><td>Query Google Gemini REST API natively over HTTPS.</td></tr>
+      <tr><td><code>lao "system"</code></td><td><code>chalao</code>, <code>files_dikhao</code>, <code>file_hai</code>, <code>folder_banao</code>, <code>samay</code>, <code>env_pucho</code>.</td></tr>
+      <tr><td><code>lao "text_box"</code></td><td><code>tukde</code>, <code>jod_do</code>, <code>badlo</code>, <code>dhundo</code>, <code>chhota</code>, <code>bada</code>, <code>saaf_text</code>.</td></tr>
+      <tr><td><code>lao "awaz"</code> / <code>lao "hardware"</code></td><td><code>bolo</code>, <code>awaz_bajao</code>, <code>beep</code> / <code>serial_kholo</code>, <code>serial_likho</code>, <code>serial_padho</code>, <code>serial_band</code>.</td></tr>
+    </tbody>
+  </table>
+</section>

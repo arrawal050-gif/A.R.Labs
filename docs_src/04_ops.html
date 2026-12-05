@@ -1,0 +1,23 @@
+<section id="operators" class="doc-section">
+  <div class="eyebrow">04 // I/O &amp; EXPRESSIONS</div>
+  <h2>Input, Output &amp; Operators</h2>
+  <p>
+    Use <code>dikha(expr)</code> to print output and <code>puch("prompt")</code> to read user input as text.
+    Convert between types with <code>number(val)</code> and <code>text(val)</code>.
+  </p>
+  <ul>
+    <li><strong>Arithmetic:</strong> <code>+</code> (also auto-concatenates strings), <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code> (exponentiation).</li>
+    <li><strong>Comparison:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</li>
+    <li><strong>Logical:</strong> <code>and</code>, <code>or</code>, <code>not</code>.</li>
+  </ul>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>operators.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    x = number("15")
+    y = 4
+    dikha("Power 2**8 = " + (2 ** 8))
+    dikha("Remainder = " + (x % y))
+    dikha("Check = " + ((x &gt; 10) and not galat))
+} khatam</pre>
+  </div>
+</section>

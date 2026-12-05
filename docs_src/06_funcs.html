@@ -1,0 +1,27 @@
+<section id="functions" class="doc-section">
+  <div class="eyebrow">06 // MODULARITY &amp; SAFETY</div>
+  <h2>Functions &amp; Error Handling</h2>
+  <p>
+    Define reusable functions with <code>kaam name(param1, param2) { ... wapas expr }</code>.
+    Each call runs in an isolated <code>CallFrame</code> (supporting recursion up to depth 1000).
+    If <code>wapas</code> is omitted, the function automatically returns <code>khali</code>.
+    Wrap risky operations in <code>try { ... } pakdo err { ... }</code> to catch runtime errors cleanly.
+  </p>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>functions_try.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    kaam fib(n) {
+        agar n &lt;= 1 { wapas n }
+        wapas fib(n - 1) + fib(n - 2)
+    }
+
+    dikha("fib(7) = " + fib(7))
+
+    try {
+        bad = 10 / 0
+    } pakdo err {
+        dikha("Caught safely: " + err)
+    }
+} khatam</pre>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naag Language (NVM v1.0) — Architecture, Downloads &amp; Manual</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ribbon">
+    <div class="ribbon-badge">
+      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>
+      <a class="ribbon-link" href="../build_ar_labs.ng" target="_blank">Inspect build_ar_labs.ng &rarr;</a>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">AR</span><span>A.R. LABS</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#creations">Creations</a>
+        <a href="naag.html">Naag Language</a>
+        <a href="docs.html">Documentation</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-hero">
+      <div class="eyebrow">NAAG PROGRAMMING LANGUAGE · NVM v1.0.0</div>
+      <h1><span class="glow-text">N.A.A.G.</span> Architecture &amp; Downloads</h1>
+      <p>
+        <strong>Native · Accessible · Adaptive · General-Purpose.</strong> Naag compiles human-friendly Hinglish
+        <code>.ng</code> source into compact <code>.ngc</code> binary bytecode (with a 4-byte <code>NAAG</code> magic header)
+        and executes it on the zero-dependency C++17 <strong>Naag Virtual Machine (NVM)</strong>.
+      </p>
+      <div class="spotlight-actions" style="margin-top:1.5rem">
+        <a class="btn btn-cyan" href="docs.html">Read Full Docs &rarr;</a>
+        <a class="btn btn-outline" href="playground.html">Test Online &#9654;</a>
+      </div>
+    </section>
+    <section class="pipeline-grid">
+      <div class="glass-card"><span class="step-tag">01 // .NG SOURCE</span><h3>Hinglish Syntax</h3><p>Write readable code with <code>shuru</code>, <code>dikha</code>, <code>agar</code>, <code>jab_tak</code>, <code>har_ek</code>, and <code>kaam</code> — or 1-line kid-friendly scripts.</p></div>
+      <div class="glass-card"><span class="step-tag">02 // .NGC BYTECODE</span><h3>Binary Compilation</h3><p>Recursive-descent compiler emits <code>NAAG</code> magic header, <code>0x01</code> version, tagged constants, and compiled function chunks.</p></div>
+      <div class="glass-card"><span class="step-tag">03 // C++17 NVM</span><h3>Zero-Dependency VM</h3><p>Stack-based execution with CallFrames, <code>try/pakdo</code> unwinding, Win32 GDI games, HTTP server, ML/MLP, and DAP debugging.</p></div>
+    </section>
+    <section>
+      <div class="eyebrow">REAL-WORLD EXPRESSIVENESS</div>
+      <h2 style="margin-bottom:1.2rem">25-Line 2D Mario Game &amp; 10-Line Web Server</h2>
+      <div class="code-compare">
+        <div class="code-box">
+          <div class="code-head">06_mario_game.ng — 60 FPS Win32 GDI Platformer</div>
+          <pre>lao "game"
+game_window(800, 480, "Naag Mario", "#5c94fc")
+p = player_banao(60, 300, 32, 42, "#e52521")
+gravity_lagao(0.65, 13.5)
+camera_follow(p)
+
+platform_banao(0, 420, 650, 60, "#43b047")
+platform_banao(220, 320, 140, 24, "#b86f28")
+coin_banao(260, 285, 10)
+enemy_banao(320, 386, 34, 34, 200, 2.2)
+game_chalao()</pre>
+        </div>
+        <div class="code-box">
+          <div class="code-head">web_server.ng — 10-Line Fullstack HTTP Backend</div>
+          <pre>lao "web"
+static_folder("public")
+
+kaam api_info(req) {
+    json_bhejo({"lab": "A.R. Labs", "ok": sahi})
+}
+
+route_get("/api/info", api_info)
+site_chalao(8080)</pre>
+        </div>
+      </div>
+    </section>
+    <section id="downloads">
+      <div class="eyebrow">OFFICIAL RELEASES · v1.0.0</div>
+      <h2>Download Naag (NVM)</h2>
+      <div class="download-grid">
+        <article class="glass-card dl-card recommended">
+          <div>
+            <span class="proj-cat">Recommended · v1.0.0</span>
+            <h3>Windows 64-bit</h3>
+            <p>Standalone C++17 NVM + PATH + .ng extension</p>
+            <div class="dl-meta">NaagSetup-1.0-win64.exe<br>sha256: 9f4c...win64</div>
+          </div>
+          <a class="btn btn-cyan btn-sm" href="https://github.com/anujrawal05/naag-language/releases/download/v1.0.0/NaagSetup-1.0-win64.exe">Download v1.0.0 &darr;</a>
+        </article>
+        <article class="glass-card dl-card">
+          <div>
+            <span class="proj-cat">Legacy PCs · v1.0.0</span>
+            <h3>Windows 32-bit</h3>
+            <p>32-bit Windows 7/10/11 compatible build</p>
+            <div class="dl-meta">NaagSetup-1.0-win32.exe<br>sha256: 7a2b...win32</div>
+          </div>
+          <a class="btn btn-cyan btn-sm" href="https://github.com/anujrawal05/naag-language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe">Download v1.0.0 &darr;</a>
+        </article>
+        <article class="glass-card dl-card">
+          <div>
+            <span class="proj-cat">Ubuntu / Debian / Arch</span>
+            <h3>Linux x86_64</h3>
+            <p>Static binary with POSIX sockets & CLI</p>
+            <div class="dl-meta">naag-nvm-1.0-linux-x64.tar.gz<br>sha256: 3d8e...linux</div>
+          </div>
+          <a class="btn btn-cyan btn-sm" href="https://github.com/anujrawal05/naag-language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz">Download v1.0.0 &darr;</a>
+        </article>
+        <article class="glass-card dl-card">
+          <div>
+            <span class="proj-cat">Apple Silicon &amp; Intel</span>
+            <h3>macOS Universal</h3>
+            <p>Universal arm64 + x86_64 NVM package</p>
+            <div class="dl-meta">naag-nvm-1.0-macos.tar.gz<br>sha256: 5e1a...macos</div>
+          </div>
+          <a class="btn btn-cyan btn-sm" href="https://github.com/anujrawal05/naag-language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz">Download v1.0.0 &darr;</a>
+        </article>
+      </div>
+      <div class="note-box">
+        <strong>SmartScreen / Gatekeeper Quick-Install Note:</strong><br>
+        &bull; <strong>Windows:</strong> If Windows SmartScreen appears on first launch, click <em>More info &rarr; Run anyway</em>.<br>
+        &bull; <strong>macOS:</strong> Extract with <code>tar -xzf naag-nvm-1.0-macos.tar.gz</code> and run <code>xattr -d com.apple.quarantine ./nvm</code>.<br>
+        &bull; <strong>Linux:</strong> Extract with <code>tar -xzf naag-nvm-1.0-linux-x64.tar.gz</code> and move <code>nvm</code> to <code>/usr/local/bin/</code>.
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">&copy; 2026 A.R. Labs · Anuj Rawal · Naag Language v1.0.0</div>
+  </footer>
+</body>
+</html>

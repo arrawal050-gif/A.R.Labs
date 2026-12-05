@@ -1,0 +1,10 @@
+{
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/naag", "destination": "/naag.html" },
+    { "source": "/docs", "destination": "/docs.html" },
+    { "source": "/playground", "destination": "/playground.html" }
+  ]
+}

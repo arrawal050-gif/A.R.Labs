@@ -1,0 +1,35 @@
+<section id="control-flow" class="doc-section">
+  <div class="eyebrow">05 // LOGIC &amp; LOOPS</div>
+  <h2>Control Flow &amp; Loops</h2>
+  <p>
+    Naag uses <code>agar</code> / <code>nahi_to</code> / <code>warna</code> for conditionals,
+    <code>jab_tak</code> for while loops, <code>har_ek item in list</code> for iterating lists,
+    and <code>bar_bar N</code> (or <code>repeat N</code>) for simple counted loops.
+    Use <code>bas_kar</code> to break and <code>agla</code> to continue.
+  </p>
+  <div class="doc-code-wrap" data-naag-code>
+    <div class="doc-code-bar"><span>loops_and_logic.ng</span><div class="doc-code-actions"></div></div>
+    <pre class="naag-code">shuru {
+    score = 88
+    agar score &gt;= 90 {
+        dikha("Grade: A+")
+    } nahi_to score &gt;= 80 {
+        dikha("Grade: A")
+    } warna {
+        dikha("Keep going!")
+    }
+
+    bar_bar 3 {
+        dikha("Naag rocks!")
+    }
+
+    i = 0
+    jab_tak i &lt; 10 {
+        i = i + 1
+        agar i % 3 == 0 { agla }
+        agar i == 8 { bas_kar }
+        dikha("Count: " + i)
+    }
+} khatam</pre>
+  </div>
+</section>

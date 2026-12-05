@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naag Live Playground — Browser Compiler &amp; NVM Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ribbon">
+    <div class="ribbon-badge">
+      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>
+      <a class="ribbon-link" href="../build_ar_labs.ng" target="_blank">Inspect build_ar_labs.ng &rarr;</a>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">AR</span><span>A.R. LABS</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#creations">Creations</a>
+        <a href="naag.html">Naag Language</a>
+        <a href="docs.html">Documentation</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="ide-toolbar">
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.2rem">BROWSER-BASED NAAG COMPILER &amp; NVM</div>
+        <h1 style="font-size:1.75rem;margin:0">Naag Live Playground</h1>
+      </div>
+      <div class="spotlight-actions" style="align-items:center">
+        <select id="preset-select" class="ide-select" aria-label="Choose sample program">
+          <option value="hello">1. Hello &amp; Math</option>
+          <option value="loops">2. Hinglish Loops &amp; Logic</option>
+          <option value="funcs">3. Recursive Kaam (Functions)</option>
+          <option value="game">4. Mini Canvas Game</option>
+        </select>
+        <button id="run-btn" class="btn btn-cyan btn-sm" type="button">&#9654; Run Code</button>
+        <button id="clear-btn" class="btn btn-outline btn-sm" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="ide-split">
+      <section class="ide-pane">
+        <div class="pane-head"><span>main.ng (Naag Source)</span><span id="line-count">1 lines</span></div>
+        <div class="editor-wrap">
+          <div id="gutter" class="gutter">1</div>
+          <div class="code-stack">
+            <pre id="code-hl" class="code-highlight" aria-hidden="true"></pre>
+            <textarea id="code-input" class="code-input" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+      <section class="ide-pane">
+        <div class="pane-head">
+          <div class="tab-btns">
+            <button id="tab-term" class="tab-btn active" type="button">Terminal Output</button>
+            <button id="tab-canvas" class="tab-btn" type="button">Canvas Preview</button>
+          </div>
+          <span id="exec-time" style="color:var(--cyan)">Ready</span>
+        </div>
+        <pre id="terminal-out" class="terminal-out">Click "Run Code" to compile .ng -&gt; .ngc and execute in NVM...</pre>
+        <div id="canvas-wrap" class="canvas-wrap">
+          <canvas id="naag-canvas" width="640" height="360" tabindex="0"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="naag_web_vm.js"></script>
+  <script>
+    const PRESETS = {
+      hello: '// 1. Hello & Math\nshuru {\n    naam = "A.R. Labs"\n    a = 15\n    b = 4\n    dikha("Namaste from " + naam + "!")\n    dikha("Sum: " + (a + b))\n    dikha("Power: " + (2 ** 5))\n} khatam',
+      loops: '// 2. Hinglish Loops & Logic\nshuru {\n    i = 0\n    jab_tak i < 10 {\n        i = i + 1\n        agar i % 3 == 0 {\n            agla\n        }\n        agar i == 8 {\n            dikha("8 par bas_kar!")\n            bas_kar\n        }\n        dikha("Number: " + i)\n    }\n} khatam',
+      funcs: '// 3. Recursive Kaam (Functions)\nshuru {\n    kaam factorial(n) {\n        agar n <= 1 { wapas 1 }\n        wapas n * factorial(n - 1)\n    }\n    nums = [3, 4, 5, 6]\n    har_ek n in nums {\n        dikha("factorial(" + n + ") = " + factorial(n))\n    }\n} khatam',
+      game: '// 4. Mini Canvas Game (Use Arrows/WASD + Space)\nshuru {\n    lao "game"\n    game_window(640, 360, "Naag Mini", "#0f172a")\n    p = player_banao(50, 220, 28, 38, "#00f5d4")\n    gravity_lagao(0.6, 12.5)\n    camera_follow(p)\n    platform_banao(0, 310, 800, 50, "#22c55e")\n    platform_banao(180, 230, 130, 20, "#38bdf8")\n    platform_banao(380, 170, 130, 20, "#38bdf8")\n    coin_banao(235, 195, 10)\n    coin_banao(445, 135, 25)\n    enemy_banao(280, 278, 30, 32, 160, 2)\n    game_chalao()\n} khatam'
+    };
+    const input = document.getElementById('code-input');
+    const hl = document.getElementById('code-hl');
+    const gutter = document.getElementById('gutter');
+    const lineCountEl = document.getElementById('line-count');
+    const termOut = document.getElementById('terminal-out');
+    const execTime = document.getElementById('exec-time');
+    const presetSel = document.getElementById('preset-select');
+    const tabTerm = document.getElementById('tab-term');
+    const tabCanvas = document.getElementById('tab-canvas');
+    const canvasWrap = document.getElementById('canvas-wrap');
+    const canvasEl = document.getElementById('naag-canvas');
+    function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function highlightNaag(code) {
+      let out = escHtml(code);
+      out = out.replace(/(\/\/.*$)/gm, '<span class="hl-com">$1</span>');
+      out = out.replace(/("([^"\\]|\\.)*")/g, '<span class="hl-str">$1</span>');
+      out = out.replace(/\b(shuru|khatam|agar|nahi_to|warna|jab_tak|har_ek|bar_bar|repeat|in|bas_kar|agla|kaam|wapas|try|pakdo|lao)\b/g, '<span class="hl-kw">$1</span>');
+      out = out.replace(/\b(dikha|puch|number|text|lambai|jodo|sort_karo|random_num)\b/g, '<span class="hl-fn">$1</span>');
+      out = out.replace(/\b(sahi|galat|khali)\b/g, '<span class="hl-lit">$1</span>');
+      out = out.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+      return out + '\n';
+    }
+    function syncEditor() {
+      const lines = input.value.split('\n');
+      gutter.innerHTML = lines.map((_, i) => i + 1).join('<br>');
+      lineCountEl.textContent = lines.length + ' lines';
+      hl.innerHTML = highlightNaag(input.value);
+    }
+    input.addEventListener('input', syncEditor);
+    input.addEventListener('scroll', () => { hl.scrollTop = input.scrollTop; hl.scrollLeft = input.scrollLeft; gutter.scrollTop = input.scrollTop; });
+    function showTab(which) {
+      const isCanv = (which === 'canvas');
+      tabTerm.classList.toggle('active', !isCanv);
+      tabCanvas.classList.toggle('active', isCanv);
+      termOut.style.display = isCanv ? 'none' : 'block';
+      canvasWrap.classList.toggle('active', isCanv);
+      if (isCanv) canvasEl.focus();
+    }
+    tabTerm.addEventListener('click', () => showTab('term'));
+    tabCanvas.addEventListener('click', () => showTab('canvas'));
+    function runCurrent() {
+      try {
+        const res = window.NaagWebVM.runNaag(input.value, canvasEl);
+        execTime.textContent = res.elapsedMs + ' ms';
+        termOut.style.color = '#e2e8f0';
+        termOut.textContent = '=== Program Output ===\n' + (res.output || '(no output)') + '\n\n=== .ngc Bytecode Disassembly ===\n' + res.disassembly;
+        if (res.hasCanvasGame) showTab('canvas'); else showTab('term');
+      } catch (err) {
+        execTime.textContent = 'Error';
+        termOut.style.color = '#fca5a5';
+        termOut.textContent = err.message;
+        showTab('term');
+      }
+    }
+    document.getElementById('run-btn').addEventListener('click', runCurrent);
+    document.getElementById('clear-btn').addEventListener('click', () => { window.NaagWebVM.stopCanvasGame(); termOut.textContent = ''; });
+    presetSel.addEventListener('change', () => { input.value = PRESETS[presetSel.value]; syncEditor(); });
+    function decodeUtf8Base64(b64) {
+      try {
+        const norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+        const pad = norm.length % 4 === 0 ? '' : '='.repeat(4 - (norm.length % 4));
+        const bin = atob(norm + pad);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      } catch (e) { return null; }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const b64Code = params.get('code');
+      let loaded = b64Code ? decodeUtf8Base64(b64Code) : null;
+      if (!loaded) {
+        try {
+          loaded = localStorage.getItem('naag_preload_code');
+          localStorage.removeItem('naag_preload_code');
+        } catch (e) {}
+      } else {
+        try { localStorage.removeItem('naag_preload_code'); } catch (e) {}
+      }
+      input.value = loaded || PRESETS.hello;
+      syncEditor();
+      if (params.get('autorun') === '1') { runCurrent(); }
+    });
+  </script>
+</body>
+</html>

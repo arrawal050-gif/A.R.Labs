@@ -1,0 +1,29 @@
+<section id="intro" class="doc-section">
+  <div class="eyebrow">01 // OVERVIEW &amp; ARCHITECTURE</div>
+  <h2>Introduction &amp; N.A.A.G. Architecture</h2>
+  <p>
+    <strong>Naag (NVM v1.0)</strong> is a standalone, zero-dependency programming language built in C++17 at <strong>A.R. Labs</strong> by Anuj Rawal.
+    It lets you write readable <strong>Hinglish + English</strong> code in <code>.ng</code> files, compile them to compact binary <code>.ngc</code> bytecode, and execute them at native speed.
+  </p>
+  <ul>
+    <li><strong>N — Native:</strong> Compiles to binary <code>.ngc</code> bytecode and runs on a C++17 stack VM (<code>nvm.exe</code>) with zero external DLLs.</li>
+    <li><strong>A — Accessible:</strong> Everyday Hinglish keywords (<code>dikha</code>, <code>puch</code>, <code>agar</code>, <code>jab_tak</code>, <code>kaam</code>) plus optional <code>shuru</code>/<code>khatam</code> for 1-line scripts.</li>
+    <li><strong>A — Adaptive:</strong> Built-in modules for math, files, CSV tables, HTTP web backends, Win32 60 FPS games, neural networks, and AI LLMs.</li>
+    <li><strong>G — General-Purpose:</strong> Integrated CLI debugger (<code>nvm debug</code>), VS Code DAP adapter (<code>nvm --dap</code>), and syntax auto-fixer (<code>nvm fix</code>).</li>
+  </ul>
+
+  <h3>.ngc Binary Bytecode Format</h3>
+  <p>When you run <code>nvm compile app.ng</code>, the compiler serializes your program into a portable binary <code>app.ngc</code> file with the following layout:</p>
+  <table class="doc-table">
+    <thead>
+      <tr><th>Section</th><th>Byte Layout</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Magic Header</strong></td><td><code>4 bytes: "NAAG"</code></td><td>Identifies valid Naag bytecode files.</td></tr>
+      <tr><td><strong>Format Version</strong></td><td><code>1 byte: 0x01</code></td><td>Bytecode format version check.</td></tr>
+      <tr><td><strong>Constant Pool</strong></td><td><code>uint32 count</code> + tagged items</td><td>Tags: <code>0x01</code> (double), <code>0x02</code> (string), <code>0x03</code> (bool), <code>0x04</code> (khali/null).</td></tr>
+      <tr><td><strong>Main Bytecode</strong></td><td><code>uint32 count</code> + instructions</td><td>Each instruction: <code>uint8 op</code> + <code>uint32 operand</code> + <code>int32 line</code>.</td></tr>
+      <tr><td><strong>Functions Table</strong></td><td><code>uint32 fn_count</code> + chunks</td><td>Stores each <code>kaam</code> function's name, arity, param names, and bytecode stream.</td></tr>
+    </tbody>
+  </table>
+</section>

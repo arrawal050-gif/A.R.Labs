@@ -11,6 +11,7 @@
   <meta property="og:site_name" content="A.R. Labs">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -55,8 +56,8 @@
           </div>
         </div>
         <div class="ind-sculpture-wrap">
-          <img id="ar-sculpture-img" src="assets/ar_monogram.jpg" alt="A.R. Labs 3D Kinetic Monogram">
-          <div class="ind-sculpture-hud"><span>SYS.MONOGRAM // A.R.</span><span>STATUS: ACTIVE</span></div>
+          <model-viewer class="hero-3d" src="models/ar_monogram.glb" poster="assets/ar_monogram.jpg" alt="A.R. Labs 3D Kinetic Monogram" auto-rotate camera-controls shadow-intensity="1.2" environment-image="neutral" exposure="1.05"></model-viewer>
+          <div class="ind-sculpture-hud"><span>SYS.MONOGRAM // 3D GLB</span><span>DRAG TO ORBIT &bull; ACTIVE</span></div>
         </div>
       </div>
     </section>
@@ -67,7 +68,7 @@
         <div class="bento-grid">
           <article class="bento-card bento-wide bento-dark">
             <div>
-              <img src="assets/naag_chip.jpg" alt="Naag C++17 Compiler &amp; VM" class="bento-thumb" loading="lazy">
+              <model-viewer class="bento-3d" src="models/naag_chip.glb" poster="assets/naag_chip.jpg" alt="Naag 3D Silicon Architecture" auto-rotate camera-controls loading="lazy" shadow-intensity="1" environment-image="neutral" exposure="1.05"></model-viewer>
               <span class="bento-tag">01 / programming language</span>
               <h3>NAAG &amp; NAAG STUDIO (NVM v1.0.0)</h3>
               <p>Standalone Hinglish programming language compiled to compact <code>.ngc</code> binary bytecode and executed on a zero-dependency C++17 virtual machine with a native Win32 IDE.</p>
@@ -79,7 +80,7 @@
           </article>
           <article class="bento-card bento-wide">
             <div>
-              <img src="assets/sakhi_wave.jpg" alt="Sakhi ESP32-S3 Voice Companion" class="bento-thumb" loading="lazy">
+              <model-viewer class="bento-3d" src="models/sakhi_companion.glb" poster="assets/sakhi_prototype_studio.jpg" alt="Sakhi ESP32-S3 3D Companion" auto-rotate camera-controls loading="lazy" shadow-intensity="1" environment-image="neutral" exposure="1.05"></model-viewer>
               <span class="bento-tag">02 / edge AI companion</span>
               <h3>SAKHI — ESP32-S3 VOICE HARDWARE</h3>
               <p>Screenless interactive voice companion engineered on ESP32-S3 with a custom single-layer PCB and local Whisper, LLM, and Kokoro TTS audio pipeline.</p>
@@ -101,7 +102,7 @@
           </article>
           <article class="bento-card">
             <div>
-              <img src="assets/helpdesk_entrance.jpg" alt="Hardware &amp; SVVV 360 Campus Kiosk" class="bento-thumb" loading="lazy">
+              <img src="assets/svvv_campus_real.jpg" alt="SVVV 360 Campus Help Desk" class="bento-thumb" loading="lazy">
               <span class="bento-tag">04 / physical computing</span>
               <h3>HARDWARE &amp; SVVV 360&deg;</h3>
               <p>Kinetic piezoelectric energy harvester, custom DipTrace PCBs, and 360&deg; panoramic campus navigation kiosk.</p>
@@ -112,7 +113,7 @@
           </article>
           <article class="bento-card">
             <div>
-              <img src="assets/publications.png" alt="A.R. Publications Catalog" class="bento-thumb" loading="lazy">
+              <model-viewer class="bento-3d" src="models/ar_book.glb" poster="assets/publications.png" alt="A.R. Publications 3D Hardcover Book" auto-rotate camera-controls loading="lazy" shadow-intensity="1" environment-image="neutral" exposure="1.0"></model-viewer>
               <span class="bento-tag">05 / independent press</span>
               <h3>A.R. PUBLICATIONS</h3>
               <p>Udyam-registered publishing house distributing English &amp; Hindi books (<em>The Vankari Debt</em>, <em>Sanatan Series</em>, &#2309;&#2306;&#2343;&#2325;&#2366;&#2352; &#2325;&#2375; &#2309;&#2344;&#2369;&#2359;&#2381;&#2336;&#2366;&#2344;) on Kindle &amp; Google Play.</p>

@@ -17,60 +17,34 @@
     <defs><filter id="liquid-filter"><feTurbulence id="liquid-turbulence" type="fractalNoise" baseFrequency="0.015 0.015" numOctaves="2" result="noise"/><feDisplacementMap id="liquid-displacement" in="SourceGraphic" in2="noise" scale="0"/></filter></defs>
   </svg>
   <div id="custom-cursor" class="custom-cursor"></div>
-  <div class="ribbon">
-    <div class="ribbon-badge">
-      <span>&#9889; Built &amp; Compiled 100% with Naag Language (.ng &rarr; .ngc Bytecode)</span>
-      <a class="ribbon-link" href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener">Inspect build_ar_labs.ng &rarr;</a>
-    </div>
-  </div>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">AR</span>
-        <span>A.R. LABS</span>
-      </a>
-      <nav class="nav-links">
+      <a href="index.html" class="brand"><span class="brand-mark">AR</span><span>A.R. LABS</span></a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="index.html" class="nav-active">Home</a>
-        <a href="#platforms">Platforms</a>
+        <a href="index.html#platforms">Creations</a>
         <a href="naag.html">Naag</a>
         <a href="docs.html">Docs</a>
         <a href="playground.html">Playground &#9654;</a>
       </nav>
+      <a class="naag-built-pill" href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener">&#9889; Built with Naag (.ng)</a>
     </div>
   </header>
   <main>
-    <section class="ar-hero">
-      <div class="ar-hero-mesh"></div>
-      <div class="hero-split">
-        <div>
-          <div class="ar-pill font-tech"><span class="ar-ping"></span><span>CREATIVE ENGINEERING HUB</span><span style="color:#52525b">/</span><span style="color:#fff">2026 REVISION</span></div>
-          <div id="liquid-headline" class="liquid-text">
-            <h1 class="font-display ar-mega-h1" style="margin:0">APPLIED<br>INTELLIGENCE</h1>
-            <div class="font-display ar-sub-h1">SYSTEMS &amp; LABS</div>
-          </div>
-          <p class="ar-manifesto" style="margin:1.2rem 0 1.6rem">
-            The autonomous engineering atelier of <strong style="color:#fff">A.R. Labs</strong> by <strong style="color:var(--cyan)">Anuj Rawal</strong>.
-            Architecting <strong style="color:#fff">Naag &amp; Naag Studio (NVM v1.0.0)</strong>, AI-OS, ESP32-S3 edge companions, and multidisciplinary web systems.
+    <section class="studio-hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="studio-hero-content">
+          <div class="ar-pill font-tech"><span class="ar-ping"></span><span>INDEPENDENT ENGINEERING ATELIER</span><span style="color:#52525b">/</span><span style="color:#fff">2026</span></div>
+          <h1 class="studio-h1">Applied Intelligence &amp; <span class="studio-grad-text">Systems Atelier</span></h1>
+          <p class="studio-lead">
+            <strong>A.R. Labs</strong> &mdash; Independent Engineering Atelier by <strong style="color:var(--gold)">Anuj Rawal</strong>.
+            Architecting programming languages, edge AI hardware, and intelligent web systems.
           </p>
           <div class="spotlight-actions">
-            <a class="btn btn-cyan" href="naag.html">Get Naag v1.0.0 &rarr;</a>
-            <a class="btn btn-outline" href="#platforms">Explore Platforms</a>
-            <a class="btn btn-outline" href="playground.html">Playground &#9654;</a>
+            <a class="studio-pill-btn studio-pill-primary" href="#platforms">Explore Creations &darr;</a>
+            <a class="studio-pill-btn studio-pill-glass" href="naag.html">Discover Naag Language &rarr;</a>
           </div>
-        </div>
-        <div class="hero-term-card">
-          <div class="hero-term-head">
-            <div class="hero-term-dots"><span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span></div>
-            <span>main.ng — NVM v1.0.0</span>
-          </div>
-          <pre id="hero-term-code" class="hero-term-body"></pre>
-          <div id="hero-term-out" class="hero-term-out">$ nvm main.ng</div>
-        </div>
-      </div>
-      <div class="marquee-bar">
-        <div class="animate-marquee">
-          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span><span>&bull;</span>
-          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span>
         </div>
       </div>
     </section>
@@ -101,22 +75,39 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="eyebrow">01 // DIGITAL PLATFORMS &amp; ECOSYSTEM</div>
-            <h2 class="font-display ar-h2">Core Digital Platforms</h2>
+            <div class="eyebrow">01 // SELECTED WORK &amp; PLATFORMS</div>
+            <h2 class="font-display ar-h2">A.R. Labs Flagship Creations</h2>
           </div>
           <div class="filter-tabs" role="tablist">
-            <button class="filter-tab active" data-cat="All" type="button">All</button>
-            <button class="filter-tab" data-cat="Web Platforms" type="button">Web Platforms</button>
-            <button class="filter-tab" data-cat="AI &amp; Hardware" type="button">AI &amp; Hardware</button>
+            <button class="filter-tab active" data-cat="All" type="button">All Work</button>
+            <button class="filter-tab" data-cat="Languages &amp; Systems" type="button">Languages &amp; Systems</button>
+            <button class="filter-tab" data-cat="AI Platforms" type="button">AI Platforms</button>
+            <button class="filter-tab" data-cat="Hardware &amp; Edge" type="button">Hardware &amp; Edge</button>
             <button class="filter-tab" data-cat="Publishing" type="button">Publishing</button>
-            <button class="filter-tab" data-cat="Android APKs" type="button">Android APKs</button>
           </div>
         </div>
         <div class="projects-grid">
-          <article class="creative-card accent-glow-cyan project-card" data-cat="Web Platforms">
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Languages & Systems">
+            <div>
+              <span class="proj-cat">Languages & Systems</span>
+              <h3>Naag Language &amp; Naag Studio (NVM v1.0.0)</h3>
+              <p>Standalone Hinglish programming language compiled to .ngc bytecode with a C++17 stack VM, Win32 dark-mode IDE, and interactive >>> REPL.</p>
+              <div class="stack-pills">
+                <span class="pill">C++17 NVM</span>
+                <span class="pill">.ngc Bytecode</span>
+                <span class="pill">Naag Studio</span>
+                <span class="pill">DAP</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-cyan btn-sm" href="naag.html">Explore Naag &amp; Download &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="playground.html">Try Playground &#9654;</a>
+            </div>
+          </article>
+          <article class="creative-card accent-glow-cyan project-card" data-cat="AI Platforms">
             <div>
               <img src="assets/aios_hero.png" alt="AI-OS v3.1.0" class="proj-thumb" loading="lazy">
-              <span class="proj-cat">Web Platforms</span>
+              <span class="proj-cat">AI Platforms</span>
               <h3>AI-OS v3.1.0</h3>
               <p>Flagship AI productivity operating system featuring structured AI roadmaps, business blueprints, prompt generator, and mascot ICRA.</p>
               <div class="stack-pills">
@@ -128,6 +119,22 @@
             </div>
             <div class="proj-links">
               <a class="btn btn-cyan btn-sm" href="https://ai-os-powerd-by-ar-labs.vercel.app" target="_blank" rel="noopener">Live Preview &rarr;</a>
+            </div>
+          </article>
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Hardware & Edge">
+            <div>
+              <span class="proj-cat">Hardware & Edge</span>
+              <h3>Project Sakhi — ESP32-S3 Edge AI Companion</h3>
+              <p>Screenless tactile voice companion built on ESP32-S3 with a custom single-layer PCB and local Whisper, LLM, and TTS audio pipeline.</p>
+              <div class="stack-pills">
+                <span class="pill">ESP32-S3</span>
+                <span class="pill">Custom PCB</span>
+                <span class="pill">Whisper + LLM</span>
+                <span class="pill">Edge Audio</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-cyan btn-sm" href="#hardware">Inspect Hardware &rarr;</a>
             </div>
           </article>
           <article class="creative-card accent-glow-cyan project-card" data-cat="Publishing">
@@ -147,10 +154,10 @@
               <a class="btn btn-cyan btn-sm" href="https://arproduction050-byte.github.io/A.R.-Publications/" target="_blank" rel="noopener">Open Catalog &rarr;</a>
             </div>
           </article>
-          <article class="creative-card accent-glow-cyan project-card" data-cat="Web Platforms">
+          <article class="creative-card accent-glow-cyan project-card" data-cat="AI Platforms">
             <div>
               <img src="assets/helpdesk_entrance.jpg" alt="ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk" class="proj-thumb" loading="lazy">
-              <span class="proj-cat">Web Platforms</span>
+              <span class="proj-cat">AI Platforms</span>
               <h3>ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk</h3>
               <p>Interactive electronics engineering study hub and panoramic campus virtual navigation kiosk (help_desk_svvv).</p>
               <div class="stack-pills">
@@ -401,6 +408,7 @@
       &copy; 2026 A.R. Labs · Anuj Rawal · 100% Generated Using <strong>Naag (NVM)</strong>
     </div>
   </footer>
+  <script src="hero_canvas.js"></script>
   <script>
     const tabs = document.querySelectorAll('.filter-tab');
     const cards = document.querySelectorAll('.project-card');

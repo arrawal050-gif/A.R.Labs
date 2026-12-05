@@ -872,38 +872,46 @@ shuru {
         dl_items = [
             {
                 "os": "Windows 64-bit",
-                "badge": "Recommended · v1.0.0 · Setup Wizard",
+                "badge": "Recommended · v1.0.0",
                 "file": "NaagSetup-1.0.0-win64.exe",
+                "btn": "Download Windows 64-bit (.exe)",
+                "sub": "Includes Naag IDLE, NVM CLI, PATH setup &amp; VS Code extension",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe",
-                "note": "1-Click Desktop Suite: Naag IDLE GUI, >>> REPL, C++17 NVM, Manuals &amp; Examples",
-                "sha": "GitHub Actions Release v1.0.0 (x64 Installer)",
+                "note": "1-Click Desktop Suite: Naag IDLE GUI, >>> REPL &amp; C++17 NVM",
+                "sha": "GitHub Releases v1.0.0 (x64 Installer)",
                 "rec": sahi
             },
             {
                 "os": "Windows 32-bit",
                 "badge": "Legacy PCs · v1.0.0",
                 "file": "NaagSetup-1.0.0-win32.exe",
+                "btn": "Download Windows 32-bit (.exe)",
+                "sub": "",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe",
                 "note": "32-bit Windows 7/10/11 Setup Wizard (NVM + Naag IDLE)",
-                "sha": "GitHub Actions Release v1.0.0 (x86 Installer)",
+                "sha": "GitHub Releases v1.0.0 (x86 Installer)",
                 "rec": galat
             },
             {
-                "os": "Linux x86_64",
-                "badge": "Ubuntu / Debian (.deb)",
+                "os": "Linux (Ubuntu / Debian)",
+                "badge": "x86_64 · .deb Package",
                 "file": "naag-nvm-1.0.0-linux-amd64.deb",
+                "btn": "Download Linux (.deb)",
+                "sub": "",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb",
                 "note": "Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type",
-                "sha": "GitHub Actions Release v1.0.0 (amd64 .deb)",
+                "sha": "GitHub Releases v1.0.0 (amd64 .deb)",
                 "rec": galat
             },
             {
-                "os": "macOS Universal",
-                "badge": "Apple Silicon &amp; Intel (.pkg)",
+                "os": "macOS (Apple Silicon &amp; Intel)",
+                "badge": "Universal · .pkg Installer",
                 "file": "Naag-1.0.0-macos.pkg",
+                "btn": "Download macOS (.pkg)",
+                "sub": "",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg",
                 "note": "Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm)",
-                "sha": "GitHub Actions Release v1.0.0 (Universal .pkg)",
+                "sha": "GitHub Releases v1.0.0 (Universal .pkg)",
                 "rec": galat
             }
         ]
@@ -999,24 +1007,24 @@ shuru {
             h = h + "            <h3>" + d["os"] + "</h3>\n"
             h = h + "            <p>" + d["note"] + "</p>\n"
             h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br><span style=\"word-break:break-all\">" + d["sha"] + "</span></div>\n"
-            agar d["rec"] {
-                h = h + "            <button class=\"code-btn\" style=\"margin-top:0.5rem\" type=\"button\" onclick=\"copySha(this, '" + d["sha"] + "')\">Copy Full SHA256</button>\n"
-            }
             h = h + "          </div>\n"
             agar d["rec"] {
-                h = h + "          <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\">Download .exe Setup (Win64) &darr;</a>\n"
+                h = h + "          <div>\n"
+                h = h + "            <a class=\"btn btn-cyan btn-sm\" style=\"width:100%;justify-content:center\" href=\"" + dlUrl + "\">" + d["btn"] + "</a>\n"
+                h = h + "            <div style=\"margin-top:0.5rem;font-size:0.76rem;color:var(--muted);line-height:1.4\"><em>" + d["sub"] + "</em></div>\n"
+                h = h + "          </div>\n"
             } warna {
-                h = h + "          <a class=\"btn btn-outline btn-sm\" href=\"" + dlUrl + "\">Download v1.0.0 &darr;</a>\n"
+                h = h + "          <a class=\"btn btn-outline btn-sm\" style=\"width:100%;justify-content:center\" href=\"" + dlUrl + "\">" + d["btn"] + "</a>\n"
             }
             h = h + "        </article>\n"
         }
         h = h + "      </div>\n"
 
         h = h + "      <div class=\"note-box\">\n"
-        h = h + "        <strong>1-Click Native Installers (All Platforms):</strong><br>\n"
-        h = h + "        &bull; <strong>Windows:</strong> Run <code>NaagSetup-1.0.0-win64.exe</code> (or <code>win32</code>) — installs Naag IDLE, <code>nvm.exe</code> to <code>PATH</code>, Manuals &amp; Examples (if SmartScreen appears, click <em>More info &rarr; Run anyway</em>).<br>\n"
-        h = h + "        &bull; <strong>Ubuntu / Debian:</strong> Run <code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code> to install <code>/usr/local/bin/nvm</code>.<br>\n"
-        h = h + "        &bull; <strong>macOS:</strong> Double-click <code>Naag-1.0.0-macos.pkg</code> (right-click &rarr; <em>Open</em> on first run if Gatekeeper prompts).\n"
+        h = h + "        <strong>Quick-Install Guide:</strong><br>\n"
+        h = h + "        &bull; <strong>Windows:</strong> Run the <code>.exe</code> installer (if SmartScreen appears, click <em>More info &rarr; Run anyway</em>).<br>\n"
+        h = h + "        &bull; <strong>Linux:</strong> Double-click the <code>.deb</code> file or run <code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code>.<br>\n"
+        h = h + "        &bull; <strong>macOS:</strong> Double-click the <code>.pkg</code> installer (if Gatekeeper prompts, Right-click &rarr; <em>Open</em>).\n"
         h = h + "      </div>\n"
         h = h + "    </section>\n"
 
@@ -1032,7 +1040,7 @@ shuru {
         h = h + "        <article class=\"glass-card\">\n"
         h = h + "          <span class=\"step-tag\">02 // GLOBAL PATH CLI</span>\n"
         h = h + "          <h3>Naag CLI &amp; NVM (<code>nvm.exe</code>)</h3>\n"
-        h = h + "          <p>Registered globally in <code>PATH</code> (via AppExecutionAlias in <code>.msix</code> or Setup Wizard) for instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p>\n"
+        h = h + "          <p>Registered globally in <code>PATH</code> during installation for instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p>\n"
         h = h + "        </article>\n"
         h = h + "        <article class=\"glass-card\">\n"
         h = h + "          <span class=\"step-tag\">03 // DOCS &amp; SAMPLES</span>\n"

@@ -120,7 +120,8 @@ shuru {
         css = css + "  font-weight: 500;\n"
         css = css + "  transition: color 0.15s ease;\n"
         css = css + "}\n"
-        css = css + ".nav-links a:hover { color: var(--cyan); }\n\n"
+        css = css + ".nav-links a:hover { color: var(--cyan); }\n"
+        css = css + ".nav-links a.nav-active { color: var(--cyan); border-bottom: 2px solid var(--cyan); padding-bottom: 3px; }\n\n"
 
         css = css + "/* Hero & Glass Cards */\n"
         css = css + ".hero { padding: 4.5rem 0 3.5rem; }\n"
@@ -432,7 +433,8 @@ shuru {
         css = css + "  overflow: hidden;\n"
         css = css + "  display: flex;\n"
         css = css + "  flex-direction: column;\n"
-        css = css + "  min-height: 460px;\n"
+        css = css + "  height: 540px;\n"
+        css = css + "  max-height: 74vh;\n"
         css = css + "}\n"
         css = css + ".pane-head {\n"
         css = css + "  display: flex;\n"
@@ -744,12 +746,11 @@ shuru {
         html = html + "        <span>A.R. LABS</span>\n"
         html = html + "      </a>\n"
         html = html + "      <nav class=\"nav-links\">\n"
+        html = html + "        <a href=\"index.html\" class=\"nav-active\">Home</a>\n"
         html = html + "        <a href=\"#platforms\">Platforms</a>\n"
-        html = html + "        <a href=\"#hardware\">Hardware</a>\n"
-        html = html + "        <a href=\"#android\">Android APKs</a>\n"
-        html = html + "        <a href=\"naag.html\">Naag Language</a>\n"
+        html = html + "        <a href=\"naag.html\">Naag</a>\n"
         html = html + "        <a href=\"docs.html\">Docs</a>\n"
-        html = html + "        <a href=\"playground.html\" style=\"color:var(--cyan)\">Playground &#9654;</a>\n"
+        html = html + "        <a href=\"playground.html\">Playground &#9654;</a>\n"
         html = html + "      </nav>\n"
         html = html + "    </div>\n"
         html = html + "  </header>\n"
@@ -871,11 +872,11 @@ shuru {
         dl_items = [
             {
                 "os": "Windows 64-bit",
-                "badge": "Recommended · v1.0.0",
-                "file": "NaagSetup-1.0-win64.exe",
-                "url": "downloads/NaagSetup-1.0-win64.exe",
-                "note": "Standalone C++17 NVM + PATH + .ng extension",
-                "sha": "sha256: f67cdbb1cf47fc26...",
+                "badge": "Recommended · v1.0.0 · 1.47 MB",
+                "file": "nvm-1.0-win64.exe",
+                "url": "downloads/nvm-1.0-win64.exe",
+                "note": "Standalone C++17 CLI &amp; NVM Runtime (stripped static PE32+)",
+                "sha": "533c7de8d27ed932851b5effa9f4b05c034fef8324c227c00a10a52db44d492c",
                 "rec": sahi
             },
             {
@@ -884,7 +885,7 @@ shuru {
                 "file": "NaagSetup-1.0-win32.exe",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe",
                 "note": "32-bit Windows 7/10/11 compatible build",
-                "sha": "GitHub Release v1.0.0 · x86",
+                "sha": "GitHub Actions Release v1.0.0 (x86)",
                 "rec": galat
             },
             {
@@ -893,7 +894,7 @@ shuru {
                 "file": "naag-nvm-1.0-linux-x64.tar.gz",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz",
                 "note": "Static binary with POSIX sockets & CLI",
-                "sha": "GitHub Release v1.0.0 · ELF x64",
+                "sha": "GitHub Actions Release v1.0.0 (ELF x64)",
                 "rec": galat
             },
             {
@@ -902,7 +903,7 @@ shuru {
                 "file": "naag-nvm-1.0-macos.tar.gz",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz",
                 "note": "Universal arm64 + x86_64 NVM package",
-                "sha": "GitHub Release v1.0.0 · Universal",
+                "sha": "GitHub Actions Release v1.0.0 (Universal)",
                 "rec": galat
             }
         ]
@@ -924,10 +925,10 @@ shuru {
         h = h + "      <a href=\"index.html\" class=\"brand\"><span class=\"brand-mark\">AR</span><span>A.R. LABS</span></a>\n"
         h = h + "      <nav class=\"nav-links\">\n"
         h = h + "        <a href=\"index.html\">Home</a>\n"
-        h = h + "        <a href=\"index.html#creations\">Creations</a>\n"
-        h = h + "        <a href=\"naag.html\">Naag Language</a>\n"
-        h = h + "        <a href=\"docs.html\">Documentation</a>\n"
-        h = h + "        <a href=\"playground.html\">Playground</a>\n"
+        h = h + "        <a href=\"index.html#platforms\">Platforms</a>\n"
+        h = h + "        <a href=\"naag.html\" class=\"nav-active\">Naag</a>\n"
+        h = h + "        <a href=\"docs.html\">Docs</a>\n"
+        h = h + "        <a href=\"playground.html\">Playground &#9654;</a>\n"
         h = h + "      </nav>\n"
         h = h + "    </div>\n"
         h = h + "  </header>\n"
@@ -947,24 +948,35 @@ shuru {
         h = h + "      </div>\n"
         h = h + "    </section>\n"
 
-        // Pipeline cards
+        // Pipeline cards + Interactive .ng <-> .ngc Inspector
         h = h + "    <section class=\"pipeline-grid\">\n"
         h = h + "      <div class=\"glass-card\"><span class=\"step-tag\">01 // .NG SOURCE</span><h3>Hinglish Syntax</h3><p>Write readable code with <code>shuru</code>, <code>dikha</code>, <code>agar</code>, <code>jab_tak</code>, <code>har_ek</code>, and <code>kaam</code> — or 1-line kid-friendly scripts.</p></div>\n"
         h = h + "      <div class=\"glass-card\"><span class=\"step-tag\">02 // .NGC BYTECODE</span><h3>Binary Compilation</h3><p>Recursive-descent compiler emits <code>NAAG</code> magic header, <code>0x01</code> version, tagged constants, and compiled function chunks.</p></div>\n"
         h = h + "      <div class=\"glass-card\"><span class=\"step-tag\">03 // C++17 NVM</span><h3>Zero-Dependency VM</h3><p>Stack-based execution with CallFrames, <code>try/pakdo</code> unwinding, Win32 GDI games, HTTP server, ML/MLP, and DAP debugging.</p></div>\n"
         h = h + "    </section>\n"
 
-        // Code comparisons
+        h = h + "    <section class=\"glass-card\" style=\"margin-bottom:3rem\">\n"
+        h = h + "      <div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem\">\n"
+        h = h + "        <div><div class=\"eyebrow\" style=\"margin-bottom:0.2rem\">LIVE BYTECODE INSPECTOR</div><h3 style=\"margin:0\">See How <code>.ng</code> Compiles to <code>.ngc</code></h3></div>\n"
+        h = h + "        <div style=\"display:flex;gap:0.5rem\">\n"
+        h = h + "          <button id=\"tog-ng\" class=\"btn btn-cyan btn-sm\" type=\"button\" onclick=\"toggleInspector('ng')\">.ng Source</button>\n"
+        h = h + "          <button id=\"tog-ngc\" class=\"btn btn-outline btn-sm\" type=\"button\" onclick=\"toggleInspector('ngc')\">.ngc Hex &amp; Opcodes</button>\n"
+        h = h + "        </div>\n"
+        h = h + "      </div>\n"
+        h = h + "      <pre id=\"inspector-view\" style=\"margin:0;padding:1rem;background:#04070f;border:1px solid #27272a;border-radius:10px;font-family:Consolas,monospace;font-size:0.84rem;overflow-x:auto;color:#e2e8f0\">shuru {\n    a = 15\n    dikha(\"Naag: \" + (a * 2))\n} khatam</pre>\n"
+        h = h + "    </section>\n"
+
+        // Code comparisons with Copy & Run in Playground
         h = h + "    <section>\n"
         h = h + "      <div class=\"eyebrow\">REAL-WORLD EXPRESSIVENESS</div>\n"
         h = h + "      <h2 style=\"margin-bottom:1.2rem\">25-Line 2D Mario Game &amp; 10-Line Web Server</h2>\n"
         h = h + "      <div class=\"code-compare\">\n"
         h = h + "        <div class=\"code-box\">\n"
-        h = h + "          <div class=\"code-head\">06_mario_game.ng — 60 FPS Win32 GDI Platformer</div>\n"
-        h = h + "          <pre>lao \"game\"\ngame_window(800, 480, \"Naag Mario\", \"#5c94fc\")\np = player_banao(60, 300, 32, 42, \"#e52521\")\ngravity_lagao(0.65, 13.5)\ncamera_follow(p)\n\nplatform_banao(0, 420, 650, 60, \"#43b047\")\nplatform_banao(220, 320, 140, 24, \"#b86f28\")\ncoin_banao(260, 285, 10)\nenemy_banao(320, 386, 34, 34, 200, 2.2)\ngame_chalao()</pre>\n"
+        h = h + "          <div class=\"code-head\" style=\"display:flex;justify-content:space-between;align-items:center\"><span>06_mario_game.ng — 60 FPS Platformer</span><span style=\"display:flex;gap:0.4rem\"><button class=\"code-btn\" type=\"button\" onclick=\"copyBoxCode(this)\">Copy</button><button class=\"code-btn\" style=\"border-color:var(--cyan);color:var(--cyan)\" type=\"button\" onclick=\"runBoxCode(this)\">Run in Playground &#9654;</button></span></div>\n"
+        h = h + "          <pre>lao \"game\"\ngame_window(640, 360, \"Naag Mario\", \"#5c94fc\")\np = player_banao(50, 220, 28, 38, \"#e52521\")\ngravity_lagao(0.6, 12.5)\ncamera_follow(p)\n\nplatform_banao(0, 310, 800, 50, \"#43b047\")\nplatform_banao(180, 230, 130, 20, \"#b86f28\")\ncoin_banao(235, 195, 10)\nenemy_banao(280, 278, 30, 32, 160, 2)\ngame_chalao()</pre>\n"
         h = h + "        </div>\n"
         h = h + "        <div class=\"code-box\">\n"
-        h = h + "          <div class=\"code-head\">web_server.ng — 10-Line Fullstack HTTP Backend</div>\n"
+        h = h + "          <div class=\"code-head\" style=\"display:flex;justify-content:space-between;align-items:center\"><span>web_server.ng — 10-Line HTTP Backend</span><span style=\"display:flex;gap:0.4rem\"><button class=\"code-btn\" type=\"button\" onclick=\"copyBoxCode(this)\">Copy</button><button class=\"code-btn\" style=\"border-color:var(--cyan);color:var(--cyan)\" type=\"button\" onclick=\"runBoxCode(this)\">Run in Playground &#9654;</button></span></div>\n"
         h = h + "          <pre>lao \"web\"\nstatic_folder(\"public\")\n\nkaam api_info(req) {\n    json_bhejo({\"lab\": \"A.R. Labs\", \"ok\": sahi})\n}\n\nroute_get(\"/api/info\", api_info)\nsite_chalao(8080)</pre>\n"
         h = h + "        </div>\n"
         h = h + "      </div>\n"
@@ -986,7 +998,10 @@ shuru {
             h = h + "            <span class=\"proj-cat\">" + d["badge"] + "</span>\n"
             h = h + "            <h3>" + d["os"] + "</h3>\n"
             h = h + "            <p>" + d["note"] + "</p>\n"
-            h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br>" + d["sha"] + "</div>\n"
+            h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br><span style=\"word-break:break-all\">" + d["sha"] + "</span></div>\n"
+            agar d["rec"] {
+                h = h + "            <button class=\"code-btn\" style=\"margin-top:0.5rem\" type=\"button\" onclick=\"copySha(this, '" + d["sha"] + "')\">Copy Full SHA256</button>\n"
+            }
             h = h + "          </div>\n"
             h = h + "          <button class=\"btn btn-cyan btn-sm\" type=\"button\" onclick=\"openDlGuide('" + d["os"] + "', '" + d["file"] + "', '" + dlUrl + "')\">Download v1.0.0 &darr;</button>\n"
             h = h + "        </article>\n"
@@ -1011,7 +1026,7 @@ shuru {
         h = h + "        </div>\n"
         h = h + "        <button class=\"code-btn\" type=\"button\" onclick=\"closeDlGuide()\">Close &times;</button>\n"
         h = h + "      </div>\n"
-        h = h + "      <p style=\"color:var(--muted);margin:0;font-size:0.9rem\">New unsigned binaries may trigger browser or Windows SmartScreen prompts. Follow the red arrows below, then click <strong>Download Now</strong>:</p>\n"
+        h = h + "      <p style=\"color:var(--muted);margin:0;font-size:0.9rem\"><strong>Note:</strong> <code>nvm-1.0-win64.exe</code> is the standalone Naag CLI &amp; VM runtime (run <code>nvm app.ng</code>, <code>nvm compile</code>, <code>nvm debug</code>, or double-click for <code>naag&gt;</code> REPL). Unsigned binaries may trigger browser/SmartScreen prompts — follow the red arrows below:</p>\n"
         h = h + "      <div class=\"guide-grid\">\n"
         h = h + "        <div class=\"guide-step\">\n"
         h = h + "          <div class=\"guide-step-title\">STEP 1: Click '&gt;' on Blocked Download</div>\n"
@@ -1069,6 +1084,38 @@ shuru {
         h = h + "      document.getElementById('dl-guide-modal').classList.add('open');\n"
         h = h + "    }\n"
         h = h + "    function closeDlGuide() { document.getElementById('dl-guide-modal').classList.remove('open'); }\n"
+        h = h + "    function copySha(btn, sha) {\n"
+        h = h + "      try { navigator.clipboard.writeText(sha); } catch (e) {}\n"
+        h = h + "      btn.textContent = 'SHA256 Copied! \\u2713';\n"
+        h = h + "      setTimeout(() => { btn.textContent = 'Copy Full SHA256'; }, 2000);\n"
+        h = h + "    }\n"
+        h = h + "    function toggleInspector(mode) {\n"
+        h = h + "      const v = document.getElementById('inspector-view');\n"
+        h = h + "      const b1 = document.getElementById('tog-ng'), b2 = document.getElementById('tog-ngc');\n"
+        h = h + "      if (mode === 'ngc') {\n"
+        h = h + "        b2.className = 'btn btn-cyan btn-sm'; b1.className = 'btn btn-outline btn-sm';\n"
+        h = h + "        v.textContent = '4E 41 41 47  01  04 00 00 00  ...  [Header: \"NAAG\" v0x01]\\n' +\n"
+        h = h + "          '0000  OP_PUSH_CONST  0   (15)\\n0001  OP_STORE_VAR   1   (\"a\")\\n' +\n"
+        h = h + "          '0002  OP_PUSH_CONST  2   (\"Naag: \")\\n0003  OP_LOAD_VAR    1   (\"a\")\\n' +\n"
+        h = h + "          '0004  OP_PUSH_CONST  3   (2)\\n0005  OP_MUL         0\\n' +\n"
+        h = h + "          '0006  OP_ADD         0\\n0007  OP_PRINT       0\\n0008  OP_HALT        0';\n"
+        h = h + "      } else {\n"
+        h = h + "        b1.className = 'btn btn-cyan btn-sm'; b2.className = 'btn btn-outline btn-sm';\n"
+        h = h + "        v.textContent = 'shuru {\\n    a = 15\\n    dikha(\"Naag: \" + (a * 2))\\n} khatam';\n"
+        h = h + "      }\n"
+        h = h + "    }\n"
+        h = h + "    function copyBoxCode(btn) {\n"
+        h = h + "      const pre = btn.closest('.code-box').querySelector('pre');\n"
+        h = h + "      try { navigator.clipboard.writeText(pre.textContent); } catch (e) {}\n"
+        h = h + "      btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy'; }, 1400);\n"
+        h = h + "    }\n"
+        h = h + "    function runBoxCode(btn) {\n"
+        h = h + "      const code = btn.closest('.code-box').querySelector('pre').textContent;\n"
+        h = h + "      const bytes = new TextEncoder().encode(code);\n"
+        h = h + "      let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });\n"
+        h = h + "      const b64 = btoa(bin).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n"
+        h = h + "      window.location.href = 'playground.html?autorun=1&code=' + b64;\n"
+        h = h + "    }\n"
         h = h + "  </script>\n"
         h = h + "</body>\n</html>\n"
         wapas h
@@ -1147,10 +1194,10 @@ shuru {
         pg = pg + "      <a href=\"index.html\" class=\"brand\"><span class=\"brand-mark\">AR</span><span>A.R. LABS</span></a>\n"
         pg = pg + "      <nav class=\"nav-links\">\n"
         pg = pg + "        <a href=\"index.html\">Home</a>\n"
-        pg = pg + "        <a href=\"index.html#creations\">Creations</a>\n"
-        pg = pg + "        <a href=\"naag.html\">Naag Language</a>\n"
-        pg = pg + "        <a href=\"docs.html\">Documentation</a>\n"
-        pg = pg + "        <a href=\"playground.html\">Playground</a>\n"
+        pg = pg + "        <a href=\"index.html#platforms\">Platforms</a>\n"
+        pg = pg + "        <a href=\"naag.html\">Naag</a>\n"
+        pg = pg + "        <a href=\"docs.html\">Docs</a>\n"
+        pg = pg + "        <a href=\"playground.html\" class=\"nav-active\">Playground &#9654;</a>\n"
         pg = pg + "      </nav>\n"
         pg = pg + "    </div>\n"
         pg = pg + "  </header>\n"

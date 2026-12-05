@@ -25,10 +25,11 @@
         <span class="kbd-hint">Ctrl+K</span>
       </div>
       <nav class="nav-links">
-        <a href="index.html">Home (A.R. Labs)</a>
-        <a href="naag.html#downloads">Download NVM</a>
-        <a href="playground.html" style="color:var(--cyan)">Live Playground &#9654;</a>
-        <a href="https://github.com/anujrawal05" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#platforms">Platforms</a>
+        <a href="naag.html">Naag</a>
+        <a href="docs.html" class="nav-active">Docs</a>
+        <a href="playground.html">Playground &#9654;</a>
       </nav>
     </div>
   </header>
@@ -446,13 +447,20 @@ shuru {
     });
     const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
     const targets = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    window.addEventListener('scroll', () => {
+    function updateScrollSpy() {
       let activeId = targets[0] ? targets[0].id : '';
-      for (const el of targets) {
-        if (el.getBoundingClientRect().top <= 130) activeId = el.id;
+      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24 && targets.length) {
+        activeId = targets[targets.length - 1].id;
+      } else {
+        for (const el of targets) {
+          if (el.getBoundingClientRect().top <= 190) activeId = el.id;
+        }
       }
       tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', updateScrollSpy, { passive: true });
+    window.addEventListener('hashchange', updateScrollSpy);
+    updateScrollSpy();
     const searchInput = document.getElementById('doc-search');
     const docSections = Array.from(document.querySelectorAll('.doc-section'));
     document.addEventListener('keydown', e => {

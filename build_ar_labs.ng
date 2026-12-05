@@ -872,10 +872,11 @@ shuru {
         dl_items = [
             {
                 "os": "Windows 64-bit",
-                "badge": "Recommended · v1.0.0 · 1.47 MB",
-                "file": "nvm-1.0-win64.exe",
-                "url": "downloads/nvm-1.0-win64.exe",
-                "note": "Standalone C++17 CLI &amp; NVM Runtime (stripped static PE32+)",
+                "badge": "Recommended · v1.0.0 · Desktop Suite",
+                "file": "Naag-1.0.0-win64.msix / NaagSetup-1.0.0-win64.exe",
+                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-win64.msix",
+                "exe_url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe",
+                "note": "Full Python-style desktop distribution: Naag IDLE GUI, >>> REPL, C++17 NVM, Manuals &amp; Examples",
                 "sha": "533c7de8d27ed932851b5effa9f4b05c034fef8324c227c00a10a52db44d492c",
                 "rec": sahi
             },
@@ -1003,16 +1004,49 @@ shuru {
                 h = h + "            <button class=\"code-btn\" style=\"margin-top:0.5rem\" type=\"button\" onclick=\"copySha(this, '" + d["sha"] + "')\">Copy Full SHA256</button>\n"
             }
             h = h + "          </div>\n"
-            h = h + "          <button class=\"btn btn-cyan btn-sm\" type=\"button\" onclick=\"openDlGuide('" + d["os"] + "', '" + d["file"] + "', '" + dlUrl + "')\">Download v1.0.0 &darr;</button>\n"
+            agar d["rec"] {
+                h = h + "          <div style=\"display:flex;flex-direction:column;gap:0.5rem;margin-top:0.8rem\">\n"
+                h = h + "            <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\">Download .msix (Windows 10/11 App Installer)</a>\n"
+                h = h + "            <a class=\"btn btn-outline btn-sm\" href=\"" + d["exe_url"] + "\">Download .exe Setup Wizard (No Cert Required)</a>\n"
+                h = h + "          </div>\n"
+            } warna {
+                h = h + "          <button class=\"btn btn-cyan btn-sm\" type=\"button\" onclick=\"openDlGuide('" + d["os"] + "', '" + d["file"] + "', '" + dlUrl + "')\">Download v1.0.0 &darr;</button>\n"
+            }
             h = h + "        </article>\n"
         }
         h = h + "      </div>\n"
 
         h = h + "      <div class=\"note-box\">\n"
-        h = h + "        <strong>SmartScreen / Gatekeeper Quick-Install Note:</strong><br>\n"
-        h = h + "        &bull; <strong>Windows:</strong> If Windows SmartScreen appears on first launch, click <em>More info &rarr; Run anyway</em>.<br>\n"
-        h = h + "        &bull; <strong>macOS:</strong> Extract with <code>tar -xzf naag-nvm-1.0-macos.tar.gz</code> and run <code>xattr -d com.apple.quarantine ./nvm</code>.<br>\n"
-        h = h + "        &bull; <strong>Linux:</strong> Extract with <code>tar -xzf naag-nvm-1.0-linux-x64.tar.gz</code> and move <code>nvm</code> to <code>/usr/local/bin/</code>.\n"
+        h = h + "        <strong>Windows Installation Guide (.msix &amp; .exe):</strong><br>\n"
+        h = h + "        &bull; <strong>.msix App Installer:</strong> Download and install <a href=\"https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagDevCert.cer\" style=\"color:var(--cyan);text-decoration:underline\"><code>NaagDevCert.cer</code></a> into <em>Local Machine &rarr; Trusted Root Certification Authorities</em> before opening <code>Naag-1.0.0-win64.msix</code> — or use the <strong>.exe Setup Wizard</strong> for 1-click install with no certificate required.<br>\n"
+        h = h + "        &bull; <strong>Windows SmartScreen:</strong> If Windows SmartScreen appears on first launch of an unsigned binary, click <em>More info &rarr; Run anyway</em>.\n"
+        h = h + "      </div>\n"
+        h = h + "    </section>\n"
+
+        h = h + "    <section id=\"desktop-suite\" style=\"margin-top:3.2rem\">\n"
+        h = h + "      <div class=\"eyebrow\">PROGRAM FILES\\NAAG10\\ &amp; START MENU</div>\n"
+        h = h + "      <h2 style=\"margin-bottom:1.2rem\">What Gets Installed (Full Desktop Suite)</h2>\n"
+        h = h + "      <div class=\"download-grid\">\n"
+        h = h + "        <article class=\"glass-card\">\n"
+        h = h + "          <span class=\"step-tag\">01 // GUI EDITOR &amp; SHELL</span>\n"
+        h = h + "          <h3>Naag IDLE (1.0 64-bit)</h3>\n"
+        h = h + "          <p>Native lightweight Win32 GUI editor &amp; <code>&gt;&gt;&gt;</code> interactive shell. Press <strong>F5</strong> to compile &amp; run <code>.ng</code> scripts directly inside the shell.</p>\n"
+        h = h + "        </article>\n"
+        h = h + "        <article class=\"glass-card\">\n"
+        h = h + "          <span class=\"step-tag\">02 // GLOBAL PATH CLI</span>\n"
+        h = h + "          <h3>Naag CLI &amp; NVM (<code>nvm.exe</code>)</h3>\n"
+        h = h + "          <p>Registered globally in <code>PATH</code> (via AppExecutionAlias in <code>.msix</code> or Setup Wizard) for instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p>\n"
+        h = h + "        </article>\n"
+        h = h + "        <article class=\"glass-card\">\n"
+        h = h + "          <span class=\"step-tag\">03 // DOCS &amp; SAMPLES</span>\n"
+        h = h + "          <h3>Offline Manuals &amp; Examples</h3>\n"
+        h = h + "          <p>Local HTML documentation (<code>Doc\\docs.html</code>) plus 7 ready-to-run projects including the 2D Mario game, HTTP Web server, and ML/AI demos.</p>\n"
+        h = h + "        </article>\n"
+        h = h + "        <article class=\"glass-card\">\n"
+        h = h + "          <span class=\"step-tag\">04 // IDE INTEGRATION</span>\n"
+        h = h + "          <h3>VS Code &amp; Antigravity Extension</h3>\n"
+        h = h + "          <p>Automatic <code>.ng</code> TextMate syntax highlighting, bracket auto-closing, and DAP debugging configuration for VS Code &amp; Antigravity IDE.</p>\n"
+        h = h + "        </article>\n"
         h = h + "      </div>\n"
         h = h + "    </section>\n"
         h = h + "  </main>\n"

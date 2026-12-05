@@ -644,5 +644,6 @@ h1 {
 
 @media (max-width: 880px) {
   .hero-grid, .ide-split { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .nav-inner { flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 0; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.85rem; }
 }

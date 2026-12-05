@@ -620,8 +620,13 @@
     const tryHandlers = [];
 
     const pop = () => stack.pop();
+    let steps = 0;
+    const MAX_STEPS = 250000;
 
     while (frames.length > 0) {
+      if (++steps > MAX_STEPS) {
+        throw new Error('Runtime Error: Infinite loop detected (exceeded 250,000 VM instructions).');
+      }
       const frame = frames[frames.length - 1];
       if (frame.ip >= frame.code.length) { frames.pop(); continue; }
       const ins = frame.code[frame.ip++];
@@ -720,16 +725,25 @@
           case 'OP_INDEX_GET': {
             const idx = pop(), tgt = pop();
             if (Array.isArray(tgt) || typeof tgt === 'string') {
-              if (idx < 0 || idx >= tgt.length) throw new Error(`Runtime Error (Line ${line}): Index out of range.`);
+              if (typeof idx !== 'number' || idx < 0 || idx >= tgt.length) throw new Error(`Runtime Error (Line ${line}): Index out of range.`);
               stack.push(tgt[idx]);
             } else if (tgt && typeof tgt === 'object') {
               stack.push(tgt[valueToString(idx)]);
+            } else {
+              throw new Error(`Runtime Error (Line ${line}): Is value ko index nahi kar sakte.`);
             }
             break;
           }
           case 'OP_INDEX_SET': {
             const val = pop(), idx = pop(), tgt = pop();
-            tgt[Array.isArray(tgt) ? idx : valueToString(idx)] = val;
+            if (Array.isArray(tgt)) {
+              if (typeof idx !== 'number' || idx < 0 || idx >= tgt.length) throw new Error(`Runtime Error (Line ${line}): Index out of range.`);
+              tgt[idx] = val;
+            } else if (tgt && typeof tgt === 'object') {
+              tgt[valueToString(idx)] = val;
+            } else {
+              throw new Error(`Runtime Error (Line ${line}): Is value par index assignment nahi kar sakte.`);
+            }
             break;
           }
           case 'OP_POP': pop(); break;

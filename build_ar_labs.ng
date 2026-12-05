@@ -883,8 +883,8 @@ shuru {
             {
                 "os": "Windows 32-bit",
                 "badge": "Legacy PCs · v1.0.0",
-                "file": "NaagSetup-1.0-win32.exe",
-                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe",
+                "file": "NaagSetup-1.0.0-win32.exe",
+                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe",
                 "note": "32-bit Windows 7/10/11 compatible build",
                 "sha": "GitHub Actions Release v1.0.0 (x86)",
                 "rec": galat

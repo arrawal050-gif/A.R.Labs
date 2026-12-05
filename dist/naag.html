@@ -87,7 +87,7 @@ site_chalao(8080)</pre>
             <p>Standalone C++17 NVM + PATH + .ng extension</p>
             <div class="dl-meta">NaagSetup-1.0-win64.exe<br>sha256: f67cdbb1cf47fc26...</div>
           </div>
-          <a class="btn btn-cyan btn-sm" href="downloads/NaagSetup-1.0-win64.exe" download="NaagSetup-1.0-win64.exe">Download v1.0.0 &darr;</a>
+          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('Windows 64-bit', 'NaagSetup-1.0-win64.exe', 'downloads/NaagSetup-1.0-win64.exe')">Download v1.0.0 &darr;</button>
         </article>
         <article class="glass-card dl-card">
           <div>
@@ -96,7 +96,7 @@ site_chalao(8080)</pre>
             <p>32-bit Windows 7/10/11 compatible build</p>
             <div class="dl-meta">NaagSetup-1.0-win32.exe<br>GitHub Release v1.0.0 · x86</div>
           </div>
-          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe" download="NaagSetup-1.0-win32.exe">Download v1.0.0 &darr;</a>
+          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('Windows 32-bit', 'NaagSetup-1.0-win32.exe', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe')">Download v1.0.0 &darr;</button>
         </article>
         <article class="glass-card dl-card">
           <div>
@@ -105,7 +105,7 @@ site_chalao(8080)</pre>
             <p>Static binary with POSIX sockets & CLI</p>
             <div class="dl-meta">naag-nvm-1.0-linux-x64.tar.gz<br>GitHub Release v1.0.0 · ELF x64</div>
           </div>
-          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz" download="naag-nvm-1.0-linux-x64.tar.gz">Download v1.0.0 &darr;</a>
+          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('Linux x86_64', 'naag-nvm-1.0-linux-x64.tar.gz', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz')">Download v1.0.0 &darr;</button>
         </article>
         <article class="glass-card dl-card">
           <div>
@@ -114,7 +114,7 @@ site_chalao(8080)</pre>
             <p>Universal arm64 + x86_64 NVM package</p>
             <div class="dl-meta">naag-nvm-1.0-macos.tar.gz<br>GitHub Release v1.0.0 · Universal</div>
           </div>
-          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz" download="naag-nvm-1.0-macos.tar.gz">Download v1.0.0 &darr;</a>
+          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('macOS Universal', 'naag-nvm-1.0-macos.tar.gz', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz')">Download v1.0.0 &darr;</button>
         </article>
       </div>
       <div class="note-box">
@@ -125,8 +125,72 @@ site_chalao(8080)</pre>
       </div>
     </section>
   </main>
+  <div id="dl-guide-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="creative-card guide-modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.2rem">QUICK DOWNLOAD &amp; INSTALL GUIDE</div>
+          <h3 id="guide-os-title" style="margin:0">Download Naag (NVM)</h3>
+        </div>
+        <button class="code-btn" type="button" onclick="closeDlGuide()">Close &times;</button>
+      </div>
+      <p style="color:var(--muted);margin:0;font-size:0.9rem">New unsigned binaries may trigger browser or Windows SmartScreen prompts. Follow the red arrows below, then click <strong>Download Now</strong>:</p>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <div class="guide-step-title">STEP 1: Click '&gt;' on Blocked Download</div>
+          <div class="guide-img-wrap">
+            <img src="assets/guide_step1_chrome.png" alt="Step 1 Chrome Blocked">
+            <div class="red-ring" style="top:6%;right:5%;width:16%;height:16%"></div>
+            <svg class="red-arrow" style="top:18%;right:14%" width="42" height="42" viewBox="0 0 24 24" fill="#ef4444"><path d="M4 20L18 6M18 6H9M18 6V15" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-title">STEP 2: Click 'Download suspicious file'</div>
+          <div class="guide-img-wrap">
+            <img src="assets/guide_step2_keep.png" alt="Step 2 Download suspicious file" style="object-fit:contain;background:#1f2023">
+            <div class="red-ring" style="bottom:16%;right:7%;width:38%;height:20%"></div>
+            <svg class="red-arrow" style="bottom:34%;right:22%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 3V19M12 19L6 13M12 19L18 13" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-title">STEP 3: Click 'More info' on SmartScreen</div>
+          <div class="guide-img-wrap">
+            <img src="assets/guide_step3_moreinfo.png" alt="Step 3 More info" style="object-fit:contain;background:#005a9e">
+            <div class="red-ring" style="top:22%;left:14%;width:18%;height:14%"></div>
+            <svg class="red-arrow" style="top:34%;left:22%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21V5M12 5L6 11M12 5L18 11" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step-title">STEP 4: Click 'Run anyway'</div>
+          <div class="guide-img-wrap">
+            <img src="assets/guide_step4_runanyway.png" alt="Step 4 Run anyway" style="object-fit:contain;background:#005a9e">
+            <div class="red-ring" style="bottom:6%;left:51%;width:22%;height:15%"></div>
+            <svg class="red-arrow" style="bottom:22%;left:58%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 3V19M12 19L6 13M12 19L18 13" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="guide-footer">
+        <div id="guide-file-meta" class="dl-meta">NaagSetup-1.0-win64.exe</div>
+        <div style="display:flex;gap:0.7rem">
+          <button class="code-btn" type="button" onclick="closeDlGuide()">Cancel</button>
+          <a id="final-dl-link" class="btn btn-cyan btn-sm" href="#" download>Download Now &darr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <footer class="footer">
     <div class="container">&copy; 2026 A.R. Labs · Anuj Rawal · Naag Language v1.0.0</div>
   </footer>
+  <script>
+    function openDlGuide(os, file, url) {
+      document.getElementById('guide-os-title').textContent = 'Download Naag — ' + os;
+      document.getElementById('guide-file-meta').textContent = 'File: ' + file;
+      const link = document.getElementById('final-dl-link');
+      link.href = url;
+      link.setAttribute('download', file);
+      document.getElementById('dl-guide-modal').classList.add('open');
+    }
+    function closeDlGuide() { document.getElementById('dl-guide-modal').classList.remove('open'); }
+  </script>
 </body>
 </html>

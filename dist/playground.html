@@ -39,6 +39,7 @@
           <option value="game">4. Mini Canvas Game</option>
         </select>
         <button id="run-btn" class="btn btn-cyan btn-sm" type="button">&#9654; Run Code</button>
+        <button id="share-btn" class="btn btn-outline btn-sm" type="button">Share Link &#128279;</button>
         <button id="clear-btn" class="btn btn-outline btn-sm" type="button">Clear</button>
       </div>
     </div>
@@ -131,6 +132,37 @@
       }
     }
     document.getElementById('run-btn').addEventListener('click', runCurrent);
+    const shareBtn = document.getElementById('share-btn');
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    shareBtn.addEventListener('click', async () => {
+      const encoded = encodeUtf8Base64(input.value);
+      const baseUrl = (window.location.origin && window.location.origin !== 'null') ? (window.location.origin + window.location.pathname) : window.location.href.split('?')[0];
+      const shareUrl = baseUrl + '?code=' + encoded + '&autorun=1';
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch (e) {}
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      shareBtn.textContent = 'Link Copied! \u2713';
+      setTimeout(() => { shareBtn.innerHTML = 'Share Link &#128279;'; }, 2000);
+    });
     document.getElementById('clear-btn').addEventListener('click', () => { window.NaagWebVM.stopCanvasGame(); termOut.textContent = ''; });
     presetSel.addEventListener('change', () => { input.value = PRESETS[presetSel.value]; syncEditor(); });
     function decodeUtf8Base64(b64) {

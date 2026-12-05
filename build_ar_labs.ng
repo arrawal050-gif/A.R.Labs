@@ -563,8 +563,23 @@ shuru {
         css = css + ".ar-toast { position: fixed; bottom: 24px; right: 24px; padding: 0.8rem 1.2rem; border-radius: 10px; background: #18181b; border: 1px solid var(--cyan); color: var(--cyan); font-family: 'Space Grotesk', monospace; font-size: 0.86rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 100; }\n"
         css = css + ".ar-toast.show { opacity: 1; }\n"
         css = css + ".custom-cursor { position: fixed; width: 22px; height: 22px; border: 1.5px solid rgba(0, 245, 212, 0.75); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, background 0.15s; z-index: 120; display: none; }\n"
+        css = css + ".reach-section { padding: 4.5rem 0 5rem; text-align: center; }\n"
+        css = css + ".reach-sub { color: var(--muted); max-width: 520px; margin: 0.6rem auto 2.2rem; font-size: 0.96rem; }\n"
+        css = css + ".reach-card { max-width: 780px; margin: 0 auto; padding: 2rem; }\n"
+        css = css + ".reach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; text-align: left; }\n"
+        css = css + ".reach-box { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 14px; background: #070709; border: 1px solid #27272a; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }\n"
+        css = css + ".reach-box:hover { border-color: var(--cyan); transform: translateY(-2px); }\n"
+        css = css + ".reach-ico { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }\n"
+        css = css + ".reach-ico.mail { background: rgba(0, 245, 212, 0.12); color: var(--cyan); border: 1px solid rgba(0, 245, 212, 0.3); }\n"
+        css = css + ".reach-ico.wa { background: rgba(34, 197, 94, 0.12); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }\n"
+        css = css + ".reach-lbl { display: block; font-family: 'Space Grotesk', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); }\n"
+        css = css + ".reach-val { font-weight: 700; font-size: 0.96rem; }\n"
+        css = css + ".reach-divider { margin: 1.8rem 0 1.2rem; font-family: 'Space Grotesk', monospace; font-size: 0.74rem; letter-spacing: 0.16em; color: #71717a; }\n"
+        css = css + ".social-row { display: flex; justify-content: center; gap: 0.9rem; }\n"
+        css = css + ".social-btn { width: 44px; height: 44px; border-radius: 12px; background: #09090c; border: 1px solid #27272a; color: #e4e4e7; display: grid; place-items: center; text-decoration: none; transition: all 0.2s ease; }\n"
+        css = css + ".social-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }\n"
         css = css + "@media (pointer: fine) { .custom-cursor { display: block; } }\n"
-        css = css + "@media (max-width: 780px) { .founder-card { grid-template-columns: 1fr; } }\n\n"
+        css = css + "@media (max-width: 780px) { .founder-card, .reach-grid { grid-template-columns: 1fr; } }\n\n"
 
         css = css + ".footer {\n"
         css = css + "  border-top: 1px solid rgba(148, 163, 184, 0.12);\n"
@@ -613,19 +628,8 @@ shuru {
                 "stack": ["FastAPI", "360 Panorama", "8086 &amp; DSP", "Voice Kiosk"],
                 "url": "https://help-desk-eee.vercel.app/",
                 "btn": "Open Portal &rarr;",
-                "url2": "https://github.com/anujrawal05",
-                "btn2": "GitHub &rarr;"
-            },
-            {
-                "category": "Web Platforms",
-                "title": "Anuj Rawal Developer Portfolios",
-                "img": "",
-                "desc": "Personal engineering and creative showcases highlighting applied AI, embedded hardware, and fullstack web systems.",
-                "stack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
-                "url": "https://anujrawal05.github.io/My-Portfolio/",
-                "btn": "Portfolio v1 &rarr;",
-                "url2": "https://arrawal050-gif.github.io/protfolio/",
-                "btn2": "Portfolio v2 &rarr;"
+                "url2": "",
+                "btn2": ""
             }
         ]
 
@@ -1060,6 +1064,7 @@ shuru {
         pg = pg + "          <option value=\"game\">4. Mini Canvas Game</option>\n"
         pg = pg + "        </select>\n"
         pg = pg + "        <button id=\"run-btn\" class=\"btn btn-cyan btn-sm\" type=\"button\">&#9654; Run Code</button>\n"
+        pg = pg + "        <button id=\"share-btn\" class=\"btn btn-outline btn-sm\" type=\"button\">Share Link &#128279;</button>\n"
         pg = pg + "        <button id=\"clear-btn\" class=\"btn btn-outline btn-sm\" type=\"button\">Clear</button>\n"
         pg = pg + "      </div>\n"
         pg = pg + "    </div>\n"
@@ -1155,6 +1160,37 @@ shuru {
         pg = pg + "      }\n"
         pg = pg + "    }\n"
         pg = pg + "    document.getElementById('run-btn').addEventListener('click', runCurrent);\n"
+        pg = pg + "    const shareBtn = document.getElementById('share-btn');\n"
+        pg = pg + "    function encodeUtf8Base64(str) {\n"
+        pg = pg + "      const bytes = new TextEncoder().encode(str);\n"
+        pg = pg + "      let bin = '';\n"
+        pg = pg + "      bytes.forEach(b => { bin += String.fromCharCode(b); });\n"
+        pg = pg + "      return btoa(bin).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\n"
+        pg = pg + "    }\n"
+        pg = pg + "    shareBtn.addEventListener('click', async () => {\n"
+        pg = pg + "      const encoded = encodeUtf8Base64(input.value);\n"
+        pg = pg + "      const baseUrl = (window.location.origin && window.location.origin !== 'null') ? (window.location.origin + window.location.pathname) : window.location.href.split('?')[0];\n"
+        pg = pg + "      const shareUrl = baseUrl + '?code=' + encoded + '&autorun=1';\n"
+        pg = pg + "      let copied = false;\n"
+        pg = pg + "      try {\n"
+        pg = pg + "        if (navigator.clipboard && navigator.clipboard.writeText) {\n"
+        pg = pg + "          await navigator.clipboard.writeText(shareUrl);\n"
+        pg = pg + "          copied = true;\n"
+        pg = pg + "        }\n"
+        pg = pg + "      } catch (e) {}\n"
+        pg = pg + "      if (!copied) {\n"
+        pg = pg + "        const ta = document.createElement('textarea');\n"
+        pg = pg + "        ta.value = shareUrl;\n"
+        pg = pg + "        ta.style.position = 'fixed';\n"
+        pg = pg + "        ta.style.opacity = '0';\n"
+        pg = pg + "        document.body.appendChild(ta);\n"
+        pg = pg + "        ta.select();\n"
+        pg = pg + "        try { document.execCommand('copy'); } catch (e) {}\n"
+        pg = pg + "        document.body.removeChild(ta);\n"
+        pg = pg + "      }\n"
+        pg = pg + "      shareBtn.textContent = 'Link Copied! \\u2713';\n"
+        pg = pg + "      setTimeout(() => { shareBtn.innerHTML = 'Share Link &#128279;'; }, 2000);\n"
+        pg = pg + "    });\n"
         pg = pg + "    document.getElementById('clear-btn').addEventListener('click', () => { window.NaagWebVM.stopCanvasGame(); termOut.textContent = ''; });\n"
         pg = pg + "    presetSel.addEventListener('change', () => { input.value = PRESETS[presetSel.value]; syncEditor(); });\n"
         pg = pg + "    function decodeUtf8Base64(b64) {\n"

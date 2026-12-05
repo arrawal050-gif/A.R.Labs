@@ -557,8 +557,23 @@ h1 {
 .ar-toast { position: fixed; bottom: 24px; right: 24px; padding: 0.8rem 1.2rem; border-radius: 10px; background: #18181b; border: 1px solid var(--cyan); color: var(--cyan); font-family: 'Space Grotesk', monospace; font-size: 0.86rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 100; }
 .ar-toast.show { opacity: 1; }
 .custom-cursor { position: fixed; width: 22px; height: 22px; border: 1.5px solid rgba(0, 245, 212, 0.75); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, background 0.15s; z-index: 120; display: none; }
+.reach-section { padding: 4.5rem 0 5rem; text-align: center; }
+.reach-sub { color: var(--muted); max-width: 520px; margin: 0.6rem auto 2.2rem; font-size: 0.96rem; }
+.reach-card { max-width: 780px; margin: 0 auto; padding: 2rem; }
+.reach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; text-align: left; }
+.reach-box { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 14px; background: #070709; border: 1px solid #27272a; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+.reach-box:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.reach-ico { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.reach-ico.mail { background: rgba(0, 245, 212, 0.12); color: var(--cyan); border: 1px solid rgba(0, 245, 212, 0.3); }
+.reach-ico.wa { background: rgba(34, 197, 94, 0.12); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+.reach-lbl { display: block; font-family: 'Space Grotesk', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); }
+.reach-val { font-weight: 700; font-size: 0.96rem; }
+.reach-divider { margin: 1.8rem 0 1.2rem; font-family: 'Space Grotesk', monospace; font-size: 0.74rem; letter-spacing: 0.16em; color: #71717a; }
+.social-row { display: flex; justify-content: center; gap: 0.9rem; }
+.social-btn { width: 44px; height: 44px; border-radius: 12px; background: #09090c; border: 1px solid #27272a; color: #e4e4e7; display: grid; place-items: center; text-decoration: none; transition: all 0.2s ease; }
+.social-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
 @media (pointer: fine) { .custom-cursor { display: block; } }
-@media (max-width: 780px) { .founder-card { grid-template-columns: 1fr; } }
+@media (max-width: 780px) { .founder-card, .reach-grid { grid-template-columns: 1fr; } }
 
 .footer {
   border-top: 1px solid rgba(148, 163, 184, 0.12);

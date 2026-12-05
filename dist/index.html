@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A.R. Labs — Applied Intelligence &amp; Naag Ecosystem</title>
+  <title>A.R. Labs — Applied Intelligence, Embedded Systems &amp; Naag</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs><filter id="liquid-filter"><feTurbulence id="liquid-turbulence" type="fractalNoise" baseFrequency="0.015 0.015" numOctaves="2" result="noise"/><feDisplacementMap id="liquid-displacement" in="SourceGraphic" in2="noise" scale="0"/></filter></defs>
+  </svg>
+  <div id="custom-cursor" class="custom-cursor"></div>
   <div class="ribbon">
     <div class="ribbon-badge">
       <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>
@@ -20,89 +25,86 @@
         <span>A.R. LABS</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="#creations">Creations</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#android">Android APKs</a>
         <a href="naag.html">Naag Language</a>
-        <a href="docs.html">Documentation</a>
-        <a href="playground.html">Playground</a>
+        <a href="docs.html">Docs</a>
+        <a href="playground.html" style="color:var(--cyan)">Playground &#9654;</a>
       </nav>
     </div>
   </header>
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">CYBER-ENGINEERING HUB · OPEN ARCHITECTURES</div>
-          <h1><span class="glow-text">A.R. LABS</span></h1>
-          <p class="founder">Founded &amp; Engineered by Anuj Rawal</p>
-          <p class="hero-desc">
-            Building applied intelligence, embedded edge systems, and standalone developer tools —
-            including our own zero-dependency C++17 programming language, <strong>Naag</strong>.
-          </p>
-          <div class="spotlight-actions">
-            <a class="btn btn-cyan" href="naag.html">Explore Naag &rarr;</a>
-            <a class="btn btn-outline" href="playground.html">Open Playground &#9654;</a>
-          </div>
+    <section class="ar-hero">
+      <div class="ar-hero-center">
+        <div class="ar-pill font-tech"><span class="ar-ping"></span><span>CREATIVE ENGINEERING HUB</span><span style="color:#52525b">/</span><span style="color:#fff">2026 REVISION</span></div>
+        <div id="liquid-headline" class="liquid-text">
+          <h1 class="font-display ar-mega-h1">APPLIED<br>INTELLIGENCE</h1>
+          <div class="font-display ar-sub-h1">SYSTEMS &amp; LABS</div>
         </div>
-        <div class="glass-card">
-          <div class="naag-title">// N.A.A.G. ARCHITECTURE BREAKDOWN</div>
-          <div class="naag-grid">
-            <div class="naag-item">
-              <div class="naag-letter">N</div>
-              <div><span class="naag-word">Native</span><span class="naag-sub">Standalone C++17 .ngc Bytecode &amp; NVM</span></div>
-            </div>
-            <div class="naag-item">
-              <div class="naag-letter">A</div>
-              <div><span class="naag-word">Accessible</span><span class="naag-sub">Everyday Hinglish Syntax Built for Humans</span></div>
-            </div>
-            <div class="naag-item">
-              <div class="naag-letter">A</div>
-              <div><span class="naag-word">Adaptive</span><span class="naag-sub">Games, Web Backends, Tables &amp; AI/ML in One</span></div>
-            </div>
-            <div class="naag-item">
-              <div class="naag-letter">G</div>
-              <div><span class="naag-word">General-Purpose</span><span class="naag-sub">Zero-Dependency Speed</span></div>
-            </div>
-          </div>
+        <p class="ar-manifesto">
+          The autonomous engineering atelier of <strong style="color:#fff">A.R. Labs</strong> by <strong style="color:var(--cyan)">Anuj Rawal</strong>.
+          We architect unified agent environments, tactile voice silicon, audio telemetry kernels, multidisciplinary publications, and our own programming language — <strong style="color:#fff">Naag</strong>.
+        </p>
+        <div class="spotlight-actions" style="justify-content:center">
+          <a class="btn btn-cyan" href="#platforms">Launch Platforms &rarr;</a>
+          <a class="btn btn-outline" href="naag.html">Naag Language (NVM)</a>
+          <a class="btn btn-outline" href="playground.html">Test Live &#9654;</a>
+        </div>
+      </div>
+      <div class="marquee-bar">
+        <div class="animate-marquee">
+          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span><span>&bull;</span>
+          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span>
         </div>
       </div>
     </section>
-    <section class="spotlight-wrap">
+    <section class="ar-section">
       <div class="container">
-        <div class="glass-card spotlight-card">
-          <div class="spotlight-copy">
-            <div class="eyebrow">FLAGSHIP LANGUAGE</div>
-            <h2>Meet Naag — Code in Plain Hinglish, Run at Native Speed</h2>
-            <p>
-              From 1-line scripts and 60 FPS Win32 games to fullstack HTTP servers, CSV engines, and
-              neural networks — Naag compiles directly to binary <code>.ngc</code> bytecode and runs on NVM.
-            </p>
+        <div class="hero-grid">
+          <div class="creative-card accent-glow-cyan" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="eyebrow">FLAGSHIP LANGUAGE · C++17 NVM</div>
+              <h2 class="font-display ar-h2" style="margin-bottom:0.8rem">Meet Naag — Code in Hinglish, Run at Native Speed</h2>
+              <p style="color:var(--muted)">From 1-line scripts and 60 FPS Win32 games to fullstack HTTP servers, CSV engines, and neural networks — Naag compiles directly to binary <code>.ngc</code> bytecode and runs on NVM with zero external dependencies.</p>
+            </div>
+            <div class="spotlight-actions" style="margin-top:1.5rem">
+              <a class="btn btn-cyan btn-sm" href="naag.html">Know More &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="docs.html">Documentation</a>
+              <a class="btn btn-outline btn-sm" href="playground.html">Test Live &#9654;</a>
+            </div>
           </div>
-          <div class="spotlight-actions">
-            <a class="btn btn-cyan" href="naag.html">Know More &rarr;</a>
-            <a class="btn btn-outline" href="docs.html">Documentation</a>
-            <a class="btn btn-outline" href="playground.html">Test Live &#9654;</a>
+          <div class="creative-card">
+            <div class="naag-title">// N.A.A.G. ARCHITECTURE BREAKDOWN</div>
+            <div class="naag-grid">
+              <div class="naag-item"><div class="naag-letter">N</div><div><span class="naag-word">Native</span><span class="naag-sub">Standalone C++17 .ngc Bytecode &amp; NVM</span></div></div>
+              <div class="naag-item"><div class="naag-letter">A</div><div><span class="naag-word">Accessible</span><span class="naag-sub">Everyday Hinglish Syntax Built for Humans</span></div></div>
+              <div class="naag-item"><div class="naag-letter">A</div><div><span class="naag-word">Adaptive</span><span class="naag-sub">Games, Web Backends, Tables &amp; AI/ML in One</span></div></div>
+              <div class="naag-item"><div class="naag-letter">G</div><div><span class="naag-word">General-Purpose</span><span class="naag-sub">Zero-Dependency Speed</span></div></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="creations" class="creations-section">
+    <section id="platforms" class="ar-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="eyebrow">ECOSYSTEM SHOWCASE</div>
-            <h2>A.R. Labs Creations &amp; Past Websites</h2>
+            <div class="eyebrow">01 // DIGITAL PLATFORMS &amp; ECOSYSTEM</div>
+            <h2 class="font-display ar-h2">Core Digital Platforms</h2>
           </div>
           <div class="filter-tabs" role="tablist">
             <button class="filter-tab active" data-cat="All" type="button">All</button>
             <button class="filter-tab" data-cat="Web Platforms" type="button">Web Platforms</button>
             <button class="filter-tab" data-cat="AI &amp; Hardware" type="button">AI &amp; Hardware</button>
             <button class="filter-tab" data-cat="Publishing" type="button">Publishing</button>
+            <button class="filter-tab" data-cat="Android APKs" type="button">Android APKs</button>
           </div>
         </div>
         <div class="projects-grid">
-          <article class="glass-card project-card" data-cat="Web Platforms">
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Web Platforms">
             <div>
+              <img src="assets/aios_hero.png" alt="AI-OS v3.1.0" class="proj-thumb" loading="lazy">
               <span class="proj-cat">Web Platforms</span>
               <h3>AI-OS v3.1.0</h3>
               <p>Flagship AI productivity operating system featuring structured AI roadmaps, business blueprints, prompt generator, and mascot ICRA.</p>
@@ -117,8 +119,9 @@
               <a class="btn btn-cyan btn-sm" href="https://ai-os-powerd-by-ar-labs.vercel.app" target="_blank" rel="noopener">Live Preview &rarr;</a>
             </div>
           </article>
-          <article class="glass-card project-card" data-cat="Publishing">
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Publishing">
             <div>
+              <img src="assets/publications.png" alt="A.R. Publications Digital Catalog" class="proj-thumb" loading="lazy">
               <span class="proj-cat">Publishing</span>
               <h3>A.R. Publications Digital Catalog</h3>
               <p>Official Udyam-registered publishing house catalog showcasing English &amp; Hindi books (Sanatan Series, The Vankari Debt Vol. I, &#2309;&#2306;&#2343;&#2325;&#2366;&#2352; &#2325;&#2375; &#2309;&#2344;&#2369;&#2359;&#2381;&#2336;&#2366;&#2344;) with Amazon Kindle &amp; Google Play Books integration.</p>
@@ -133,7 +136,25 @@
               <a class="btn btn-cyan btn-sm" href="https://arproduction050-byte.github.io/A.R.-Publications/" target="_blank" rel="noopener">Open Catalog &rarr;</a>
             </div>
           </article>
-          <article class="glass-card project-card" data-cat="Web Platforms">
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Web Platforms">
+            <div>
+              <img src="assets/helpdesk_entrance.jpg" alt="ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk" class="proj-thumb" loading="lazy">
+              <span class="proj-cat">Web Platforms</span>
+              <h3>ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk</h3>
+              <p>Interactive electronics engineering study hub and panoramic campus virtual navigation kiosk (help_desk_svvv).</p>
+              <div class="stack-pills">
+                <span class="pill">FastAPI</span>
+                <span class="pill">360 Panorama</span>
+                <span class="pill">8086 &amp; DSP</span>
+                <span class="pill">Voice Kiosk</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <a class="btn btn-cyan btn-sm" href="https://help-desk-eee.vercel.app/" target="_blank" rel="noopener">Open Portal &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/anujrawal05" target="_blank" rel="noopener">GitHub &rarr;</a>
+            </div>
+          </article>
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Web Platforms">
             <div>
               <span class="proj-cat">Web Platforms</span>
               <h3>Anuj Rawal Developer Portfolios</h3>
@@ -150,46 +171,185 @@
               <a class="btn btn-outline btn-sm" href="https://arrawal050-gif.github.io/protfolio/" target="_blank" rel="noopener">Portfolio v2 &rarr;</a>
             </div>
           </article>
-          <article class="glass-card project-card" data-cat="Web Platforms">
+        </div>
+      </div>
+    </section>
+    <!-- Hardware & Research Initiatives -->
+    <section id="hardware" class="ar-section" data-section="AI &amp; Hardware">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">02 // SILICON &amp; EDGE AI</div>
+            <h2 class="font-display ar-h2">Hardware &amp; Research Initiatives</h2>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <article class="creative-card accent-glow-amber project-card" data-cat="AI &amp; Hardware">
             <div>
-              <span class="proj-cat">Web Platforms</span>
-              <h3>ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk</h3>
-              <p>Interactive electronics engineering study hub and panoramic campus virtual navigation kiosk (help_desk_svvv).</p>
-              <div class="stack-pills">
-                <span class="pill">FastAPI</span>
-                <span class="pill">360 Panorama</span>
-                <span class="pill">8086 &amp; DSP</span>
-                <span class="pill">Voice Kiosk</span>
-              </div>
-            </div>
-            <div class="proj-links">
-              <a class="btn btn-cyan btn-sm" href="https://help-desk-eee.vercel.app/" target="_blank" rel="noopener">Open Portal &rarr;</a>
-              <a class="btn btn-outline btn-sm" href="https://github.com/anujrawal05" target="_blank" rel="noopener">GitHub &rarr;</a>
-            </div>
-          </article>
-          <article class="glass-card project-card" data-cat="AI &amp; Hardware">
-            <div>
-              <span class="proj-cat">AI &amp; Hardware</span>
-              <h3>Project Sakhi (Edge AI Hardware)</h3>
-              <p>ESP32-S3 interactive companion with custom single-layer PCB and local Whisper + LLM + Kokoro TTS pipeline.</p>
+              <span class="proj-cat">ESP32-S3 · EDGE AI</span>
+              <h3>Project Sakhi (Early Childhood Companion)</h3>
+              <p>Screenless, low-distraction embodied voice companion powered by ESP32-S3, custom single-layer PCB, I2S DAC (MAX98357A), and local Whisper + LLM + Kokoro TTS pipeline.</p>
               <div class="stack-pills">
                 <span class="pill">ESP32-S3</span>
                 <span class="pill">Custom PCB</span>
-                <span class="pill">Whisper</span>
-                <span class="pill">LLM + Kokoro TTS</span>
+                <span class="pill">Whisper + Kokoro TTS</span>
+                <span class="pill">I2S Audio</span>
               </div>
             </div>
             <div class="proj-links">
-              <a class="btn btn-cyan btn-sm" href="https://github.com/anujrawal05" target="_blank" rel="noopener">View Architecture &rarr;</a>
+              <button class="btn btn-cyan btn-sm" type="button" onclick="openArchModal()">Inspect Architecture &rarr;</button>
+            </div>
+          </article>
+
+          <article class="creative-card accent-glow-emerald project-card" data-cat="AI &amp; Hardware">
+            <div>
+              <span class="proj-cat">EDGE PRIVACY · TELEMETRY</span>
+              <h3>BlackBox — Mental Health Stabilization</h3>
+              <p>Intelligent cognitive telemetry and grounding platform designed to monitor daily mood shifts, offer cognitive behavioral support, and build personal resilience with strict edge privacy.</p>
+              <div class="stack-pills">
+                <span class="pill">Edge ML</span>
+                <span class="pill">Telemetry</span>
+                <span class="pill">Privacy-First</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <button class="btn btn-outline btn-sm" type="button" onclick="showToast('BlackBox Edge Telemetry specs loaded.')">View Initiative &rarr;</button>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- Native Android APK Distribution -->
+    <section id="android" class="ar-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">03 // NATIVE MOBILE KERNELS</div>
+            <h2 class="font-display ar-h2">Native Android Utilities (.APK)</h2>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <article class="creative-card accent-glow-indigo project-card" data-cat="Android APKs">
+            <div>
+              <div class="apk-head">
+                <img src="assets/bluetooth_extender_icon.png" alt="Bluetooth Extender Icon" class="apk-icon" loading="lazy">
+                <div>
+                  <span class="proj-cat">ANDROID · v1.2.0 · 17.9 MB</span>
+                  <h3>Bluetooth Extender Utility</h3>
+                </div>
+              </div>
+              <p>Low-level audio routing kernel, extended packet range repeater mode, and real-time peripheral handshake monitor.</p>
+              <div class="stack-pills">
+                <span class="pill">Android SDK</span>
+                <span class="pill">Audio Routing</span>
+                <span class="pill">BLE / Classic</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Bluetooth Extender Utility', 'v1.2.0', 'BluetoothExtender-v1.2.0.apk', '17.9 MB', 'Low-level audio routing kernel, extended packet range repeater mode, and handshake monitor.')">Release Notes &amp; APK &rarr;</button>
+            </div>
+          </article>
+
+          <article class="creative-card accent-glow-cyan project-card" data-cat="Android APKs">
+            <div>
+              <div class="apk-head">
+                <img src="assets/portal_icon.png" alt="Communication Systems Portal Icon" class="apk-icon" loading="lazy">
+                <div>
+                  <span class="proj-cat">ANDROID · v2.0.4 · 6.5 MB</span>
+                  <h3>Communication Systems Portal</h3>
+                </div>
+              </div>
+              <p>Offline DSP audio lecture synchronization, 8086 microprocessor simulation with virtual registers, and unit-by-unit exam question banks.</p>
+              <div class="stack-pills">
+                <span class="pill">DSP Sync</span>
+                <span class="pill">8086 Simulator</span>
+                <span class="pill">Offline Study</span>
+              </div>
+            </div>
+            <div class="proj-links">
+              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Communication Systems Portal', 'v2.0.4', 'CommSystemsPortal-v2.0.4.apk', '6.5 MB', 'Offline DSP audio lecture sync, 8086 virtual register simulator, and unit-by-unit exam banks.')">Release Notes &amp; APK &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder & Leadership -->
+    <section id="founder" class="ar-section">
+      <div class="container">
+        <div class="creative-card founder-card">
+          <div class="founder-media">
+            <img src="assets/founder_anuj.jpg" alt="Anuj Rawal — Founder of A.R. Labs" class="founder-img" loading="lazy">
+          </div>
+          <div class="founder-copy">
+            <div class="eyebrow">04 // FOUNDER &amp; SYSTEMS ARCHITECT</div>
+            <h2 class="font-display ar-h2" style="margin-bottom:0.4rem">Anuj Rawal</h2>
+            <p class="founder" style="margin-bottom:1rem">Founder, A.R. Labs · Creator of Naag (NVM)</p>
+            <p style="color:var(--muted);margin-bottom:1.4rem">
+              Electronics &amp; systems engineer building full-stack AI ecosystems, custom ESP32 edge hardware,
+              native Android kernels, and standalone programming languages from scratch in C++17.
+            </p>
+            <div class="spotlight-actions">
+              <a class="btn btn-cyan btn-sm" href="https://anujrawal05.github.io/My-Portfolio/" target="_blank" rel="noopener">Portfolio v1 &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="https://arrawal050-gif.github.io/protfolio/" target="_blank" rel="noopener">Portfolio v2 &rarr;</a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/anujrawal05" target="_blank" rel="noopener">GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foundational Tech Stack Matrix -->
+    <section class="ar-section">
+      <div class="container">
+        <div class="eyebrow">05 // ENGINEERING MATRIX</div>
+        <h2 class="font-display ar-h2" style="margin-bottom:1.5rem">Foundational Tech Stack</h2>
+        <div class="matrix-grid">
+          <div class="creative-card matrix-cell"><span class="step-tag">LANGUAGE &amp; VM</span><strong>Naag (C++17 NVM)</strong><p>Bytecode compiler, Win32 GDI, Winsock2, DAP</p></div>
+          <div class="creative-card matrix-cell"><span class="step-tag">WEB &amp; UI</span><strong>HTML5 · CSS3 · JS</strong><p>SVG Liquid Filters, Glassmorphism, Static Gen</p></div>
+          <div class="creative-card matrix-cell"><span class="step-tag">EDGE AI</span><strong>ESP32-S3 · Whisper</strong><p>Custom PCBs, I2S DAC, Piper &amp; Kokoro TTS</p></div>
+          <div class="creative-card matrix-cell"><span class="step-tag">CLOUD &amp; LLMS</span><strong>Gemini · Ollama</strong><p>REST APIs, Multi-Agent Workflows, ML/MLP</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modals & Toast -->
+    <div id="arch-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="creative-card modal-box">
+        <div class="modal-head">
+          <h3>Project Sakhi — Hardware &amp; AI Pipeline</h3>
+          <button class="code-btn" type="button" onclick="closeModals()">Close &times;</button>
+        </div>
+        <p style="color:var(--muted)">Screenless edge voice companion architecture:</p>
+        <div class="pipeline-list">
+          <div><code>[Mic I2S]</code> &rarr; ESP32-S3 Wake Word &amp; Audio Stream</div>
+          <div><code>[Local STT]</code> &rarr; Whisper Transcription Pipeline</div>
+          <div><code>[Intelligence]</code> &rarr; Google Gemini / Local LLM Reasoning</div>
+          <div><code>[Voice Out]</code> &rarr; Kokoro / Piper Neural TTS &rarr; MAX98357A I2S DAC</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="release-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="creative-card modal-box">
+        <div class="modal-head">
+          <h3 id="rel-title">APK Release</h3>
+          <button class="code-btn" type="button" onclick="closeModals()">Close &times;</button>
+        </div>
+        <p id="rel-meta" class="dl-meta"></p>
+        <p id="rel-notes" style="color:var(--muted)"></p>
+        <div class="proj-links" style="margin-top:1.2rem">
+          <button id="rel-dl-btn" class="btn btn-cyan btn-sm" type="button">Download APK &darr;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ar-toast" class="ar-toast" role="status" aria-live="polite"></div>
   </main>
   <footer class="footer">
     <div class="container">
-      &copy; 2026 A.R. Labs · Anuj Rawal · Static HTML &amp; CSS generated by <strong>Naag (NVM)</strong>
+      &copy; 2026 A.R. Labs · Anuj Rawal · 100% Generated Using <strong>Naag (NVM)</strong>
     </div>
   </footer>
   <script>
@@ -206,6 +366,31 @@
         });
       });
     });
+    const lh = document.getElementById('liquid-headline');
+    const disp = document.getElementById('liquid-displacement');
+    const turb = document.getElementById('liquid-turbulence');
+    if (lh && disp && turb) {
+      lh.addEventListener('mouseenter', () => { disp.setAttribute('scale', '26'); });
+      lh.addEventListener('mousemove', e => {
+        const r = lh.getBoundingClientRect();
+        const fx = (0.018 + ((e.clientX - r.left) / r.width) * 0.03).toFixed(3);
+        const fy = (0.018 + ((e.clientY - r.top) / r.height) * 0.03).toFixed(3);
+        turb.setAttribute('baseFrequency', fx + ' ' + fy);
+      });
+      lh.addEventListener('mouseleave', () => { disp.setAttribute('scale', '0'); turb.setAttribute('baseFrequency', '0.015 0.015'); });
+    }
+    const cur = document.getElementById('custom-cursor');
+    if (cur) { window.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }); }
+    function openArchModal() { document.getElementById('arch-modal').classList.add('open'); }
+    function openReleaseModal(title, ver, file, size, notes) {
+      document.getElementById('rel-title').textContent = title + ' (' + ver + ')';
+      document.getElementById('rel-meta').textContent = file + ' · ' + size;
+      document.getElementById('rel-notes').textContent = notes;
+      document.getElementById('rel-dl-btn').onclick = () => { showToast('Starting download: ' + file); closeModals(); };
+      document.getElementById('release-modal').classList.add('open');
+    }
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
+    function showToast(msg) { const t = document.getElementById('ar-toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
   </script>
 </body>
 </html>

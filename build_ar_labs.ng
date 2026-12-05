@@ -5,15 +5,16 @@ shuru {
     out_dir = "D:\\AR_Labs_Site\\dist"
 
     kaam build_css() {
-        css = ":root {\n"
-        css = css + "  --bg: #060913;\n"
-        css = css + "  --bg-elevated: rgba(13, 20, 38, 0.78);\n"
-        css = css + "  --border: rgba(56, 189, 248, 0.2);\n"
+        css = "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');\n\n"
+        css = css + ":root {\n"
+        css = css + "  --bg: #050505;\n"
+        css = css + "  --bg-elevated: rgba(12, 12, 15, 0.88);\n"
+        css = css + "  --border: #27272a;\n"
         css = css + "  --cyan: #00f5d4;\n"
         css = css + "  --blue: #38bdf8;\n"
-        css = css + "  --text: #f8fafc;\n"
-        css = css + "  --muted: #94a3b8;\n"
-        css = css + "  --radius: 16px;\n"
+        css = css + "  --text: #f4f4f0;\n"
+        css = css + "  --muted: #8e8e93;\n"
+        css = css + "  --radius: 1.25rem;\n"
         css = css + "}\n\n"
 
         css = css + "* { box-sizing: border-box; }\n"
@@ -21,14 +22,18 @@ shuru {
         css = css + "body {\n"
         css = css + "  margin: 0;\n"
         css = css + "  min-height: 100vh;\n"
-        css = css + "  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;\n"
-        css = css + "  background:\n"
-        css = css + "    radial-gradient(circle at 12% 8%, rgba(0, 245, 212, 0.11), transparent 36%),\n"
-        css = css + "    radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.12), transparent 40%),\n"
-        css = css + "    var(--bg);\n"
+        css = css + "  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n"
+        css = css + "  background-color: var(--bg);\n"
+        css = css + "  background-size: 40px 40px;\n"
+        css = css + "  background-image:\n"
+        css = css + "    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),\n"
+        css = css + "    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);\n"
         css = css + "  color: var(--text);\n"
         css = css + "  line-height: 1.6;\n"
-        css = css + "}\n\n"
+        css = css + "  overflow-x: hidden;\n"
+        css = css + "}\n"
+        css = css + ".font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }\n"
+        css = css + ".font-tech { font-family: 'Space Grotesk', 'JetBrains Mono', monospace; }\n\n"
 
         css = css + ".container {\n"
         css = css + "  max-width: 1160px;\n"
@@ -520,6 +525,47 @@ shuru {
         css = css + ".canvas-wrap.active { display: flex; }\n"
         css = css + "#naag-canvas { max-width: 100%; border: 1px solid var(--cyan); border-radius: 8px; outline: none; }\n\n"
 
+        css = css + "/* A.R. Labs Atelier Components */\n"
+        css = css + ".ar-hero { position: relative; min-height: 82vh; padding: 3.5rem 0 0; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid #1f1f24; overflow: hidden; }\n"
+        css = css + ".ar-hero-center { text-align: center; max-width: 980px; margin: auto; padding: 2rem 1.5rem; position: relative; z-index: 2; }\n"
+        css = css + ".ar-pill { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.42rem 0.95rem; border-radius: 999px; background: #0d0d11; border: 1px solid #27272a; font-size: 0.75rem; color: #a1a1aa; margin-bottom: 1.6rem; }\n"
+        css = css + ".ar-ping { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }\n"
+        css = css + ".liquid-text { filter: url(#liquid-filter); display: inline-block; cursor: default; user-select: none; }\n"
+        css = css + ".ar-mega-h1 { font-size: clamp(3.8rem, 11vw, 8.8rem); line-height: 0.88; margin: 0; color: #ffffff; text-transform: uppercase; }\n"
+        css = css + ".ar-sub-h1 { font-size: clamp(1.5rem, 4vw, 3.2rem); color: #71717a; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.4rem; }\n"
+        css = css + ".ar-manifesto { margin: 1.6rem auto 2rem; max-width: 640px; color: #a1a1aa; font-size: 1.05rem; }\n"
+        css = css + "@keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }\n"
+        css = css + ".marquee-bar { width: 100%; border-top: 1px solid #1f1f24; background: #09090b; padding: 0.85rem 0; overflow: hidden; margin-top: 2.5rem; }\n"
+        css = css + ".animate-marquee { display: flex; width: max-content; gap: 2.5rem; animation: marquee 26s linear infinite; font-family: 'Space Grotesk', monospace; font-size: 0.78rem; letter-spacing: 0.16em; color: #71717a; text-transform: uppercase; }\n"
+        css = css + ".animate-marquee:hover { animation-play-state: paused; }\n"
+        css = css + ".creative-card { position: relative; background-color: #0c0c0f; border: 1px solid #1f1f23; border-radius: 1.25rem; padding: 1.65rem; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden; }\n"
+        css = css + ".creative-card:hover { border-color: #3f3f46; transform: translateY(-4px); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85); }\n"
+        css = css + ".accent-glow-cyan:hover { border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.22); }\n"
+        css = css + ".accent-glow-amber:hover { border-color: rgba(245, 158, 11, 0.55); box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.22); }\n"
+        css = css + ".accent-glow-emerald:hover { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.22); }\n"
+        css = css + ".accent-glow-indigo:hover { border-color: rgba(99, 102, 241, 0.55); box-shadow: 0 0 35px -5px rgba(99, 102, 241, 0.22); }\n"
+        css = css + ".ar-section { padding: 3.5rem 0; border-bottom: 1px solid #18181b; }\n"
+        css = css + ".ar-h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0; letter-spacing: 0.03em; }\n"
+        css = css + ".proj-thumb { width: 100%; height: 170px; object-fit: cover; border-radius: 0.85rem; border: 1px solid #27272a; margin-bottom: 1rem; }\n"
+        css = css + ".apk-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.85rem; }\n"
+        css = css + ".apk-icon { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; border: 1px solid #27272a; }\n"
+        css = css + ".founder-card { display: grid; grid-template-columns: 280px 1fr; gap: 2.2rem; align-items: center; }\n"
+        css = css + ".founder-img { width: 100%; height: 300px; object-fit: cover; border-radius: 1rem; border: 1px solid #27272a; }\n"
+        css = css + ".matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }\n"
+        css = css + ".matrix-cell strong { display: block; font-size: 1.05rem; margin-bottom: 0.35rem; }\n"
+        css = css + ".matrix-cell p { margin: 0; color: var(--muted); font-size: 0.88rem; }\n"
+        css = css + ".modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 90; padding: 1rem; }\n"
+        css = css + ".modal-backdrop.open { display: flex; }\n"
+        css = css + ".modal-box { max-width: 540px; width: 100%; }\n"
+        css = css + ".modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }\n"
+        css = css + ".modal-head h3 { margin: 0; }\n"
+        css = css + ".pipeline-list { display: grid; gap: 0.65rem; font-size: 0.92rem; color: #d4d4d8; }\n"
+        css = css + ".ar-toast { position: fixed; bottom: 24px; right: 24px; padding: 0.8rem 1.2rem; border-radius: 10px; background: #18181b; border: 1px solid var(--cyan); color: var(--cyan); font-family: 'Space Grotesk', monospace; font-size: 0.86rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 100; }\n"
+        css = css + ".ar-toast.show { opacity: 1; }\n"
+        css = css + ".custom-cursor { position: fixed; width: 22px; height: 22px; border: 1.5px solid rgba(0, 245, 212, 0.75); border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, background 0.15s; z-index: 120; display: none; }\n"
+        css = css + "@media (pointer: fine) { .custom-cursor { display: block; } }\n"
+        css = css + "@media (max-width: 780px) { .founder-card { grid-template-columns: 1fr; } }\n\n"
+
         css = css + ".footer {\n"
         css = css + "  border-top: 1px solid rgba(148, 163, 184, 0.12);\n"
         css = css + "  padding: 1.8rem 0;\n"
@@ -540,6 +586,7 @@ shuru {
             {
                 "category": "Web Platforms",
                 "title": "AI-OS v3.1.0",
+                "img": "assets/aios_hero.png",
                 "desc": "Flagship AI productivity operating system featuring structured AI roadmaps, business blueprints, prompt generator, and mascot ICRA.",
                 "stack": ["React", "Vite", "AI Workflows", "ICRA"],
                 "url": "https://ai-os-powerd-by-ar-labs.vercel.app",
@@ -550,6 +597,7 @@ shuru {
             {
                 "category": "Publishing",
                 "title": "A.R. Publications Digital Catalog",
+                "img": "assets/publications.png",
                 "desc": "Official Udyam-registered publishing house catalog showcasing English &amp; Hindi books (Sanatan Series, The Vankari Debt Vol. I, &#2309;&#2306;&#2343;&#2325;&#2366;&#2352; &#2325;&#2375; &#2309;&#2344;&#2369;&#2359;&#2381;&#2336;&#2366;&#2344;) with Amazon Kindle &amp; Google Play Books integration.",
                 "stack": ["Udyam Registered", "Kindle", "Google Play", "Hindi &amp; English"],
                 "url": "https://arproduction050-byte.github.io/A.R.-Publications/",
@@ -559,17 +607,8 @@ shuru {
             },
             {
                 "category": "Web Platforms",
-                "title": "Anuj Rawal Developer Portfolios",
-                "desc": "Personal engineering and creative showcases highlighting applied AI, embedded hardware, and fullstack web systems.",
-                "stack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
-                "url": "https://anujrawal05.github.io/My-Portfolio/",
-                "btn": "Portfolio v1 &rarr;",
-                "url2": "https://arrawal050-gif.github.io/protfolio/",
-                "btn2": "Portfolio v2 &rarr;"
-            },
-            {
-                "category": "Web Platforms",
                 "title": "ECE Multi-Subject Academic Portal &amp; SVVV 360&deg; Campus Help Desk",
+                "img": "assets/helpdesk_entrance.jpg",
                 "desc": "Interactive electronics engineering study hub and panoramic campus virtual navigation kiosk (help_desk_svvv).",
                 "stack": ["FastAPI", "360 Panorama", "8086 &amp; DSP", "Voice Kiosk"],
                 "url": "https://help-desk-eee.vercel.app/",
@@ -578,29 +617,31 @@ shuru {
                 "btn2": "GitHub &rarr;"
             },
             {
-                "category": "AI &amp; Hardware",
-                "title": "Project Sakhi (Edge AI Hardware)",
-                "desc": "ESP32-S3 interactive companion with custom single-layer PCB and local Whisper + LLM + Kokoro TTS pipeline.",
-                "stack": ["ESP32-S3", "Custom PCB", "Whisper", "LLM + Kokoro TTS"],
-                "url": "https://github.com/anujrawal05",
-                "btn": "View Architecture &rarr;",
-                "url2": "",
-                "btn2": ""
+                "category": "Web Platforms",
+                "title": "Anuj Rawal Developer Portfolios",
+                "img": "",
+                "desc": "Personal engineering and creative showcases highlighting applied AI, embedded hardware, and fullstack web systems.",
+                "stack": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
+                "url": "https://anujrawal05.github.io/My-Portfolio/",
+                "btn": "Portfolio v1 &rarr;",
+                "url2": "https://arrawal050-gif.github.io/protfolio/",
+                "btn2": "Portfolio v2 &rarr;"
             }
         ]
 
-        sec = "    <section id=\"creations\" class=\"creations-section\">\n"
+        sec = "    <section id=\"platforms\" class=\"ar-section\">\n"
         sec = sec + "      <div class=\"container\">\n"
         sec = sec + "        <div class=\"section-header\">\n"
         sec = sec + "          <div>\n"
-        sec = sec + "            <div class=\"eyebrow\">ECOSYSTEM SHOWCASE</div>\n"
-        sec = sec + "            <h2>A.R. Labs Creations &amp; Past Websites</h2>\n"
+        sec = sec + "            <div class=\"eyebrow\">01 // DIGITAL PLATFORMS &amp; ECOSYSTEM</div>\n"
+        sec = sec + "            <h2 class=\"font-display ar-h2\">Core Digital Platforms</h2>\n"
         sec = sec + "          </div>\n"
         sec = sec + "          <div class=\"filter-tabs\" role=\"tablist\">\n"
         sec = sec + "            <button class=\"filter-tab active\" data-cat=\"All\" type=\"button\">All</button>\n"
         sec = sec + "            <button class=\"filter-tab\" data-cat=\"Web Platforms\" type=\"button\">Web Platforms</button>\n"
         sec = sec + "            <button class=\"filter-tab\" data-cat=\"AI &amp; Hardware\" type=\"button\">AI &amp; Hardware</button>\n"
         sec = sec + "            <button class=\"filter-tab\" data-cat=\"Publishing\" type=\"button\">Publishing</button>\n"
+        sec = sec + "            <button class=\"filter-tab\" data-cat=\"Android APKs\" type=\"button\">Android APKs</button>\n"
         sec = sec + "          </div>\n"
         sec = sec + "        </div>\n"
         sec = sec + "        <div class=\"projects-grid\">\n"
@@ -609,8 +650,11 @@ shuru {
             cat = proj["category"]
             title = proj["title"]
             desc = proj["desc"]
-            sec = sec + "          <article class=\"glass-card project-card\" data-cat=\"" + cat + "\">\n"
+            sec = sec + "          <article class=\"creative-card accent-glow-cyan project-card\" data-cat=\"" + cat + "\">\n"
             sec = sec + "            <div>\n"
+            agar proj["img"] != "" {
+                sec = sec + "              <img src=\"" + proj["img"] + "\" alt=\"" + title + "\" class=\"proj-thumb\" loading=\"lazy\">\n"
+            }
             sec = sec + "              <span class=\"proj-cat\">" + cat + "</span>\n"
             sec = sec + "              <h3>" + title + "</h3>\n"
             sec = sec + "              <p>" + desc + "</p>\n"
@@ -639,9 +683,14 @@ shuru {
         html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
         html = html + "  <meta charset=\"UTF-8\">\n"
         html = html + "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
-        html = html + "  <title>A.R. Labs — Applied Intelligence &amp; Naag Ecosystem</title>\n"
+        html = html + "  <title>A.R. Labs — Applied Intelligence, Embedded Systems &amp; Naag</title>\n"
+        html = html + "  <link rel=\"icon\" type=\"image/svg+xml\" href=\"favicon.svg\">\n"
         html = html + "  <link rel=\"stylesheet\" href=\"style.css\">\n"
         html = html + "</head>\n<body>\n"
+        html = html + "  <svg style=\"position:absolute;width:0;height:0\" aria-hidden=\"true\">\n"
+        html = html + "    <defs><filter id=\"liquid-filter\"><feTurbulence id=\"liquid-turbulence\" type=\"fractalNoise\" baseFrequency=\"0.015 0.015\" numOctaves=\"2\" result=\"noise\"/><feDisplacementMap id=\"liquid-displacement\" in=\"SourceGraphic\" in2=\"noise\" scale=\"0\"/></filter></defs>\n"
+        html = html + "  </svg>\n"
+        html = html + "  <div id=\"custom-cursor\" class=\"custom-cursor\"></div>\n"
 
         // Top Announcement Ribbon
         html = html + "  <div class=\"ribbon\">\n"
@@ -659,86 +708,79 @@ shuru {
         html = html + "        <span>A.R. LABS</span>\n"
         html = html + "      </a>\n"
         html = html + "      <nav class=\"nav-links\">\n"
-        html = html + "        <a href=\"index.html\">Home</a>\n"
-        html = html + "        <a href=\"#creations\">Creations</a>\n"
+        html = html + "        <a href=\"#platforms\">Platforms</a>\n"
+        html = html + "        <a href=\"#hardware\">Hardware</a>\n"
+        html = html + "        <a href=\"#android\">Android APKs</a>\n"
         html = html + "        <a href=\"naag.html\">Naag Language</a>\n"
-        html = html + "        <a href=\"docs.html\">Documentation</a>\n"
-        html = html + "        <a href=\"playground.html\">Playground</a>\n"
+        html = html + "        <a href=\"docs.html\">Docs</a>\n"
+        html = html + "        <a href=\"playground.html\" style=\"color:var(--cyan)\">Playground &#9654;</a>\n"
         html = html + "      </nav>\n"
         html = html + "    </div>\n"
         html = html + "  </header>\n"
 
-        // Hero Section
+        // Massive Liquid Typography Hero
         html = html + "  <main>\n"
-        html = html + "    <section class=\"hero\">\n"
-        html = html + "      <div class=\"container hero-grid\">\n"
-        html = html + "        <div>\n"
-        html = html + "          <div class=\"eyebrow\">CYBER-ENGINEERING HUB · OPEN ARCHITECTURES</div>\n"
-        html = html + "          <h1><span class=\"glow-text\">A.R. LABS</span></h1>\n"
-        html = html + "          <p class=\"founder\">Founded &amp; Engineered by Anuj Rawal</p>\n"
-        html = html + "          <p class=\"hero-desc\">\n"
-        html = html + "            Building applied intelligence, embedded edge systems, and standalone developer tools —\n"
-        html = html + "            including our own zero-dependency C++17 programming language, <strong>Naag</strong>.\n"
-        html = html + "          </p>\n"
-        html = html + "          <div class=\"spotlight-actions\">\n"
-        html = html + "            <a class=\"btn btn-cyan\" href=\"naag.html\">Explore Naag &rarr;</a>\n"
-        html = html + "            <a class=\"btn btn-outline\" href=\"playground.html\">Open Playground &#9654;</a>\n"
-        html = html + "          </div>\n"
+        html = html + "    <section class=\"ar-hero\">\n"
+        html = html + "      <div class=\"ar-hero-center\">\n"
+        html = html + "        <div class=\"ar-pill font-tech\"><span class=\"ar-ping\"></span><span>CREATIVE ENGINEERING HUB</span><span style=\"color:#52525b\">/</span><span style=\"color:#fff\">2026 REVISION</span></div>\n"
+        html = html + "        <div id=\"liquid-headline\" class=\"liquid-text\">\n"
+        html = html + "          <h1 class=\"font-display ar-mega-h1\">APPLIED<br>INTELLIGENCE</h1>\n"
+        html = html + "          <div class=\"font-display ar-sub-h1\">SYSTEMS &amp; LABS</div>\n"
         html = html + "        </div>\n"
-
-        // Interactive N.A.A.G. Breakdown Card
-        html = html + "        <div class=\"glass-card\">\n"
-        html = html + "          <div class=\"naag-title\">// N.A.A.G. ARCHITECTURE BREAKDOWN</div>\n"
-        html = html + "          <div class=\"naag-grid\">\n"
-        html = html + "            <div class=\"naag-item\">\n"
-        html = html + "              <div class=\"naag-letter\">N</div>\n"
-        html = html + "              <div><span class=\"naag-word\">Native</span><span class=\"naag-sub\">Standalone C++17 .ngc Bytecode &amp; NVM</span></div>\n"
-        html = html + "            </div>\n"
-        html = html + "            <div class=\"naag-item\">\n"
-        html = html + "              <div class=\"naag-letter\">A</div>\n"
-        html = html + "              <div><span class=\"naag-word\">Accessible</span><span class=\"naag-sub\">Everyday Hinglish Syntax Built for Humans</span></div>\n"
-        html = html + "            </div>\n"
-        html = html + "            <div class=\"naag-item\">\n"
-        html = html + "              <div class=\"naag-letter\">A</div>\n"
-        html = html + "              <div><span class=\"naag-word\">Adaptive</span><span class=\"naag-sub\">Games, Web Backends, Tables &amp; AI/ML in One</span></div>\n"
-        html = html + "            </div>\n"
-        html = html + "            <div class=\"naag-item\">\n"
-        html = html + "              <div class=\"naag-letter\">G</div>\n"
-        html = html + "              <div><span class=\"naag-word\">General-Purpose</span><span class=\"naag-sub\">Zero-Dependency Speed</span></div>\n"
-        html = html + "            </div>\n"
-        html = html + "          </div>\n"
+        html = html + "        <p class=\"ar-manifesto\">\n"
+        html = html + "          The autonomous engineering atelier of <strong style=\"color:#fff\">A.R. Labs</strong> by <strong style=\"color:var(--cyan)\">Anuj Rawal</strong>.\n"
+        html = html + "          We architect unified agent environments, tactile voice silicon, audio telemetry kernels, multidisciplinary publications, and our own programming language — <strong style=\"color:#fff\">Naag</strong>.\n"
+        html = html + "        </p>\n"
+        html = html + "        <div class=\"spotlight-actions\" style=\"justify-content:center\">\n"
+        html = html + "          <a class=\"btn btn-cyan\" href=\"#platforms\">Launch Platforms &rarr;</a>\n"
+        html = html + "          <a class=\"btn btn-outline\" href=\"naag.html\">Naag Language (NVM)</a>\n"
+        html = html + "          <a class=\"btn btn-outline\" href=\"playground.html\">Test Live &#9654;</a>\n"
+        html = html + "        </div>\n"
+        html = html + "      </div>\n"
+        html = html + "      <div class=\"marquee-bar\">\n"
+        html = html + "        <div class=\"animate-marquee\">\n"
+        html = html + "          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span><span>&bull;</span>\n"
+        html = html + "          <span>APPLIED INTELLIGENCE</span><span>&bull;</span><span>NAAG BYTECODE VM</span><span>&bull;</span><span>EMBEDDED SYSTEMS</span><span>&bull;</span><span>SCREENLESS COMPANIONS</span><span>&bull;</span><span>DISTRIBUTED TELEMETRY</span><span>&bull;</span><span>OPEN ARCHITECTURES</span><span>&bull;</span><span>NATIVE AUDIO ROUTING</span>\n"
         html = html + "        </div>\n"
         html = html + "      </div>\n"
         html = html + "    </section>\n"
 
-        // Naag Spotlight Card
-        html = html + "    <section class=\"spotlight-wrap\">\n"
+        // N.A.A.G. Architecture & Flagship Spotlight
+        html = html + "    <section class=\"ar-section\">\n"
         html = html + "      <div class=\"container\">\n"
-        html = html + "        <div class=\"glass-card spotlight-card\">\n"
-        html = html + "          <div class=\"spotlight-copy\">\n"
-        html = html + "            <div class=\"eyebrow\">FLAGSHIP LANGUAGE</div>\n"
-        html = html + "            <h2>Meet Naag — Code in Plain Hinglish, Run at Native Speed</h2>\n"
-        html = html + "            <p>\n"
-        html = html + "              From 1-line scripts and 60 FPS Win32 games to fullstack HTTP servers, CSV engines, and\n"
-        html = html + "              neural networks — Naag compiles directly to binary <code>.ngc</code> bytecode and runs on NVM.\n"
-        html = html + "            </p>\n"
+        html = html + "        <div class=\"hero-grid\">\n"
+        html = html + "          <div class=\"creative-card accent-glow-cyan\" style=\"display:flex;flex-direction:column;justify-content:space-between\">\n"
+        html = html + "            <div>\n"
+        html = html + "              <div class=\"eyebrow\">FLAGSHIP LANGUAGE · C++17 NVM</div>\n"
+        html = html + "              <h2 class=\"font-display ar-h2\" style=\"margin-bottom:0.8rem\">Meet Naag — Code in Hinglish, Run at Native Speed</h2>\n"
+        html = html + "              <p style=\"color:var(--muted)\">From 1-line scripts and 60 FPS Win32 games to fullstack HTTP servers, CSV engines, and neural networks — Naag compiles directly to binary <code>.ngc</code> bytecode and runs on NVM with zero external dependencies.</p>\n"
+        html = html + "            </div>\n"
+        html = html + "            <div class=\"spotlight-actions\" style=\"margin-top:1.5rem\">\n"
+        html = html + "              <a class=\"btn btn-cyan btn-sm\" href=\"naag.html\">Know More &rarr;</a>\n"
+        html = html + "              <a class=\"btn btn-outline btn-sm\" href=\"docs.html\">Documentation</a>\n"
+        html = html + "              <a class=\"btn btn-outline btn-sm\" href=\"playground.html\">Test Live &#9654;</a>\n"
+        html = html + "            </div>\n"
         html = html + "          </div>\n"
-        html = html + "          <div class=\"spotlight-actions\">\n"
-        html = html + "            <a class=\"btn btn-cyan\" href=\"naag.html\">Know More &rarr;</a>\n"
-        html = html + "            <a class=\"btn btn-outline\" href=\"docs.html\">Documentation</a>\n"
-        html = html + "            <a class=\"btn btn-outline\" href=\"playground.html\">Test Live &#9654;</a>\n"
+        html = html + "          <div class=\"creative-card\">\n"
+        html = html + "            <div class=\"naag-title\">// N.A.A.G. ARCHITECTURE BREAKDOWN</div>\n"
+        html = html + "            <div class=\"naag-grid\">\n"
+        html = html + "              <div class=\"naag-item\"><div class=\"naag-letter\">N</div><div><span class=\"naag-word\">Native</span><span class=\"naag-sub\">Standalone C++17 .ngc Bytecode &amp; NVM</span></div></div>\n"
+        html = html + "              <div class=\"naag-item\"><div class=\"naag-letter\">A</div><div><span class=\"naag-word\">Accessible</span><span class=\"naag-sub\">Everyday Hinglish Syntax Built for Humans</span></div></div>\n"
+        html = html + "              <div class=\"naag-item\"><div class=\"naag-letter\">A</div><div><span class=\"naag-word\">Adaptive</span><span class=\"naag-sub\">Games, Web Backends, Tables &amp; AI/ML in One</span></div></div>\n"
+        html = html + "              <div class=\"naag-item\"><div class=\"naag-letter\">G</div><div><span class=\"naag-word\">General-Purpose</span><span class=\"naag-sub\">Zero-Dependency Speed</span></div></div>\n"
+        html = html + "            </div>\n"
         html = html + "          </div>\n"
         html = html + "        </div>\n"
         html = html + "      </div>\n"
         html = html + "    </section>\n"
 
         html = html + build_creations_html()
-
+        html = html + file_padho("D:\\AR_Labs_Site\\docs_src\\home_sections.html")
         html = html + "  </main>\n"
 
         html = html + "  <footer class=\"footer\">\n"
         html = html + "    <div class=\"container\">\n"
-        html = html + "      &copy; 2026 A.R. Labs · Anuj Rawal · Static HTML &amp; CSS generated by <strong>Naag (NVM)</strong>\n"
+        html = html + "      &copy; 2026 A.R. Labs · Anuj Rawal · 100% Generated Using <strong>Naag (NVM)</strong>\n"
         html = html + "    </div>\n"
         html = html + "  </footer>\n"
         html = html + "  <script>\n"
@@ -755,6 +797,31 @@ shuru {
         html = html + "        });\n"
         html = html + "      });\n"
         html = html + "    });\n"
+        html = html + "    const lh = document.getElementById('liquid-headline');\n"
+        html = html + "    const disp = document.getElementById('liquid-displacement');\n"
+        html = html + "    const turb = document.getElementById('liquid-turbulence');\n"
+        html = html + "    if (lh && disp && turb) {\n"
+        html = html + "      lh.addEventListener('mouseenter', () => { disp.setAttribute('scale', '26'); });\n"
+        html = html + "      lh.addEventListener('mousemove', e => {\n"
+        html = html + "        const r = lh.getBoundingClientRect();\n"
+        html = html + "        const fx = (0.018 + ((e.clientX - r.left) / r.width) * 0.03).toFixed(3);\n"
+        html = html + "        const fy = (0.018 + ((e.clientY - r.top) / r.height) * 0.03).toFixed(3);\n"
+        html = html + "        turb.setAttribute('baseFrequency', fx + ' ' + fy);\n"
+        html = html + "      });\n"
+        html = html + "      lh.addEventListener('mouseleave', () => { disp.setAttribute('scale', '0'); turb.setAttribute('baseFrequency', '0.015 0.015'); });\n"
+        html = html + "    }\n"
+        html = html + "    const cur = document.getElementById('custom-cursor');\n"
+        html = html + "    if (cur) { window.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }); }\n"
+        html = html + "    function openArchModal() { document.getElementById('arch-modal').classList.add('open'); }\n"
+        html = html + "    function openReleaseModal(title, ver, file, size, notes) {\n"
+        html = html + "      document.getElementById('rel-title').textContent = title + ' (' + ver + ')';\n"
+        html = html + "      document.getElementById('rel-meta').textContent = file + ' · ' + size;\n"
+        html = html + "      document.getElementById('rel-notes').textContent = notes;\n"
+        html = html + "      document.getElementById('rel-dl-btn').onclick = () => { showToast('Starting download: ' + file); closeModals(); };\n"
+        html = html + "      document.getElementById('release-modal').classList.add('open');\n"
+        html = html + "    }\n"
+        html = html + "    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }\n"
+        html = html + "    function showToast(msg) { const t = document.getElementById('ar-toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }\n"
         html = html + "  </script>\n"
         html = html + "</body>\n</html>\n"
         wapas html

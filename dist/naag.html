@@ -9,7 +9,7 @@
 <body>
   <div class="ribbon">
     <div class="ribbon-badge">
-      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>
+      <span>&#9889; Built &amp; Compiled 100% with Naag Language (.ng &rarr; .ngc Bytecode)</span>
       <a class="ribbon-link" href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener">Inspect build_ar_labs.ng &rarr;</a>
     </div>
   </div>
@@ -90,7 +90,28 @@ site_chalao(8080)</pre>
       </div>
     </section>
     <section id="downloads">
-      <div class="eyebrow">OFFICIAL RELEASES · v1.0.0</div>
+      <div class="term-install-box">
+        <div class="term-tabs">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.15rem">INSTALL VIA TERMINAL (1-LINE COMMAND)</div>
+            <strong style="font-size:1.02rem">Install Naag Studio + NVM v1.0.0 in 5 Seconds</strong>
+          </div>
+          <div class="term-tab-group">
+            <button class="term-tab active" type="button" onclick="switchTermTab('naag-term', 'win', this)">Windows CMD</button>
+            <button class="term-tab" type="button" onclick="switchTermTab('naag-term', 'unix', this)">Linux / macOS</button>
+          </div>
+        </div>
+        <div class="term-code-row">
+          <code id="naag-term-cmd" class="term-cmd">powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=&quot;$env:TEMP\NaagSetup.exe&quot;; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f&quot;</code>
+          <button class="btn btn-cyan btn-sm" type="button" onclick="copyTermCmd('naag-term', this)">Copy</button>
+        </div>
+        <div class="spotlight-actions" style="margin-top:1rem">
+          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download Windows Installer (.exe)</a>
+          <a class="btn btn-outline btn-sm" href="playground.html">Test in Browser Playground &#9654;</a>
+          <a class="btn btn-outline btn-sm" href="docs.html">Read Docs</a>
+        </div>
+      </div>
+      <div class="eyebrow" style="margin-top:2.4rem">OFFICIAL RELEASES · v1.0.0</div>
       <h2>Download Naag (NVM)</h2>
       <div class="download-grid">
         <article class="glass-card dl-card recommended">
@@ -237,6 +258,28 @@ site_chalao(8080)</pre>
       try { navigator.clipboard.writeText(sha); } catch (e) {}
       btn.textContent = 'SHA256 Copied! \u2713';
       setTimeout(() => { btn.textContent = 'Copy Full SHA256'; }, 2000);
+    }
+    const TERM_CMDS = {
+      win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=\\\"$env:TEMP\\NaagSetup.exe\\\"; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
+      unix: "curl -fsSL https://raw.githubusercontent.com/arrawal050-gif/Naag_language/main/install.sh | bash"
+    };
+    function switchTermTab(prefix, os, btn) {
+      const group = btn.closest('.term-tab-group');
+      if (group) group.querySelectorAll('.term-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById(prefix + '-cmd');
+      if (el) el.textContent = TERM_CMDS[os] || '';
+    }
+    function copyTermCmd(prefix, btn) {
+      const el = document.getElementById(prefix + '-cmd');
+      const txt = el ? el.textContent : '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+      }
+      const orig = btn.textContent; btn.textContent = 'Copied! \u2713';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
     }
     function toggleInspector(mode) {
       const v = document.getElementById('inspector-view');

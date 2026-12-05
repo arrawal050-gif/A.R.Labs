@@ -32,6 +32,10 @@ shuru {
         css = css + "  line-height: 1.6;\n"
         css = css + "  overflow-x: hidden;\n"
         css = css + "}\n"
+        css = css + "::-webkit-scrollbar { width: 6px; height: 6px; }\n"
+        css = css + "::-webkit-scrollbar-track { background: #050505; }\n"
+        css = css + "::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }\n"
+        css = css + "::-webkit-scrollbar-thumb:hover { background: #3f3f46; }\n"
         css = css + ".font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }\n"
         css = css + ".font-tech { font-family: 'Space Grotesk', 'JetBrains Mono', monospace; }\n\n"
 
@@ -636,8 +640,15 @@ shuru {
         css = css + ".term-tab { background: transparent; border: none; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.85rem; border-radius: 8px; cursor: pointer; }\n"
         css = css + ".term-tab.active { background: rgba(0, 245, 212, 0.16); color: var(--cyan); }\n"
         css = css + ".term-code-row { display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; background: #04070e; border: 1px solid #27272a; border-radius: 10px; padding: 0.85rem 1rem; }\n"
-        css = css + ".term-cmd { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #e2e8f0; overflow-x: auto; white-space: nowrap; flex: 1; }\n\n"
-        css = css + "@media (max-width: 960px) { .hero-split, .naag-pills { grid-template-columns: 1fr; } .hero-split { text-align: center; } .hero-split .spotlight-actions { justify-content: center; } }\n\n"
+        css = css + ".term-cmd { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #e2e8f0; overflow-x: auto; white-space: nowrap; flex: 1; padding-bottom: 4px; }\n"
+        css = css + ".dl-card { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }\n"
+        css = css + ".dl-btn-uniform { width: 100%; justify-content: center; white-space: nowrap; margin-top: 1.1rem; }\n"
+        css = css + ".security-trust-card { margin-top: 2rem; background: rgba(12, 16, 26, 0.92); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 16px; padding: 1.6rem; }\n"
+        css = css + ".security-trust-card h3 { margin: 0 0 0.85rem; font-size: 1.15rem; color: #fff; }\n"
+        css = css + ".security-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 1.25rem; }\n"
+        css = css + ".security-step { background: #070b14; border: 1px solid #27272a; border-radius: 12px; padding: 0.95rem; font-size: 0.86rem; color: #d4d4d8; }\n"
+        css = css + ".security-why { background: rgba(0, 245, 212, 0.05); border-left: 3px solid var(--cyan); padding: 0.9rem 1.1rem; border-radius: 0 10px 10px 0; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6; }\n"
+        css = css + "@media (max-width: 960px) { .hero-split, .naag-pills, .security-steps { grid-template-columns: 1fr; } .hero-split { text-align: center; } .hero-split .spotlight-actions { justify-content: center; } }\n\n"
 
         css = css + ".footer {\n"
         css = css + "  border-top: 1px solid rgba(148, 163, 184, 0.12);\n"
@@ -874,19 +885,28 @@ shuru {
         html = html + "      </div>\n"
         html = html + "    </section>\n"
 
-        // N.A.A.G. 4-Pill Breakdown + 1-Line Terminal Installer
+        // Naag Flagship Highlight Card (Installation lives exclusively on naag.html)
         html = html + "    <section class=\"ar-section\">\n"
         html = html + "      <div class=\"container\">\n"
-        html = html + "        <div class=\"eyebrow\">FLAGSHIP LANGUAGE · C++17 NVM &amp; NAAG STUDIO</div>\n"
-        html = html + "        <h2 class=\"font-display ar-h2\" style=\"margin-bottom:0.6rem\">Meet Naag — Code in Hinglish, Run at Native Speed</h2>\n"
-        html = html + "        <p style=\"color:var(--muted);max-width:740px;margin:0\">Compiles human-friendly <code>.ng</code> scripts into compact <code>.ngc</code> binary bytecode and runs on the zero-dependency C++17 Naag Virtual Machine.</p>\n"
-        html = html + "        <div class=\"naag-pills\">\n"
-        html = html + "          <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">N</div><div><strong style=\"display:block;font-size:0.95rem\">Native</strong><span style=\"font-size:0.78rem;color:var(--muted)\">C++17 .ngc Bytecode VM</span></div></div>\n"
-        html = html + "          <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">A</div><div><strong style=\"display:block;font-size:0.95rem\">Accessible</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Readable Hinglish Syntax</span></div></div>\n"
-        html = html + "          <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">A</div><div><strong style=\"display:block;font-size:0.95rem\">Adaptive</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Games, Web, CSV &amp; ML</span></div></div>\n"
-        html = html + "          <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">G</div><div><strong style=\"display:block;font-size:0.95rem\">General-Purpose</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Zero-Dependency Speed</span></div></div>\n"
+        html = html + "        <div class=\"creative-card accent-glow-cyan\" style=\"padding:2rem\">\n"
+        html = html + "          <div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem\">\n"
+        html = html + "            <div style=\"max-width:680px\">\n"
+        html = html + "              <div class=\"eyebrow\">FLAGSHIP LANGUAGE · C++17 NVM &amp; NAAG STUDIO</div>\n"
+        html = html + "              <h2 class=\"font-display ar-h2\" style=\"margin:0 0 0.6rem\">Naag Language &amp; NVM v1.0.0</h2>\n"
+        html = html + "              <p style=\"color:var(--muted);margin:0\">A standalone Hinglish programming language compiled to compact <code>.ngc</code> binary bytecode and executed on a zero-dependency C++17 virtual machine — powering this very website.</p>\n"
+        html = html + "            </div>\n"
+        html = html + "            <div class=\"spotlight-actions\">\n"
+        html = html + "              <a class=\"btn btn-cyan\" href=\"naag.html\">Explore Naag &amp; Download &rarr;</a>\n"
+        html = html + "              <a class=\"btn btn-outline\" href=\"playground.html\">Try Live Playground &#9654;</a>\n"
+        html = html + "            </div>\n"
+        html = html + "          </div>\n"
+        html = html + "          <div class=\"naag-pills\">\n"
+        html = html + "            <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">N</div><div><strong style=\"display:block;font-size:0.95rem\">Native</strong><span style=\"font-size:0.78rem;color:var(--muted)\">C++17 .ngc Bytecode VM</span></div></div>\n"
+        html = html + "            <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">A</div><div><strong style=\"display:block;font-size:0.95rem\">Accessible</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Readable Hinglish Syntax</span></div></div>\n"
+        html = html + "            <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">A</div><div><strong style=\"display:block;font-size:0.95rem\">Adaptive</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Games, Web, CSV &amp; ML</span></div></div>\n"
+        html = html + "            <div class=\"naag-pill-item\"><div class=\"naag-pill-badge\">G</div><div><strong style=\"display:block;font-size:0.95rem\">General-Purpose</strong><span style=\"font-size:0.78rem;color:var(--muted)\">Zero-Dependency Speed</span></div></div>\n"
+        html = html + "          </div>\n"
         html = html + "        </div>\n"
-        html = html + build_terminal_install_widget("home-term")
         html = html + "      </div>\n"
         html = html + "    </section>\n"
 
@@ -942,7 +962,6 @@ shuru {
         html = html + "    }\n"
         html = html + "    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }\n"
         html = html + "    function showToast(msg) { const t = document.getElementById('ar-toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }\n"
-        html = html + build_terminal_install_script()
         html = html + "    (function initHeroTerminal() {\n"
         html = html + "      const codeEl = document.getElementById('hero-term-code');\n"
         html = html + "      const outEl = document.getElementById('hero-term-out');\n"
@@ -974,47 +993,39 @@ shuru {
         dl_items = [
             {
                 "os": "Windows 64-bit",
-                "badge": "Recommended · v1.0.0",
+                "badge": "WINDOWS · X64 · v1.0.0",
                 "file": "NaagSetup-1.0.0-win64.exe",
-                "btn": "Download Windows 64-bit (.exe)",
-                "sub": "Includes Naag IDLE, NVM CLI, PATH setup &amp; VS Code extension",
+                "btn": "Download for Windows 64-bit (.exe)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe",
-                "note": "1-Click Desktop Suite: Naag IDLE GUI, >>> REPL &amp; C++17 NVM",
-                "sha": "GitHub Releases v1.0.0 (x64 Installer)",
-                "rec": sahi
+                "note": "Desktop Suite: Naag Studio IDE, >>> REPL, C++17 NVM &amp; VS Code extension.",
+                "sha": "GitHub Releases v1.0.0 (x64 Installer)"
             },
             {
                 "os": "Windows 32-bit",
-                "badge": "Legacy PCs · v1.0.0",
+                "badge": "WINDOWS · X86 · v1.0.0",
                 "file": "NaagSetup-1.0.0-win32.exe",
-                "btn": "Download Windows 32-bit (.exe)",
-                "sub": "",
+                "btn": "Download for Windows 32-bit (.exe)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe",
-                "note": "32-bit Windows 7/10/11 Setup Wizard (NVM + Naag IDLE)",
-                "sha": "GitHub Releases v1.0.0 (x86 Installer)",
-                "rec": galat
+                "note": "32-bit Windows 7/10/11 Setup Wizard with Naag Studio &amp; NVM.",
+                "sha": "GitHub Releases v1.0.0 (x86 Installer)"
             },
             {
-                "os": "Linux (Ubuntu / Debian)",
-                "badge": "x86_64 · .deb Package",
+                "os": "Linux x86_64",
+                "badge": "LINUX · .DEB · v1.0.0",
                 "file": "naag-nvm-1.0.0-linux-amd64.deb",
-                "btn": "Download Linux (.deb)",
-                "sub": "",
+                "btn": "Download for Linux (.deb)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb",
-                "note": "Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type",
-                "sha": "GitHub Releases v1.0.0 (amd64 .deb)",
-                "rec": galat
+                "note": "Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type.",
+                "sha": "GitHub Releases v1.0.0 (amd64 .deb)"
             },
             {
-                "os": "macOS (Apple Silicon &amp; Intel)",
-                "badge": "Universal · .pkg Installer",
+                "os": "macOS Universal",
+                "badge": "MACOS · .PKG · v1.0.0",
                 "file": "Naag-1.0.0-macos.pkg",
-                "btn": "Download macOS (.pkg)",
-                "sub": "",
+                "btn": "Download for macOS (.pkg)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg",
-                "note": "Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm)",
-                "sha": "GitHub Releases v1.0.0 (Universal .pkg)",
-                "rec": galat
+                "note": "Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm).",
+                "sha": "GitHub Releases v1.0.0 (Universal .pkg)"
             }
         ]
 
@@ -1098,42 +1109,38 @@ shuru {
         h = h + "      </div>\n"
         h = h + "    </section>\n"
 
-        // 4-Platform Download Grid + 1-Line Terminal Installer
+        // Equal-Weight 4-Platform Download Grid + 1-Line Terminal Installer + Security Guide
         h = h + "    <section id=\"downloads\">\n"
-        h = h + build_terminal_install_widget("naag-term")
-        h = h + "      <div class=\"eyebrow\" style=\"margin-top:2.4rem\">OFFICIAL RELEASES · v1.0.0</div>\n"
+        h = h + "      <div class=\"eyebrow\">OFFICIAL RELEASES · v1.0.0</div>\n"
         h = h + "      <h2>Download Naag (NVM)</h2>\n"
         h = h + "      <div class=\"download-grid\">\n"
         har_ek d in dl_items {
-            cardClass = "glass-card dl-card"
-            agar d["rec"] {
-                cardClass = "glass-card dl-card recommended"
-            }
             dlUrl = d["url"]
-            h = h + "        <article class=\"" + cardClass + "\">\n"
+            h = h + "        <article class=\"glass-card dl-card\">\n"
             h = h + "          <div>\n"
             h = h + "            <span class=\"proj-cat\">" + d["badge"] + "</span>\n"
             h = h + "            <h3>" + d["os"] + "</h3>\n"
             h = h + "            <p>" + d["note"] + "</p>\n"
             h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br><span style=\"word-break:break-all\">" + d["sha"] + "</span></div>\n"
             h = h + "          </div>\n"
-            agar d["rec"] {
-                h = h + "          <div>\n"
-                h = h + "            <a class=\"btn btn-cyan btn-sm\" style=\"width:100%;justify-content:center\" href=\"" + dlUrl + "\">" + d["btn"] + "</a>\n"
-                h = h + "            <div style=\"margin-top:0.5rem;font-size:0.76rem;color:var(--muted);line-height:1.4\"><em>" + d["sub"] + "</em></div>\n"
-                h = h + "          </div>\n"
-            } warna {
-                h = h + "          <a class=\"btn btn-outline btn-sm\" style=\"width:100%;justify-content:center\" href=\"" + dlUrl + "\">" + d["btn"] + "</a>\n"
-            }
+            h = h + "          <a class=\"btn btn-outline btn-sm dl-btn-uniform\" href=\"" + dlUrl + "\">" + d["btn"] + "</a>\n"
             h = h + "        </article>\n"
         }
         h = h + "      </div>\n"
 
-        h = h + "      <div class=\"note-box\">\n"
-        h = h + "        <strong>Quick-Install Guide:</strong><br>\n"
-        h = h + "        &bull; <strong>Windows:</strong> Run the <code>.exe</code> installer (if SmartScreen appears, click <em>More info &rarr; Run anyway</em>).<br>\n"
-        h = h + "        &bull; <strong>Linux:</strong> Double-click the <code>.deb</code> file or run <code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code>.<br>\n"
-        h = h + "        &bull; <strong>macOS:</strong> Double-click the <code>.pkg</code> installer (if Gatekeeper prompts, Right-click &rarr; <em>Open</em>).\n"
+        h = h + build_terminal_install_widget("naag-term")
+
+        h = h + "      <div class=\"security-trust-card\">\n"
+        h = h + "        <div class=\"eyebrow\" style=\"margin-bottom:0.3rem\">VERIFIED OPEN-SOURCE BINARY · SECURITY &amp; PERMISSIONS</div>\n"
+        h = h + "        <h3>Why Your OS Shows a Permission Prompt (And How to Run Safely)</h3>\n"
+        h = h + "        <div class=\"security-steps\">\n"
+        h = h + "          <div class=\"security-step\"><strong style=\"color:var(--cyan);display:block;margin-bottom:0.35rem\">Windows (SmartScreen)</strong>When Windows Defender SmartScreen displays <em>&ldquo;Windows protected your PC&rdquo;</em>, click <code>More info</code> &rarr; click <code>Run anyway</code>.</div>\n"
+        h = h + "          <div class=\"security-step\"><strong style=\"color:var(--cyan);display:block;margin-bottom:0.35rem\">macOS (Gatekeeper)</strong>If Gatekeeper says the developer cannot be verified, <strong>Right-click (or Control-click)</strong> the <code>.pkg</code> file &rarr; select <code>Open</code> &rarr; click <code>Open</code>.</div>\n"
+        h = h + "          <div class=\"security-step\"><strong style=\"color:var(--cyan);display:block;margin-bottom:0.35rem\">Linux (Debian / Ubuntu)</strong>Install cleanly via terminal:<br><code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code></div>\n"
+        h = h + "        </div>\n"
+        h = h + "        <div class=\"security-why\">\n"
+        h = h + "          <strong>Why does this happen?</strong> SmartScreen and Gatekeeper warnings appear automatically on <strong>all brand-new independent open-source compilers</strong> that haven&rsquo;t paid &#8377;25,000&ndash;&#8377;40,000/year for a corporate Extended Validation (EV) signing certificate &mdash; not because the file is unsafe. <code>NVM</code> is a 100% open-source C++17 binary compiled directly from public source code on GitHub (<a href=\"https://github.com/arrawal050-gif/Naag_language\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--cyan)\">github.com/arrawal050-gif/Naag_language</a>) with zero telemetry, zero background services, and verifiable SHA256 checksums.\n"
+        h = h + "        </div>\n"
         h = h + "      </div>\n"
         h = h + "    </section>\n"
 
@@ -1143,7 +1150,7 @@ shuru {
         h = h + "      <div class=\"download-grid\">\n"
         h = h + "        <article class=\"glass-card\">\n"
         h = h + "          <span class=\"step-tag\">01 // GUI EDITOR &amp; SHELL</span>\n"
-        h = h + "          <h3>Naag IDLE (1.0 64-bit)</h3>\n"
+        h = h + "          <h3>Naag Studio (1.0.0)</h3>\n"
         h = h + "          <p>Native lightweight Win32 GUI editor &amp; <code>&gt;&gt;&gt;</code> interactive shell. Press <strong>F5</strong> to compile &amp; run <code>.ng</code> scripts directly inside the shell.</p>\n"
         h = h + "        </article>\n"
         h = h + "        <article class=\"glass-card\">\n"

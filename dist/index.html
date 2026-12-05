@@ -76,36 +76,25 @@
     </section>
     <section class="ar-section">
       <div class="container">
-        <div class="eyebrow">FLAGSHIP LANGUAGE · C++17 NVM &amp; NAAG STUDIO</div>
-        <h2 class="font-display ar-h2" style="margin-bottom:0.6rem">Meet Naag — Code in Hinglish, Run at Native Speed</h2>
-        <p style="color:var(--muted);max-width:740px;margin:0">Compiles human-friendly <code>.ng</code> scripts into compact <code>.ngc</code> binary bytecode and runs on the zero-dependency C++17 Naag Virtual Machine.</p>
-        <div class="naag-pills">
-          <div class="naag-pill-item"><div class="naag-pill-badge">N</div><div><strong style="display:block;font-size:0.95rem">Native</strong><span style="font-size:0.78rem;color:var(--muted)">C++17 .ngc Bytecode VM</span></div></div>
-          <div class="naag-pill-item"><div class="naag-pill-badge">A</div><div><strong style="display:block;font-size:0.95rem">Accessible</strong><span style="font-size:0.78rem;color:var(--muted)">Readable Hinglish Syntax</span></div></div>
-          <div class="naag-pill-item"><div class="naag-pill-badge">A</div><div><strong style="display:block;font-size:0.95rem">Adaptive</strong><span style="font-size:0.78rem;color:var(--muted)">Games, Web, CSV &amp; ML</span></div></div>
-          <div class="naag-pill-item"><div class="naag-pill-badge">G</div><div><strong style="display:block;font-size:0.95rem">General-Purpose</strong><span style="font-size:0.78rem;color:var(--muted)">Zero-Dependency Speed</span></div></div>
-        </div>
-      <div class="term-install-box">
-        <div class="term-tabs">
-          <div>
-            <div class="eyebrow" style="margin-bottom:0.15rem">INSTALL VIA TERMINAL (1-LINE COMMAND)</div>
-            <strong style="font-size:1.02rem">Install Naag Studio + NVM v1.0.0 in 5 Seconds</strong>
+        <div class="creative-card accent-glow-cyan" style="padding:2rem">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem">
+            <div style="max-width:680px">
+              <div class="eyebrow">FLAGSHIP LANGUAGE · C++17 NVM &amp; NAAG STUDIO</div>
+              <h2 class="font-display ar-h2" style="margin:0 0 0.6rem">Naag Language &amp; NVM v1.0.0</h2>
+              <p style="color:var(--muted);margin:0">A standalone Hinglish programming language compiled to compact <code>.ngc</code> binary bytecode and executed on a zero-dependency C++17 virtual machine — powering this very website.</p>
+            </div>
+            <div class="spotlight-actions">
+              <a class="btn btn-cyan" href="naag.html">Explore Naag &amp; Download &rarr;</a>
+              <a class="btn btn-outline" href="playground.html">Try Live Playground &#9654;</a>
+            </div>
           </div>
-          <div class="term-tab-group">
-            <button class="term-tab active" type="button" onclick="switchTermTab('home-term', 'win', this)">Windows CMD</button>
-            <button class="term-tab" type="button" onclick="switchTermTab('home-term', 'unix', this)">Linux / macOS</button>
+          <div class="naag-pills">
+            <div class="naag-pill-item"><div class="naag-pill-badge">N</div><div><strong style="display:block;font-size:0.95rem">Native</strong><span style="font-size:0.78rem;color:var(--muted)">C++17 .ngc Bytecode VM</span></div></div>
+            <div class="naag-pill-item"><div class="naag-pill-badge">A</div><div><strong style="display:block;font-size:0.95rem">Accessible</strong><span style="font-size:0.78rem;color:var(--muted)">Readable Hinglish Syntax</span></div></div>
+            <div class="naag-pill-item"><div class="naag-pill-badge">A</div><div><strong style="display:block;font-size:0.95rem">Adaptive</strong><span style="font-size:0.78rem;color:var(--muted)">Games, Web, CSV &amp; ML</span></div></div>
+            <div class="naag-pill-item"><div class="naag-pill-badge">G</div><div><strong style="display:block;font-size:0.95rem">General-Purpose</strong><span style="font-size:0.78rem;color:var(--muted)">Zero-Dependency Speed</span></div></div>
           </div>
         </div>
-        <div class="term-code-row">
-          <code id="home-term-cmd" class="term-cmd">powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=&quot;$env:TEMP\NaagSetup.exe&quot;; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f&quot;</code>
-          <button class="btn btn-cyan btn-sm" type="button" onclick="copyTermCmd('home-term', this)">Copy</button>
-        </div>
-        <div class="spotlight-actions" style="margin-top:1rem">
-          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download Windows Installer (.exe)</a>
-          <a class="btn btn-outline btn-sm" href="playground.html">Test in Browser Playground &#9654;</a>
-          <a class="btn btn-outline btn-sm" href="docs.html">Read Docs</a>
-        </div>
-      </div>
       </div>
     </section>
     <section id="platforms" class="ar-section">
@@ -455,28 +444,6 @@
     }
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     function showToast(msg) { const t = document.getElementById('ar-toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
-    const TERM_CMDS = {
-      win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=\\\"$env:TEMP\\NaagSetup.exe\\\"; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
-      unix: "curl -fsSL https://raw.githubusercontent.com/arrawal050-gif/Naag_language/main/install.sh | bash"
-    };
-    function switchTermTab(prefix, os, btn) {
-      const group = btn.closest('.term-tab-group');
-      if (group) group.querySelectorAll('.term-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const el = document.getElementById(prefix + '-cmd');
-      if (el) el.textContent = TERM_CMDS[os] || '';
-    }
-    function copyTermCmd(prefix, btn) {
-      const el = document.getElementById(prefix + '-cmd');
-      const txt = el ? el.textContent : '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
-      }
-      const orig = btn.textContent; btn.textContent = 'Copied! \u2713';
-      setTimeout(() => { btn.textContent = orig; }, 2000);
-    }
     (function initHeroTerminal() {
       const codeEl = document.getElementById('hero-term-code');
       const outEl = document.getElementById('hero-term-out');

@@ -77,14 +77,17 @@
     </tbody>
   </table>
   <div class="doc-code-wrap" data-naag-code>
-    <div class="doc-code-bar"><span>math_demo.ng</span><div class="doc-code-actions"></div></div>
+    <div class="doc-code-bar"><span>ml_demo.ng</span><div class="doc-code-actions"></div></div>
     <pre class="naag-code">shuru {
-    lao "math_box"
-    nums = [10, 25, 40, 15]
-    dikha("Total: " + total(nums))
-    dikha("Average: " + average(nums))
-    dikha("2^8 = " + power(2, 8))
-    dikha("sqrt(144) = " + root(144))
+    lao "ml_box"
+    X = [1, 2, 3, 4]
+    y = [2, 4, 6, 8]
+    model = train_regression(X, y)
+    dikha("Predict(5): " + predict_regression(model, 5))
+
+    net = neural_banao(2, 4, 1, 0.2)
+    neural_train(net, [[0,0],[0,1],[1,0],[1,1]], [[0],[1],[1],[0]], 500)
+    dikha("XOR(1,0): " + neural_predict(net, [1, 0]))
 } khatam</pre>
   </div>
 

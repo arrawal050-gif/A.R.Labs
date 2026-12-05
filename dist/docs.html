@@ -10,36 +10,79 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A.R. Labs">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'signal': '#FF4D1C', 'signal-dark': '#AF2900', 'on-signal': '#272727',
+          'cobalt': '#3457F1', 'on-cobalt': '#FFFFFF',
+          'bone': '#F2F0E9', 'on-bone': '#141517', 'bone-muted': '#464749', 'bone-border': '#D5D2C8',
+          'charcoal': '#141517', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#1B1C1E', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2E3035',
+          'light-primary': '#AF2900', 'light-secondary': '#2249E4', 'light-surface': '#F2F0E9', 'light-surface-container-low': '#EAE7DF',
+          'dark-surface': '#121315', 'dark-surface-container-low': '#1B1C1E', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#ABABAD', 'dark-secondary': '#B9C3FF'
+        },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
+        fontFamily: { 'display': ['"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"Space Mono"', 'monospace'] },
+        fontSize: {
+          'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+          'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+          'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+          'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+          'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+          'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+          'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+          'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }]
+        }
+      }
+    }
+  };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="docs.css">
+  <style>html { scroll-behavior: smooth; } .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner" style="gap:0.9rem">
-      <div class="nav-left">
-        <a href="index.html" class="brand" title="Native · Accessible · Adaptive · General-purpose">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" stroke="#FF4D1C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#FF4D1C"/></svg>
-          <span>N.A.A.G. DOCS</span>
+<body class="min-h-screen bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-signal selection:text-charcoal">
+  <header class="sticky top-0 z-40 border-b border-charcoal-border bg-charcoal">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-signal transition-colors">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="4" stroke="#FF4D1C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#FF4D1C"/></svg>
+          <span class="font-headline text-headline-sm tracking-tight uppercase">A.R. LABS</span>
+        </a>
+        <a href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-charcoal-border bg-charcoal-card font-label text-label-sm text-dark-on-surface-variant hover:border-signal hover:text-on-charcoal transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+          <span>Generated by Naag (.ng)</span>
         </a>
       </div>
-      <div class="docs-nav-search">
-        <input id="doc-search" class="docs-search-input" type="search" placeholder="Search docs (e.g. agar, ml_box, .ngc)...">
-        <span class="kbd-hint">Ctrl+K</span>
-      </div>
-      <div class="nav-right">
-        <nav class="nav-links">
-          <a href="index.html#work">Work</a>
-          <a href="index.html#studio">Studio</a>
-          <a href="naag.html">Naag</a>
-          <a href="docs.html" class="nav-active">Docs</a>
-          <a href="playground.html">Playground &#9654;</a>
-        </nav>
-        <a class="nav-cta-pill" href="index.html#contact">GET IN TOUCH &rarr;</a>
+      <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+        <a href="index.html#work" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Work</a>
+        <a href="index.html#studio" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Studio</a>
+        <a href="naag.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Naag</a>
+        <a href="docs.html" class="font-label text-label-md font-bold uppercase text-signal transition-colors">Docs</a>
+        <a href="playground.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Playground &#9654;</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="index.html#contact" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase hover:opacity-90 transition-opacity">
+          <span>GET IN TOUCH &rarr;</span>
+        </a>
+        <button type="button" onclick="document.getElementById('mobile-drawer').showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+        </button>
       </div>
     </div>
   </header>
   <div class="container docs-layout">
     <aside class="docs-sidebar" aria-label="Table of Contents">
+      <div class="docs-nav-search" style="margin-bottom:0.9rem">
+        <input id="doc-search" class="docs-search-input" type="search" placeholder="Search docs (Ctrl+K)...">
+        <span id="doc-kbd-hint" class="kbd-hint">Ctrl+K</span>
+      </div>
       <div class="toc-heading">Naag v1.0 Reference</div>
       <ul class="toc-list" id="toc-list">
         <li><a class="toc-link active" href="#intro">1. Introduction &amp; Architecture</a></li>
@@ -319,14 +362,17 @@ shuru {
     </tbody>
   </table>
   <div class="doc-code-wrap" data-naag-code>
-    <div class="doc-code-bar"><span>math_demo.ng</span><div class="doc-code-actions"></div></div>
+    <div class="doc-code-bar"><span>ml_demo.ng</span><div class="doc-code-actions"></div></div>
     <pre class="naag-code">shuru {
-    lao "math_box"
-    nums = [10, 25, 40, 15]
-    dikha("Total: " + total(nums))
-    dikha("Average: " + average(nums))
-    dikha("2^8 = " + power(2, 8))
-    dikha("sqrt(144) = " + root(144))
+    lao "ml_box"
+    X = [1, 2, 3, 4]
+    y = [2, 4, 6, 8]
+    model = train_regression(X, y)
+    dikha("Predict(5): " + predict_regression(model, 5))
+
+    net = neural_banao(2, 4, 1, 0.2)
+    neural_train(net, [[0,0],[0,1],[1,0],[1,1]], [[0],[1],[1],[0]], 500)
+    dikha("XOR(1,0): " + neural_predict(net, [1, 0]))
 } khatam</pre>
   </div>
 
@@ -394,6 +440,20 @@ shuru {
   <footer class="footer">
     <div class="container">&copy; 2026 A.R. Labs · Anuj Rawal · Naag Documentation v1.0</div>
   </footer>
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full border-l border-charcoal-border bg-charcoal text-on-charcoal p-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-border">
+      <h2 id="mobile-drawer-title" class="font-label text-label-lg uppercase text-on-charcoal">A.R. LABS MENU</h2>
+      <button type="button" onclick="document.getElementById('mobile-drawer').close()" aria-label="Close menu" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-border text-on-charcoal"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>
+    </header>
+    <nav class="flex flex-col p-gutter-lg gap-gutter-md">
+      <a href="index.html#work" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Work</a>
+      <a href="index.html#studio" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Studio</a>
+      <a href="naag.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Naag Language</a>
+      <a href="docs.html" class="font-headline text-headline-md text-signal">Docs</a>
+      <a href="playground.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Playground &#9654;</a>
+      <a href="index.html#contact" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Contact</a>
+    </nav>
+  </dialog>
   <script>
     function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     function highlightNaag(code) {
@@ -457,16 +517,24 @@ shuru {
       if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24 && targets.length) {
         activeId = targets[targets.length - 1].id;
       } else {
+        let bestTop = -Infinity;
         for (const el of targets) {
-          if (el.getBoundingClientRect().top <= 190) activeId = el.id;
+          const top = el.getBoundingClientRect().top;
+          if (top <= 160 && top > bestTop) { bestTop = top; activeId = el.id; }
         }
       }
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+      let matched = false;
+      tocLinks.forEach(a => {
+        const isMatch = !matched && a.getAttribute('href') === '#' + activeId;
+        if (isMatch) matched = true;
+        a.classList.toggle('active', isMatch);
+      });
     }
     window.addEventListener('scroll', updateScrollSpy, { passive: true });
     window.addEventListener('hashchange', updateScrollSpy);
     updateScrollSpy();
     const searchInput = document.getElementById('doc-search');
+    const kbdHint = document.getElementById('doc-kbd-hint');
     const docSections = Array.from(document.querySelectorAll('.doc-section'));
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -475,6 +543,7 @@ shuru {
     });
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
+      if (kbdHint) kbdHint.style.display = searchInput.value.length > 0 ? 'none' : '';
       docSections.forEach(sec => {
         const hit = q.length > 0 && sec.textContent.toLowerCase().includes(q);
         sec.classList.toggle('search-match', hit);

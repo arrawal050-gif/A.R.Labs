@@ -862,32 +862,36 @@ shuru {
                 "os": "Windows 64-bit",
                 "badge": "Recommended · v1.0.0",
                 "file": "NaagSetup-1.0-win64.exe",
+                "url": "downloads/NaagSetup-1.0-win64.exe",
                 "note": "Standalone C++17 NVM + PATH + .ng extension",
-                "sha": "GitHub Actions · x86_64 Static",
+                "sha": "sha256: f67cdbb1cf47fc26...",
                 "rec": sahi
             },
             {
                 "os": "Windows 32-bit",
                 "badge": "Legacy PCs · v1.0.0",
                 "file": "NaagSetup-1.0-win32.exe",
+                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0-win32.exe",
                 "note": "32-bit Windows 7/10/11 compatible build",
-                "sha": "GitHub Actions · x86 Static",
+                "sha": "GitHub Release v1.0.0 · x86",
                 "rec": galat
             },
             {
                 "os": "Linux x86_64",
                 "badge": "Ubuntu / Debian / Arch",
                 "file": "naag-nvm-1.0-linux-x64.tar.gz",
+                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz",
                 "note": "Static binary with POSIX sockets & CLI",
-                "sha": "GitHub Actions · ELF x64",
+                "sha": "GitHub Release v1.0.0 · ELF x64",
                 "rec": galat
             },
             {
                 "os": "macOS Universal",
                 "badge": "Apple Silicon &amp; Intel",
                 "file": "naag-nvm-1.0-macos.tar.gz",
+                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz",
                 "note": "Universal arm64 + x86_64 NVM package",
-                "sha": "GitHub Actions · Universal",
+                "sha": "GitHub Release v1.0.0 · Universal",
                 "rec": galat
             }
         ]
@@ -965,7 +969,7 @@ shuru {
             agar d["rec"] {
                 cardClass = "glass-card dl-card recommended"
             }
-            dlUrl = "https://github.com/arrawal050-gif/Naag_language/releases"
+            dlUrl = d["url"]
             h = h + "        <article class=\"" + cardClass + "\">\n"
             h = h + "          <div>\n"
             h = h + "            <span class=\"proj-cat\">" + d["badge"] + "</span>\n"
@@ -973,7 +977,7 @@ shuru {
             h = h + "            <p>" + d["note"] + "</p>\n"
             h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br>" + d["sha"] + "</div>\n"
             h = h + "          </div>\n"
-            h = h + "          <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\" target=\"_blank\" rel=\"noopener\">View Releases &amp; Source &rarr;</a>\n"
+            h = h + "          <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\" download=\"" + d["file"] + "\">Download v1.0.0 &darr;</a>\n"
             h = h + "        </article>\n"
         }
         h = h + "      </div>\n"

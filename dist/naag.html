@@ -95,49 +95,47 @@ site_chalao(8080)</pre>
       <div class="download-grid">
         <article class="glass-card dl-card recommended">
           <div>
-            <span class="proj-cat">Recommended · v1.0.0 · Desktop Suite</span>
+            <span class="proj-cat">Recommended · v1.0.0 · Setup Wizard</span>
             <h3>Windows 64-bit</h3>
-            <p>Full Python-style desktop distribution: Naag IDLE GUI, >>> REPL, C++17 NVM, Manuals &amp; Examples</p>
-            <div class="dl-meta">Naag-1.0.0-win64.msix / NaagSetup-1.0.0-win64.exe<br><span style="word-break:break-all">533c7de8d27ed932851b5effa9f4b05c034fef8324c227c00a10a52db44d492c</span></div>
-            <button class="code-btn" style="margin-top:0.5rem" type="button" onclick="copySha(this, '533c7de8d27ed932851b5effa9f4b05c034fef8324c227c00a10a52db44d492c')">Copy Full SHA256</button>
+            <p>1-Click Desktop Suite: Naag IDLE GUI, >>> REPL, C++17 NVM, Manuals &amp; Examples</p>
+            <div class="dl-meta">NaagSetup-1.0.0-win64.exe<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (x64 Installer)</span></div>
+            <button class="code-btn" style="margin-top:0.5rem" type="button" onclick="copySha(this, 'GitHub Actions Release v1.0.0 (x64 Installer)')">Copy Full SHA256</button>
           </div>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.8rem">
-            <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-win64.msix">Download .msix (Windows 10/11 App Installer)</a>
-            <a class="btn btn-outline btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download .exe Setup Wizard (No Cert Required)</a>
-          </div>
+          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download .exe Setup (Win64) &darr;</a>
         </article>
         <article class="glass-card dl-card">
           <div>
             <span class="proj-cat">Legacy PCs · v1.0.0</span>
             <h3>Windows 32-bit</h3>
-            <p>32-bit Windows 7/10/11 compatible build</p>
-            <div class="dl-meta">NaagSetup-1.0.0-win32.exe<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (x86)</span></div>
+            <p>32-bit Windows 7/10/11 Setup Wizard (NVM + Naag IDLE)</p>
+            <div class="dl-meta">NaagSetup-1.0.0-win32.exe<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (x86 Installer)</span></div>
           </div>
-          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('Windows 32-bit', 'NaagSetup-1.0.0-win32.exe', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe')">Download v1.0.0 &darr;</button>
+          <a class="btn btn-outline btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe">Download v1.0.0 &darr;</a>
         </article>
         <article class="glass-card dl-card">
           <div>
-            <span class="proj-cat">Ubuntu / Debian / Arch</span>
+            <span class="proj-cat">Ubuntu / Debian (.deb)</span>
             <h3>Linux x86_64</h3>
-            <p>Static binary with POSIX sockets & CLI</p>
-            <div class="dl-meta">naag-nvm-1.0-linux-x64.tar.gz<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (ELF x64)</span></div>
+            <p>Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type</p>
+            <div class="dl-meta">naag-nvm-1.0.0-linux-amd64.deb<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (amd64 .deb)</span></div>
           </div>
-          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('Linux x86_64', 'naag-nvm-1.0-linux-x64.tar.gz', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-linux-x64.tar.gz')">Download v1.0.0 &darr;</button>
+          <a class="btn btn-outline btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb">Download v1.0.0 &darr;</a>
         </article>
         <article class="glass-card dl-card">
           <div>
-            <span class="proj-cat">Apple Silicon &amp; Intel</span>
+            <span class="proj-cat">Apple Silicon &amp; Intel (.pkg)</span>
             <h3>macOS Universal</h3>
-            <p>Universal arm64 + x86_64 NVM package</p>
-            <div class="dl-meta">naag-nvm-1.0-macos.tar.gz<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (Universal)</span></div>
+            <p>Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm)</p>
+            <div class="dl-meta">Naag-1.0.0-macos.pkg<br><span style="word-break:break-all">GitHub Actions Release v1.0.0 (Universal .pkg)</span></div>
           </div>
-          <button class="btn btn-cyan btn-sm" type="button" onclick="openDlGuide('macOS Universal', 'naag-nvm-1.0-macos.tar.gz', 'https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0-macos.tar.gz')">Download v1.0.0 &darr;</button>
+          <a class="btn btn-outline btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg">Download v1.0.0 &darr;</a>
         </article>
       </div>
       <div class="note-box">
-        <strong>Windows Installation Guide (.msix &amp; .exe):</strong><br>
-        &bull; <strong>.msix App Installer:</strong> Download and install <a href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagDevCert.cer" style="color:var(--cyan);text-decoration:underline"><code>NaagDevCert.cer</code></a> into <em>Local Machine &rarr; Trusted Root Certification Authorities</em> before opening <code>Naag-1.0.0-win64.msix</code> — or use the <strong>.exe Setup Wizard</strong> for 1-click install with no certificate required.<br>
-        &bull; <strong>Windows SmartScreen:</strong> If Windows SmartScreen appears on first launch of an unsigned binary, click <em>More info &rarr; Run anyway</em>.
+        <strong>1-Click Native Installers (All Platforms):</strong><br>
+        &bull; <strong>Windows:</strong> Run <code>NaagSetup-1.0.0-win64.exe</code> (or <code>win32</code>) — installs Naag IDLE, <code>nvm.exe</code> to <code>PATH</code>, Manuals &amp; Examples (if SmartScreen appears, click <em>More info &rarr; Run anyway</em>).<br>
+        &bull; <strong>Ubuntu / Debian:</strong> Run <code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code> to install <code>/usr/local/bin/nvm</code>.<br>
+        &bull; <strong>macOS:</strong> Double-click <code>Naag-1.0.0-macos.pkg</code> (right-click &rarr; <em>Open</em> on first run if Gatekeeper prompts).
       </div>
     </section>
     <section id="desktop-suite" style="margin-top:3.2rem">

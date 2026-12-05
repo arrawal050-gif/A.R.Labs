@@ -7,7 +7,7 @@
             <h2 class="font-display ar-h2">Hardware &amp; Research Initiatives</h2>
           </div>
         </div>
-        <div class="projects-grid">
+        <div class="projects-grid-2">
           <article class="creative-card accent-glow-amber project-card" data-cat="AI &amp; Hardware">
             <div>
               <span class="proj-cat">ESP32-S3 · EDGE AI</span>
@@ -37,7 +37,7 @@
               </div>
             </div>
             <div class="proj-links">
-              <button class="btn btn-outline btn-sm" type="button" onclick="showToast('BlackBox Edge Telemetry specs loaded.')">View Initiative &rarr;</button>
+              <button class="btn btn-outline btn-sm" type="button" onclick="openBlackBoxModal()">View Initiative &rarr;</button>
             </div>
           </article>
         </div>
@@ -53,7 +53,7 @@
             <h2 class="font-display ar-h2">Native Android Utilities (.APK)</h2>
           </div>
         </div>
-        <div class="projects-grid">
+        <div class="projects-grid-2">
           <article class="creative-card accent-glow-indigo project-card" data-cat="Android APKs">
             <div>
               <div class="apk-head">
@@ -71,7 +71,7 @@
               </div>
             </div>
             <div class="proj-links">
-              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Bluetooth Extender Utility', 'v1.2.0', 'BluetoothExtender-v1.2.0.apk', '17.9 MB', 'Low-level audio routing kernel, extended packet range repeater mode, and handshake monitor.')">Release Notes &amp; APK &rarr;</button>
+              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Bluetooth Extender Utility', 'v1.2.0', 'downloads/bluetoothExtender.apk', 'bluetoothExtender.apk', '17.9 MB', 'Low-level audio routing kernel, extended packet range repeater mode, and handshake monitor.')">Release Notes &amp; APK &rarr;</button>
             </div>
           </article>
 
@@ -92,7 +92,7 @@
               </div>
             </div>
             <div class="proj-links">
-              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Communication Systems Portal', 'v2.0.4', 'CommSystemsPortal-v2.0.4.apk', '6.5 MB', 'Offline DSP audio lecture sync, 8086 virtual register simulator, and unit-by-unit exam banks.')">Release Notes &amp; APK &rarr;</button>
+              <button class="btn btn-cyan btn-sm" type="button" onclick="openReleaseModal('Communication Systems Portal', 'v2.0.4', 'downloads/acadmic_portal.apk', 'acadmic_portal.apk', '6.5 MB', 'Offline DSP audio lecture sync, 8086 virtual register simulator, and unit-by-unit exam banks.')">Release Notes &amp; APK &rarr;</button>
             </div>
           </article>
         </div>
@@ -195,6 +195,22 @@
       </div>
     </div>
 
+    <div id="blackbox-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="creative-card modal-box">
+        <div class="modal-head">
+          <h3>BlackBox — Edge Mental Health Stabilization</h3>
+          <button class="code-btn" type="button" onclick="closeModals()">Close &times;</button>
+        </div>
+        <p style="color:var(--muted)">Privacy-first cognitive telemetry &amp; grounding architecture:</p>
+        <div class="pipeline-list">
+          <div><code>[On-Device Signals]</code> &rarr; Passive mood &amp; behavioral shift telemetry</div>
+          <div><code>[Edge Inference]</code> &rarr; Zero-cloud local risk &amp; stress pattern detection</div>
+          <div><code>[Grounding Engine]</code> &rarr; Interactive CBT breathing &amp; resilience prompts</div>
+          <div><code>[Local Vault]</code> &rarr; Encrypted local storage — data never leaves the device</div>
+        </div>
+      </div>
+    </div>
+
     <div id="release-modal" class="modal-backdrop" aria-hidden="true">
       <div class="creative-card modal-box">
         <div class="modal-head">
@@ -204,7 +220,7 @@
         <p id="rel-meta" class="dl-meta"></p>
         <p id="rel-notes" style="color:var(--muted)"></p>
         <div class="proj-links" style="margin-top:1.2rem">
-          <button id="rel-dl-btn" class="btn btn-cyan btn-sm" type="button">Download APK &darr;</button>
+          <a id="rel-dl-btn" class="btn btn-cyan btn-sm" href="#" download>Download APK &darr;</a>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   --bg: #050505;
@@ -16,7 +16,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg);
   background-size: 40px 40px;
   background-image:
@@ -290,6 +290,12 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 1.45rem;
 }
+.projects-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+@media (max-width: 780px) { .projects-grid-2 { grid-template-columns: 1fr; } }
 .project-card {
   display: flex;
   flex-direction: column;
@@ -309,6 +315,7 @@ h1 {
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
+  white-space: nowrap;
 }
 .project-card h3 { margin: 0 0 0.55rem; font-size: 1.2rem; color: var(--text); }
 .project-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
@@ -506,8 +513,22 @@ h1 {
   font-size: 0.85rem;
   line-height: 1.55;
   overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
   color: #e2e8f0;
 }
+.code-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background: #09090c;
+  color: var(--text);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.code-btn:hover { border-color: var(--cyan); color: var(--cyan); }
 .canvas-wrap {
   flex: 1;
   display: none;

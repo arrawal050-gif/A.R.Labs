@@ -5,7 +5,7 @@ shuru {
     out_dir = "D:\\AR_Labs_Site\\dist"
 
     kaam build_css() {
-        css = "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');\n\n"
+        css = "@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');\n\n"
         css = css + ":root {\n"
         css = css + "  --bg: #050505;\n"
         css = css + "  --bg-elevated: rgba(12, 12, 15, 0.88);\n"
@@ -22,7 +22,7 @@ shuru {
         css = css + "body {\n"
         css = css + "  margin: 0;\n"
         css = css + "  min-height: 100vh;\n"
-        css = css + "  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n"
+        css = css + "  font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;\n"
         css = css + "  background-color: var(--bg);\n"
         css = css + "  background-size: 40px 40px;\n"
         css = css + "  background-image:\n"
@@ -296,6 +296,12 @@ shuru {
         css = css + "  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));\n"
         css = css + "  gap: 1.45rem;\n"
         css = css + "}\n"
+        css = css + ".projects-grid-2 {\n"
+        css = css + "  display: grid;\n"
+        css = css + "  grid-template-columns: repeat(2, minmax(0, 1fr));\n"
+        css = css + "  gap: 1.45rem;\n"
+        css = css + "}\n"
+        css = css + "@media (max-width: 780px) { .projects-grid-2 { grid-template-columns: 1fr; } }\n"
         css = css + ".project-card {\n"
         css = css + "  display: flex;\n"
         css = css + "  flex-direction: column;\n"
@@ -315,6 +321,7 @@ shuru {
         css = css + "  padding: 0.2rem 0.6rem;\n"
         css = css + "  border-radius: 999px;\n"
         css = css + "  margin-bottom: 0.75rem;\n"
+        css = css + "  white-space: nowrap;\n"
         css = css + "}\n"
         css = css + ".project-card h3 { margin: 0 0 0.55rem; font-size: 1.2rem; color: var(--text); }\n"
         css = css + ".project-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }\n"
@@ -512,8 +519,22 @@ shuru {
         css = css + "  font-size: 0.85rem;\n"
         css = css + "  line-height: 1.55;\n"
         css = css + "  overflow: auto;\n"
+        css = css + "  white-space: pre-wrap;\n"
+        css = css + "  word-break: break-word;\n"
         css = css + "  color: #e2e8f0;\n"
         css = css + "}\n"
+        css = css + ".code-btn {\n"
+        css = css + "  padding: 0.35rem 0.8rem;\n"
+        css = css + "  border-radius: 8px;\n"
+        css = css + "  border: 1px solid #27272a;\n"
+        css = css + "  background: #09090c;\n"
+        css = css + "  color: var(--text);\n"
+        css = css + "  font-family: 'Space Grotesk', monospace;\n"
+        css = css + "  font-size: 0.78rem;\n"
+        css = css + "  cursor: pointer;\n"
+        css = css + "  transition: all 0.15s ease;\n"
+        css = css + "}\n"
+        css = css + ".code-btn:hover { border-color: var(--cyan); color: var(--cyan); }\n"
         css = css + ".canvas-wrap {\n"
         css = css + "  flex: 1;\n"
         css = css + "  display: none;\n"
@@ -700,7 +721,7 @@ shuru {
         html = html + "  <div class=\"ribbon\">\n"
         html = html + "    <div class=\"ribbon-badge\">\n"
         html = html + "      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>\n"
-        html = html + "      <a class=\"ribbon-link\" href=\"../build_ar_labs.ng\" target=\"_blank\">Inspect build_ar_labs.ng &rarr;</a>\n"
+        html = html + "      <a class=\"ribbon-link\" href=\"https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng\" target=\"_blank\" rel=\"noopener\">Inspect build_ar_labs.ng &rarr;</a>\n"
         html = html + "    </div>\n"
         html = html + "  </div>\n"
 
@@ -817,11 +838,15 @@ shuru {
         html = html + "    const cur = document.getElementById('custom-cursor');\n"
         html = html + "    if (cur) { window.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; }); }\n"
         html = html + "    function openArchModal() { document.getElementById('arch-modal').classList.add('open'); }\n"
-        html = html + "    function openReleaseModal(title, ver, file, size, notes) {\n"
+        html = html + "    function openBlackBoxModal() { document.getElementById('blackbox-modal').classList.add('open'); }\n"
+        html = html + "    function openReleaseModal(title, ver, url, file, size, notes) {\n"
         html = html + "      document.getElementById('rel-title').textContent = title + ' (' + ver + ')';\n"
         html = html + "      document.getElementById('rel-meta').textContent = file + ' · ' + size;\n"
         html = html + "      document.getElementById('rel-notes').textContent = notes;\n"
-        html = html + "      document.getElementById('rel-dl-btn').onclick = () => { showToast('Starting download: ' + file); closeModals(); };\n"
+        html = html + "      const dlBtn = document.getElementById('rel-dl-btn');\n"
+        html = html + "      dlBtn.href = url;\n"
+        html = html + "      dlBtn.setAttribute('download', file);\n"
+        html = html + "      dlBtn.onclick = () => { showToast('Downloading: ' + file); setTimeout(closeModals, 400); };\n"
         html = html + "      document.getElementById('release-modal').classList.add('open');\n"
         html = html + "    }\n"
         html = html + "    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }\n"
@@ -838,7 +863,7 @@ shuru {
                 "badge": "Recommended · v1.0.0",
                 "file": "NaagSetup-1.0-win64.exe",
                 "note": "Standalone C++17 NVM + PATH + .ng extension",
-                "sha": "sha256: 9f4c...win64",
+                "sha": "GitHub Actions · x86_64 Static",
                 "rec": sahi
             },
             {
@@ -846,7 +871,7 @@ shuru {
                 "badge": "Legacy PCs · v1.0.0",
                 "file": "NaagSetup-1.0-win32.exe",
                 "note": "32-bit Windows 7/10/11 compatible build",
-                "sha": "sha256: 7a2b...win32",
+                "sha": "GitHub Actions · x86 Static",
                 "rec": galat
             },
             {
@@ -854,7 +879,7 @@ shuru {
                 "badge": "Ubuntu / Debian / Arch",
                 "file": "naag-nvm-1.0-linux-x64.tar.gz",
                 "note": "Static binary with POSIX sockets & CLI",
-                "sha": "sha256: 3d8e...linux",
+                "sha": "GitHub Actions · ELF x64",
                 "rec": galat
             },
             {
@@ -862,7 +887,7 @@ shuru {
                 "badge": "Apple Silicon &amp; Intel",
                 "file": "naag-nvm-1.0-macos.tar.gz",
                 "note": "Universal arm64 + x86_64 NVM package",
-                "sha": "sha256: 5e1a...macos",
+                "sha": "GitHub Actions · Universal",
                 "rec": galat
             }
         ]
@@ -876,7 +901,7 @@ shuru {
         h = h + "  <div class=\"ribbon\">\n"
         h = h + "    <div class=\"ribbon-badge\">\n"
         h = h + "      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>\n"
-        h = h + "      <a class=\"ribbon-link\" href=\"../build_ar_labs.ng\" target=\"_blank\">Inspect build_ar_labs.ng &rarr;</a>\n"
+        h = h + "      <a class=\"ribbon-link\" href=\"https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng\" target=\"_blank\" rel=\"noopener\">Inspect build_ar_labs.ng &rarr;</a>\n"
         h = h + "    </div>\n"
         h = h + "  </div>\n"
         h = h + "  <header class=\"navbar\">\n"
@@ -940,7 +965,7 @@ shuru {
             agar d["rec"] {
                 cardClass = "glass-card dl-card recommended"
             }
-            dlUrl = "https://github.com/anujrawal05/naag-language/releases/download/v1.0.0/" + d["file"]
+            dlUrl = "https://github.com/arrawal050-gif/Naag_language/releases"
             h = h + "        <article class=\"" + cardClass + "\">\n"
             h = h + "          <div>\n"
             h = h + "            <span class=\"proj-cat\">" + d["badge"] + "</span>\n"
@@ -948,7 +973,7 @@ shuru {
             h = h + "            <p>" + d["note"] + "</p>\n"
             h = h + "            <div class=\"dl-meta\">" + d["file"] + "<br>" + d["sha"] + "</div>\n"
             h = h + "          </div>\n"
-            h = h + "          <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\">Download v1.0.0 &darr;</a>\n"
+            h = h + "          <a class=\"btn btn-cyan btn-sm\" href=\"" + dlUrl + "\" target=\"_blank\" rel=\"noopener\">View Releases &amp; Source &rarr;</a>\n"
             h = h + "        </article>\n"
         }
         h = h + "      </div>\n"
@@ -1034,7 +1059,7 @@ shuru {
         pg = pg + "  <div class=\"ribbon\">\n"
         pg = pg + "    <div class=\"ribbon-badge\">\n"
         pg = pg + "      <span>&#9889; 100% Engineered &amp; Generated Using Naag Language (.ng -&gt; .ngc Bytecode)</span>\n"
-        pg = pg + "      <a class=\"ribbon-link\" href=\"../build_ar_labs.ng\" target=\"_blank\">Inspect build_ar_labs.ng &rarr;</a>\n"
+        pg = pg + "      <a class=\"ribbon-link\" href=\"https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng\" target=\"_blank\" rel=\"noopener\">Inspect build_ar_labs.ng &rarr;</a>\n"
         pg = pg + "    </div>\n"
         pg = pg + "  </div>\n"
         pg = pg + "  <header class=\"navbar\">\n"
@@ -1118,13 +1143,21 @@ shuru {
         pg = pg + "    const canvasEl = document.getElementById('naag-canvas');\n"
         pg = pg + "    function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }\n"
         pg = pg + "    function highlightNaag(code) {\n"
-        pg = pg + "      let out = escHtml(code);\n"
-        pg = pg + "      out = out.replace(/(\\/\\/.*$)/gm, '<span class=\"hl-com\">$1</span>');\n"
-        pg = pg + "      out = out.replace(/(\"([^\"\\\\]|\\\\.)*\")/g, '<span class=\"hl-str\">$1</span>');\n"
-        pg = pg + "      out = out.replace(/\\b(shuru|khatam|agar|nahi_to|warna|jab_tak|har_ek|bar_bar|repeat|in|bas_kar|agla|kaam|wapas|try|pakdo|lao)\\b/g, '<span class=\"hl-kw\">$1</span>');\n"
-        pg = pg + "      out = out.replace(/\\b(dikha|puch|number|text|lambai|jodo|sort_karo|random_num)\\b/g, '<span class=\"hl-fn\">$1</span>');\n"
-        pg = pg + "      out = out.replace(/\\b(sahi|galat|khali)\\b/g, '<span class=\"hl-lit\">$1</span>');\n"
-        pg = pg + "      out = out.replace(/\\b(\\d+(?:\\.\\d+)?)\\b/g, '<span class=\"hl-num\">$1</span>');\n"
+        pg = pg + "      const tokenRe = /(\\/\\/[^\\n]*|\"(?:[^\"\\\\]|\\\\.)*\"|\\b(?:shuru|khatam|agar|nahi_to|warna|jab_tak|har_ek|bar_bar|repeat|in|bas_kar|agla|kaam|wapas|try|pakdo|lao)\\b|\\b(?:dikha|puch|number|text|lambai|jodo|sort_karo|random_num)\\b|\\b(?:sahi|galat|khali)\\b|\\b\\d+(?:\\.\\d+)?\\b)/g;\n"
+        pg = pg + "      let out = '', last = 0, m;\n"
+        pg = pg + "      while ((m = tokenRe.exec(code)) !== null) {\n"
+        pg = pg + "        out += escHtml(code.slice(last, m.index));\n"
+        pg = pg + "        const tok = m[0];\n"
+        pg = pg + "        let cls = 'hl-num';\n"
+        pg = pg + "        if (tok.startsWith('//')) cls = 'hl-com';\n"
+        pg = pg + "        else if (tok.startsWith('\"')) cls = 'hl-str';\n"
+        pg = pg + "        else if (/^(shuru|khatam|agar|nahi_to|warna|jab_tak|har_ek|bar_bar|repeat|in|bas_kar|agla|kaam|wapas|try|pakdo|lao)$/.test(tok)) cls = 'hl-kw';\n"
+        pg = pg + "        else if (/^(dikha|puch|number|text|lambai|jodo|sort_karo|random_num)$/.test(tok)) cls = 'hl-fn';\n"
+        pg = pg + "        else if (/^(sahi|galat|khali)$/.test(tok)) cls = 'hl-lit';\n"
+        pg = pg + "        out += '<span class=\"' + cls + '\">' + escHtml(tok) + '</span>';\n"
+        pg = pg + "        last = tokenRe.lastIndex;\n"
+        pg = pg + "      }\n"
+        pg = pg + "      out += escHtml(code.slice(last));\n"
         pg = pg + "      return out + '\\n';\n"
         pg = pg + "    }\n"
         pg = pg + "    function syncEditor() {\n"

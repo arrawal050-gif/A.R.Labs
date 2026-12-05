@@ -1,324 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naag Language (NVM v1.0.0) — Architecture, Downloads &amp; Manual</title>
   <meta name="description" content="Download Naag Programming Language v1.0.0 &amp; Naag Studio for Windows, Linux (.deb), and macOS (.pkg).">
-  <meta property="og:title" content="Naag Language (NVM v1.0.0) — Downloads &amp; Architecture">
-  <meta property="og:description" content="1-click installers for Windows, Ubuntu/Debian, and macOS, plus live .ngc bytecode inspector.">
+  <meta property="og:title" content="Naag Language (NVM v1.0.0) — Architecture, Downloads &amp; Manual">
+  <meta property="og:description" content="Download Naag Programming Language v1.0.0 &amp; Naag Studio for Windows, Linux (.deb), and macOS (.pkg).">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A.R. Labs">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+  globalThis.tailwind = globalThis.tailwind || {};
+  globalThis.tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'signal': '#FF4D1C', 'signal-dark': '#AF2900', 'on-signal': '#272727',
+          'cobalt': '#3457F1', 'on-cobalt': '#FFFFFF',
+          'bone': '#F2F0E9', 'on-bone': '#141517', 'bone-muted': '#464749', 'bone-border': '#D5D2C8',
+          'charcoal': '#141517', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#1B1C1E', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2E3035',
+          'light-primary': '#AF2900', 'light-secondary': '#2249E4', 'light-surface': '#F2F0E9', 'light-surface-container-low': '#EAE7DF',
+          'dark-surface': '#121315', 'dark-surface-container-low': '#1B1C1E', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#ABABAD', 'dark-secondary': '#B9C3FF'
+        },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
+        fontFamily: { 'display': ['"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"Space Mono"', 'monospace'] },
+        fontSize: {
+          'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2.0px', fontWeight: '700' }],
+          'display-xl-mobile': ['34px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.25px', fontWeight: '700' }],
+          'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+          'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+          'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+          'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+          'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+          'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+          'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+          'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+          'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '700' }],
+          'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }]
+        }
+      }
+    }
+  };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
+    @keyframes fadeSlideUp { from { opacity: 0.92; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { animation: fadeSlideUp 380ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+    dialog::backdrop { background: rgba(18, 19, 21, 0.85); }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="nav-left">
-        <a href="index.html" class="brand">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" stroke="#FF4D1C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#FF4D1C"/></svg>
-          <span>A.R. LABS</span>
+<body class="min-h-screen bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-signal selection:text-charcoal">
+  <header class="sticky top-0 z-40 border-b border-charcoal-border bg-charcoal">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-signal transition-colors">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="4" stroke="#FF4D1C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#FF4D1C"/></svg>
+          <span class="font-headline text-headline-sm tracking-tight uppercase">A.R. LABS</span>
         </a>
-        <a class="naag-mono-tag" href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener">Generated by Naag (.ng)</a>
+        <a href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-charcoal-border bg-charcoal-card font-label text-label-sm text-dark-on-surface-variant hover:border-signal hover:text-on-charcoal transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+          <span>Generated by Naag (.ng)</span>
+        </a>
       </div>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary">
-          <a href="index.html#work">Work</a>
-          <a href="index.html#studio">Studio</a>
-          <a href="naag.html" class="nav-active">Naag</a>
-          <a href="docs.html">Docs</a>
-          <a href="playground.html">Playground</a>
-        </nav>
-        <a class="nav-cta-pill" href="index.html#contact">GET IN TOUCH &rarr;</a>
+      <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+        <a href="index.html#work" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Work</a>
+        <a href="index.html#studio" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Studio</a>
+        <a href="naag.html" class="font-label text-label-md font-bold uppercase text-signal transition-colors">Naag</a>
+        <a href="docs.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Docs</a>
+        <a href="playground.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Playground &#9654;</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="index.html#contact" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase hover:opacity-90 transition-opacity">
+          <span>GET IN TOUCH &rarr;</span>
+        </a>
+        <button type="button" onclick="document.getElementById('mobile-drawer').showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+        </button>
       </div>
     </div>
   </header>
-  <main class="container">
-    <section class="page-hero">
-      <div class="eyebrow">NAAG PROGRAMMING LANGUAGE · NVM v1.0.0</div>
-      <h1><span class="glow-text">N.A.A.G.</span> Architecture &amp; Downloads</h1>
-      <p>
-        <strong>Native · Accessible · Adaptive · General-Purpose.</strong> Naag compiles human-friendly Hinglish
-        <code>.ng</code> source into compact <code>.ngc</code> binary bytecode (with a 4-byte <code>NAAG</code> magic header)
-        and executes it on the zero-dependency C++17 <strong>Naag Virtual Machine (NVM)</strong>.
-      </p>
-      <div class="spotlight-actions" style="margin-top:1.5rem">
-        <a class="btn btn-cyan" href="docs.html">Read Full Docs &rarr;</a>
-        <a class="btn btn-outline" href="playground.html">Test Online &#9654;</a>
-      </div>
-    </section>
-    <section class="pipeline-grid">
-      <div class="glass-card"><span class="step-tag">01 // .NG SOURCE</span><h3>Hinglish Syntax</h3><p>Write readable code with <code>shuru</code>, <code>dikha</code>, <code>agar</code>, <code>jab_tak</code>, <code>har_ek</code>, and <code>kaam</code> — or 1-line kid-friendly scripts.</p></div>
-      <div class="glass-card"><span class="step-tag">02 // .NGC BYTECODE</span><h3>Binary Compilation</h3><p>Recursive-descent compiler emits <code>NAAG</code> magic header, <code>0x01</code> version, tagged constants, and compiled function chunks.</p></div>
-      <div class="glass-card"><span class="step-tag">03 // C++17 NVM</span><h3>Zero-Dependency VM</h3><p>Stack-based execution with CallFrames, <code>try/pakdo</code> unwinding, Win32 GDI games, HTTP server, ML/MLP, and DAP debugging.</p></div>
-    </section>
-    <section class="glass-card" style="margin-bottom:3rem">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem">
-        <div><div class="eyebrow" style="margin-bottom:0.2rem">LIVE BYTECODE INSPECTOR</div><h3 style="margin:0">See How <code>.ng</code> Compiles to <code>.ngc</code></h3></div>
-        <div style="display:flex;gap:0.5rem">
-          <button id="tog-ng" class="btn btn-cyan btn-sm" type="button" onclick="toggleInspector('ng')">.ng Source</button>
-          <button id="tog-ngc" class="btn btn-outline btn-sm" type="button" onclick="toggleInspector('ngc')">.ngc Hex &amp; Opcodes</button>
+  <main>
+    <section class="bg-charcoal text-on-charcoal border-b border-charcoal-border">
+      <div class="max-w-7xl mx-auto px-page-margin py-12 lg:py-section flex flex-col gap-gutter-lg">
+        <span class="font-label text-label-md font-bold uppercase text-signal">NAAG PROGRAMMING LANGUAGE &middot; NVM v1.0.0</span>
+        <h1 class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-charcoal">N.A.A.G. ARCHITECTURE &amp; DOWNLOADS</h1>
+        <p class="text-body-lg text-dark-on-surface-variant max-w-prose">
+          <strong class="text-on-charcoal">Native &middot; Accessible &middot; Adaptive &middot; General-purpose.</strong>
+          Compiles human-friendly Hinglish <code>.ng</code> source into compact <code>.ngc</code> binary bytecode and executes on the zero-dependency C++17 Naag Virtual Machine.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-sm border border-charcoal-border bg-charcoal-card flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-signal text-charcoal font-label font-bold flex items-center justify-center shrink-0">N</span><div><strong class="block text-on-charcoal text-body-sm">Native</strong><span class="text-label-sm text-dark-on-surface-variant">C++17 .ngc Bytecode VM</span></div></div>
+          <div class="p-gutter-md rounded-sm border border-charcoal-border bg-charcoal-card flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-signal text-charcoal font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-on-charcoal text-body-sm">Accessible</strong><span class="text-label-sm text-dark-on-surface-variant">Readable Hinglish Syntax</span></div></div>
+          <div class="p-gutter-md rounded-sm border border-charcoal-border bg-charcoal-card flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-signal text-charcoal font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-on-charcoal text-body-sm">Adaptive</strong><span class="text-label-sm text-dark-on-surface-variant">Games, Web, CSV &amp; ML</span></div></div>
+          <div class="p-gutter-md rounded-sm border border-charcoal-border bg-charcoal-card flex items-center gap-gutter-sm"><span class="w-8 h-8 rounded-full bg-signal text-charcoal font-label font-bold flex items-center justify-center shrink-0">G</span><div><strong class="block text-on-charcoal text-body-sm">General-Purpose</strong><span class="text-label-sm text-dark-on-surface-variant">Zero-Dependency Speed</span></div></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a href="playground.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-signal text-charcoal font-label text-label-lg font-bold uppercase hover:opacity-90">OPEN FULL PLAYGROUND &#9654;</a>
+          <a href="docs.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-lg font-bold uppercase hover:border-signal">READ DOCUMENTATION &rarr;</a>
         </div>
       </div>
-      <pre id="inspector-view" style="margin:0;padding:1rem;background:#04070f;border:1px solid #27272a;border-radius:10px;font-family:Consolas,monospace;font-size:0.84rem;overflow-x:auto;color:#e2e8f0">shuru {
+    </section>
+    <section id="downloads" class="bg-bone text-on-bone border-b border-bone-border">
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div>
+          <span class="font-label text-label-md font-bold uppercase text-light-primary">OFFICIAL RELEASES &middot; v1.0.0</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg uppercase text-on-bone mt-1">Download Naag (NVM)</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-signal uppercase">WINDOWS · X64 · v1.0.0</span>
+              <h3 class="font-headline text-headline-md text-on-charcoal">Windows 64-bit</h3>
+              <p class="text-body-sm text-dark-on-surface-variant">Desktop Suite: Naag Studio IDE, >>> REPL, C++17 NVM &amp; VS Code extension.</p>
+              <div class="font-label text-label-sm text-dark-on-surface-variant pt-2 border-t border-charcoal-border mt-2">NaagSetup-1.0.0-win64.exe<br>GitHub Releases v1.0.0 (x64 Installer)</div>
+            </div>
+            <a class="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-sm font-bold uppercase hover:bg-signal hover:text-charcoal hover:border-signal transition-colors text-center" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download Windows 64-bit (.exe)</a>
+          </article>
+          <article class="flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-signal uppercase">WINDOWS · X86 · v1.0.0</span>
+              <h3 class="font-headline text-headline-md text-on-charcoal">Windows 32-bit</h3>
+              <p class="text-body-sm text-dark-on-surface-variant">32-bit Windows 7/10/11 Setup Wizard with Naag Studio &amp; NVM.</p>
+              <div class="font-label text-label-sm text-dark-on-surface-variant pt-2 border-t border-charcoal-border mt-2">NaagSetup-1.0.0-win32.exe<br>GitHub Releases v1.0.0 (x86 Installer)</div>
+            </div>
+            <a class="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-sm font-bold uppercase hover:bg-signal hover:text-charcoal hover:border-signal transition-colors text-center" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe">Download Windows 32-bit (.exe)</a>
+          </article>
+          <article class="flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-signal uppercase">LINUX · .DEB · v1.0.0</span>
+              <h3 class="font-headline text-headline-md text-on-charcoal">Linux x86_64</h3>
+              <p class="text-body-sm text-dark-on-surface-variant">Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type.</p>
+              <div class="font-label text-label-sm text-dark-on-surface-variant pt-2 border-t border-charcoal-border mt-2">naag-nvm-1.0.0-linux-amd64.deb<br>GitHub Releases v1.0.0 (amd64 .deb)</div>
+            </div>
+            <a class="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-sm font-bold uppercase hover:bg-signal hover:text-charcoal hover:border-signal transition-colors text-center" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb">Download Linux (.deb)</a>
+          </article>
+          <article class="flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-signal uppercase">MACOS · .PKG · v1.0.0</span>
+              <h3 class="font-headline text-headline-md text-on-charcoal">macOS Universal</h3>
+              <p class="text-body-sm text-dark-on-surface-variant">Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm).</p>
+              <div class="font-label text-label-sm text-dark-on-surface-variant pt-2 border-t border-charcoal-border mt-2">Naag-1.0.0-macos.pkg<br>GitHub Releases v1.0.0 (Universal .pkg)</div>
+            </div>
+            <a class="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-sm font-bold uppercase hover:bg-signal hover:text-charcoal hover:border-signal transition-colors text-center" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg">Download macOS (.pkg)</a>
+          </article>
+        </div>
+        <div class="rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-signal uppercase">INSTALL VIA TERMINAL (1-LINE COMMAND)</span>
+              <h3 class="font-headline text-headline-sm text-on-charcoal">Install Naag Studio + NVM v1.0.0 in 5 Seconds</h3>
+            </div>
+            <div class="inline-flex rounded-sm border border-charcoal-border bg-dark-surface p-1 gap-1">
+              <button type="button" onclick="switchTermTab('naag-term','win',this)" class="term-tab px-3 py-1 rounded-sm font-label text-label-sm font-bold uppercase bg-signal text-charcoal">Windows CMD</button>
+              <button type="button" onclick="switchTermTab('naag-term','unix',this)" class="term-tab px-3 py-1 rounded-sm font-label text-label-sm font-bold uppercase text-dark-on-surface-variant hover:text-on-charcoal">Linux / macOS</button>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm rounded-sm border border-charcoal-border bg-dark-surface p-gutter-md">
+            <code id="naag-term-cmd" class="font-label text-label-sm text-on-charcoal overflow-x-auto whitespace-nowrap flex-1">powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=&quot;$env:TEMP\NaagSetup.exe&quot;; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f&quot;</code>
+            <button type="button" onclick="copyTermCmd('naag-term',this)" class="px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-sm font-bold uppercase shrink-0">Copy</button>
+          </div>
+        </div>
+        <div class="rounded-md border border-bone-border bg-light-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase">VERIFIED OPEN-SOURCE BINARY &middot; SECURITY &amp; PERMISSIONS</span>
+            <h3 class="font-headline text-headline-md text-on-bone mt-1">First-Time Install Guide (Why Your OS Asks Permission)</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-sm border border-bone-border bg-bone text-body-sm text-bone-muted"><strong class="block text-on-bone font-label text-label-sm uppercase mb-1">Windows (SmartScreen)</strong>When Windows Defender SmartScreen displays <em>&ldquo;Windows protected your PC&rdquo;</em>, click <code>More info</code> &rarr; click <code>Run anyway</code>.</div>
+            <div class="p-gutter-md rounded-sm border border-bone-border bg-bone text-body-sm text-bone-muted"><strong class="block text-on-bone font-label text-label-sm uppercase mb-1">macOS (Gatekeeper)</strong>Right-click (or Control-click) <code>Naag-1.0.0-macos.pkg</code> &rarr; select <code>Open</code> &rarr; click <code>Open</code>.</div>
+            <div class="p-gutter-md rounded-sm border border-bone-border bg-bone text-body-sm text-bone-muted"><strong class="block text-on-bone font-label text-label-sm uppercase mb-1">Linux (Debian / Ubuntu)</strong>Install via terminal:<br><code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code></div>
+          </div>
+          <div class="p-gutter-md rounded-sm border-l-4 border-signal bg-bone text-body-sm text-bone-muted">
+            <strong class="text-on-bone">Why does this happen?</strong> SmartScreen and Gatekeeper warnings appear automatically on <strong>all brand-new independent open-source compilers</strong> that haven&rsquo;t paid &#8377;25,000&ndash;&#8377;40,000/year for a corporate Extended Validation (EV) signing certificate &mdash; not because the file is unsafe. <code>NVM</code> &amp; <code>Naag Studio</code> are 100% open-source C++17 binaries compiled directly from public source code on GitHub (<a href="https://github.com/arrawal050-gif/Naag_language" target="_blank" rel="noopener" class="text-light-primary underline">github.com/arrawal050-gif/Naag_language</a>) with zero telemetry and zero background services.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bg-dark-surface text-dark-on-surface border-b border-charcoal-border">
+      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="rounded-md border border-charcoal-border bg-charcoal-card p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap justify-between items-center gap-gutter-sm">
+            <div><span class="font-label text-label-sm text-signal uppercase">LIVE BYTECODE INSPECTOR</span><h3 class="font-headline text-headline-md text-on-charcoal">See How <code>.ng</code> Compiles to <code>.ngc</code></h3></div>
+            <div class="flex gap-2">
+              <button id="tog-ng" class="px-3 py-1.5 rounded-sm bg-signal text-charcoal font-label text-label-sm font-bold uppercase" type="button" onclick="toggleInspector('ng')">.ng Source</button>
+              <button id="tog-ngc" class="px-3 py-1.5 rounded-sm border border-charcoal-border bg-dark-surface text-on-charcoal font-label text-label-sm font-bold uppercase" type="button" onclick="toggleInspector('ngc')">.ngc Hex &amp; Opcodes</button>
+            </div>
+          </div>
+          <pre id="inspector-view" class="p-gutter-md rounded-sm border border-charcoal-border bg-dark-surface font-label text-label-sm text-on-charcoal overflow-x-auto">shuru {
     a = 15
     dikha("Naag: " + (a * 2))
 } khatam</pre>
-    </section>
-    <section>
-      <div class="eyebrow">REAL-WORLD EXPRESSIVENESS</div>
-      <h2 style="margin-bottom:1.2rem">25-Line 2D Mario Game &amp; 10-Line Web Server</h2>
-      <div class="code-compare">
-        <div class="code-box">
-          <div class="code-head" style="display:flex;justify-content:space-between;align-items:center"><span>06_mario_game.ng — 60 FPS Platformer</span><span style="display:flex;gap:0.4rem"><button class="code-btn" type="button" onclick="copyBoxCode(this)">Copy</button><button class="code-btn" style="border-color:var(--cyan);color:var(--cyan)" type="button" onclick="runBoxCode(this)">Run in Playground &#9654;</button></span></div>
-          <pre>lao "game"
-game_window(640, 360, "Naag Mario", "#5c94fc")
-p = player_banao(50, 220, 28, 38, "#e52521")
-gravity_lagao(0.6, 12.5)
-camera_follow(p)
-
-platform_banao(0, 310, 800, 50, "#43b047")
-platform_banao(180, 230, 130, 20, "#b86f28")
-coin_banao(235, 195, 10)
-enemy_banao(280, 278, 30, 32, 160, 2)
-game_chalao()</pre>
         </div>
-        <div class="code-box">
-          <div class="code-head" style="display:flex;justify-content:space-between;align-items:center"><span>web_server.ng — 10-Line HTTP Backend</span><span style="display:flex;gap:0.4rem"><button class="code-btn" type="button" onclick="copyBoxCode(this)">Copy</button><button class="code-btn" style="border-color:var(--cyan);color:var(--cyan)" type="button" onclick="runBoxCode(this)">Run in Playground &#9654;</button></span></div>
-          <pre>lao "web"
-static_folder("public")
-
-kaam api_info(req) {
-    json_bhejo({"lab": "A.R. Labs", "ok": sahi})
-}
-
-route_get("/api/info", api_info)
-site_chalao(8080)</pre>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">01 // GUI IDE</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">Naag Studio (1.0.0)</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Native Win32 dark-mode editor &amp; F5 runner.</p></div>
+          <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">02 // GLOBAL PATH</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">Naag CLI &amp; NVM</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p></div>
+          <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">03 // OFFLINE DOCS</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">Manuals &amp; Examples</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Local <code>Doc\docs.html</code> + 7 ready-to-run projects.</p></div>
+          <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">04 // EXTENSIONS</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">VS Code &amp; Antigravity</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Automatic <code>.ng</code> syntax highlighting &amp; DAP.</p></div>
         </div>
-      </div>
-    </section>
-    <section id="downloads">
-      <div class="eyebrow">OFFICIAL RELEASES · v1.0.0</div>
-      <h2>Download Naag (NVM)</h2>
-      <div class="download-grid">
-        <article class="glass-card dl-card">
-          <div>
-            <span class="proj-cat">WINDOWS · X64 · v1.0.0</span>
-            <h3>Windows 64-bit</h3>
-            <p>Desktop Suite: Naag Studio IDE, >>> REPL, C++17 NVM &amp; VS Code extension.</p>
-            <div class="dl-meta">NaagSetup-1.0.0-win64.exe<br><span style="word-break:break-all">GitHub Releases v1.0.0 (x64 Installer)</span></div>
-          </div>
-          <a class="btn btn-outline btn-sm dl-btn-uniform" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download for Windows 64-bit (.exe)</a>
-        </article>
-        <article class="glass-card dl-card">
-          <div>
-            <span class="proj-cat">WINDOWS · X86 · v1.0.0</span>
-            <h3>Windows 32-bit</h3>
-            <p>32-bit Windows 7/10/11 Setup Wizard with Naag Studio &amp; NVM.</p>
-            <div class="dl-meta">NaagSetup-1.0.0-win32.exe<br><span style="word-break:break-all">GitHub Releases v1.0.0 (x86 Installer)</span></div>
-          </div>
-          <a class="btn btn-outline btn-sm dl-btn-uniform" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe">Download for Windows 32-bit (.exe)</a>
-        </article>
-        <article class="glass-card dl-card">
-          <div>
-            <span class="proj-cat">LINUX · .DEB · v1.0.0</span>
-            <h3>Linux x86_64</h3>
-            <p>Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type.</p>
-            <div class="dl-meta">naag-nvm-1.0.0-linux-amd64.deb<br><span style="word-break:break-all">GitHub Releases v1.0.0 (amd64 .deb)</span></div>
-          </div>
-          <a class="btn btn-outline btn-sm dl-btn-uniform" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb">Download for Linux (.deb)</a>
-        </article>
-        <article class="glass-card dl-card">
-          <div>
-            <span class="proj-cat">MACOS · .PKG · v1.0.0</span>
-            <h3>macOS Universal</h3>
-            <p>Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm).</p>
-            <div class="dl-meta">Naag-1.0.0-macos.pkg<br><span style="word-break:break-all">GitHub Releases v1.0.0 (Universal .pkg)</span></div>
-          </div>
-          <a class="btn btn-outline btn-sm dl-btn-uniform" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg">Download for macOS (.pkg)</a>
-        </article>
-      </div>
-      <div class="term-install-box">
-        <div class="term-tabs">
-          <div>
-            <div class="eyebrow" style="margin-bottom:0.15rem">INSTALL VIA TERMINAL (1-LINE COMMAND)</div>
-            <strong style="font-size:1.02rem">Install Naag Studio + NVM v1.0.0 in 5 Seconds</strong>
-          </div>
-          <div class="term-tab-group">
-            <button class="term-tab active" type="button" onclick="switchTermTab('naag-term', 'win', this)">Windows CMD</button>
-            <button class="term-tab" type="button" onclick="switchTermTab('naag-term', 'unix', this)">Linux / macOS</button>
-          </div>
-        </div>
-        <div class="term-code-row">
-          <code id="naag-term-cmd" class="term-cmd">powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=&quot;$env:TEMP\NaagSetup.exe&quot;; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f&quot;</code>
-          <button class="btn btn-cyan btn-sm" type="button" onclick="copyTermCmd('naag-term', this)">Copy</button>
-        </div>
-        <div class="spotlight-actions" style="margin-top:1rem">
-          <a class="btn btn-cyan btn-sm" href="https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe">Download Windows Installer (.exe)</a>
-          <a class="btn btn-outline btn-sm" href="playground.html">Test in Browser Playground &#9654;</a>
-          <a class="btn btn-outline btn-sm" href="docs.html">Read Docs</a>
-        </div>
-      </div>
-      <div class="security-trust-card">
-        <div class="eyebrow" style="margin-bottom:0.3rem">VERIFIED OPEN-SOURCE BINARY · SECURITY &amp; PERMISSIONS</div>
-        <h3>First-Time Install Guide (Why Your OS Asks Permission)</h3>
-        <div class="security-steps">
-          <div class="security-step"><strong style="color:var(--cyan);display:block;margin-bottom:0.35rem">Windows (SmartScreen)</strong>When Windows Defender SmartScreen displays <em>&ldquo;Windows protected your PC&rdquo;</em>, click <code>More info</code> &rarr; click <code>Run anyway</code>.</div>
-          <div class="security-step"><strong style="color:var(--cyan);display:block;margin-bottom:0.35rem">macOS (Gatekeeper)</strong>If Gatekeeper says the developer cannot be verified, <strong>Right-click (or Control-click)</strong> the <code>.pkg</code> file &rarr; select <code>Open</code> &rarr; click <code>Open</code>.</div>
-          <div class="security-step"><strong style="color:var(--cyan);display:block;margin-bottom:0.35rem">Linux (Debian / Ubuntu)</strong>Install cleanly via terminal:<br><code>sudo apt install ./naag-nvm-1.0.0-linux-amd64.deb</code></div>
-        </div>
-        <div class="security-why">
-          <strong>Why does this happen?</strong> SmartScreen and Gatekeeper warnings appear automatically on <strong>all brand-new independent open-source compilers</strong> that haven&rsquo;t paid &#8377;25,000&ndash;&#8377;40,000/year for a corporate Extended Validation (EV) signing certificate &mdash; not because the file is unsafe. <code>NVM</code> is a 100% open-source C++17 binary compiled directly from public source code on GitHub (<a href="https://github.com/arrawal050-gif/Naag_language" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/arrawal050-gif/Naag_language</a>) with zero telemetry, zero background services, and verifiable SHA256 checksums.
-        </div>
-      </div>
-    </section>
-    <section id="desktop-suite" style="margin-top:3.2rem">
-      <div class="eyebrow">PROGRAM FILES\NAAG10\ &amp; START MENU</div>
-      <h2 style="margin-bottom:1.2rem">What Gets Installed (Full Desktop Suite)</h2>
-      <div class="download-grid">
-        <article class="glass-card">
-          <span class="step-tag">01 // GUI EDITOR &amp; SHELL</span>
-          <h3>Naag Studio (1.0.0)</h3>
-          <p>Native lightweight Win32 GUI editor &amp; <code>&gt;&gt;&gt;</code> interactive shell. Press <strong>F5</strong> to compile &amp; run <code>.ng</code> scripts directly inside the shell.</p>
-        </article>
-        <article class="glass-card">
-          <span class="step-tag">02 // GLOBAL PATH CLI</span>
-          <h3>Naag CLI &amp; NVM (<code>nvm.exe</code>)</h3>
-          <p>Registered globally in <code>PATH</code> during installation for instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p>
-        </article>
-        <article class="glass-card">
-          <span class="step-tag">03 // DOCS &amp; SAMPLES</span>
-          <h3>Offline Manuals &amp; Examples</h3>
-          <p>Local HTML documentation (<code>Doc\docs.html</code>) plus 7 ready-to-run projects including the 2D Mario game, HTTP Web server, and ML/AI demos.</p>
-        </article>
-        <article class="glass-card">
-          <span class="step-tag">04 // IDE INTEGRATION</span>
-          <h3>VS Code &amp; Antigravity Extension</h3>
-          <p>Automatic <code>.ng</code> TextMate syntax highlighting, bracket auto-closing, and DAP debugging configuration for VS Code &amp; Antigravity IDE.</p>
-        </article>
       </div>
     </section>
   </main>
-  <div id="dl-guide-modal" class="modal-backdrop" aria-hidden="true">
-    <div class="creative-card guide-modal-box">
-      <div class="modal-head">
-        <div>
-          <div class="eyebrow" style="margin-bottom:0.2rem">QUICK DOWNLOAD &amp; INSTALL GUIDE</div>
-          <h3 id="guide-os-title" style="margin:0">Download Naag (NVM)</h3>
-        </div>
-        <button class="code-btn" type="button" onclick="closeDlGuide()">Close &times;</button>
-      </div>
-      <p style="color:var(--muted);margin:0;font-size:0.9rem"><strong>Note:</strong> <code>nvm-1.0-win64.exe</code> is the standalone Naag CLI &amp; VM runtime (run <code>nvm app.ng</code>, <code>nvm compile</code>, <code>nvm debug</code>, or double-click for <code>naag&gt;</code> REPL). Unsigned binaries may trigger browser/SmartScreen prompts — follow the red arrows below:</p>
-      <div class="guide-grid">
-        <div class="guide-step">
-          <div class="guide-step-title">STEP 1: Click '&gt;' on Blocked Download</div>
-          <div class="guide-img-wrap">
-            <img src="assets/guide_step1_chrome.png" alt="Step 1 Chrome Blocked">
-            <div class="red-ring" style="top:6%;right:5%;width:16%;height:16%"></div>
-            <svg class="red-arrow" style="top:18%;right:14%" width="42" height="42" viewBox="0 0 24 24" fill="#ef4444"><path d="M4 20L18 6M18 6H9M18 6V15" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-        <div class="guide-step">
-          <div class="guide-step-title">STEP 2: Click 'Download suspicious file'</div>
-          <div class="guide-img-wrap">
-            <img src="assets/guide_step2_keep.png" alt="Step 2 Download suspicious file" style="object-fit:contain;background:#1f2023">
-            <div class="red-ring" style="bottom:16%;right:7%;width:38%;height:20%"></div>
-            <svg class="red-arrow" style="bottom:34%;right:22%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 3V19M12 19L6 13M12 19L18 13" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-        <div class="guide-step">
-          <div class="guide-step-title">STEP 3: Click 'More info' on SmartScreen</div>
-          <div class="guide-img-wrap">
-            <img src="assets/guide_step3_moreinfo.png" alt="Step 3 More info" style="object-fit:contain;background:#005a9e">
-            <div class="red-ring" style="top:22%;left:14%;width:18%;height:14%"></div>
-            <svg class="red-arrow" style="top:34%;left:22%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21V5M12 5L6 11M12 5L18 11" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-        <div class="guide-step">
-          <div class="guide-step-title">STEP 4: Click 'Run anyway'</div>
-          <div class="guide-img-wrap">
-            <img src="assets/guide_step4_runanyway.png" alt="Step 4 Run anyway" style="object-fit:contain;background:#005a9e">
-            <div class="red-ring" style="bottom:6%;left:51%;width:22%;height:15%"></div>
-            <svg class="red-arrow" style="bottom:22%;left:58%" width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 3V19M12 19L6 13M12 19L18 13" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="guide-footer">
-        <div id="guide-file-meta" class="dl-meta">NaagSetup-1.0.0-win64.exe</div>
-        <div style="display:flex;gap:0.7rem">
-          <button class="code-btn" type="button" onclick="closeDlGuide()">Cancel</button>
-          <a id="final-dl-link" class="btn btn-cyan btn-sm" href="#" download>Download Now &darr;</a>
-        </div>
-      </div>
+  <footer class="border-t border-charcoal-border bg-dark-surface text-dark-on-surface-variant">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-label text-label-sm">
+      <span>&copy; 2026 A.R. LABS &middot; ANUJ RAWAL &middot; INDORE, INDIA</span>
+      <span>POWERED BY <strong class="text-on-charcoal">NAAG (NVM v1.0.0)</strong></span>
     </div>
-  </div>
-  <footer class="footer">
-    <div class="container">&copy; 2026 A.R. Labs · Anuj Rawal · Naag Language v1.0.0</div>
   </footer>
+  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full border-l border-charcoal-border bg-charcoal text-on-charcoal p-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-border">
+      <h2 id="mobile-drawer-title" class="font-label text-label-lg uppercase text-on-charcoal">A.R. LABS MENU</h2>
+      <button type="button" onclick="document.getElementById('mobile-drawer').close()" aria-label="Close menu" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-border text-on-charcoal">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col p-gutter-lg gap-gutter-md">
+      <a href="index.html#work" onclick="document.getElementById('mobile-drawer').close()" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Work</a>
+      <a href="index.html#studio" onclick="document.getElementById('mobile-drawer').close()" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Studio</a>
+      <a href="naag.html" class="font-headline text-headline-md text-signal">Naag Language</a>
+      <a href="docs.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Docs</a>
+      <a href="playground.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Playground &#9654;</a>
+      <a href="index.html#contact" onclick="document.getElementById('mobile-drawer').close()" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Contact</a>
+    </nav>
+  </dialog>
   <script>
-    function openDlGuide(os, file, url) {
-      document.getElementById('guide-os-title').textContent = 'Download Naag — ' + os;
-      document.getElementById('guide-file-meta').textContent = 'File: ' + file;
-      const link = document.getElementById('final-dl-link');
-      link.href = url;
-      link.setAttribute('download', file);
-      document.getElementById('dl-guide-modal').classList.add('open');
-    }
-    function closeDlGuide() { document.getElementById('dl-guide-modal').classList.remove('open'); }
-    function copySha(btn, sha) {
-      try { navigator.clipboard.writeText(sha); } catch (e) {}
-      btn.textContent = 'SHA256 Copied! \u2713';
-      setTimeout(() => { btn.textContent = 'Copy Full SHA256'; }, 2000);
-    }
-    const TERM_CMDS = {
+    var TERM_CMDS = {
       win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=\\\"$env:TEMP\\NaagSetup.exe\\\"; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
       unix: "curl -fsSL https://raw.githubusercontent.com/arrawal050-gif/Naag_language/main/install.sh | bash"
     };
     function switchTermTab(prefix, os, btn) {
-      const group = btn.closest('.term-tab-group');
-      if (group) group.querySelectorAll('.term-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const el = document.getElementById(prefix + '-cmd');
-      if (el) el.textContent = TERM_CMDS[os] || '';
+      btn.parentElement.querySelectorAll('.term-tab').forEach(function (b) {
+        var act = b === btn;
+        b.classList.toggle('bg-signal', act); b.classList.toggle('text-charcoal', act);
+        b.classList.toggle('text-dark-on-surface-variant', !act);
+      });
+      document.getElementById(prefix + '-cmd').textContent = TERM_CMDS[os] || '';
     }
     function copyTermCmd(prefix, btn) {
-      const el = document.getElementById(prefix + '-cmd');
-      const txt = el ? el.textContent : '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
-      }
-      const orig = btn.textContent; btn.textContent = 'Copied! \u2713';
-      setTimeout(() => { btn.textContent = orig; }, 2000);
+      var txt = document.getElementById(prefix + '-cmd').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(function () {}); }
+      var orig = btn.textContent; btn.textContent = 'Copied! \u2713';
+      setTimeout(function () { btn.textContent = orig; }, 2000);
     }
     function toggleInspector(mode) {
-      const v = document.getElementById('inspector-view');
-      const b1 = document.getElementById('tog-ng'), b2 = document.getElementById('tog-ngc');
+      var v = document.getElementById('inspector-view'), b1 = document.getElementById('tog-ng'), b2 = document.getElementById('tog-ngc');
       if (mode === 'ngc') {
-        b2.className = 'btn btn-cyan btn-sm'; b1.className = 'btn btn-outline btn-sm';
-        v.textContent = '4E 41 41 47  01  04 00 00 00  ...  [Header: "NAAG" v0x01]\n' +
-          '0000  OP_PUSH_CONST  0   (15)\n0001  OP_STORE_VAR   1   ("a")\n' +
-          '0002  OP_PUSH_CONST  2   ("Naag: ")\n0003  OP_LOAD_VAR    1   ("a")\n' +
-          '0004  OP_PUSH_CONST  3   (2)\n0005  OP_MUL         0\n' +
-          '0006  OP_ADD         0\n0007  OP_PRINT       0\n0008  OP_HALT        0';
+        b2.className = 'px-3 py-1.5 rounded-sm bg-signal text-charcoal font-label text-label-sm font-bold uppercase';
+        b1.className = 'px-3 py-1.5 rounded-sm border border-charcoal-border bg-dark-surface text-on-charcoal font-label text-label-sm font-bold uppercase';
+        v.textContent = '4E 41 41 47  01  04 00 00 00  ...  [Header: "NAAG" v0x01]\n0000  OP_PUSH_CONST  0   (15)\n0001  OP_STORE_VAR   1   ("a")\n0002  OP_PUSH_CONST  2   ("Naag: ")\n0003  OP_LOAD_VAR    1   ("a")\n0004  OP_PUSH_CONST  3   (2)\n0005  OP_MUL         0\n0006  OP_ADD         0\n0007  OP_PRINT       0\n0008  OP_HALT        0';
       } else {
-        b1.className = 'btn btn-cyan btn-sm'; b2.className = 'btn btn-outline btn-sm';
+        b1.className = 'px-3 py-1.5 rounded-sm bg-signal text-charcoal font-label text-label-sm font-bold uppercase';
+        b2.className = 'px-3 py-1.5 rounded-sm border border-charcoal-border bg-dark-surface text-on-charcoal font-label text-label-sm font-bold uppercase';
         v.textContent = 'shuru {\n    a = 15\n    dikha("Naag: " + (a * 2))\n} khatam';
       }
-    }
-    function copyBoxCode(btn) {
-      const pre = btn.closest('.code-box').querySelector('pre');
-      try { navigator.clipboard.writeText(pre.textContent); } catch (e) {}
-      btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-    }
-    function runBoxCode(btn) {
-      const code = btn.closest('.code-box').querySelector('pre').textContent;
-      const bytes = new TextEncoder().encode(code);
-      let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
-      const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      window.location.href = 'playground.html?autorun=1&code=' + b64;
     }
   </script>
 </body>

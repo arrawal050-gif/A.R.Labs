@@ -49,7 +49,7 @@ shuru {
     html = html + "          <a href=\"index.html#studio\">Studio</a>\n"
     html = html + "          <a href=\"naag.html\">Naag</a>\n"
     html = html + "          <a href=\"docs.html\" class=\"nav-active\">Docs</a>\n"
-    html = html + "          <a href=\"playground.html\">Playground</a>\n"
+    html = html + "          <a href=\"playground.html\">Playground &#9654;</a>\n"
     html = html + "        </nav>\n"
     html = html + "        <a class=\"nav-cta-pill\" href=\"index.html#contact\">GET IN TOUCH &rarr;</a>\n"
     html = html + "      </div>\n"

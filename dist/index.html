@@ -55,6 +55,9 @@
     .reveal { animation: fadeSlideUp 380ms cubic-bezier(0.2, 0, 0, 1) both; }
     @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
     dialog::backdrop { background: rgba(18, 19, 21, 0.85); }
+    .hero-pcb-img { image-rendering: -webkit-optimize-contrast; filter: none; backdrop-filter: none; }
+    @keyframes ledPulse { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 0.95; transform: scale(1.16); } }
+    .led-dot { position: absolute; pointer-events: none; mix-blend-mode: screen; border-radius: 9999px; animation: ledPulse 2.8s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-signal selection:text-charcoal">
@@ -88,73 +91,40 @@
     </div>
   </header>
   <main id="top">
-    <section class="bg-charcoal text-on-charcoal border-b border-charcoal-border">
-      <div id="hero-shadowbox" class="relative w-full min-h-[540px] lg:min-h-[600px] bg-[#0b0d10] overflow-hidden border-b border-[#2c2f36] shadow-[inset_0_26px_65px_rgba(0,0,0,0.9),inset_0_-24px_55px_rgba(0,0,0,0.85)]">
-        <canvas id="hero-chamber-canvas" class="absolute inset-0 w-full h-full z-0 block" aria-label="Interactive 3D PCB Engineering Chamber and Mechanical A.R. Labs Sculpture"></canvas>
-        <div class="pointer-events-none relative z-20 h-10 bg-gradient-to-b from-[#1a1c21]/95 to-transparent border-b border-white/10 flex items-center justify-between px-page-margin max-w-7xl mx-auto font-label text-label-sm text-dark-on-surface-variant">
-          <span>SYS.CHAMBER // 3D ENCLOSURE</span>
-          <span class="text-signal">STATUS: ACTIVE</span>
-        </div>
-        <svg id="pcb-wires-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20" aria-hidden="true">
-          <defs>
-            <linearGradient id="copperRed" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#7f1d1d"/>
-              <stop offset="45%" stop-color="#dc2626"/>
-              <stop offset="70%" stop-color="#f97316"/>
-              <stop offset="100%" stop-color="#991b1b"/>
-            </linearGradient>
-          </defs>
-          <g id="wire-left-group">
-            <circle id="anchor-l" cx="0" cy="0" r="7" fill="#27272a" stroke="#d4d4d8" stroke-width="2"/>
-            <path id="wire-l-shadow" d="M0 0 L0 0" stroke="rgba(0,0,0,0.72)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-            <path id="wire-l-outer" d="M0 0 L0 0" stroke="url(#copperRed)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-            <path id="wire-l-braid" d="M0 0 L0 0" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" fill="none" opacity="0.82"/>
-          </g>
-          <g id="wire-right-group">
-            <circle id="anchor-r" cx="0" cy="0" r="7" fill="#27272a" stroke="#d4d4d8" stroke-width="2"/>
-            <path id="wire-r-shadow" d="M0 0 L0 0" stroke="rgba(0,0,0,0.72)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
-            <path id="wire-r-outer" d="M0 0 L0 0" stroke="url(#copperRed)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-            <path id="wire-r-braid" d="M0 0 L0 0" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" fill="none" opacity="0.82"/>
-          </g>
-        </svg>
-        <div class="relative z-10 max-w-7xl mx-auto px-page-margin pt-10 pb-12 lg:pt-14 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pointer-events-none">
-          <div class="lg:col-span-6 flex justify-center lg:justify-start pointer-events-auto" style="perspective:1200px;">
-            <div id="pcb-plaque" class="relative w-full max-w-[590px] rounded-sm border-2 border-[#239b56] bg-gradient-to-br from-[#0f6d3d] via-[#0b522e] to-[#073b21] p-6 sm:p-8 shadow-[6px_10px_0px_#052e16,0_28px_55px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(134,239,172,0.3)]" style="transform-origin:50% 0%;transform:perspective(1200px) rotateY(5deg);will-change:transform;">
-              <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-35" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-                <g stroke="#6ee7b7" stroke-width="1.3" fill="none">
-                  <path d="M380 28 H540 L570 58 V190"/><path d="M410 42 H528 L556 70 V215"/>
-                  <path d="M450 280 H545 L575 250 V160"/><path d="M360 365 H535 L565 335 V260"/>
-                  <path d="M30 355 H240 L270 330 H390"/><path d="M24 120 H95 L125 90 H210"/>
-                </g>
-                <g fill="#fbbf24">
-                  <circle cx="380" cy="28" r="3.5"/><circle cx="410" cy="42" r="3.5"/><circle cx="570" cy="190" r="3.5"/><circle cx="556" cy="215" r="3.5"/>
-                  <circle cx="450" cy="280" r="3.5"/><circle cx="360" cy="365" r="3.5"/><circle cx="390" cy="330" r="3.5"/><circle cx="210" cy="90" r="3.5"/>
-                </g>
-              </svg>
-              <div id="pcb-hole-l" title="Soldered Copper Mounting Hole L" class="absolute top-3.5 left-3.5 w-6 h-6 rounded-full bg-[#090a0c] border-[3.5px] border-[#d4d4d8] shadow-[inset_0_2px_4px_rgba(0,0,0,0.95),0_0_0_2px_rgba(110,231,183,0.3)] flex items-center justify-center z-30"><span class="w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span></div>
-              <div id="pcb-hole-r" title="Soldered Copper Mounting Hole R" class="absolute top-3.5 right-3.5 w-6 h-6 rounded-full bg-[#090a0c] border-[3.5px] border-[#d4d4d8] shadow-[inset_0_2px_4px_rgba(0,0,0,0.95),0_0_0_2px_rgba(110,231,183,0.3)] flex items-center justify-center z-30"><span class="w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span></div>
-              <div class="relative z-10 flex flex-col gap-gutter-md pt-6">
-                <div class="flex flex-wrap items-center gap-gutter-sm">
-                  <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border border-white/40 bg-black/30 font-label text-label-sm font-bold text-white uppercase">
-                    <span class="w-2 h-2 rounded-full bg-signal"></span>
-                    <span>STUDIO / INDORE, INDIA / 2026</span>
-                  </span>
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-white/30 bg-black/25 font-label text-label-sm text-white/95 uppercase">PCB // FR4-ETCHED</span>
-                </div>
-                <h1 class="font-display text-display-xl-mobile md:text-[50px] md:leading-[52px] tracking-tight uppercase text-white text-balance drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">WE BUILD WHAT DOESN&rsquo;T EXIST YET.</h1>
-                <div class="w-16 h-1 bg-signal"></div>
-                <p class="text-body-md sm:text-body-lg text-white/95 max-w-prose text-pretty">
-                  An independent systems engineering &amp; creative technology studio founded by <strong class="text-white font-semibold underline decoration-signal decoration-2 underline-offset-4">Anuj Rawal</strong>.
-                  We design and ship end-to-end software, programming languages, and embedded hardware from scratch.
-                </p>
-                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-                  <a href="#work" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-signal text-charcoal font-label text-label-lg font-bold uppercase hover:opacity-95 transition-opacity shadow-md">EXPLORE WORK &darr;</a>
-                  <a href="naag.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm border border-white/50 bg-black/35 text-white font-label text-label-lg font-bold uppercase hover:border-signal hover:text-signal transition-colors">DISCOVER NAAG &rarr;</a>
-                </div>
-              </div>
-            </div>
+    <section class="bg-[#0a0c0f] text-on-charcoal border-b border-charcoal-border">
+      <div id="hero-chamber" class="relative w-full aspect-video max-h-[88vh] mx-auto overflow-hidden bg-[#0a0c0f]" style="perspective:1200px;">
+        <img id="hero-chamber-img" src="assets/hero_chamber.png" alt="A.R. Labs 3D PCB Engineering Chamber and Mechanical A.R. Sculpture" class="hero-pcb-img w-full h-full object-cover block select-none" style="transition:transform 280ms cubic-bezier(0.2,0,0,1);will-change:transform;">
+        <div id="pcb-hover-zone" aria-hidden="true" class="hidden md:block absolute z-10 rounded-sm" style="left:11.5%;top:29%;width:39%;height:49%;"></div>
+        <a href="#work" aria-label="Explore Work" class="hidden md:block absolute z-20 rounded-[3px] cursor-pointer transition-all duration-200 hover:shadow-[0_0_18px_rgba(255,77,28,0.65)] hover:ring-1 hover:ring-signal/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal" style="left:14.3%;top:69.2%;width:10.6%;height:4.5%;"></a>
+        <a href="naag.html" aria-label="Discover Naag" class="hidden md:block absolute z-20 rounded-[3px] cursor-pointer transition-all duration-200 hover:shadow-[0_0_18px_rgba(110,231,183,0.55)] hover:ring-1 hover:ring-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" style="left:25.8%;top:69.2%;width:10.6%;height:4.5%;"></a>
+        <a href="#studio" title="A.R. Labs — Click to inspect studio" aria-label="A.R. Labs — Click to inspect studio" class="hidden md:block absolute z-10 rounded-md cursor-pointer transition-all duration-200 hover:ring-1 hover:ring-signal/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal" style="left:55%;top:34%;width:35%;height:45%;"></a>
+        <span class="led-dot" style="left:16.4%;top:8.6%;width:1.4%;height:2.5%;background:radial-gradient(circle,rgba(239,68,68,0.85),transparent 70%);animation-delay:0s;"></span>
+        <span class="led-dot" style="left:19.5%;top:12.0%;width:1.4%;height:2.5%;background:radial-gradient(circle,rgba(34,197,94,0.85),transparent 70%);animation-delay:0.5s;"></span>
+        <span class="led-dot" style="left:30.9%;top:7.6%;width:1.4%;height:2.5%;background:radial-gradient(circle,rgba(239,68,68,0.85),transparent 70%);animation-delay:1.1s;"></span>
+        <span class="led-dot" style="left:34.2%;top:12.8%;width:1.4%;height:2.5%;background:radial-gradient(circle,rgba(234,179,8,0.85),transparent 70%);animation-delay:1.6s;"></span>
+        <span class="led-dot" style="left:30.7%;top:22.8%;width:1.3%;height:2.3%;background:radial-gradient(circle,rgba(239,68,68,0.8),transparent 70%);animation-delay:0.3s;"></span>
+        <span class="led-dot" style="left:33.7%;top:23.0%;width:1.3%;height:2.3%;background:radial-gradient(circle,rgba(239,68,68,0.8),transparent 70%);animation-delay:0.9s;"></span>
+        <span class="led-dot" style="left:36.7%;top:23.2%;width:1.3%;height:2.3%;background:radial-gradient(circle,rgba(34,197,94,0.8),transparent 70%);animation-delay:1.4s;"></span>
+        <span class="led-dot" style="left:39.7%;top:23.3%;width:1.3%;height:2.3%;background:radial-gradient(circle,rgba(34,197,94,0.8),transparent 70%);animation-delay:1.9s;"></span>
+        <span class="led-dot" style="left:19.6%;top:76.5%;width:1.5%;height:2.7%;background:radial-gradient(circle,rgba(239,68,68,0.8),transparent 70%);animation-delay:0.4s;"></span>
+        <span class="led-dot" style="left:25.9%;top:82.6%;width:1.5%;height:2.7%;background:radial-gradient(circle,rgba(34,197,94,0.85),transparent 70%);animation-delay:1.0s;"></span>
+        <span class="led-dot" style="left:28.7%;top:76.2%;width:1.4%;height:2.5%;background:radial-gradient(circle,rgba(34,197,94,0.8),transparent 70%);animation-delay:1.5s;"></span>
+        <span class="led-dot" style="left:35.9%;top:80.5%;width:1.5%;height:2.7%;background:radial-gradient(circle,rgba(239,68,68,0.85),transparent 70%);animation-delay:2.1s;"></span>
+        <span class="led-dot" style="left:71.2%;top:53.0%;width:2.4%;height:4.2%;background:radial-gradient(circle,rgba(255,110,40,0.65),transparent 72%);animation-delay:0.7s;"></span>
+      </div>
+      <div class="md:hidden border-t-2 border-[#239b56] bg-gradient-to-br from-[#0f6d3d] via-[#0b522e] to-[#073b21] p-6 text-white">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border border-white/40 bg-black/30 font-label text-label-sm font-bold text-white uppercase"><span class="w-2 h-2 rounded-full bg-signal"></span><span>STUDIO / INDORE, INDIA / 2026</span></span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-white/30 bg-black/25 font-label text-label-sm text-white/95 uppercase">PCB // FR4-ETCHED</span>
           </div>
-          <div class="lg:col-span-6 min-h-[260px] lg:min-h-[420px]" aria-hidden="true"></div>
+          <h1 class="font-display text-display-xl-mobile uppercase text-white">WE BUILD WHAT DOESN&rsquo;T EXIST YET.</h1>
+          <div class="w-16 h-1 bg-signal"></div>
+          <p class="text-body-md text-white/95">An independent systems engineering &amp; creative technology studio founded by <strong class="text-white underline decoration-signal decoration-2 underline-offset-4">Anuj Rawal</strong>. We design and ship end-to-end software, programming languages, and embedded hardware from scratch.</p>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+            <a href="#work" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase">EXPLORE WORK &darr;</a>
+            <a href="naag.html" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-sm border border-white/50 bg-black/35 text-white font-label text-label-md font-bold uppercase">DISCOVER NAAG &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -411,7 +381,6 @@ shuru {
     <footer class="p-gutter-lg border-t border-charcoal-border flex justify-end"><button type="button" onclick="document.getElementById('arch-modal').close()" class="px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase">CLOSE</button></footer>
   </dialog>
   <script src="naag_web_vm.js"></script>
-  <script type="module" src="hero_chamber.js"></script>
   <script>
     document.querySelectorAll('.filter-chip').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -449,63 +418,19 @@ shuru {
       }
       step();
     })();
-    (function initHangingPcbPhysics() {
-      var box = document.getElementById('hero-shadowbox');
-      var pcb = document.getElementById('pcb-plaque');
-      var holeL = document.getElementById('pcb-hole-l');
-      var holeR = document.getElementById('pcb-hole-r');
-      if (!box || !pcb || !holeL || !holeR) return;
-      var angZ = 0, velZ = 0, hovered = false, phase = 0, tiltX = 0, tiltY = 5, tTiltX = 0, tTiltY = 5;
-      function updateWires() {
-        var br = box.getBoundingClientRect();
-        var lRect = holeL.getBoundingClientRect();
-        var rRect = holeR.getBoundingClientRect();
-        var lx = lRect.left - br.left + lRect.width / 2;
-        var ly = lRect.top - br.top + lRect.height / 2;
-        var rx = rRect.left - br.left + rRect.width / 2;
-        var ry = rRect.top - br.top + rRect.height / 2;
-        var axL = lx - angZ * 1.4, ayL = 36;
-        var axR = rx - angZ * 1.4, ayR = 36;
-        var sagL = ((axL + lx) / 2 - angZ * 2.2).toFixed(1);
-        var sagR = ((axR + rx) / 2 - angZ * 2.2).toFixed(1);
-        var dL = 'M ' + axL.toFixed(1) + ' ' + ayL + ' Q ' + sagL + ' ' + ((ayL + ly) / 2).toFixed(1) + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1);
-        var dR = 'M ' + axR.toFixed(1) + ' ' + ayR + ' Q ' + sagR + ' ' + ((ayR + ry) / 2).toFixed(1) + ' ' + rx.toFixed(1) + ' ' + ry.toFixed(1);
-        var aL = document.getElementById('anchor-l'), aR = document.getElementById('anchor-r');
-        if (aL) { aL.setAttribute('cx', axL.toFixed(1)); aL.setAttribute('cy', ayL); }
-        if (aR) { aR.setAttribute('cx', axR.toFixed(1)); aR.setAttribute('cy', ayR); }
-        ['wire-l-shadow','wire-l-outer','wire-l-braid'].forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('d', dL); });
-        ['wire-r-shadow','wire-r-outer','wire-r-braid'].forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('d', dR); });
-      }
-      pcb.addEventListener('mouseenter', function (e) {
-        hovered = true; phase = 0;
-        var r = pcb.getBoundingClientRect();
-        var side = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        velZ += side * 1.1;
+    (function initPcbHoverSway() {
+      var zone = document.getElementById('pcb-hover-zone');
+      var img = document.getElementById('hero-chamber-img');
+      if (!zone || !img) return;
+      zone.addEventListener('mousemove', function (e) {
+        var r = zone.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        img.style.transform = 'perspective(1200px) rotateY(' + (nx * 1.1).toFixed(2) + 'deg) rotateZ(' + (nx * 0.45).toFixed(2) + 'deg) rotateX(' + (-ny * 0.6).toFixed(2) + 'deg) scale(1.012)';
       });
-      pcb.addEventListener('mousemove', function (e) {
-        var r = pcb.getBoundingClientRect();
-        var nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-        var ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-        tTiltY = 5 + nx * 3.5;
-        tTiltX = -ny * 2.5;
+      zone.addEventListener('mouseleave', function () {
+        img.style.transform = 'none';
       });
-      pcb.addEventListener('mouseleave', function () {
-        hovered = false; tTiltX = 0; tTiltY = 5;
-      });
-      function tick() {
-        var targetZ = 0;
-        if (hovered) { phase += 0.055; targetZ = Math.sin(phase) * 2.1; }
-        var force = (targetZ - angZ) * 0.085;
-        velZ = (velZ + force) * 0.89;
-        angZ += velZ;
-        tiltX += (tTiltX - tiltX) * 0.1;
-        tiltY += (tTiltY - tiltY) * 0.1;
-        pcb.style.transform = 'perspective(1200px) rotateY(' + tiltY.toFixed(2) + 'deg) rotateX(' + tiltX.toFixed(2) + 'deg) rotateZ(' + angZ.toFixed(3) + 'deg)';
-        updateWires();
-        requestAnimationFrame(tick);
-      }
-      window.addEventListener('resize', updateWires);
-      requestAnimationFrame(tick);
     })();
     window.openArchModal = function (key) {
       var titleEl = document.getElementById('arch-modal-title'), bodyEl = document.getElementById('arch-modal-body');

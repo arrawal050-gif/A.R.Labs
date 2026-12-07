@@ -22,9 +22,9 @@ if (canvas && container) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
   scene.environmentIntensity = 0.85;
 
-  const camera = new THREE.PerspectiveCamera(27.2, 16 / 9, 0.1, 80);
-  const baseCam = new THREE.Vector3(-1.05, 2.24, 14.30);
-  const baseLook = new THREE.Vector3(0.04, 2.24, 0.40);
+  const camera = new THREE.PerspectiveCamera(27.5, 16 / 9, 0.1, 80);
+  const baseCam = new THREE.Vector3(0.0, 2.24, 14.15);
+  const baseLook = new THREE.Vector3(0.0, 2.24, 0.0);
   camera.position.copy(baseCam);
   camera.lookAt(baseLook);
 
@@ -36,13 +36,13 @@ if (canvas && container) {
     if (shadow) { dl.castShadow = true; dl.shadow.mapSize.set(2048, 2048); dl.shadow.bias = -0.0005; }
     scene.add(dl); scene.add(dl.target);
   }
-  addDirLight([0.8, 3.2, 4.2], [1.76, 2.25, 0.42], 0xfffaf2, 2.6, true);
-  addDirLight([-1.1, 2.8, 4.6], [-2.18, 2.05, 2.25], 0xfffaf2, 1.9, false);
+  addDirLight([0.8, 3.4, 4.8], [1.78, 1.4, 1.45], 0xfffaf2, 2.7, true);
+  addDirLight([-1.1, 2.8, 4.8], [-2.05, 2.02, 2.35], 0xfffaf2, 1.9, false);
   addDirLight([-0.2, 2.5, 7.2], [0.0, 2.2, 0.5], 0xf8fafc, 2.0, false);
   const ceilLight = new THREE.PointLight(0xfff5e6, 16.0, 14.0, 1.4); ceilLight.position.set(0.0, 4.2, 2.0); scene.add(ceilLight);
-  const floorLight = new THREE.PointLight(0xf1f5f9, 8.0, 12.0, 1.4); floorLight.position.set(0.0, 0.35, 2.2); scene.add(floorLight);
-  const amberA = new THREE.PointLight(0xff7722, 7.5, 4.2, 1.5); amberA.position.set(0.72, 2.05, 0.45); scene.add(amberA);
-  const amberR = new THREE.PointLight(0xff7722, 9.0, 4.5, 1.5); amberR.position.set(2.65, 2.35, 0.45); scene.add(amberR);
+  const floorLight = new THREE.PointLight(0xf1f5f9, 8.5, 12.0, 1.4); floorLight.position.set(0.0, 0.45, 2.4); scene.add(floorLight);
+  const amberA = new THREE.PointLight(0xff7722, 8.0, 4.2, 1.5); amberA.position.set(1.05, 1.35, 1.55); scene.add(amberA);
+  const amberR = new THREE.PointLight(0xff7722, 9.5, 4.5, 1.5); amberR.position.set(2.45, 1.45, 1.35); scene.add(amberR);
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const draco = new DRACOLoader();
@@ -81,29 +81,30 @@ if (canvas && container) {
     scene.add(ch);
 
     const arRoot = new THREE.Group();
-    arRoot.position.set(1.76, 1.36, 0.42);
-    arRoot.scale.setScalar(0.74);
+    const arScale = 0.86;
+    const arBox = new THREE.Box3().setFromObject(arGltf.scene);
+    const arY = -arBox.min.y * arScale + 0.02;
+    arRoot.position.set(1.78, arY, 1.48);
+    arRoot.rotation.y = THREE.MathUtils.degToRad(-20.0);
+    arRoot.scale.setScalar(arScale);
     arRoot.add(arGltf.scene);
     let gIdx = 0;
     arGltf.scene.traverse(o => {
       if (!o.isMesh) return;
       o.castShadow = true;
-      if (o.name.toLowerCase().includes('gear')) {
-        gears.push({ mesh: o, speed: (gIdx % 2 === 0 ? 1 : -1) * (0.45 + (gIdx % 3) * 0.18) });
+      const nm = o.name.toLowerCase();
+      if (nm.includes('gear') && !nm.includes('bearing') && !nm.includes('shaft')) {
+        gears.push({ mesh: o, speed: (gIdx % 2 === 0 ? 1 : -1) * (0.55 + (gIdx % 3) * 0.22) });
         gIdx++;
       }
     });
     scene.add(arRoot);
 
     const bdRoot = new THREE.Group();
-    bdRoot.position.set(-2.18, 2.05, 2.25);
-    bdRoot.rotation.y = THREE.MathUtils.degToRad(14.0);
-    bdRoot.scale.setScalar(0.76);
+    bdRoot.position.set(-2.05, 2.02, 2.35);
+    bdRoot.rotation.y = THREE.MathUtils.degToRad(12.0);
+    bdRoot.scale.setScalar(0.78);
     bdRoot.add(boardGltf.scene);
-    const swingGroup = new THREE.Group();
-    swingGroup.position.set(0, 0.74, 0);
-    bdRoot.add(swingGroup);
-    const toReparent = [];
     boardGltf.scene.traverse(o => {
       if (o.isMesh) {
         o.castShadow = true;
@@ -114,9 +115,13 @@ if (canvas && container) {
           boardHoverZone.push(o);
         }
       }
-      if (o.name.toLowerCase().includes('pivot')) boardPivot = o;
+      if (o.name === 'PCB_Board_Pivot' || (!boardPivot && o.name.toLowerCase().includes('pivot'))) boardPivot = o;
     });
     if (!boardPivot) {
+      const swingGroup = new THREE.Group();
+      swingGroup.position.set(0, 0.74, 0);
+      bdRoot.add(swingGroup);
+      const toReparent = [];
       boardGltf.scene.children.forEach(c => {
         if (!c.name.includes('Cable') && !c.name.includes('TopMount')) toReparent.push(c);
       });
@@ -151,6 +156,22 @@ if (canvas && container) {
   const raycaster = new THREE.Raycaster();
   const ptr = new THREE.Vector2();
   let mx = 0, my = 0, cx = 0, cy = 0, boardHovered = false, swingPhase = 0, swingAng = 0, swingVel = 0;
+  function hitBtnGroup(meshes, e) {
+    if (raycaster.intersectObjects(meshes, true).length > 0) return true;
+    const r = canvas.getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    for (const m of meshes) {
+      const b = new THREE.Box3().setFromObject(m);
+      const pts = [
+        new THREE.Vector3(b.min.x, b.min.y, b.min.z), new THREE.Vector3(b.max.x, b.min.y, b.min.z),
+        new THREE.Vector3(b.min.x, b.max.y, b.min.z), new THREE.Vector3(b.max.x, b.max.y, b.max.z)
+      ];
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      pts.forEach(v => { v.project(camera); const sx = (v.x * 0.5 + 0.5) * r.width, sy = (-v.y * 0.5 + 0.5) * r.height; minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy); });
+      if (px >= minX - 6 && px <= maxX + 6 && py >= minY - 6 && py <= maxY + 6) return true;
+    }
+    return false;
+  }
   function updatePointer(e) {
     const r = canvas.getBoundingClientRect();
     ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
@@ -160,20 +181,20 @@ if (canvas && container) {
   canvas.addEventListener('mousemove', e => {
     updatePointer(e);
     raycaster.setFromCamera(ptr, camera);
-    const hitBtn = raycaster.intersectObjects(exploreMeshes.concat(discoverMeshes), false);
-    if (hitBtn.length > 0) { canvas.style.cursor = 'pointer'; boardHovered = true; return; }
-    const hitBoard = raycaster.intersectObjects(boardHoverZone, false);
-    boardHovered = hitBoard.length > 0;
+    if (hitBtnGroup(exploreMeshes, e) || hitBtnGroup(discoverMeshes, e)) { canvas.style.cursor = 'pointer'; boardHovered = true; return; }
+    const hitBoard = raycaster.intersectObjects(boardHoverZone, true);
+    const inBoardRegion = ptr.x >= -0.78 && ptr.x <= 0.04 && ptr.y >= -0.62 && ptr.y <= 0.46;
+    boardHovered = hitBoard.length > 0 || inBoardRegion;
     canvas.style.cursor = boardHovered ? 'grab' : 'default';
   });
   canvas.addEventListener('mouseleave', () => { mx = 0; my = 0; boardHovered = false; canvas.style.cursor = 'default'; });
   canvas.addEventListener('click', e => {
     updatePointer(e);
     raycaster.setFromCamera(ptr, camera);
-    if (raycaster.intersectObjects(exploreMeshes, false).length > 0) {
+    if (hitBtnGroup(exploreMeshes, e)) {
       const wk = document.getElementById('work'); if (wk) wk.scrollIntoView({ behavior: 'smooth' }); return;
     }
-    if (raycaster.intersectObjects(discoverMeshes, false).length > 0) {
+    if (hitBtnGroup(discoverMeshes, e)) {
       window.location.href = 'naag.html'; return;
     }
   });
@@ -189,11 +210,12 @@ if (canvas && container) {
     gears.forEach(g => { g.mesh.rotation.z += g.speed * dt; });
     if (boardPivot) {
       let targetX = 0;
-      if (boardHovered) { swingPhase += dt * 3.4; targetX = Math.sin(swingPhase) * 0.045; }
-      const force = (targetX - swingAng) * 0.1;
+      if (boardHovered) { swingPhase += dt * 3.8; targetX = Math.sin(swingPhase) * 0.11; }
+      const force = (targetX - swingAng) * 0.12;
       swingVel = (swingVel + force) * 0.88;
       swingAng += swingVel;
       boardPivot.rotation.x = swingAng;
+      boardPivot.rotation.z = swingAng * 0.22;
     }
     cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
     camera.position.set(baseCam.x + cx * 0.28, baseCam.y - cy * 0.18, baseCam.z);

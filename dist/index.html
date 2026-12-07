@@ -94,7 +94,8 @@
     <section class="bg-[#0a0c0f] text-on-charcoal border-b border-charcoal-border">
       <div id="hero-chamber" class="relative w-full aspect-video max-h-[88vh] mx-auto overflow-hidden bg-[#0a0c0f]">
         <canvas id="hero-glb-canvas" class="w-full h-full block" aria-label="Interactive 3D A.R. Labs Engineering Chamber"></canvas>
-        <div id="hero-glb-loader" class="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0a0c0f] font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest transition-opacity duration-300">INITIALIZING 3D ENGINEERING CHAMBER...</div>
+        <img id="hero-glb-poster" src="assets/hero_poster.png" alt="A.R. Labs 3D Engineering Chamber" class="pointer-events-none absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-500">
+        <div id="hero-glb-loader" class="pointer-events-none absolute bottom-4 right-4 z-20 px-3 py-1.5 rounded-sm border border-charcoal-border bg-charcoal/90 font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider transition-opacity duration-300">LOADING 3D MODELS...</div>
       </div>
       <div class="md:hidden border-t-2 border-[#239b56] bg-gradient-to-br from-[#0f6d3d] via-[#0b522e] to-[#073b21] p-6 text-white">
         <div class="flex flex-col gap-gutter-md">

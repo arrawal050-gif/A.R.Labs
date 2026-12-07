@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exam
 
 const canvas = document.getElementById('hero-glb-canvas');
 const container = document.getElementById('hero-chamber');
+const posterEl = document.getElementById('hero-glb-poster');
 const loaderOverlay = document.getElementById('hero-glb-loader');
 if (canvas && container) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -140,8 +141,8 @@ if (canvas && container) {
       }
     });
     scene.add(bdRoot);
-    if (loaderOverlay) loaderOverlay.style.opacity = '0';
-    setTimeout(() => { if (loaderOverlay) loaderOverlay.style.display = 'none'; }, 350);
+    if (posterEl) { posterEl.style.opacity = '0'; setTimeout(() => { posterEl.style.display = 'none'; }, 450); }
+    if (loaderOverlay) { loaderOverlay.style.opacity = '0'; setTimeout(() => { loaderOverlay.style.display = 'none'; }, 350); }
   }).catch(err => {
     console.error('GLB load failed:', err);
     if (loaderOverlay) loaderOverlay.textContent = '3D Scene fallback active';

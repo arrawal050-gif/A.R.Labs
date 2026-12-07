@@ -785,6 +785,7 @@ shuru {
         js = js + "import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';\n\n"
         js = js + "const canvas = document.getElementById('hero-glb-canvas');\n"
         js = js + "const container = document.getElementById('hero-chamber');\n"
+        js = js + "const posterEl = document.getElementById('hero-glb-poster');\n"
         js = js + "const loaderOverlay = document.getElementById('hero-glb-loader');\n"
         js = js + "if (canvas && container) {\n"
         js = js + "  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });\n"
@@ -925,8 +926,8 @@ shuru {
         js = js + "      }\n"
         js = js + "    });\n"
         js = js + "    scene.add(bdRoot);\n"
-        js = js + "    if (loaderOverlay) loaderOverlay.style.opacity = '0';\n"
-        js = js + "    setTimeout(() => { if (loaderOverlay) loaderOverlay.style.display = 'none'; }, 350);\n"
+        js = js + "    if (posterEl) { posterEl.style.opacity = '0'; setTimeout(() => { posterEl.style.display = 'none'; }, 450); }\n"
+        js = js + "    if (loaderOverlay) { loaderOverlay.style.opacity = '0'; setTimeout(() => { loaderOverlay.style.display = 'none'; }, 350); }\n"
         js = js + "  }).catch(err => {\n"
         js = js + "    console.error('GLB load failed:', err);\n"
         js = js + "    if (loaderOverlay) loaderOverlay.textContent = '3D Scene fallback active';\n"
@@ -1330,11 +1331,12 @@ shuru {
         html = html + build_stitch_navbar("home")
 
         html = html + "  <main id=\"top\">\n"
-        // HERO SECTION: Interactive 3D GLB Engineering Chamber (Engineering_Chamber_Main, AR_Mechanical_Logo, PCB_Information_Board)
+        // HERO SECTION: Interactive 3D GLB Engineering Chamber (Draco-compressed 1.55 MB total + instant poster)
         html = html + "    <section class=\"bg-[#0a0c0f] text-on-charcoal border-b border-charcoal-border\">\n"
         html = html + "      <div id=\"hero-chamber\" class=\"relative w-full aspect-video max-h-[88vh] mx-auto overflow-hidden bg-[#0a0c0f]\">\n"
         html = html + "        <canvas id=\"hero-glb-canvas\" class=\"w-full h-full block\" aria-label=\"Interactive 3D A.R. Labs Engineering Chamber\"></canvas>\n"
-        html = html + "        <div id=\"hero-glb-loader\" class=\"pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0a0c0f] font-label text-label-md text-dark-on-surface-variant uppercase tracking-widest transition-opacity duration-300\">INITIALIZING 3D ENGINEERING CHAMBER...</div>\n"
+        html = html + "        <img id=\"hero-glb-poster\" src=\"assets/hero_poster.png\" alt=\"A.R. Labs 3D Engineering Chamber\" class=\"pointer-events-none absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-500\">\n"
+        html = html + "        <div id=\"hero-glb-loader\" class=\"pointer-events-none absolute bottom-4 right-4 z-20 px-3 py-1.5 rounded-sm border border-charcoal-border bg-charcoal/90 font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider transition-opacity duration-300\">LOADING 3D MODELS...</div>\n"
         html = html + "      </div>\n"
         // Mobile Fallback (< 768px)
         html = html + "      <div class=\"md:hidden border-t-2 border-[#239b56] bg-gradient-to-br from-[#0f6d3d] via-[#0b522e] to-[#073b21] p-6 text-white\">\n"

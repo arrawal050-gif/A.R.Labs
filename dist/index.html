@@ -92,10 +92,11 @@
   </header>
   <main id="top">
     <section class="bg-[#0a0c0f] text-on-charcoal border-b border-charcoal-border">
-      <div id="hero-chamber" class="relative w-full aspect-video max-h-[88vh] mx-auto overflow-hidden bg-[#0a0c0f]">
-        <canvas id="hero-glb-canvas" class="w-full h-full block" aria-label="Interactive 3D A.R. Labs Engineering Chamber"></canvas>
-        <img id="hero-glb-poster" src="assets/hero_poster.png" alt="A.R. Labs 3D Engineering Chamber" class="pointer-events-none absolute inset-0 w-full h-full object-cover z-10 transition-opacity duration-500">
-        <div id="hero-glb-loader" class="pointer-events-none absolute bottom-4 right-4 z-20 px-3 py-1.5 rounded-sm border border-charcoal-border bg-charcoal/90 font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider transition-opacity duration-300">LOADING 3D MODELS...</div>
+      <div id="hero-chamber" class="relative w-full mx-auto overflow-hidden bg-[#0a0c0f]">
+        <img src="assets/hero_hyper_2k.jpg" alt="A.R. Labs 3D PCB Engineering Chamber and Mechanical A.R. Sculpture" class="hero-pcb-img w-full h-auto block select-none">
+        <a href="#work" aria-label="Explore Work" class="hidden md:block absolute z-20 rounded-[4px] cursor-pointer transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,77,28,0.7)] hover:ring-2 hover:ring-signal/90" style="left:15.47%;top:71.73%;width:10.23%;height:6.10%;"></a>
+        <a href="naag.html" aria-label="Discover Naag" class="hidden md:block absolute z-20 rounded-[4px] cursor-pointer transition-all duration-200 hover:shadow-[0_0_20px_rgba(110,231,183,0.55)] hover:ring-2 hover:ring-white/85" style="left:26.50%;top:71.73%;width:11.40%;height:6.10%;"></a>
+        <a href="#studio" title="A.R. Labs — Click to inspect studio" aria-label="A.R. Labs — Click to inspect studio" class="hidden md:block absolute z-10 rounded-md cursor-pointer transition-all duration-200 hover:ring-1 hover:ring-signal/35" style="left:56%;top:29%;width:35%;height:56%;"></a>
       </div>
       <div class="md:hidden border-t-2 border-[#239b56] bg-gradient-to-br from-[#0f6d3d] via-[#0b522e] to-[#073b21] p-6 text-white">
         <div class="flex flex-col gap-gutter-md">
@@ -366,7 +367,6 @@ shuru {
     <footer class="p-gutter-lg border-t border-charcoal-border flex justify-end"><button type="button" onclick="document.getElementById('arch-modal').close()" class="px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase">CLOSE</button></footer>
   </dialog>
   <script src="naag_web_vm.js"></script>
-  <script type="module" src="hero_glb.js"></script>
   <script>
     document.querySelectorAll('.filter-chip').forEach(function (btn) {
       btn.addEventListener('click', function () {

@@ -130,18 +130,19 @@
           </div>
         </div>
         <div id="project-grid" class="grid grid-cols-1 md:grid-cols-6 gap-gutter-lg items-stretch">
-          <article data-category="languages" class="project-card reveal md:col-span-3 flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal overflow-hidden">
+          <article data-category="languages" class="project-card pcb-trace-bg reveal md:col-span-3 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
             <div>
-              <div class="aspect-video w-full overflow-hidden bg-dark-surface"><img src="assets/naag_chip.jpg" alt="Naag C++17 Compiler and Bytecode VM" class="w-full h-full object-cover"></div>
+              <div class="aspect-video w-full overflow-hidden bg-[#0F1013]"><img src="assets/naag_chip_3d.jpg" alt="Naag C++17 Compiler and Bytecode VM" class="w-full h-full object-cover"></div>
               <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-signal uppercase">01 / PROGRAMMING LANGUAGE</span><span class="font-label text-label-sm text-dark-on-surface-variant">NVM v1.0.0</span></div>
+                <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-[#4ADE80] uppercase inline-flex items-center gap-1.5"><span class="pcb-led"></span>01 / PROGRAMMING LANGUAGE</span><span class="font-label text-label-sm text-dark-on-surface-variant">NVM v1.0.0</span></div>
                 <h3 class="font-headline text-headline-md text-on-charcoal">NAAG &amp; NAAG STUDIO</h3>
-                <p class="text-body-md text-dark-on-surface-variant text-pretty">Standalone Hinglish programming language compiled to compact <code>.ngc</code> binary bytecode and executed on a zero-dependency C++17 virtual machine, complete with a native Win32 IDE, <code>&gt;&gt;&gt;</code> REPL, and VS Code syntax support.</p>
+                <p class="text-body-md text-dark-on-surface-variant text-pretty">Hinglish-first native compiled language targeting compact <code>.ngc</code> bytecode &amp; C++17 NVM.</p>
+                <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded-sm bg-[#0F1013] border border-[#2A2D35] font-label text-[11px] text-[#D99B52]">C++17 NVM</span><span class="px-2 py-0.5 rounded-sm bg-[#0F1013] border border-[#2A2D35] font-label text-[11px] text-[#4ADE80]">.ngc Bytecode</span><span class="px-2 py-0.5 rounded-sm bg-[#0F1013] border border-[#2A2D35] font-label text-[11px] text-[#E6EDF3]">Win32 IDE</span></div>
               </div>
             </div>
-            <footer class="px-gutter-lg py-gutter-md border-t border-charcoal-border flex flex-wrap items-center justify-between gap-gutter-sm">
-              <a href="naag.html" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase text-signal hover:underline">EXPLORE NAAG &amp; DOWNLOADS &rarr;</a>
-              <a href="playground.html" class="font-label text-label-md uppercase text-on-charcoal hover:text-signal transition-colors">PLAYGROUND &#9654;</a>
+            <footer class="mt-auto px-gutter-lg py-gutter-md border-t border-[#2A2D35] flex flex-wrap items-center justify-between gap-gutter-sm">
+              <a href="naag.html" class="inline-flex items-center gap-1.5 font-label text-label-md uppercase text-[#F97316] hover:underline">EXPLORE NAAG &amp; DOWNLOADS &rarr;</a>
+              <a href="playground.html" class="font-label text-label-md uppercase text-[#4ADE80] hover:text-[#F97316] transition-colors">PLAYGROUND &#9654;</a>
             </footer>
           </article>
           <article data-category="hardware" class="project-card pcb-trace-bg reveal md:col-span-3 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
@@ -173,24 +174,11 @@
               <button type="button" onclick="openArchModal('aios')" class="font-label text-label-sm uppercase text-bone-muted hover:text-on-bone transition-colors">SPECS</button>
             </footer>
           </article>
-          <article data-category="hardware" class="project-card reveal md:col-span-2 flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal overflow-hidden">
-            <div>
-              <div class="aspect-[4/3] w-full overflow-hidden bg-dark-surface"><img src="assets/blackbox_creative.jpg" alt="BlackBox Edge Telemetry Cube" class="w-full h-full object-cover"></div>
-              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-dark-secondary uppercase">04 / HARDWARE RESEARCH</span>
-                <h3 class="font-headline text-headline-sm text-on-charcoal">BLACKBOX RESEARCH</h3>
-                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Real-time sensor telemetry logging, fault diagnostics, and kinetic piezoelectric energy harvesting hardware initiative.</p>
-              </div>
-            </div>
-            <footer class="px-gutter-lg py-3 border-t border-charcoal-border">
-              <button type="button" onclick="openArchModal('blackbox')" class="font-label text-label-md uppercase text-on-charcoal hover:text-signal transition-colors">INSPECT TELEMETRY &rarr;</button>
-            </footer>
-          </article>
           <article data-category="platforms" class="project-card reveal md:col-span-2 flex flex-col justify-between rounded-md border border-bone-border bg-light-surface-container-low text-on-bone overflow-hidden">
             <div>
               <div class="aspect-[4/3] w-full overflow-hidden bg-cobalt"><img src="assets/svvv_campus_real.jpg" alt="help_desk_eee Sakhi Campus Guide Kiosk" class="w-full h-full object-cover"></div>
               <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-secondary uppercase">05 / WEB APP &amp; KIOSK</span>
+                <span class="font-label text-label-sm text-light-secondary uppercase">04 / WEB APP &amp; KIOSK</span>
                 <h3 class="font-headline text-headline-sm text-on-bone">HELP_DESK_EEE (SAKHI GUIDE)</h3>
                 <p class="text-body-sm text-bone-muted text-pretty">Hands-free 360&deg; SVVV EEE Block navigation &amp; AI voice kiosk with Three.js tours, Dijkstra routing, 2D floor plans, Hindi/Hinglish/English wake-word, Edge-TTS, and FastAPI <code>/admin</code> suite.</p>
               </div>
@@ -204,7 +192,7 @@
             <div>
               <div class="aspect-[4/3] w-full overflow-hidden bg-bone"><img src="assets/publications_creative.jpg" alt="A.R. Publications Catalog" class="w-full h-full object-cover"></div>
               <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-primary uppercase">06 / LITERARY PRESS</span>
+                <span class="font-label text-label-sm text-light-primary uppercase">05 / LITERARY PRESS</span>
                 <h3 class="font-headline text-headline-sm text-on-bone">A.R. PUBLICATIONS</h3>
                 <p class="text-body-sm text-bone-muted text-pretty">Publishing house for books by Anuj Rawal&mdash;<em>Sanatan: The Eternal Way</em>, <em>Sanatan: Birth Till Death</em>, <em>Sanatan Hindi Edition</em>, and <em>The Vankari Debt</em>&mdash;built with Python Flask &amp; templates.</p>
               </div>
@@ -216,15 +204,11 @@
           </article>
           <article data-category="platforms" class="project-card pcb-trace-bg reveal md:col-span-2 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
             <div>
-              <div class="aspect-[4/3] w-full bg-[#0F1013] border-b border-[#2A2D35] p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between font-label text-[11px] text-[#D99B52]"><span>RF // QPSK CONSTELLATION</span><span class="pcb-led"></span></div>
-                <svg viewBox="0 0 240 120" class="w-full h-24" aria-hidden="true"><path d="M0 60 Q30 10 60 60 T120 60 T180 60 T240 60" fill="none" stroke="#4ADE80" stroke-width="2"/><path d="M0 60 Q30 95 60 60 T120 60 T180 60 T240 60" fill="none" stroke="#D99B52" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="60" cy="35" r="3" fill="#F97316"/><circle cx="180" cy="85" r="3" fill="#4ADE80"/></svg>
-                <div class="font-label text-[11px] text-[#9CA3AF]">BTECIOT501 &bull; BTEI401 &bull; BTCS306M</div>
-              </div>
+              <div class="aspect-[4/3] w-full overflow-hidden bg-[#0F1013]"><img src="assets/comm_portal_3d.jpg" alt="Communication Systems Portal RF DSP Oscilloscope" class="w-full h-full object-cover"></div>
               <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#4ADE80] uppercase">07 / VIRTUAL LAB PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">MATHJAX &bull; TAILWIND</span></div>
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#4ADE80] uppercase">06 / VIRTUAL LAB PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">DSP &bull; 8086</span></div>
                 <h3 class="font-headline text-headline-sm text-on-charcoal">COMMUNICATION-SYSTEMS-PORTAL</h3>
-                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Unified SVVV B.Tech workspace covering Communications (<code>BTECIOT501</code>), Microprocessors (<code>BTEI401</code>), and Data Structures (<code>BTCS306M</code>) across 5 units each with notes, exam banks, oscilloscope canvas, 8086 decoder, &amp; APK.</p>
+                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Interactive B.Tech RF/DSP lab portal with live waveform oscilloscope &amp; 8086 decoder.</p>
               </div>
             </div>
             <footer class="mt-auto px-gutter-lg py-3 border-t border-[#2A2D35] flex items-center justify-between">
@@ -233,71 +217,18 @@
           </article>
           <article data-category="platforms" class="project-card pcb-trace-bg reveal md:col-span-2 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
             <div>
-              <div class="aspect-[4/3] w-full bg-[#0F1013] border-b border-[#2A2D35] p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between font-label text-[11px] text-[#F97316]"><span>BT 5.3 // RSSI -42 dBm</span><span class="pcb-led"></span></div>
-                <svg viewBox="0 0 240 120" class="w-full h-24" aria-hidden="true"><path d="M60 95 A60 60 0 0 1 180 95" fill="none" stroke="#2A2D35" stroke-width="10" stroke-linecap="round"/><path d="M60 95 A60 60 0 0 1 162 56" fill="none" stroke="#4ADE80" stroke-width="10" stroke-linecap="round"/><text x="120" y="88" text-anchor="middle" fill="#F3EFEA" font-family="monospace" font-size="14">A2DP ROUTE</text></svg>
-                <div class="font-label text-[11px] text-[#9CA3AF]">com.anuj.bluetoothextender</div>
-              </div>
+              <div class="aspect-[4/3] w-full overflow-hidden bg-[#0F1013]"><img src="assets/bluetooth_extender_3d.jpg" alt="Bluetooth Extender RF Signal Booster" class="w-full h-full object-cover"></div>
               <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#F97316] uppercase">08 / ANDROID &amp; PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">KOTLIN &bull; COMPOSE</span></div>
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#F97316] uppercase">07 / ANDROID &amp; PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">KOTLIN &bull; COMPOSE</span></div>
                 <h3 class="font-headline text-headline-sm text-on-charcoal">BLUETOOTH_EXTENDER</h3>
-                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Native Android audio-routing utility (<code>com.anuj.bluetoothextender</code>) switching audio between phone speakers and Bluetooth without disconnecting, paired with a Tailwind APK download portal.</p>
+                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Native Kotlin audio-routing utility (<code>com.anuj.bluetoothextender</code>) switching speaker/BT live.</p>
               </div>
             </div>
-            <footer class="mt-auto px-gutter-lg py-3 border-t border-[#2A2D35] flex items-center justify-between">
-              <button type="button" onclick="openArchModal('android')" class="font-label text-label-md uppercase text-[#D99B52] hover:text-[#F97316] transition-colors">VIEW APK SPECS &rarr;</button>
+            <footer class="mt-auto px-gutter-lg py-3 border-t border-[#2A2D35] flex items-center justify-between gap-2">
+              <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="font-label text-label-md uppercase text-[#4ADE80] hover:text-[#F97316] transition-colors">DOWNLOAD .APK &darr;</a>
+              <button type="button" onclick="openArchModal('android')" class="font-label text-label-sm uppercase text-[#D99B52] hover:text-[#F97316] transition-colors">SPECS</button>
             </footer>
           </article>
-        </div>
-      </div>
-    </section>
-    <section id="naag-tooling" class="bg-dark-surface text-dark-on-surface border-b border-charcoal-border">
-      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-md font-bold uppercase text-signal">NAAG // LANGUAGE &amp; DEVELOPER TOOLING</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg uppercase text-on-charcoal text-balance">Hinglish Code. C++17 Bytecode.</h2>
-            <p class="text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-              <strong class="text-on-charcoal font-medium">Naag (NVM v1.0.0)</strong> compiles natural Hinglish syntax into compact <code>.ngc</code> binary bytecode and executes on a zero-dependency C++17 stack virtual machine.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
-            <a href="naag.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-signal text-charcoal font-label text-label-lg font-bold uppercase hover:opacity-90 transition-opacity">EXPLORE FULL NAAG PAGE &amp; DOWNLOADS &rarr;</a>
-            <a href="playground.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal font-label text-label-lg font-bold uppercase hover:border-signal transition-colors">OPEN FULL PLAYGROUND &#9654;</a>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-charcoal-border">
-            <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-signal uppercase">01 / RUNTIME</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">NVM v1.0.0 C++17 VM</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Zero-dependency stack VM executing 31 opcodes from <code>.ngc</code> binary chunks with <code>try/pakdo</code> frames.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">HEADER: &quot;NAAG&quot; v0x01</span></div>
-            <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-dark-secondary uppercase">02 / DESKTOP IDE</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">NAAG STUDIO (WIN32)</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Native dark-mode Win32 IDE engineered in C++ with syntax coloring, Explorer sidebar, and F5 runner.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">NATIVE WIN32 / DARK MODE</span></div>
-            <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-signal uppercase">03 / INTERACTIVE SHELL</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">&gt;&gt;&gt; HINGLISH REPL</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Interactive prompt supporting persistent variables, <code>kaam</code> functions, and <code>lao</code> module imports.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">REPL // LIVE EVALUATION</span></div>
-            <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-dark-secondary uppercase">04 / EXTENSIONS</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">VS CODE &amp; WEB VM</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">TextMate syntax highlighting for VS Code &amp; Antigravity plus a client-side JS VM with Canvas 2D games.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">VSIX + BROWSER SANDBOX</span></div>
-          </div>
-          <div class="lg:col-span-6 rounded-md border border-[#2A2D35] bg-[#181A1F] flex flex-col justify-between overflow-hidden pcb-trace-bg">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 border-b border-[#0B5D38] bg-[#0B5D38]/40">
-              <div class="flex items-center gap-gutter-sm"><span class="pcb-led"></span><span class="font-label text-label-sm text-[#4ADE80] uppercase">PCB SANDBOX // main.ng</span></div>
-              <div class="flex flex-wrap items-center gap-gutter-xs">
-                <button type="button" onclick="setInlinePreset('hello')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Hello Hinglish</button>
-                <button type="button" onclick="setInlinePreset('loops')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Math &amp; Loops</button>
-                <button type="button" onclick="toggleInlineBytecode()" id="inline-bc-btn" class="px-2 py-1 rounded-sm border border-[#D99B52]/50 bg-[#0F1013] font-label text-[11px] text-[#D99B52] hover:border-[#D99B52] uppercase">Bytecode View</button>
-                <button type="button" onclick="runInlineNaag()" class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-sm font-bold uppercase"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span><span>RUN</span></button>
-              </div>
-            </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <textarea id="inline-naag-src" rows="7" spellcheck="false" aria-label="Naag Hinglish Source Code" class="w-full rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md font-label text-label-sm text-on-charcoal focus:border-[#4ADE80] focus:ring-0 leading-relaxed">lao "math_box"
-shuru {
-  scores = [92, 97, 95, 99]
-  dikha("NVM v1.0.0 Ready // Avg: " + average(scores) + "%")
-  har_ek s in scores {
-    dikha("  -> benchmark: " + s)
-  }
-} khatam</textarea>
-              <div class="rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md">
-                <div class="flex items-center justify-between mb-1"><span id="inline-naag-label" class="font-label text-label-sm text-[#4ADE80] uppercase">STDOUT</span><div class="flex items-center gap-3"><button type="button" onclick="document.getElementById('source-modal').showModal()" class="font-label text-[11px] text-[#D99B52] hover:underline uppercase">View build_ar_labs.ng</button><span id="inline-naag-time" class="font-label text-label-sm text-dark-secondary">READY</span></div></div>
-                <pre id="inline-naag-out" class="font-label text-label-sm text-[#4ADE80] whitespace-pre-wrap leading-relaxed max-h-36 overflow-auto">$ Click "RUN" to execute via NaagWebVM</pre>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -348,18 +279,47 @@ shuru {
         <div class="lg:col-span-6 reveal"><div class="rounded-md border border-bone-border overflow-hidden bg-charcoal"><img src="assets/founder_anuj.jpg" alt="Anuj Rawal — Founder of A.R. Labs" class="w-full h-full object-cover aspect-[4/3]"></div></div>
       </div>
     </section>
-    <section id="contact" class="bg-charcoal text-on-charcoal">
-      <div class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
-        <div class="flex flex-col gap-gutter-md">
-          <span class="font-label text-label-md font-bold uppercase text-signal">05 / DIRECT LINE</span>
-          <h2 class="font-display text-display-xl-mobile md:text-display-xl uppercase text-on-charcoal text-balance">HAVE AN IDEA? <span class="text-signal">LET&rsquo;S ENGINEER IT.</span></h2>
-          <p class="text-body-lg text-dark-on-surface-variant max-w-prose">Available for systems architecture, embedded AI prototyping, compiler tooling, and custom full-stack engineering.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-gutter-sm">
-          <a href="mailto:arproduction050@gmail.com" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3.5 rounded-sm bg-signal text-charcoal font-label text-label-lg font-bold uppercase hover:opacity-90">START A PROJECT &rarr;</a>
-          <a href="https://wa.me/918450895868" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-gutter-md py-3.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal-card font-label text-label-md font-bold uppercase hover:border-signal transition-colors">WHATSAPP +91 84508 95868</a>
-          <a href="https://www.linkedin.com/in/anuj-rawal-9746b4328/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-gutter-md py-3.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal-card font-label text-label-md font-bold uppercase hover:border-signal transition-colors">LINKEDIN</a>
-          <a href="https://www.instagram.com/ar.publication05/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-gutter-md py-3.5 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal-card font-label text-label-md font-bold uppercase hover:border-signal transition-colors">INSTAGRAM</a>
+    <section id="contact" class="bg-[#0F1013] text-on-charcoal pcb-trace-bg">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <div class="lg:col-span-6 reveal rounded-md border border-[#2A2D35] bg-[#181A1F] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between px-gutter-md py-2.5 border-b border-[#2A2D35] bg-[#0F1013]">
+                <span class="font-label text-label-sm text-[#4ADE80] uppercase inline-flex items-center gap-2"><span class="pcb-led"></span>COMMS.UPLINK // INDORE, INDIA</span>
+                <span class="font-label text-[11px] text-[#D99B52] uppercase">STATUS: ONLINE</span>
+              </div>
+              <div class="aspect-video w-full overflow-hidden bg-[#0F1013]"><img src="assets/contact_comms_3d.jpg" alt="A.R. Labs Hardware Communications Uplink Console" class="w-full h-full object-cover"></div>
+            </div>
+            <div class="p-gutter-lg border-t border-[#2A2D35] flex flex-wrap items-center justify-between gap-3">
+              <div><span class="block font-label text-[11px] text-[#9CA3AF] uppercase">DIRECT CHANNEL</span><code class="font-label text-body-md text-[#F3EFEA]">arproduction050@gmail.com</code></div>
+              <button type="button" onclick="copyDirectEmail(this)" class="px-3 py-1.5 rounded-sm border border-[#D99B52] bg-[#0F1013] font-label text-label-sm font-bold text-[#D99B52] hover:bg-[#D99B52] hover:text-[#0F1013] transition-colors uppercase">COPY EMAIL</button>
+            </div>
+          </div>
+          <div class="lg:col-span-6 reveal rounded-md border border-[#2A2D35] bg-[#181A1F] p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md font-bold uppercase text-[#F97316]">05 / DIRECT LINE // TRANSMIT BRIEF</span>
+              <h2 class="font-display text-display-xl-mobile md:text-headline-lg uppercase text-on-charcoal">HAVE AN IDEA? <span class="text-[#F97316]">LET&rsquo;S ENGINEER IT.</span></h2>
+              <div class="flex flex-col gap-2 pt-2">
+                <label for="brief-name" class="font-label text-[11px] text-[#9CA3AF] uppercase">YOUR NAME / ORG</label>
+                <input id="brief-name" type="text" placeholder="e.g. Anuj / A.R. Labs" class="w-full rounded-sm border border-[#2A2D35] bg-[#0F1013] px-3 py-2 font-label text-body-sm text-[#F3EFEA] focus:border-[#F97316] focus:outline-none">
+                <span class="font-label text-[11px] text-[#9CA3AF] uppercase pt-1">SYSTEM SCOPE</span>
+                <div class="flex flex-wrap gap-2" id="brief-pills">
+                  <button type="button" data-scope="Edge AI / PCB" class="brief-pill px-3 py-1 rounded-sm border border-[#F97316] bg-[#EA580C]/20 font-label text-label-sm text-[#F3EFEA]">Edge AI / PCB</button>
+                  <button type="button" data-scope="Compiler / Tooling" class="brief-pill px-3 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-label-sm text-[#9CA3AF]">Compiler / Tooling</button>
+                  <button type="button" data-scope="Full-Stack" class="brief-pill px-3 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-label-sm text-[#9CA3AF]">Full-Stack</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 pt-2 border-t border-[#2A2D35]">
+              <button type="button" onclick="sendSignalBrief()" class="w-full py-3 rounded-sm bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-lg font-bold uppercase transition-colors">SEND SIGNAL &rarr;</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="https://wa.me/918450895868" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-sm border border-[#2A2D35] bg-[#0F1013] text-on-charcoal font-label text-[11px] font-bold uppercase hover:border-[#4ADE80]">WHATSAPP</a>
+                <a href="https://www.linkedin.com/in/anuj-rawal-9746b4328/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-sm border border-[#2A2D35] bg-[#0F1013] text-on-charcoal font-label text-[11px] font-bold uppercase hover:border-[#D99B52]">LINKEDIN</a>
+                <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-sm border border-[#2A2D35] bg-[#0F1013] text-on-charcoal font-label text-[11px] font-bold uppercase hover:border-[#D99B52]">GITHUB</a>
+                <a href="https://www.instagram.com/ar.publication05/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-sm border border-[#2A2D35] bg-[#0F1013] text-on-charcoal font-label text-[11px] font-bold uppercase hover:border-[#F97316]">INSTAGRAM</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -446,9 +406,6 @@ shuru {
       if (key === 'sakhi') {
         titleEl.textContent = 'COMPANION ASSISTANT (SAKHI) — ARCHITECTURE';
         bodyEl.innerHTML = '<p><strong>Local-First Voice Pipeline:</strong> Silero VAD, Whisper (int8) STT, speech emotion detection, local Ollama LLM, Kokoro-82M TTS, vector memory, proactive scheduling, and PC automation tools.</p><p><strong>Cloud &amp; Mobile:</strong> FastAPI/WebSocket cloud relay (<code>server_cloud.py</code> / Gradio <code>app.py</code>), zero-cloud <code>android_bridge</code> (&lt;50ms notification streaming &amp; remote phone control), and ESP32-S3 hardware companion.</p>';
-      } else if (key === 'blackbox') {
-        titleEl.textContent = 'BLACKBOX — EDGE TELEMETRY & ENERGY HARVESTING';
-        bodyEl.innerHTML = '<p><strong>Telemetry Stack:</strong> High-frequency sensor sampling, ring-buffer fault logging, and live anomaly visualization.</p><p><strong>Power Research:</strong> Kinetic piezoelectric energy harvesting array with full-wave bridge rectification and supercapacitor buffering.</p>';
       } else if (key === 'aios') {
         titleEl.textContent = 'ALL-IN-ONE-AI-SOLUTION (AI-OS) — WEB PLATFORM / PWA';
         bodyEl.innerHTML = '<p><strong>Platform:</strong> AI execution platform generating personalized roadmaps, AI tool recommendations, automated workflows, business pages, and a NotebookLM guide.</p><p><strong>Stack:</strong> Responsive PWA (HTML/CSS/JS + dedicated mobile UI), Node.js/Express on Vercel Serverless Functions, Prisma + Neon PostgreSQL, JWT auth, Brevo email, and Razorpay payments.</p><p><strong>Live URL:</strong> <a href="https://ai-os-powerd-by-ar-labs.vercel.app" target="_blank" rel="noopener noreferrer" class="text-signal underline">ai-os-powerd-by-ar-labs.vercel.app</a></p>';
@@ -463,7 +420,7 @@ shuru {
         bodyEl.innerHTML = '<p><strong>Curriculum:</strong> Interactive B.Tech workspace for SVVV covering Communications (<code>BTECIOT501</code>), Microprocessors (<code>BTEI401</code>), and Data Structures (<code>BTCS306M</code>) across 5 units per subject with notes, exam banks, viva prep, lab experiments, and APK download.</p><p><strong>Telemetry &amp; Stack:</strong> Live waveform oscilloscope canvas, 8086 register/segmentation decoder, complexity views; HTML, Tailwind CSS, JavaScript, and MathJax.</p>';
       } else {
         titleEl.textContent = 'BLUETOOTH_EXTENDER (BLUETOOTH AUDIO SWITCHER)';
-        bodyEl.innerHTML = '<p><strong>Android Utility:</strong> Native Kotlin + Jetpack Compose app (<code>com.anuj.bluetoothextender</code>) that dynamically routes audio between built-in phone speakers and Bluetooth devices without disconnecting accessories.</p><p><strong>Web Portal:</strong> Tailwind CSS static download portal (<code>index.html</code>) distributing APKs for Bluetooth Audio Switcher and Electronics Engineers.</p>';
+        bodyEl.innerHTML = '<p><strong>Android Utility:</strong> Native Kotlin + Jetpack Compose app (<code>com.anuj.bluetoothextender</code>) that dynamically routes audio between built-in phone speakers and Bluetooth devices without disconnecting accessories.</p><p><strong>Download APK:</strong> <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="text-[#4ADE80] underline">bluetoothExtender.apk (17.9 MB)</a></p>';
       }
       document.getElementById('arch-modal').showModal();
     };
@@ -498,6 +455,49 @@ shuru {
       runInlineNaag();
     }
     if (document.getElementById('inline-naag-src') && window.NaagWebVM) { runInlineNaag(); }
+    (function () {
+      var revs = Array.from(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en, i) {
+            if (en.isIntersecting) { en.target.style.setProperty('--stagger', (i % 4) * 55 + 'ms'); en.target.classList.add('is-visible'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08 });
+        revs.forEach(function (el) { io.observe(el); });
+      } else { revs.forEach(function (el) { el.classList.add('is-visible'); }); }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.project-card').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            var rx = (0.5 - py) * 5, ry = (px - 0.5) * 6;
+            card.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+          });
+          card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+        });
+      }
+      var activeScope = 'Edge AI / PCB';
+      document.querySelectorAll('.brief-pill').forEach(function (p) {
+        p.addEventListener('click', function () {
+          activeScope = p.getAttribute('data-scope') || 'Engineering';
+          document.querySelectorAll('.brief-pill').forEach(function (b) {
+            var on = b === p;
+            b.className = on ? 'brief-pill px-3 py-1 rounded-sm border border-[#F97316] bg-[#EA580C]/20 font-label text-label-sm text-[#F3EFEA]' : 'brief-pill px-3 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-label-sm text-[#9CA3AF]';
+          });
+        });
+      });
+      window.copyDirectEmail = function (btn) {
+        if (navigator.clipboard) navigator.clipboard.writeText('arproduction050@gmail.com').catch(function () {});
+        var orig = btn.textContent; btn.textContent = 'COPIED \u2713';
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      };
+      window.sendSignalBrief = function () {
+        var nm = (document.getElementById('brief-name') || {}).value || 'Developer';
+        var subj = encodeURIComponent('[A.R. Labs Brief] ' + activeScope + ' - ' + nm);
+        window.location.href = 'mailto:arproduction050@gmail.com?subject=' + subj;
+      };
+    })();
   </script>
 </body>
 </html>

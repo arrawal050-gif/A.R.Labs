@@ -203,6 +203,31 @@
     dikha("Naag: " + (a * 2))
 } khatam</pre>
         </div>
+        <div class="rounded-md border border-[#2A2D35] bg-[#181A1F] flex flex-col justify-between overflow-hidden pcb-trace-bg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 border-b border-[#0B5D38] bg-[#0B5D38]/40">
+            <div class="flex items-center gap-gutter-sm"><span class="pcb-led"></span><span class="font-label text-label-sm text-[#4ADE80] uppercase">PCB SANDBOX // main.ng</span></div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="setInlinePreset('hello')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Hello Hinglish</button>
+              <button type="button" onclick="setInlinePreset('loops')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Math &amp; Loops</button>
+              <button type="button" onclick="toggleInlineBytecode()" id="inline-bc-btn" class="px-2 py-1 rounded-sm border border-[#D99B52]/50 bg-[#0F1013] font-label text-[11px] text-[#D99B52] hover:border-[#D99B52] uppercase">Bytecode View</button>
+              <button type="button" onclick="runInlineNaag()" class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-sm font-bold uppercase"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span><span>RUN</span></button>
+            </div>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <textarea id="inline-naag-src" rows="6" spellcheck="false" aria-label="Naag Hinglish Source Code" class="w-full rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md font-label text-label-sm text-on-charcoal focus:border-[#4ADE80] focus:ring-0 leading-relaxed">lao "math_box"
+shuru {
+  scores = [92, 97, 95, 99]
+  dikha("NVM v1.0.0 Ready // Avg: " + average(scores) + "%")
+  har_ek s in scores {
+    dikha("  -> benchmark: " + s)
+  }
+} khatam</textarea>
+            <div class="rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md">
+              <div class="flex items-center justify-between mb-1"><span id="inline-naag-label" class="font-label text-label-sm text-[#4ADE80] uppercase">STDOUT</span><span id="inline-naag-time" class="font-label text-label-sm text-dark-secondary">READY</span></div>
+              <pre id="inline-naag-out" class="font-label text-label-sm text-[#4ADE80] whitespace-pre-wrap leading-relaxed max-h-36 overflow-auto">$ Click "RUN" to execute via NaagWebVM</pre>
+            </div>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
           <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">01 // GUI IDE</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">Naag Studio (1.0.0)</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Native Win32 dark-mode editor &amp; F5 runner.</p></div>
           <div class="p-gutter-lg rounded-md border border-charcoal-border bg-charcoal-card"><span class="font-label text-label-sm text-signal uppercase">02 // GLOBAL PATH</span><h3 class="font-headline text-headline-sm text-on-charcoal mt-1">Naag CLI &amp; NVM</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p></div>
@@ -234,6 +259,7 @@
       <a href="index.html#contact" onclick="document.getElementById('mobile-drawer').close()" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Contact</a>
     </nav>
   </dialog>
+  <script src="naag_web_vm.js"></script>
   <script>
     var TERM_CMDS = {
       win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=\\\"$env:TEMP\\NaagSetup.exe\\\"; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
@@ -273,6 +299,24 @@
         v.textContent = 'shuru {\n    a = 15\n    dikha("Naag: " + (a * 2))\n} khatam';
       }
     }
+    var inlineShowBc = false;
+    function runInlineNaag() {
+      var src = document.getElementById('inline-naag-src').value, outEl = document.getElementById('inline-naag-out'), timeEl = document.getElementById('inline-naag-time'), labelEl = document.getElementById('inline-naag-label');
+      try {
+        var res = window.NaagWebVM.runNaag(src, null);
+        timeEl.textContent = res.elapsedMs + ' ms';
+        labelEl.textContent = inlineShowBc ? 'BYTECODE (.NGC)' : 'STDOUT';
+        outEl.textContent = inlineShowBc ? res.disassembly : (res.output || '(no stdout)');
+      } catch (err) { labelEl.textContent = 'COMPILER / VM ERROR'; timeEl.textContent = 'ERR'; outEl.textContent = err.message; }
+    }
+    function setInlinePreset(which) {
+      var ta = document.getElementById('inline-naag-src'); if (!ta) return;
+      if (which === 'hello') ta.value = 'shuru {\n  naam = "Anuj"\n  dikha("Namaste " + naam + "!")\n  umar = 20\n  agar umar >= 18 { dikha("Ready to engineer!") }\n} khatam';
+      else ta.value = 'lao "math_box"\nshuru {\n  scores = [92, 97, 95, 99]\n  dikha("Avg: " + average(scores) + "%")\n  har_ek s in scores { dikha("  -> " + s) }\n} khatam';
+      runInlineNaag();
+    }
+    function toggleInlineBytecode() { inlineShowBc = !inlineShowBc; document.getElementById('inline-bc-btn').textContent = inlineShowBc ? 'VIEW STDOUT' : 'Bytecode View'; runInlineNaag(); }
+    if (document.getElementById('inline-naag-src') && window.NaagWebVM) { runInlineNaag(); }
   </script>
 </body>
 </html>

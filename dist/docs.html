@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>Naag Language (v1.0.0) — Official Documentation Portal</title>
   <meta name="description" content="Complete reference manual for the Naag Programming Language: CLI, syntax, loops, functions, and standard library modules.">
   <meta property="og:title" content="Naag Language (v1.0.0) — Official Documentation">
@@ -18,15 +19,12 @@
     theme: {
       extend: {
         colors: {
-          'signal': '#FF4D1C', 'signal-dark': '#AF2900', 'on-signal': '#272727',
-          'cobalt': '#3457F1', 'on-cobalt': '#FFFFFF',
-          'bone': '#F2F0E9', 'on-bone': '#141517', 'bone-muted': '#464749', 'bone-border': '#D5D2C8',
-          'charcoal': '#141517', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#1B1C1E', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2E3035',
-          'light-primary': '#AF2900', 'light-secondary': '#2249E4', 'light-surface': '#F2F0E9', 'light-surface-container-low': '#EAE7DF',
-          'dark-surface': '#121315', 'dark-surface-container-low': '#1B1C1E', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#ABABAD', 'dark-secondary': '#B9C3FF'
+          'signal': '#EA580C', 'signal-bright': '#F97316', 'copper': '#D49B4B', 'emerald-pcb': '#22C55E',
+          'charcoal': '#0B0C0F', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#12141A', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2A2D35',
+          'dark-surface': '#0B0C0F', 'dark-surface-container-low': '#12141A', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#9CA3AF', 'dark-secondary': '#D49B4B'
         },
         spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
-        fontFamily: { 'display': ['"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"Space Mono"', 'monospace'] },
+        fontFamily: { 'display': ['"Syne"', '"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Inter"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"JetBrains Mono"', '"Space Mono"', 'monospace'] },
         fontSize: {
           'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
           'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
@@ -41,68 +39,91 @@
     }
   };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="docs.css">
   <style>html { scroll-behavior: smooth; } .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
 </head>
-<body class="min-h-screen bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-signal selection:text-charcoal">
-  <header class="sticky top-0 z-40 border-b border-charcoal-border bg-charcoal">
+<body class="min-h-screen bg-[#0B0C0F] text-[#F3EFEA] font-body antialiased selection:bg-[#EA580C] selection:text-white">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-md">
-        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-signal transition-colors">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="4" stroke="#FF4D1C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#FF4D1C"/></svg>
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-[#F97316] transition-colors">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" stroke="#EA580C" stroke-width="2"/><path d="M7 20L12 8L17 20M9 16H15" stroke="#F3EFEA" stroke-width="2" stroke-linecap="round"/><circle cx="20.5" cy="19.5" r="2" fill="#22C55E"/></svg>
           <span class="font-headline text-headline-sm tracking-tight uppercase">A.R. LABS</span>
         </a>
-        <a href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-charcoal-border bg-charcoal-card font-label text-label-sm text-dark-on-surface-variant hover:border-signal hover:text-on-charcoal transition-colors">
-          <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+        <a href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_docs.ng" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-[#12141A]/90 font-label text-label-sm text-[#9CA3AF] hover:border-[#D49B4B] hover:text-[#F3EFEA] transition-colors">
+          <span class="led-3d led-green led-pulse"></span>
           <span>Generated by Naag (.ng)</span>
         </a>
       </div>
       <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
-        <a href="index.html#work" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Work</a>
-        <a href="index.html#studio" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Studio</a>
-        <a href="naag.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Naag</a>
-        <a href="docs.html" class="font-label text-label-md font-bold uppercase text-signal transition-colors">Docs</a>
-        <a href="playground.html" class="font-label text-label-md font-bold uppercase text-dark-on-surface-variant hover:text-signal transition-colors">Playground &#9654;</a>
+        <a href="index.html#work" class="font-label text-label-md font-bold uppercase text-[#9CA3AF] hover:text-[#F97316] transition-colors">Work</a>
+        <a href="index.html#studio" class="font-label text-label-md font-bold uppercase text-[#9CA3AF] hover:text-[#F97316] transition-colors">Studio</a>
+        <a href="naag.html" class="font-label text-label-md font-bold uppercase text-[#9CA3AF] hover:text-[#F97316] transition-colors">Naag</a>
+        <a href="docs.html" aria-current="page" class="font-label text-label-md font-bold uppercase text-[#F97316] border-b-2 border-[#EA580C] pb-0.5 transition-colors">Docs</a>
+        <a href="playground.html" class="font-label text-label-md font-bold uppercase text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Playground &#9654;</a>
       </nav>
       <div class="flex items-center gap-gutter-sm">
-        <a href="index.html#contact" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase hover:opacity-90 transition-opacity">
+        <a href="index.html#contact" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-lg bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-md font-bold uppercase shadow-[0_0_20px_rgba(234,88,12,0.35)] transition-all">
           <span>GET IN TOUCH &rarr;</span>
         </a>
-        <button type="button" onclick="document.getElementById('mobile-drawer').showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-charcoal-border bg-charcoal-card text-on-charcoal">
+        <button type="button" onclick="document.getElementById('mobile-drawer').showModal()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 bg-[#12141A] text-on-charcoal">
           <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
   </header>
-  <div class="container docs-layout">
-    <aside class="docs-sidebar" aria-label="Table of Contents">
-      <div class="docs-nav-search" style="margin-bottom:0.9rem">
-        <input id="doc-search" class="docs-search-input" type="search" placeholder="Search docs (Ctrl+K)...">
-        <span id="doc-kbd-hint" class="kbd-hint">Ctrl+K</span>
+  <div class="pcb-section min-h-screen">
+    <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-naag-bytecode.png');"></div>
+    <div class="max-w-7xl mx-auto px-page-margin pt-12 pb-4 relative z-10">
+      <div class="watermark-header reveal">
+        <span class="watermark-text" aria-hidden="true">REFERENCE</span>
+        <div class="relative z-10 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>NVM v1.0 DOCS</span></span>
+            <span class="font-label text-label-sm text-[#D49B4B] uppercase">SYS.DOCS // BYTECODE &amp; STDLIB MANUAL</span>
+          </div>
+          <h1 class="font-display text-headline-lg-mobile md:text-display-lg uppercase text-[#F8FAFC]">Naag Language Reference</h1>
+          <div class="flex items-center gap-3">
+            <div class="title-accent-bar"></div>
+            <svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg>
+          </div>
+        </div>
       </div>
-      <div class="toc-heading">Naag v1.0 Reference</div>
-      <ul class="toc-list" id="toc-list">
-        <li><a class="toc-link active" href="#intro">1. Introduction &amp; Architecture</a></li>
-        <li><a class="toc-link" href="#cli">2. Installation &amp; CLI</a></li>
-        <li><a class="toc-link" href="#basics">3. Basics &amp; Data Types</a></li>
-        <li><a class="toc-link" href="#operators">4. Input, Output &amp; Operators</a></li>
-        <li><a class="toc-link" href="#control-flow">5. Control Flow &amp; Loops</a></li>
-        <li><a class="toc-link" href="#functions">6. Functions &amp; Error Handling</a></li>
-        <li><a class="toc-link" href="#stdlib">7. Standard Library (lao)</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-math">7.1 math_box</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-file">7.2 file_box &amp; json_box</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-table">7.3 table (CSV)</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-web">7.4 web (HTTP)</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-game">7.5 game (Win32 GDI)</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-ml">7.6 ml_box (ML &amp; MLP)</a></li>
-        <li><a class="toc-link toc-sub" href="#mod-ai">7.7 ai_box &amp; Extras</a></li>
-        <li><a class="toc-link" href="#walkthroughs">8. Game &amp; Web Walkthroughs</a></li>
-      </ul>
-    </aside>
-    <main class="docs-content">
+    </div>
+    <div class="max-w-7xl mx-auto px-page-margin docs-layout">
+      <aside class="docs-sidebar" aria-label="Table of Contents">
+        <div class="docs-nav-search" style="margin-bottom:0.95rem">
+          <input id="doc-search" class="docs-search-input" type="search" placeholder="Search docs (Ctrl+K)..." aria-label="Search documentation">
+          <span id="doc-kbd-hint" class="kbd-hint">Ctrl+K</span>
+          <button id="doc-search-clear" class="doc-search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="toc-heading"><span class="led-3d led-green led-pulse"></span><span>Naag v1.0 Reference</span></div>
+        <ul class="toc-list" id="toc-list">
+          <li><a class="toc-link active" href="#intro">1. Introduction &amp; Architecture</a></li>
+          <li><a class="toc-link" href="#cli">2. Installation &amp; CLI</a></li>
+          <li><a class="toc-link" href="#basics">3. Basics &amp; Data Types</a></li>
+          <li><a class="toc-link" href="#operators">4. Input, Output &amp; Operators</a></li>
+          <li><a class="toc-link" href="#control-flow">5. Control Flow &amp; Loops</a></li>
+          <li><a class="toc-link" href="#functions">6. Functions &amp; Error Handling</a></li>
+          <li><a class="toc-link" href="#stdlib">7. Standard Library (lao)</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-math">7.1 math_box</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-file">7.2 file_box &amp; json_box</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-table">7.3 table (CSV)</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-web">7.4 web (HTTP)</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-game">7.5 game (Win32 GDI)</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-ml">7.6 ml_box (ML &amp; MLP)</a></li>
+          <li><a class="toc-link toc-sub" href="#mod-ai">7.7 ai_box &amp; Extras</a></li>
+          <li><a class="toc-link" href="#walkthroughs">8. Game &amp; Web Walkthroughs</a></li>
+        </ul>
+        <div class="mt-4 pt-3 border-t border-white/10 flex flex-col gap-2">
+          <a href="assets/Naag_Documentation_v1.0.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[#D49B4B]/40 bg-[#0B0C0F]/80 font-label text-label-sm font-bold uppercase text-[#D49B4B] hover:border-[#D49B4B] transition-colors">Download PDF Manual &darr;</a>
+          <a href="playground.html" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#EA580C]/20 border border-[#EA580C]/50 font-label text-label-sm font-bold uppercase text-[#F97316] hover:bg-[#EA580C] hover:text-white transition-colors">Open Playground &#9654;</a>
+        </div>
+      </aside>
+      <main class="docs-content">
 <section id="intro" class="doc-section">
   <div class="eyebrow">01 // OVERVIEW &amp; ARCHITECTURE</div>
   <h2>Introduction &amp; N.A.A.G. Architecture</h2>
@@ -300,7 +321,7 @@ shuru {
     </tbody>
   </table>
 
-  <h3 id="mod-file">7.2 <code>lao "file_box"</code> &amp; <code>lao "json_box"</code></h3>
+  <h3 id="mod-file">7.2 <code>lao "file_box"</code> &amp; <code>lao "json_box"</code> <span class="cli-badge">CLI-ONLY (NVM)</span></h3>
   <table class="doc-table">
     <thead><tr><th>Function</th><th>Description</th></tr></thead>
     <tbody>
@@ -311,7 +332,7 @@ shuru {
     </tbody>
   </table>
 
-  <h3 id="mod-table">7.3 <code>lao "table"</code> (CSV Engine)</h3>
+  <h3 id="mod-table">7.3 <code>lao "table"</code> (CSV Engine) <span class="cli-badge">CLI-ONLY (NVM)</span></h3>
   <table class="doc-table">
     <thead><tr><th>Function</th><th>Description</th></tr></thead>
     <tbody>
@@ -323,7 +344,7 @@ shuru {
     </tbody>
   </table>
 
-  <h3 id="mod-web">7.4 <code>lao "web"</code> (HTTP Server &amp; Client)</h3>
+  <h3 id="mod-web">7.4 <code>lao "web"</code> (HTTP Server &amp; Client) <span class="cli-badge">CLI-ONLY (NVM)</span></h3>
   <table class="doc-table">
     <thead><tr><th>Function</th><th>Description</th></tr></thead>
     <tbody>
@@ -376,7 +397,7 @@ shuru {
 } khatam</pre>
   </div>
 
-  <h3 id="mod-ai">7.7 <code>lao "ai_box"</code> &amp; Extra Modules</h3>
+  <h3 id="mod-ai">7.7 <code>lao "ai_box"</code> &amp; Extra Modules <span class="cli-badge">CLI-ONLY (NVM)</span></h3>
   <table class="doc-table">
     <thead><tr><th>Module / Function</th><th>Description</th></tr></thead>
     <tbody>
@@ -435,23 +456,60 @@ shuru {
   </div>
 </section>
 
-    </main>
+      </main>
+    </div>
   </div>
-  <footer class="footer">
-    <div class="container">&copy; 2026 A.R. Labs · Anuj Rawal · Naag Documentation v1.0</div>
+  <footer class="border-t border-white/10 bg-[#0B0C0F] text-[#9CA3AF]">
+    <div class="max-w-7xl mx-auto px-page-margin py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-[#12141A] border border-white/10 font-label text-label-sm font-bold text-[#F3EFEA]">AR</span>
+            <span class="font-headline text-headline-sm tracking-tight uppercase text-[#F3EFEA]">A.R. LABS</span>
+          </div>
+          <p class="text-body-sm text-[#9CA3AF] max-w-sm leading-relaxed">Applied Intelligence, Embedded Systems &amp; Open Architectures. Engineering modern cognitive tools, screenless child companions, and specialized hardware telemetry.</p>
+          <div class="inline-flex items-center gap-2 font-label text-label-sm text-[#4ADE80] pt-1"><span class="led-3d led-green led-pulse"></span><span>Global Production Node &middot; Operational</span></div>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">DIGITAL PLATFORMS</h3>
+          <a href="https://ai-os-powerd-by-ar-labs.vercel.app" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#F97316] transition-colors">AI-OS Operating Platform &#8599;</a>
+          <a href="https://arproduction050-byte.github.io/A.R.-Publications/" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#F97316] transition-colors">A.R. Publications &#8599;</a>
+          <a href="https://help-desk-eee.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#F97316] transition-colors">Help Desk EEE &#8599;</a>
+          <a href="naag.html" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Naag Language &amp; Studio &#8599;</a>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">HARDWARE &amp; MOBILE</h3>
+          <a href="index.html#work" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Sakhi Hardware Companion</a>
+          <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Bluetooth Extender (.APK)</a>
+          <a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Academic Portal (.APK)</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">LEADERSHIP</h3>
+          <a href="https://arrawal050-gif.github.io/protfolio/" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#D49B4B] transition-colors">Anuj Rawal Portfolio &#8599;</a>
+          <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#D49B4B] transition-colors">GitHub &#8599;</a>
+          <a href="https://www.linkedin.com/in/anujrawal-ar" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#D49B4B] transition-colors">LinkedIn &#8599;</a>
+          <a href="https://www.instagram.com/anujrawal.ar" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#F97316] transition-colors">Instagram &#8599;</a>
+          <a href="https://www.youtube.com/@arpublications005" target="_blank" rel="noopener noreferrer" class="text-body-sm text-[#9CA3AF] hover:text-[#EF4444] transition-colors">YouTube &#8599;</a>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="font-label text-label-sm text-[#9CA3AF]">&copy; 2026 A.R. Labs Collective &middot; Built from scratch by Anuj Rawal &middot; Powered by <strong class="text-[#F3EFEA]">N.A.A.G. (NVM v1.0.0)</strong></span>
+        <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-3.5 py-2 rounded-lg border border-white/15 bg-[#12141A] font-label text-label-sm text-[#F3EFEA] hover:border-[#D49B4B] transition-colors">Back to top &uarr;</button>
+      </div>
+    </div>
   </footer>
-  <dialog id="mobile-drawer" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full border-l border-charcoal-border bg-charcoal text-on-charcoal p-0">
-    <header class="flex items-center justify-between p-gutter-lg border-b border-charcoal-border">
+  <dialog id="mobile-drawer" closedby="any" aria-labelledby="mobile-drawer-title" class="m-0 ml-auto h-full max-w-xs w-full border-l border-white/10 bg-[#0B0C0F] text-[#F3EFEA] p-0">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-white/10">
       <h2 id="mobile-drawer-title" class="font-label text-label-lg uppercase text-on-charcoal">A.R. LABS MENU</h2>
-      <button type="button" onclick="document.getElementById('mobile-drawer').close()" aria-label="Close menu" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-border text-on-charcoal"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>
+      <button type="button" onclick="document.getElementById('mobile-drawer').close()" aria-label="Close menu" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/15 text-on-charcoal"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button>
     </header>
     <nav class="flex flex-col p-gutter-lg gap-gutter-md">
-      <a href="index.html#work" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Work</a>
-      <a href="index.html#studio" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Studio</a>
-      <a href="naag.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Naag Language</a>
-      <a href="docs.html" class="font-headline text-headline-md text-signal">Docs</a>
-      <a href="playground.html" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Playground &#9654;</a>
-      <a href="index.html#contact" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Contact</a>
+      <a href="index.html#work" class="font-headline text-headline-md text-on-charcoal hover:text-[#F97316]">Work</a>
+      <a href="index.html#studio" class="font-headline text-headline-md text-on-charcoal hover:text-[#F97316]">Studio</a>
+      <a href="naag.html" class="font-headline text-headline-md text-on-charcoal hover:text-[#F97316]">Naag Language</a>
+      <a href="docs.html" class="font-headline text-headline-md text-[#F97316]">Docs</a>
+      <a href="playground.html" class="font-headline text-headline-md text-on-charcoal hover:text-[#4ADE80]">Playground &#9654;</a>
+      <a href="index.html#contact" class="font-headline text-headline-md text-on-charcoal hover:text-[#F97316]">Contact</a>
     </nav>
   </dialog>
   <script>
@@ -488,11 +546,17 @@ shuru {
         copyBtn.textContent = 'Copied!';
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
       });
+      actions.appendChild(copyBtn);
+      if (rawCode.includes('lao "web"')) {
+        const badge = document.createElement('span');
+        badge.className = 'cli-badge';
+        badge.textContent = 'CLI-Only (NVM)';
+        actions.appendChild(badge);
+      }
       const runBtn = document.createElement('button');
       runBtn.className = 'code-btn run-btn run-playground-btn';
       runBtn.type = 'button';
       runBtn.textContent = 'Run in Playground \u25B6';
-      actions.appendChild(copyBtn);
       actions.appendChild(runBtn);
     });
     function encodeUtf8Base64(str) {
@@ -519,7 +583,8 @@ shuru {
         const isMatch = !matched && a.getAttribute('href') === '#' + id;
         if (isMatch) matched = true;
         a.classList.toggle('active', isMatch);
-        a.setAttribute('aria-current', isMatch ? 'true' : 'false');
+        if (isMatch) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
       });
     }
     if ('IntersectionObserver' in window) {
@@ -532,6 +597,7 @@ shuru {
       }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
       targets.forEach(el => io.observe(el));
     }
+    tocLinks.forEach(a => { a.addEventListener('click', () => setActiveLink(a.getAttribute('href').slice(1))); });
     window.addEventListener('scroll', () => {
       if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24 && targets.length) {
         setActiveLink(targets[targets.length - 1].id);
@@ -540,17 +606,14 @@ shuru {
     if (targets[0]) setActiveLink(targets[0].id);
     const searchInput = document.getElementById('doc-search');
     const kbdHint = document.getElementById('doc-kbd-hint');
+    const clearBtn = document.getElementById('doc-search-clear');
     const docSections = Array.from(document.querySelectorAll('.doc-section'));
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault(); searchInput.focus();
-      }
-    });
-    searchInput.addEventListener('focus', () => { if (kbdHint) kbdHint.style.display = 'none'; });
-    searchInput.addEventListener('blur', () => { if (kbdHint && searchInput.value.length === 0) kbdHint.style.display = ''; });
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (kbdHint) kbdHint.style.display = (searchInput.value.length > 0 || document.activeElement === searchInput) ? 'none' : '';
+    function applyDocFilter() {
+      const val = searchInput.value;
+      const q = val.trim().toLowerCase();
+      const hasVal = val.length > 0;
+      if (kbdHint) kbdHint.style.display = (hasVal || document.activeElement === searchInput) ? 'none' : '';
+      if (clearBtn) clearBtn.classList.toggle('visible', hasVal);
       docSections.forEach(sec => {
         const hit = q.length > 0 && sec.textContent.toLowerCase().includes(q);
         sec.classList.toggle('search-match', hit);
@@ -560,7 +623,25 @@ shuru {
         const txt = (a.textContent + ' ' + (targetEl ? targetEl.textContent : '')).toLowerCase();
         a.classList.toggle('search-hidden', q.length > 0 && !txt.includes(q));
       });
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); searchInput.focus();
+      }
     });
+    searchInput.addEventListener('focus', applyDocFilter);
+    searchInput.addEventListener('blur', applyDocFilter);
+    searchInput.addEventListener('input', applyDocFilter);
+    if (clearBtn) clearBtn.addEventListener('click', () => { searchInput.value = ''; applyDocFilter(); searchInput.focus(); });
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      document.querySelectorAll('dialog[closedby="any"]').forEach(dlg => {
+        let pressedOut = false;
+        const outside = (e) => { const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+        dlg.addEventListener('pointerdown', e => { pressedOut = outside(e); });
+        dlg.addEventListener('pointerup', e => { if (pressedOut && outside(e)) dlg.close(); });
+      });
+    }
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
   </script>
 </body>
 </html>

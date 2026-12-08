@@ -512,27 +512,32 @@ shuru {
     });
     const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
     const targets = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    function updateScrollSpy() {
-      let activeId = targets[0] ? targets[0].id : '';
-      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24 && targets.length) {
-        activeId = targets[targets.length - 1].id;
-      } else {
-        let bestTop = -Infinity;
-        for (const el of targets) {
-          const top = el.getBoundingClientRect().top;
-          if (top <= 160 && top > bestTop) { bestTop = top; activeId = el.id; }
-        }
-      }
+    const visibleSet = new Set();
+    function setActiveLink(id) {
       let matched = false;
       tocLinks.forEach(a => {
-        const isMatch = !matched && a.getAttribute('href') === '#' + activeId;
+        const isMatch = !matched && a.getAttribute('href') === '#' + id;
         if (isMatch) matched = true;
         a.classList.toggle('active', isMatch);
+        a.setAttribute('aria-current', isMatch ? 'true' : 'false');
       });
     }
-    window.addEventListener('scroll', updateScrollSpy, { passive: true });
-    window.addEventListener('hashchange', updateScrollSpy);
-    updateScrollSpy();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) visibleSet.add(en.target.id); else visibleSet.delete(en.target.id); });
+        if (visibleSet.size > 0) {
+          const topMost = targets.find(el => visibleSet.has(el.id));
+          if (topMost) setActiveLink(topMost.id);
+        }
+      }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+      targets.forEach(el => io.observe(el));
+    }
+    window.addEventListener('scroll', () => {
+      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24 && targets.length) {
+        setActiveLink(targets[targets.length - 1].id);
+      }
+    }, { passive: true });
+    if (targets[0]) setActiveLink(targets[0].id);
     const searchInput = document.getElementById('doc-search');
     const kbdHint = document.getElementById('doc-kbd-hint');
     const docSections = Array.from(document.querySelectorAll('.doc-section'));
@@ -541,9 +546,11 @@ shuru {
         e.preventDefault(); searchInput.focus();
       }
     });
+    searchInput.addEventListener('focus', () => { if (kbdHint) kbdHint.style.display = 'none'; });
+    searchInput.addEventListener('blur', () => { if (kbdHint && searchInput.value.length === 0) kbdHint.style.display = ''; });
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
-      if (kbdHint) kbdHint.style.display = searchInput.value.length > 0 ? 'none' : '';
+      if (kbdHint) kbdHint.style.display = (searchInput.value.length > 0 || document.activeElement === searchInput) ? 'none' : '';
       docSections.forEach(sec => {
         const hit = q.length > 0 && sec.textContent.toLowerCase().includes(q);
         sec.classList.toggle('search-match', hit);

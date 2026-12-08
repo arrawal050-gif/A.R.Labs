@@ -119,9 +119,9 @@
           <option value="loops">2. Hinglish Loops &amp; Logic</option>
           <option value="funcs">3. Recursive Kaam (Functions)</option>
           <option value="game">4. Mini Canvas Game</option>
-          <option id="preset-custom-opt" value="custom" hidden>Custom / Docs Snippet</option>
+          <option id="preset-custom-opt" value="custom" hidden>Custom Snippet</option>
         </select>
-        <button id="run-btn" class="btn btn-cyan btn-sm" type="button">&#9654; Run Code</button>
+        <button id="run-btn" class="btn btn-cyan btn-sm" type="button">&#9654; Run Code <span style="opacity:.75;font-size:.75em;margin-left:.25rem">(&#8984;&#8629;)</span></button>
         <button id="share-btn" class="btn btn-outline btn-sm" type="button">Share Link &#128279;</button>
         <button id="clear-btn" class="btn btn-outline btn-sm" type="button">Clear</button>
       </div>
@@ -196,7 +196,16 @@
       lineCountEl.textContent = lines.length + ' lines';
       hl.innerHTML = highlightNaag(input.value);
     }
-    input.addEventListener('input', syncEditor);
+    input.addEventListener('input', () => {
+      syncEditor();
+      var customOpt = document.getElementById('preset-custom-opt');
+      if (customOpt) { customOpt.hidden = false; }
+      if (presetSel.value !== 'custom') { presetSel.value = 'custom'; }
+      if (window.location.search) { try { history.replaceState(null, '', window.location.pathname); } catch (e) {} }
+    });
+    input.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCurrent(); }
+    });
     input.addEventListener('scroll', () => { hl.scrollTop = input.scrollTop; hl.scrollLeft = input.scrollLeft; gutter.scrollTop = input.scrollTop; });
     function showTab(which) {
       const isCanv = (which === 'canvas');
@@ -254,7 +263,16 @@
       shareBtn.textContent = 'Link Copied! \u2713';
       setTimeout(() => { shareBtn.innerHTML = 'Share Link &#128279;'; }, 2000);
     });
-    document.getElementById('clear-btn').addEventListener('click', () => { window.NaagWebVM.stopCanvasGame(); termOut.textContent = ''; });
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      window.NaagWebVM.stopCanvasGame();
+      termOut.textContent = '';
+      execTime.textContent = 'Ready';
+      if (canvasEl && canvasEl.getContext) {
+        var ctx = canvasEl.getContext('2d');
+        ctx.fillStyle = '#0F1013';
+        ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      }
+    });
     presetSel.addEventListener('change', () => { input.value = PRESETS[presetSel.value]; syncEditor(); });
     function decodeUtf8Base64(b64) {
       try {

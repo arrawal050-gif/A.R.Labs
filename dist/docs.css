@@ -1,4 +1,4 @@
-/* Naag Documentation Portal Styles (Stripe/Tailwind-inspired dark cyber-engineering) */
+/* Naag Documentation Portal Styles — 3D Hardware-Chamber & PCB Engineering System */
 .docs-nav-search {
   position: relative;
   flex: 1;
@@ -7,19 +7,24 @@
 
 .docs-search-input {
   width: 100%;
-  padding: 0.48rem 3.8rem 0.48rem 0.9rem;
-  border-radius: 9px;
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  background: rgba(6, 9, 19, 0.9);
-  color: var(--text);
+  padding: 0.5rem 2.2rem 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
   font-size: 0.88rem;
+  font-family: 'JetBrains Mono', monospace;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.docs-search-input::placeholder {
+  color: #94a3b8;
+}
+
 .docs-search-input:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.14);
+  border-color: #D99B52;
+  box-shadow: 0 0 0 3px rgba(217, 155, 82, 0.18);
 }
 
 .kbd-hint {
@@ -50,17 +55,17 @@
   top: 86px;
   max-height: calc(100vh - 104px);
   overflow-y: auto;
-  background: var(--bg-elevated);
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  border-radius: 14px;
+  background: #181A1F;
+  border: 1px solid #2A2D35;
+  border-radius: 8px;
   padding: 1.15rem;
 }
 
 .toc-heading {
-  font-family: Consolas, monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.74rem;
   letter-spacing: 0.12em;
-  color: var(--cyan);
+  color: #4ADE80;
   margin: 0 0 0.75rem;
   text-transform: uppercase;
 }
@@ -77,8 +82,8 @@
 .toc-link {
   display: block;
   padding: 0.42rem 0.7rem;
-  border-radius: 8px;
-  color: var(--muted);
+  border-radius: 6px;
+  color: #9ca3af;
   text-decoration: none;
   font-size: 0.86rem;
   border-left: 2px solid transparent;
@@ -86,14 +91,14 @@
 }
 
 .toc-link:hover {
-  color: var(--text);
-  background: rgba(56, 189, 248, 0.08);
+  color: #f8fafc;
+  background: rgba(217, 155, 82, 0.08);
 }
 
 .toc-link.active {
-  color: var(--cyan);
-  background: rgba(0, 245, 212, 0.1);
-  border-left-color: var(--cyan);
+  color: #F97316;
+  background: rgba(234, 88, 12, 0.12);
+  border-left-color: #F97316;
   font-weight: 600;
 }
 
@@ -111,31 +116,31 @@
 }
 
 .doc-section {
-  background: var(--bg-elevated);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  border-radius: 16px;
+  background: #181A1F;
+  border: 1px solid #2A2D35;
+  border-radius: 8px;
   padding: 2rem;
   margin-bottom: 1.75rem;
   scroll-margin-top: 90px;
 }
 
 .doc-section.search-match {
-  border-color: var(--cyan);
-  box-shadow: 0 0 24px rgba(0, 245, 212, 0.14);
+  border-color: #D99B52;
+  box-shadow: 0 0 24px rgba(217, 155, 82, 0.16);
 }
 
 .doc-section h2 {
   margin: 0 0 0.8rem;
   font-size: 1.65rem;
-  color: var(--text);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  color: #F1F5F9;
+  border-bottom: 1px solid #2A2D35;
   padding-bottom: 0.55rem;
 }
 
 .doc-section h3 {
   margin: 1.5rem 0 0.6rem;
   font-size: 1.15rem;
-  color: var(--blue);
+  color: #D99B52;
   scroll-margin-top: 90px;
 }
 

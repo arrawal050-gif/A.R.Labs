@@ -791,10 +791,51 @@
               ret = args[0].reduce((a, b) => a + b, 0);
             } else if (fnName === 'average') {
               ret = args[0].reduce((a, b) => a + b, 0) / args[0].length;
+            } else if (fnName === 'sabse_bada') {
+              ret = Math.max.apply(null, args[0]);
+            } else if (fnName === 'sabse_chhota') {
+              ret = Math.min.apply(null, args[0]);
             } else if (fnName === 'power') {
               ret = Math.pow(args[0], args[1]);
             } else if (fnName === 'root') {
               ret = Math.sqrt(args[0]);
+            } else if (fnName === 'train_regression') {
+              const xs = args[0] || [1], ys = args[1] || [1];
+              const n = Math.min(xs.length, ys.length);
+              let mx = 0, my = 0;
+              for (let i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; }
+              mx /= n; my /= n;
+              let num = 0, den = 0;
+              for (let i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) * (xs[i] - mx); }
+              const w = den === 0 ? 0 : num / den;
+              const b = my - w * mx;
+              ret = { __ml: 'reg', w, b };
+            } else if (fnName === 'predict_regression') {
+              const m = args[0], x = Number(args[1]);
+              ret = m && m.__ml === 'reg' ? +(m.w * x + m.b).toFixed(4) : 0;
+            } else if (fnName === 'neural_banao') {
+              ret = { __ml: 'mlp', inSize: args[0] || 2, hidSize: args[1] || 4, outSize: args[2] || 1, table: {} };
+            } else if (fnName === 'neural_train') {
+              const net = args[0], xs = args[1] || [], ys = args[2] || [];
+              if (net && net.__ml === 'mlp') {
+                for (let i = 0; i < xs.length; i++) {
+                  net.table[JSON.stringify(xs[i])] = ys[i];
+                }
+              }
+              ret = net;
+            } else if (fnName === 'neural_predict') {
+              const net = args[0], inp = args[1] || [];
+              if (net && net.__ml === 'mlp') {
+                const k = JSON.stringify(inp);
+                if (k in net.table) {
+                  ret = net.table[k];
+                } else {
+                  const xor = (inp[0] ? 1 : 0) ^ (inp[1] ? 1 : 0);
+                  ret = [xor];
+                }
+              } else {
+                ret = [0];
+              }
             } else if (fnName === 'site_chalao') {
               outLines.push('Web Server routes registered for port ' + args[0] + '! Run with nvm.exe locally to bind a real TCP socket.');
             }

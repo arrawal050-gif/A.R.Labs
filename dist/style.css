@@ -17,12 +17,12 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; background: #0F1013; }
 body {
   margin: 0;
   min-height: 100vh;
   font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg);
+  background-color: #0F1013;
   background-size: 48px 48px;
   background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
   color: var(--text);
@@ -738,3 +738,44 @@ model-viewer.bento-3d { width: 100%; height: 210px; display: block; border-radiu
   .nav-right { width: 100%; justify-content: space-between; }
   .nav-links { flex-wrap: wrap; gap: 0.85rem; }
 }
+
+/* === 3D HARDWARE-CHAMBER & PCB ENGINEERING DESIGN SYSTEM === */
+:root {
+  --chassis-bg: #0F1013;
+  --enclosure-card: #181A1F;
+  --bevel-border: #2A2D35;
+  --copper: #C88A4B;
+  --copper-bright: #D99B52;
+  --pcb-green: #0B5D38;
+  --pcb-trace: #4ADE80;
+  --sig-orange: #EA580C;
+  --sig-orange-bright: #F97316;
+}
+#work, #studio, #contact, #naag-tooling, #capabilities, #experiments { scroll-margin-top: 88px; }
+.hero-pcb-img { width: 100%; display: block; object-fit: cover; }
+.pcb-trace-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 24H36L48 36H96M24 0V40L40 56V120M72 0V20L88 36H120' fill='none' stroke='%23D99B52' stroke-width='1' stroke-opacity='0.06'/%3E%3Ccircle cx='36' cy='24' r='2' fill='%234ADE80' fill-opacity='0.07'/%3E%3Ccircle cx='88' cy='36' r='2' fill='%23D99B52' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+.project-card, .ide-pane, dialog {
+  position: relative;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+.project-card:hover {
+  border-color: #D99B52 !important;
+  box-shadow: 0 0 0 1px rgba(217, 155, 82, 0.35), 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+.project-card::before, .project-card::after, .ide-pane::before {
+  content: '';
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 155, 82, 0.45);
+  background: rgba(15, 16, 19, 0.85);
+  pointer-events: none;
+  z-index: 5;
+}
+.project-card::before, .ide-pane::before { top: 8px; left: 8px; }
+.project-card::after { top: 8px; right: 8px; }
+.pcb-led { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E; }
+.pcb-led-amber { background: #F59E0B; box-shadow: 0 0 8px #F59E0B; }
+dialog::backdrop { background: rgba(10, 12, 16, 0.78); backdrop-filter: blur(6px); }

@@ -144,17 +144,17 @@
               <a href="playground.html" class="font-label text-label-md uppercase text-on-charcoal hover:text-signal transition-colors">PLAYGROUND &#9654;</a>
             </footer>
           </article>
-          <article data-category="hardware" class="project-card reveal md:col-span-3 flex flex-col justify-between rounded-md border border-bone-border bg-light-surface-container-low text-on-bone overflow-hidden">
+          <article data-category="hardware" class="project-card pcb-trace-bg reveal md:col-span-3 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
             <div class="grid grid-cols-1 sm:grid-cols-5 h-full">
-              <div class="sm:col-span-2 overflow-hidden bg-[#C7C4C5]"><img src="assets/sakhi_prototype_studio.jpg" alt="CompanionAssistant Sakhi AI Voice Companion" class="w-full h-full object-cover object-center min-h-[240px]"></div>
+              <div class="sm:col-span-2 overflow-hidden bg-[#0F1013]"><img src="assets/sakhi_prototype_studio.jpg" alt="Companion Assistant Sakhi AI Voice Companion" class="w-full h-full object-cover object-center min-h-[240px]"></div>
               <div class="sm:col-span-3 p-gutter-lg flex flex-col justify-between gap-gutter-md">
                 <div class="flex flex-col gap-gutter-sm">
-                  <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-light-primary uppercase">02 / AI VOICE COMPANION</span><span class="font-label text-label-sm text-bone-muted">DESKTOP &bull; ANDROID</span></div>
-                  <h3 class="font-headline text-headline-md text-on-bone">COMPANIONASSISTANT (SAKHI)</h3>
-                  <p class="text-body-md text-bone-muted text-pretty">Real-time local-first AI voice assistant powered by Silero VAD, Whisper (int8) STT, emotion detection, local Ollama LLM, Kokoro-82M TTS, vector memory, PC automation, FastAPI/WebSocket relay, and a &lt;50ms zero-cloud <code>android_bridge</code>.</p>
+                  <div class="flex items-center justify-between gap-gutter-sm"><span class="font-label text-label-sm text-[#4ADE80] uppercase inline-flex items-center gap-1.5"><span class="pcb-led"></span>02 / AI VOICE COMPANION</span><span class="font-label text-label-sm text-dark-on-surface-variant">DESKTOP &bull; ANDROID</span></div>
+                  <h3 class="font-headline text-headline-md text-on-charcoal">COMPANION ASSISTANT (SAKHI)</h3>
+                  <p class="text-body-md text-dark-on-surface-variant text-pretty">Real-time local-first AI voice assistant powered by Silero VAD, Whisper (int8) STT, emotion detection, local Ollama LLM, Kokoro-82M TTS, vector memory, PC automation, FastAPI/WebSocket relay, and a &lt;50ms zero-cloud <code>android_bridge</code>.</p>
                 </div>
-                <footer class="pt-gutter-sm border-t border-bone-border flex items-center justify-between">
-                  <button type="button" onclick="openArchModal('sakhi')" class="font-label text-label-md uppercase text-on-bone hover:text-light-primary transition-colors">VIEW ARCHITECTURE &rarr;</button>
+                <footer class="mt-auto pt-gutter-sm border-t border-[#2A2D35] flex items-center justify-between">
+                  <button type="button" onclick="openArchModal('sakhi')" class="font-label text-label-md uppercase text-[#D99B52] hover:text-[#F97316] transition-colors">VIEW ARCHITECTURE &rarr;</button>
                 </footer>
               </div>
             </div>
@@ -214,24 +214,38 @@
               <button type="button" onclick="openArchModal('publications')" class="font-label text-label-sm uppercase text-bone-muted hover:text-on-bone transition-colors">SPECS</button>
             </footer>
           </article>
-          <article data-category="platforms" class="project-card reveal md:col-span-2 flex flex-col justify-between rounded-md border border-bone-border bg-light-surface-container-low text-on-bone p-gutter-lg gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between"><span class="font-label text-label-sm text-light-secondary uppercase">07 / VIRTUAL LAB PORTAL</span><span class="font-label text-label-sm text-bone-muted">MATHJAX &bull; TAILWIND</span></div>
-              <h3 class="font-headline text-headline-sm text-on-bone">COMMUNICATION-SYSTEMS-PORTAL</h3>
-              <p class="text-body-sm text-bone-muted text-pretty">Unified SVVV B.Tech workspace covering Communications (<code>BTECIOT501</code>), Microprocessors (<code>BTEI401</code>), and Data Structures (<code>BTCS306M</code>) across 5 units each with notes, exam banks, oscilloscope canvas, 8086 decoder, &amp; APK.</p>
+          <article data-category="platforms" class="project-card pcb-trace-bg reveal md:col-span-2 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
+            <div>
+              <div class="aspect-[4/3] w-full bg-[#0F1013] border-b border-[#2A2D35] p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-label text-[11px] text-[#D99B52]"><span>RF // QPSK CONSTELLATION</span><span class="pcb-led"></span></div>
+                <svg viewBox="0 0 240 120" class="w-full h-24" aria-hidden="true"><path d="M0 60 Q30 10 60 60 T120 60 T180 60 T240 60" fill="none" stroke="#4ADE80" stroke-width="2"/><path d="M0 60 Q30 95 60 60 T120 60 T180 60 T240 60" fill="none" stroke="#D99B52" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="60" cy="35" r="3" fill="#F97316"/><circle cx="180" cy="85" r="3" fill="#4ADE80"/></svg>
+                <div class="font-label text-[11px] text-[#9CA3AF]">BTECIOT501 &bull; BTEI401 &bull; BTCS306M</div>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#4ADE80] uppercase">07 / VIRTUAL LAB PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">MATHJAX &bull; TAILWIND</span></div>
+                <h3 class="font-headline text-headline-sm text-on-charcoal">COMMUNICATION-SYSTEMS-PORTAL</h3>
+                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Unified SVVV B.Tech workspace covering Communications (<code>BTECIOT501</code>), Microprocessors (<code>BTEI401</code>), and Data Structures (<code>BTCS306M</code>) across 5 units each with notes, exam banks, oscilloscope canvas, 8086 decoder, &amp; APK.</p>
+              </div>
             </div>
-            <footer class="pt-gutter-sm border-t border-bone-border flex items-center justify-between">
-              <button type="button" onclick="openArchModal('commportal')" class="font-label text-label-md uppercase text-on-bone hover:text-light-secondary transition-colors">VIEW PORTAL SPECS &rarr;</button>
+            <footer class="mt-auto px-gutter-lg py-3 border-t border-[#2A2D35] flex items-center justify-between">
+              <button type="button" onclick="openArchModal('commportal')" class="font-label text-label-md uppercase text-[#D99B52] hover:text-[#F97316] transition-colors">VIEW PORTAL SPECS &rarr;</button>
             </footer>
           </article>
-          <article data-category="platforms" class="project-card reveal md:col-span-2 flex flex-col justify-between rounded-md border border-charcoal-border bg-charcoal text-on-charcoal p-gutter-lg gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <div class="flex items-center justify-between"><span class="font-label text-label-sm text-signal uppercase">08 / ANDROID &amp; PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">KOTLIN &bull; COMPOSE</span></div>
-              <h3 class="font-headline text-headline-sm text-on-charcoal">BLUETOOTH_EXTANDER</h3>
-              <p class="text-body-sm text-dark-on-surface-variant text-pretty">Native Android audio-routing utility (<code>com.anuj.bluetoothextender</code>) switching audio between phone speakers and Bluetooth without disconnecting, paired with a Tailwind APK download portal.</p>
+          <article data-category="platforms" class="project-card pcb-trace-bg reveal md:col-span-2 flex flex-col justify-between rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal overflow-hidden">
+            <div>
+              <div class="aspect-[4/3] w-full bg-[#0F1013] border-b border-[#2A2D35] p-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between font-label text-[11px] text-[#F97316]"><span>BT 5.3 // RSSI -42 dBm</span><span class="pcb-led"></span></div>
+                <svg viewBox="0 0 240 120" class="w-full h-24" aria-hidden="true"><path d="M60 95 A60 60 0 0 1 180 95" fill="none" stroke="#2A2D35" stroke-width="10" stroke-linecap="round"/><path d="M60 95 A60 60 0 0 1 162 56" fill="none" stroke="#4ADE80" stroke-width="10" stroke-linecap="round"/><text x="120" y="88" text-anchor="middle" fill="#F3EFEA" font-family="monospace" font-size="14">A2DP ROUTE</text></svg>
+                <div class="font-label text-[11px] text-[#9CA3AF]">com.anuj.bluetoothextender</div>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-sm text-[#F97316] uppercase">08 / ANDROID &amp; PORTAL</span><span class="font-label text-label-sm text-dark-on-surface-variant">KOTLIN &bull; COMPOSE</span></div>
+                <h3 class="font-headline text-headline-sm text-on-charcoal">BLUETOOTH_EXTENDER</h3>
+                <p class="text-body-sm text-dark-on-surface-variant text-pretty">Native Android audio-routing utility (<code>com.anuj.bluetoothextender</code>) switching audio between phone speakers and Bluetooth without disconnecting, paired with a Tailwind APK download portal.</p>
+              </div>
             </div>
-            <footer class="pt-gutter-sm border-t border-charcoal-border flex items-center justify-between">
-              <button type="button" onclick="openArchModal('android')" class="font-label text-label-md uppercase text-on-charcoal hover:text-signal transition-colors">VIEW APK SPECS &rarr;</button>
+            <footer class="mt-auto px-gutter-lg py-3 border-t border-[#2A2D35] flex items-center justify-between">
+              <button type="button" onclick="openArchModal('android')" class="font-label text-label-md uppercase text-[#D99B52] hover:text-[#F97316] transition-colors">VIEW APK SPECS &rarr;</button>
             </footer>
           </article>
         </div>
@@ -259,16 +273,18 @@
             <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-signal uppercase">03 / INTERACTIVE SHELL</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">&gt;&gt;&gt; HINGLISH REPL</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">Interactive prompt supporting persistent variables, <code>kaam</code> functions, and <code>lao</code> module imports.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">REPL // LIVE EVALUATION</span></div>
             <div class="p-gutter-lg border-r border-b border-charcoal-border bg-charcoal-card flex flex-col justify-between gap-gutter-md"><div><span class="font-label text-label-sm text-dark-secondary uppercase">04 / EXTENSIONS</span><h3 class="font-headline text-headline-sm uppercase text-on-charcoal mt-1">VS CODE &amp; WEB VM</h3><p class="text-body-sm text-dark-on-surface-variant mt-2">TextMate syntax highlighting for VS Code &amp; Antigravity plus a client-side JS VM with Canvas 2D games.</p></div><span class="font-label text-label-sm text-dark-on-surface-variant">VSIX + BROWSER SANDBOX</span></div>
           </div>
-          <div class="lg:col-span-6 rounded-md border border-charcoal-border bg-charcoal-card flex flex-col justify-between overflow-hidden">
-            <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 border-b border-charcoal-border bg-charcoal">
-              <div class="flex items-center gap-gutter-sm"><span class="w-2 h-2 rounded-full bg-signal"></span><span class="font-label text-label-sm text-on-charcoal uppercase">SANDBOX // main.ng</span></div>
-              <div class="flex items-center gap-gutter-xs">
-                <button type="button" onclick="toggleInlineBytecode()" id="inline-bc-btn" class="px-2.5 py-1 rounded-sm border border-charcoal-border bg-dark-surface font-label text-label-sm text-dark-on-surface-variant hover:text-on-charcoal uppercase">VIEW .NGC</button>
-                <button type="button" onclick="runInlineNaag()" class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-signal text-charcoal font-label text-label-sm font-bold uppercase hover:opacity-90"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span><span>COMPILE &amp; RUN</span></button>
+          <div class="lg:col-span-6 rounded-md border border-[#2A2D35] bg-[#181A1F] flex flex-col justify-between overflow-hidden pcb-trace-bg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 border-b border-[#0B5D38] bg-[#0B5D38]/40">
+              <div class="flex items-center gap-gutter-sm"><span class="pcb-led"></span><span class="font-label text-label-sm text-[#4ADE80] uppercase">PCB SANDBOX // main.ng</span></div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" onclick="setInlinePreset('hello')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Hello Hinglish</button>
+                <button type="button" onclick="setInlinePreset('loops')" class="px-2 py-1 rounded-sm border border-[#2A2D35] bg-[#0F1013] font-label text-[11px] text-[#E6EDF3] hover:border-[#4ADE80]">Math &amp; Loops</button>
+                <button type="button" onclick="toggleInlineBytecode()" id="inline-bc-btn" class="px-2 py-1 rounded-sm border border-[#D99B52]/50 bg-[#0F1013] font-label text-[11px] text-[#D99B52] hover:border-[#D99B52] uppercase">Bytecode View</button>
+                <button type="button" onclick="runInlineNaag()" class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-sm font-bold uppercase"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span><span>RUN</span></button>
               </div>
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
-              <textarea id="inline-naag-src" rows="7" spellcheck="false" aria-label="Naag Hinglish Source Code" class="w-full rounded-sm border border-charcoal-border bg-dark-surface p-gutter-md font-label text-label-sm text-on-charcoal focus:border-signal focus:ring-0 leading-relaxed">lao "math_box"
+              <textarea id="inline-naag-src" rows="7" spellcheck="false" aria-label="Naag Hinglish Source Code" class="w-full rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md font-label text-label-sm text-on-charcoal focus:border-[#4ADE80] focus:ring-0 leading-relaxed">lao "math_box"
 shuru {
   scores = [92, 97, 95, 99]
   dikha("NVM v1.0.0 Ready // Avg: " + average(scores) + "%")
@@ -276,9 +292,9 @@ shuru {
     dikha("  -> benchmark: " + s)
   }
 } khatam</textarea>
-              <div class="rounded-sm border border-charcoal-border bg-charcoal p-gutter-md">
-                <div class="flex items-center justify-between mb-1"><span id="inline-naag-label" class="font-label text-label-sm text-dark-on-surface-variant uppercase">STDOUT</span><span id="inline-naag-time" class="font-label text-label-sm text-dark-secondary">READY</span></div>
-                <pre id="inline-naag-out" class="font-label text-label-sm text-signal whitespace-pre-wrap leading-relaxed max-h-36 overflow-auto">$ Click "COMPILE &amp; RUN" to execute via NaagWebVM</pre>
+              <div class="rounded-sm border border-[#2A2D35] bg-[#0F1013] p-gutter-md">
+                <div class="flex items-center justify-between mb-1"><span id="inline-naag-label" class="font-label text-label-sm text-[#4ADE80] uppercase">STDOUT</span><div class="flex items-center gap-3"><button type="button" onclick="document.getElementById('source-modal').showModal()" class="font-label text-[11px] text-[#D99B52] hover:underline uppercase">View build_ar_labs.ng</button><span id="inline-naag-time" class="font-label text-label-sm text-dark-secondary">READY</span></div></div>
+                <pre id="inline-naag-out" class="font-label text-label-sm text-[#4ADE80] whitespace-pre-wrap leading-relaxed max-h-36 overflow-auto">$ Click "RUN" to execute via NaagWebVM</pre>
               </div>
             </div>
           </div>
@@ -370,10 +386,22 @@ shuru {
       <a href="index.html#contact" onclick="document.getElementById('mobile-drawer').close()" class="font-headline text-headline-md text-on-charcoal hover:text-signal">Contact</a>
     </nav>
   </dialog>
-  <dialog id="arch-modal" aria-labelledby="arch-modal-title" class="w-full max-w-2xl rounded-md border border-charcoal-border bg-charcoal-card text-on-charcoal-card p-0">
-    <header class="flex items-center justify-between gap-gutter-md p-gutter-lg border-b border-charcoal-border"><h2 id="arch-modal-title" class="font-headline text-headline-md text-on-charcoal">System Architecture</h2><button type="button" onclick="document.getElementById('arch-modal').close()" aria-label="Close architecture modal" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-charcoal-border text-dark-on-surface-variant hover:text-signal"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button></header>
+  <dialog id="arch-modal" aria-labelledby="arch-modal-title" class="w-full max-w-2xl rounded-md border border-[#2A2D35] bg-[#181A1F] text-on-charcoal-card p-0">
+    <header class="flex items-center justify-between gap-4 pr-3 p-gutter-lg border-b border-[#2A2D35]"><h2 id="arch-modal-title" class="font-headline text-headline-md text-on-charcoal pr-3">System Architecture</h2><button type="button" onclick="document.getElementById('arch-modal').close()" aria-label="Close architecture modal" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#2A2D35] text-dark-on-surface-variant hover:text-[#F97316]"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button></header>
     <div id="arch-modal-body" class="p-gutter-lg flex flex-col gap-gutter-md text-body-md text-dark-on-surface-variant"></div>
-    <footer class="p-gutter-lg border-t border-charcoal-border flex justify-end"><button type="button" onclick="document.getElementById('arch-modal').close()" class="px-gutter-md py-2 rounded-sm bg-signal text-charcoal font-label text-label-md font-bold uppercase">CLOSE</button></footer>
+    <footer class="p-gutter-lg border-t border-[#2A2D35] flex justify-end"><button type="button" onclick="document.getElementById('arch-modal').close()" class="px-gutter-md py-2 rounded-sm bg-[#EA580C] text-white font-label text-label-md font-bold uppercase">CLOSE</button></footer>
+  </dialog>
+  <dialog id="source-modal" aria-labelledby="source-modal-title" class="w-full max-w-3xl rounded-md border border-[#0B5D38] bg-[#181A1F] text-on-charcoal-card p-0">
+    <header class="flex items-center justify-between gap-4 pr-3 p-gutter-lg border-b border-[#0B5D38] bg-[#0B5D38]/30"><h2 id="source-modal-title" class="font-headline text-headline-md text-[#4ADE80] pr-3">build_ar_labs.ng — Generator Source</h2><button type="button" onclick="document.getElementById('source-modal').close()" aria-label="Close source modal" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#2A2D35] text-dark-on-surface-variant hover:text-[#4ADE80]"><span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span></button></header>
+    <pre class="p-gutter-lg font-label text-label-sm text-[#E6EDF3] bg-[#0F1013] overflow-auto max-h-96">// Generated 100% by Naag (.ng) via build_ar_labs.ng
+shuru {
+  lao "file_box"
+  file_likho(out_dir + "\\style.css", build_css())
+  file_likho(out_dir + "\\index.html", build_index_html())
+  file_likho(out_dir + "\\naag.html", build_naag_html())
+  file_likho(out_dir + "\\playground.html", build_playground_html())
+} khatam</pre>
+    <footer class="p-gutter-lg border-t border-[#2A2D35] flex justify-between items-center"><a href="https://github.com/arrawal050-gif/A.R.Labs/blob/main/build_ar_labs.ng" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-[#D99B52] underline">Inspect Full Repo Source &rarr;</a><button type="button" onclick="document.getElementById('source-modal').close()" class="px-gutter-md py-2 rounded-sm bg-[#0B5D38] text-[#4ADE80] font-label text-label-md font-bold uppercase">CLOSE</button></footer>
   </dialog>
   <script src="naag_web_vm.js"></script>
   <script>
@@ -416,7 +444,7 @@ shuru {
     window.openArchModal = function (key) {
       var titleEl = document.getElementById('arch-modal-title'), bodyEl = document.getElementById('arch-modal-body');
       if (key === 'sakhi') {
-        titleEl.textContent = 'COMPANIONASSISTANT (SAKHI) — ARCHITECTURE';
+        titleEl.textContent = 'COMPANION ASSISTANT (SAKHI) — ARCHITECTURE';
         bodyEl.innerHTML = '<p><strong>Local-First Voice Pipeline:</strong> Silero VAD, Whisper (int8) STT, speech emotion detection, local Ollama LLM, Kokoro-82M TTS, vector memory, proactive scheduling, and PC automation tools.</p><p><strong>Cloud &amp; Mobile:</strong> FastAPI/WebSocket cloud relay (<code>server_cloud.py</code> / Gradio <code>app.py</code>), zero-cloud <code>android_bridge</code> (&lt;50ms notification streaming &amp; remote phone control), and ESP32-S3 hardware companion.</p>';
       } else if (key === 'blackbox') {
         titleEl.textContent = 'BLACKBOX — EDGE TELEMETRY & ENERGY HARVESTING';
@@ -434,12 +462,25 @@ shuru {
         titleEl.textContent = 'COMMUNICATION-SYSTEMS-PORTAL — VIRTUAL LAB';
         bodyEl.innerHTML = '<p><strong>Curriculum:</strong> Interactive B.Tech workspace for SVVV covering Communications (<code>BTECIOT501</code>), Microprocessors (<code>BTEI401</code>), and Data Structures (<code>BTCS306M</code>) across 5 units per subject with notes, exam banks, viva prep, lab experiments, and APK download.</p><p><strong>Telemetry &amp; Stack:</strong> Live waveform oscilloscope canvas, 8086 register/segmentation decoder, complexity views; HTML, Tailwind CSS, JavaScript, and MathJax.</p>';
       } else {
-        titleEl.textContent = 'BLUETOOTH_EXTANDER (BLUETOOTH AUDIO SWITCHER)';
+        titleEl.textContent = 'BLUETOOTH_EXTENDER (BLUETOOTH AUDIO SWITCHER)';
         bodyEl.innerHTML = '<p><strong>Android Utility:</strong> Native Kotlin + Jetpack Compose app (<code>com.anuj.bluetoothextender</code>) that dynamically routes audio between built-in phone speakers and Bluetooth devices without disconnecting accessories.</p><p><strong>Web Portal:</strong> Tailwind CSS static download portal (<code>index.html</code>) distributing APKs for Bluetooth Audio Switcher and Electronics Engineers.</p>';
       }
       document.getElementById('arch-modal').showModal();
     };
+    document.querySelectorAll('dialog').forEach(function (dlg) {
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    });
     var inlineShowBc = false;
+    function setInlinePreset(which) {
+      var ta = document.getElementById('inline-naag-src');
+      if (!ta) return;
+      if (which === 'hello') {
+        ta.value = 'shuru {\n  naam = "Anuj"\n  dikha("Namaste " + naam + "!")\n  umar = 20\n  agar umar >= 18 { dikha("Ready to engineer!") }\n} khatam';
+      } else {
+        ta.value = 'lao "math_box"\nshuru {\n  scores = [92, 97, 95, 99]\n  dikha("Avg: " + average(scores) + "%")\n  har_ek s in scores { dikha("  -> " + s) }\n} khatam';
+      }
+      runInlineNaag();
+    }
     function runInlineNaag() {
       var src = document.getElementById('inline-naag-src').value, outEl = document.getElementById('inline-naag-out'), timeEl = document.getElementById('inline-naag-time'), labelEl = document.getElementById('inline-naag-label');
       try {

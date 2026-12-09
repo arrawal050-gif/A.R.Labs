@@ -23,7 +23,7 @@
           'charcoal': '#0B0C0F', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#12141A', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2A2D35',
           'dark-surface': '#0B0C0F', 'dark-surface-container-low': '#12141A', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#9CA3AF', 'dark-secondary': '#D49B4B'
         },
-        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '100px', 'page-margin': '24px' },
         fontFamily: { 'display': ['"Syne"', '"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Inter"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"JetBrains Mono"', '"Space Mono"', 'monospace'] },
         fontSize: {
           'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2.0px', fontWeight: '700' }],
@@ -53,7 +53,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#0B0C0F] text-[#F3EFEA] font-body antialiased selection:bg-[#EA580C] selection:text-white">
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-xl">
+  <header class="site-navbar sticky top-0 z-50 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-[14px]">
     <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-md">
         <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-[#F97316] transition-colors">
@@ -123,35 +123,48 @@
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">BUS.00 // CHAMBER</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">BUS.01 // CREATIONS</span>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
+    <section id="origin-stage" class="origin-track" aria-label="The Origin of A.R. Labs">
+      <div class="origin-sticky">
+        <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-origin-chamber.png');"></div>
+        <div id="origin-zoom-word" class="origin-zoom-word" aria-hidden="true">A.R. LABS</div>
+        <div id="origin-plaque" class="origin-plaque">
+          <div class="flex items-center justify-center gap-2.5 mb-3">
+            <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>EST. INDORE // HARDWARE &amp; COMPILER LAB</span></span>
+          </div>
+          <h2 class="font-display text-headline-lg-mobile md:text-display-lg uppercase text-[#F8FAFC] mb-4">The Origin of <span class="text-[#D49B4B]">A.R. Labs</span></h2>
+          <p class="text-body-lg text-[#F3EFEA] max-w-2xl mx-auto mb-3 leading-relaxed">A.R. Labs began with a focused mission &mdash; to build self-reliant software, native programming languages, and tactile embedded hardware from first principles.</p>
+          <p class="text-body-md text-[#CBD5E1] max-w-xl mx-auto leading-relaxed">Growing from an independent studio in Indore into a multi-disciplinary systems collective, every product ships end-to-end from C++17 bytecode VMs to physical PCBs.</p>
+        </div>
       </div>
-    </div>
+    </section>
+    <section id="manifesto-stage" class="manifesto-section text-[#F3EFEA]">
+      <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-manifesto-traces.png');"></div>
+      <div class="max-w-5xl mx-auto px-page-margin relative z-10">
+        <div class="manifesto-glass">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="led-3d led-orange led-pulse"></span>
+            <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B] tracking-widest">STAGE.02 // ENGINEERING MANIFESTO</span>
+          </div>
+          <p id="manifesto-copy" class="manifesto-copy"><span class="scrub-word">We</span><span class="scrub-word">combine</span><span class="scrub-word scrub-copper">compiler</span><span class="scrub-word scrub-copper">architecture,</span><span class="scrub-word scrub-copper">minimalist</span><span class="scrub-word scrub-copper">circuit</span><span class="scrub-word scrub-copper">design,</span><span class="scrub-word">and</span><span class="scrub-word scrub-accent">applied</span><span class="scrub-word scrub-accent">edge</span><span class="scrub-word scrub-accent">intelligence</span><span class="scrub-word">to</span><span class="scrub-word">turn</span><span class="scrub-word">ambitious</span><span class="scrub-word">ideas</span><span class="scrub-word">into</span><span class="scrub-word scrub-accent">meaningful</span><span class="scrub-word scrub-accent">digital</span><span class="scrub-word scrub-accent">and</span><span class="scrub-word scrub-accent">hardware</span><span class="scrub-word scrub-accent">systems</span><span class="scrub-word">engineered</span><span class="scrub-word">for</span><span class="scrub-word scrub-copper">measurable</span><span class="scrub-word scrub-copper">speed</span><span class="scrub-word">and</span><span class="scrub-word scrub-copper">lasting</span><span class="scrub-word scrub-copper">impact.</span></p>
+        </div>
+      </div>
+    </section>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="work" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-creations-pcb.png');"></div>
-      <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-10">
+      <div class="max-w-[1120px] mx-auto px-page-margin py-section relative z-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div class="watermark-header reveal">
             <span class="watermark-text" aria-hidden="true">CREATIONS</span>
-            <div class="relative z-10 flex flex-col gap-3">
-              <div class="flex flex-wrap items-center gap-3">
-                <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>LIVE CHAMBER</span></span>
-                <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B]">01 / SELECTED CREATIONS</span>
-              </div>
+            <div class="relative z-10 flex flex-col gap-2.5">
+              <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B]">01 / SELECTED CREATIONS</span>
               <h2 class="font-headline text-headline-lg-mobile md:text-display-lg uppercase text-[#F8FAFC] text-balance">Built From Scratch. Shipped To Production.</h2>
-              <div class="flex items-center gap-3"><div class="title-accent-bar"></div><svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg></div>
+              <div class="title-accent-bar"></div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 relative z-10" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full border border-[#EA580C] bg-[#EA580C] text-white font-label text-label-sm font-bold uppercase transition-all shadow-[0_0_16px_rgba(234,88,12,0.35)]">ALL (7)</button>
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-3.5 py-1.5 rounded-full border border-[#EA580C] bg-[#EA580C] text-white font-label text-label-sm font-bold uppercase transition-all">ALL (7)</button>
             <button type="button" data-filter="languages" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full border border-white/15 bg-[#12141A]/80 text-[#CBD5E1] font-label text-label-sm font-bold uppercase hover:border-[#22C55E] transition-colors">LANGUAGES</button>
             <button type="button" data-filter="edge-ai" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full border border-white/15 bg-[#12141A]/80 text-[#CBD5E1] font-label text-label-sm font-bold uppercase hover:border-[#F97316] transition-colors">EDGE AI</button>
             <button type="button" data-filter="platforms" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full border border-white/15 bg-[#12141A]/80 text-[#CBD5E1] font-label text-label-sm font-bold uppercase hover:border-[#8B5CF6] transition-colors">PLATFORMS</button>
@@ -159,97 +172,138 @@
             <button type="button" data-filter="press" aria-pressed="false" class="filter-chip px-3.5 py-1.5 rounded-full border border-white/15 bg-[#12141A]/80 text-[#CBD5E1] font-label text-label-sm font-bold uppercase hover:border-[#EF4444] transition-colors">PUBLICATIONS</button>
           </div>
         </div>
-        <div id="project-grid" class="grid grid-cols-1 md:grid-cols-6 gap-6 items-stretch">
-          <article data-category="languages" class="project-card md:col-span-3 pcb-glass-card pcb-top-emerald pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/naag_chip_3d.jpg" alt="Naag C++17 Compiler and Bytecode VM" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-emerald"><span class="led-3d led-green led-pulse"></span>LANGUAGES</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">NAAG &amp; NAAG STUDIO</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Hinglish-first native compiled language targeting compact <code>.ngc</code> bytecode and a zero-dependency C++17 VM.</p>
+        <div id="project-grid" class="flex flex-col gap-16">
+          <article data-category="languages" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-naag-bytecode.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/naag_chip_3d.jpg" alt="Naag C++17 Compiler and Bytecode VM" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-emerald">PROGRAMMING LANGUAGE</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">NAAG &amp; NAAG STUDIO</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">A Hinglish-first compiled programming language targeting compact <code>.ngc</code> binary bytecode and a zero-dependency C++17 stack virtual machine with a native desktop IDE.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Architecture</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">C++17 &amp; .ngc VM</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Platform</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Win / Linux / macOS</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a href="naag.html" class="cta-solid-pill">KNOW MORE &rarr;</a>
+                  <a href="playground.html" class="pcb-cta-pill">PLAYGROUND &#9654;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <a href="naag.html" class="pcb-cta-pill">EXPLORE NAAG &rarr;</a>
-            </footer>
           </article>
-          <article data-category="edge-ai" class="project-card md:col-span-3 pcb-glass-card pcb-top-orange pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/sakhi_creative.jpg" alt="Sakhi Screenless ESP32 Voice Companion" class="w-full h-full object-cover object-center" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-orange"><span class="led-3d led-orange led-pulse"></span>EDGE AI</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">SAKHI HARDWARE COMPANION</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Screenless, low-distraction embodied voice companion for ages 3&ndash;5 powered by ESP32 I2S audio and Google Gemini.</p>
+          <article data-category="edge-ai" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-sakhi.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#13161C]/90 shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3] p-2"><img src="assets/sakhi_creative.jpg" alt="Sakhi Screenless ESP32 Voice Companion" class="w-full h-full object-contain" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-orange">AI COMPANION</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">SAKHI HARDWARE COMPANION</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">A screenless, low-distraction embodied voice companion engineered for children aged 3&ndash;5 to foster active listening and imagination with zero blue-light screen exposure.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Hardware</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">ESP32 &amp; I2S DAC</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Voice Pipeline</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Gemini &amp; ChromaDB</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('sakhi')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('sakhi')" class="pcb-cta-pill">INSPECT SYSTEM &rarr;</button>
-            </footer>
           </article>
-          <article data-category="platforms" class="project-card md:col-span-2 pcb-glass-card pcb-top-violet pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/aios_hero.png" alt="AI-OS Platform Autonomous Workflows" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-violet"><span class="led-3d led-green led-pulse"></span>PLATFORMS</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">AI-OS PLATFORM</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Unified operating environment engineered for autonomous AI workflows, multi-agent toolkits, and model sandboxes.</p>
+          <article data-category="platforms" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-aios.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/aios_hero.png" alt="AI-OS Platform Autonomous Workflows" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-violet">WEB PLATFORM</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">AI-OS PLATFORM</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">Unified AI execution operating environment generating personalized roadmaps, autonomous ICRA workflows, business blueprints, and integrated model sandboxes.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Stack</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">PWA, Node &amp; Prisma</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Environment</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Vercel &amp; PostgreSQL</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('aios')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                  <a href="https://ai-os-powerd-by-ar-labs.vercel.app/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">OPEN PORTAL &#8599;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('aios')" class="pcb-cta-pill">INSPECT &amp; LAUNCH &rarr;</button>
-            </footer>
           </article>
-          <article data-category="platforms" class="project-card md:col-span-2 pcb-glass-card pcb-top-violet pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/helpdesk_entrance.jpg" alt="Help Desk EEE Interactive 360 Campus Hub" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-violet"><span class="led-3d led-green led-pulse"></span>PLATFORMS</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">HELP DESK EEE</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Departmental navigation and support hub for Electrical &amp; Electronics Engineering with 360&deg; virtual lab tours.</p>
+          <article data-category="platforms" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-helpdesk.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/helpdesk_entrance.jpg" alt="Help Desk EEE Interactive 360 Campus Hub" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-violet">CAMPUS PLATFORM</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">HELP DESK EEE</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">Departmental navigation and student support hub for Electrical &amp; Electronics Engineering at SVVV featuring 360&deg; virtual lab panoramas and a Syllabus Navigator.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Spatial</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">360&deg; Lab Panoramas</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Routing</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Dijkstra &amp; Voice</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('svvv')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                  <a href="https://help-desk-eee.vercel.app/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">OPEN PORTAL &#8599;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('svvv')" class="pcb-cta-pill">INSPECT &amp; LAUNCH &rarr;</button>
-            </footer>
           </article>
-          <article data-category="press" class="project-card md:col-span-2 pcb-glass-card pcb-top-crimson pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/publications_creative.jpg" alt="A.R. Publications Literary Division" class="w-full h-full object-cover brightness-90 contrast-105" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-black/25 to-black/20"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-crimson"><span class="led-3d led-amber led-pulse"></span>PUBLICATIONS</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">A.R. PUBLICATIONS</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Creative, philosophical, and research publication division housing technical monographs, Sanatan essays, and fiction.</p>
+          <article data-category="press" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-publications.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/publications_creative.jpg" alt="A.R. Publications Literary Division" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-crimson">PUBLISHING HOUSE</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">A.R. PUBLICATIONS</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">Creative, philosophical, and research publication division of A.R. Labs housing the Sanatan series, technical monographs, and original thriller fiction.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Editions</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">English &amp; Hindi</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Distribution</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Amazon &amp; Flipkart</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('publications')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                  <a href="https://arproduction050-byte.github.io/A.R.-Publications/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">BOOK CATALOG &#8599;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('publications')" class="pcb-cta-pill">OPEN CATALOG &rarr;</button>
-            </footer>
           </article>
-          <article data-category="platforms" class="project-card md:col-span-3 pcb-glass-card pcb-top-violet pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/comm_portal_3d.jpg" alt="Academic and Communication Portal DSP Oscilloscope" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-violet"><span class="led-3d led-green led-pulse"></span>PLATFORMS</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">ACADEMIC &amp; COMMUNICATION PORTAL</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Interactive academic companion for communication systems, offline DSP lectures, and 8086 register simulations.</p>
+          <article data-category="platforms" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-portal.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/comm_portal_3d.jpg" alt="Academic and Communication Portal DSP Oscilloscope" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-violet">ACADEMIC PORTAL</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">ACADEMIC &amp; COMMUNICATION PORTAL</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">Interactive academic companion for communication systems, offline DSP audio lecture sync, 8086 virtual register simulations, and unit-by-unit exam preparation.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Release</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">v2.0.4 (6.5 MB)</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Platform</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Android 8.0+</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('commportal')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                  <a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="pcb-cta-pill">DOWNLOAD .APK &darr;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('commportal')" class="pcb-cta-pill">INSPECT &amp; APK &rarr;</button>
-            </footer>
           </article>
-          <article data-category="hardware" class="project-card md:col-span-3 pcb-glass-card pcb-top-copper pcb-trace-bg reveal flex flex-col justify-between overflow-hidden">
-            <div>
-              <div class="relative aspect-video w-full overflow-hidden bg-[#0B0C0F]"><img src="assets/bluetooth_extender_3d.jpg" alt="Bluetooth Extender Utility RF Signal Repeater" class="w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-[#12141A] via-transparent to-transparent"></div></div>
-              <div class="p-5 flex flex-col gap-3">
-                <span class="cat-pill cat-copper"><span class="led-3d led-orange led-pulse"></span>HARDWARE / RF</span>
-                <h3 class="font-headline text-headline-sm text-[#F8FAFC] leading-snug">BLUETOOTH EXTENDER UTILITY</h3>
-                <p class="text-body-sm text-[#9CA3AF] leading-relaxed">Native Android utility routing audio across distributed Bluetooth peripherals with handshake monitoring and packet repeat.</p>
+          <article data-category="hardware" class="project-card showcase-card reveal">
+            <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-bluetooth.png');"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/bluetooth_extender_3d.jpg" alt="Bluetooth Extender Utility RF Signal Repeater" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-7 flex flex-col gap-4">
+                <span class="cat-pill cat-copper">HARDWARE / RF UTILITY</span>
+                <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">BLUETOOTH EXTENDER UTILITY</h3>
+                <p class="text-body-md text-[#CBD5E1] leading-[1.65]">Native Android utility engineered to route audio across distributed Bluetooth peripherals, repeat low-energy packets, and monitor active handshakes seamlessly.</p>
+                <div class="border-t border-white/10 pt-4 mt-1 grid grid-cols-2 gap-4">
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Release</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">v1.2.0 (17.9 MB)</span></div>
+                  <div><span class="block font-label text-[11px] uppercase text-[#9CA3AF]">Platform</span><span class="font-label text-body-sm font-bold text-[#F8FAFC]">Android 9.0+</span></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" onclick="openArchModal('android')" class="cta-solid-pill">KNOW MORE &rarr;</button>
+                  <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="pcb-cta-pill">DOWNLOAD .APK &darr;</a>
+                </div>
               </div>
             </div>
-            <footer class="mt-auto px-5 pb-5 pt-2 flex justify-center">
-              <button type="button" onclick="openArchModal('android')" class="pcb-cta-pill">INSPECT &amp; APK &darr;</button>
-            </footer>
           </article>
         </div>
         <div id="naag-tooling" class="mt-12 pcb-glass-card pcb-top-emerald pcb-trace-bg overflow-hidden reveal">
@@ -285,18 +339,7 @@ shuru {
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">BUS.01 // CREATIONS</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">BUS.02 // CAPABILITIES</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="capabilities" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-capabilities-matrix.png');"></div>
       <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10">
@@ -318,7 +361,7 @@ shuru {
             <circle cx="60" cy="10" r="3.5" fill="#EA580C"/><circle cx="350" cy="10" r="3.5" fill="#D49B4B"/><circle cx="650" cy="10" r="3.5" fill="#22C55E"/><circle cx="940" cy="10" r="3.5" fill="#8B5CF6"/>
           </svg>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div class="pcb-glass-card pcb-top-emerald reveal p-6 flex flex-col justify-between gap-5"><div class="flex flex-col gap-2"><span class="font-label text-label-sm font-bold text-[#4ADE80]">NODE.01 //</span><h3 class="font-headline text-headline-sm uppercase text-[#F8FAFC]">LANGUAGES &amp; COMPILERS</h3><p class="text-body-sm text-[#9CA3AF]">Lexers, recursive-descent compilers, compact .ngc binary bytecode formats, and zero-dependency C++17 stack VMs.</p></div><div class="flex items-center justify-between pt-2 border-t border-white/10"><svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4" stroke="#22C55E" stroke-width="1.8"/><path d="M13 20L19 24L13 28M23 28H33" stroke="#F3EFEA" stroke-width="1.8" stroke-linecap="round"/></svg><span class="led-3d led-green led-pulse"></span></div></div>
           <div class="pcb-glass-card pcb-top-orange reveal p-6 flex flex-col justify-between gap-5"><div class="flex flex-col gap-2"><span class="font-label text-label-sm font-bold text-[#F97316]">NODE.02 //</span><h3 class="font-headline text-headline-sm uppercase text-[#F8FAFC]">EDGE AI &amp; LOCAL MODELS</h3><p class="text-body-sm text-[#9CA3AF]">Local Whisper STT, low-latency LLM routing, Kokoro neural TTS, and structured AI-OS prompt workflows.</p></div><div class="flex items-center justify-between pt-2 border-t border-white/10"><svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke="#EA580C" stroke-width="1.8"/><circle cx="24" cy="24" r="5" fill="#D49B4B"/><path d="M24 4V12M24 36V44M4 24H12M36 24H44" stroke="#F3EFEA" stroke-width="1.6"/></svg><span class="led-3d led-orange led-pulse"></span></div></div>
           <div class="pcb-glass-card pcb-top-violet reveal p-6 flex flex-col justify-between gap-5"><div class="flex flex-col gap-2"><span class="font-label text-label-sm font-bold text-[#C4B5FD]">NODE.03 //</span><h3 class="font-headline text-headline-sm uppercase text-[#F8FAFC]">COMPUTATIONAL SYSTEMS</h3><p class="text-body-sm text-[#9CA3AF]">Native Win32 desktop IDEs, browser-side Web VMs, 360&deg; panoramic web kiosks, and Android utility kernels.</p></div><div class="flex items-center justify-between pt-2 border-t border-white/10"><svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 14L24 6L40 14V34L24 42L8 34V14Z" stroke="#8B5CF6" stroke-width="1.8"/><path d="M8 14L24 22L40 14M24 22V42" stroke="#F3EFEA" stroke-width="1.6"/></svg><span class="led-3d led-green led-pulse"></span></div></div>
@@ -326,18 +369,7 @@ shuru {
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">BUS.02 // CAPABILITIES</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">BUS.03 // LAB EXPERIMENTS</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="experiments" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-experiments-lab.png');"></div>
       <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10 flex flex-col gap-12">
@@ -347,7 +379,7 @@ shuru {
             <img src="assets/lab_pcb_creative.jpg" alt="A.R. Labs ESP32-S3 Workbench and PCB Traces" class="w-full h-full object-cover aspect-video" loading="lazy">
           </div>
           <div class="lg:col-span-5 flex flex-col gap-4 reveal">
-            <div class="watermark-header">
+            <div class="watermark-header watermark-header-compact">
               <span class="watermark-text" aria-hidden="true">EXPERIMENTS</span>
               <div class="relative z-10 flex flex-col gap-2.5">
                 <div class="flex items-center gap-3"><span class="chamber-pill"><span class="led-3d led-orange led-pulse"></span><span>FIELD LAB</span></span><svg class="w-6 h-6 inductor-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a4 4 0 0 1 8 0a4 4 0 0 1 8 0" stroke="#D49B4B" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#EA580C" stroke-width="1.4" stroke-dasharray="6 4"/></svg></div>
@@ -368,7 +400,8 @@ shuru {
             <div class="flex items-center gap-3"><span class="led-3d led-amber led-pulse"></span><h3 class="font-label text-label-md font-bold uppercase text-[#D49B4B] tracking-widest">UPCOMING HARDWARE &amp; R&amp;D TEASER TRACK</h3></div>
             <span class="font-label text-[11px] text-[#9CA3AF]">&larr; SCROLL HORIZONTALLY &rarr;</span>
           </div>
-          <div class="rd-track">
+          <div class="rd-track-wrap">
+          <div id="rd-track" class="rd-track">
             <div class="rd-teaser-card">
               <div class="rd-inner-dashed">
                 <div><div class="flex items-center justify-between mb-2"><span class="px-2 py-0.5 rounded-full bg-[#EA580C]/15 border border-[#EA580C]/40 font-label text-[10px] font-bold text-[#FDBA74]">HARDWARE BENCH</span><span class="inline-flex items-center gap-1.5 font-label text-[10px] text-[#4ADE80]"><span class="led-3d led-green led-pulse"></span>ACTIVE</span></div><h4 class="font-headline text-headline-sm text-[#F8FAFC] mb-1">ESP32 I2S Audio Node</h4><p class="text-body-sm text-[#9CA3AF]">Full-duplex WebSocket streaming pipeline linking ESP32-WROOM, MAX98357A DAC, and ChromaDB story memory.</p></div>
@@ -394,129 +427,74 @@ shuru {
               </div>
             </div>
           </div>
+          <button id="rd-scroll-cue" type="button" aria-label="Scroll horizontally through hardware experiments" class="rd-scroll-cue" onclick="scrollRdTrack()">&rarr;</button>
+          </div>
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">BUS.03 // EXPERIMENTS</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">BUS.04 // THE ARCHITECT</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="studio" class="pcb-section text-[#F3EFEA]">
-      <div class="section-backdrop" style="background-image:url('assets/ar_monogram.jpg');"></div>
-      <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 flex flex-col gap-5 reveal">
-          <div class="watermark-header">
-            <span class="watermark-text" aria-hidden="true">ARCHITECT</span>
-            <div class="relative z-10 flex flex-col gap-3">
-              <div class="flex flex-wrap items-center gap-3">
-                <span class="chamber-pill"><span class="led-3d led-orange led-pulse"></span><span>THE CREATOR</span></span>
-                <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B]">04 / THE ARCHITECT</span>
+      <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-origin-chamber.png');"></div>
+      <div class="max-w-[1120px] mx-auto px-page-margin py-section relative z-10">
+        <div class="showcase-card reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-5">
+              <div class="rounded-[14px] overflow-hidden border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+                <img src="assets/anuj-rawal-studio.png" alt="Anuj Rawal — Founder &amp; Systems Architect at A.R. Labs" class="w-full h-full object-cover aspect-[4/4.6]" loading="lazy">
               </div>
-              <h2 class="font-headline text-headline-lg-mobile md:text-display-lg uppercase text-[#F8FAFC] text-balance">A.R. LABS &times; ANUJ RAWAL</h2>
-              <div class="flex items-center gap-3"><div class="title-accent-bar"></div><svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg></div>
             </div>
-          </div>
-          <p class="text-body-lg text-[#CBD5E1] max-w-prose"><strong class="text-white">A.R. Labs</strong> is an independent systems engineering collective founded by <strong class="text-white">Anuj Rawal</strong> in Indore, India&mdash;uniting compilers, edge AI, custom PCBs, web platforms, and literary publishing under one roof.</p>
-          <blockquote class="architect-quote text-body-md">&ldquo;Engineering is disciplined imagination: whether writing a C++17 bytecode VM, etching copper traces for Sakhi, or crafting Hindi and English fiction, the goal is always building what refuses to stay theoretical.&rdquo;</blockquote>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#22C55E]/40 bg-[#22C55E]/10 font-label text-label-sm font-bold text-[#4ADE80]"><span class="led-3d led-green"></span>Systems &amp; Compilers</span>
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#EA580C]/45 bg-[#EA580C]/15 font-label text-label-sm font-bold text-[#FDBA74]"><span class="led-3d led-orange"></span>Creative &amp; Literary</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="https://arrawal050-gif.github.io/protfolio/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">PORTFOLIO &#8599;</a>
-            <a href="https://www.linkedin.com/in/anujrawal-ar" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">LINKEDIN &#8599;</a>
-            <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">GITHUB &#8599;</a>
-            <a href="https://www.instagram.com/anujrawal.ar" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">INSTAGRAM &#8599;</a>
-            <a href="https://www.youtube.com/@arpublications005" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">YOUTUBE &#8599;</a>
-          </div>
-        </div>
-        <div class="lg:col-span-5 reveal">
-          <div class="architect-frame-wrap">
-            <div class="relative z-10 rounded-2xl border border-white/15 bg-[#12141A] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
-              <img src="assets/founder_anuj.jpg" alt="Anuj Rawal — Founder of A.R. Labs" class="w-full h-full object-cover aspect-[4/4.2]" loading="lazy">
-              <div class="px-4 py-3 border-t border-white/10 bg-[#0B0C0F]/90 flex items-center justify-between font-label text-label-sm"><span class="text-[#F3EFEA] font-bold">ANUJ RAWAL</span><span class="text-[#D49B4B]">FOUNDER &bull; INDORE</span></div>
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <span class="font-label text-label-sm font-bold uppercase tracking-widest text-[#D49B4B]">FOUNDER &amp; SYSTEMS ARCHITECT</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-display-lg uppercase text-[#F8FAFC]">Anuj Rawal</h2>
+              <p class="text-body-lg text-[#CBD5E1] leading-[1.65]">Founder of <strong class="text-white">A.R. Labs</strong> in Indore, India&mdash;building native compilers, edge voice hardware, interactive web platforms, and independent books from first principles.</p>
+              <blockquote class="border-l-[3px] border-[#EA580C] pl-5 py-1 text-body-md text-[#E2E8F0] italic leading-[1.65]">&ldquo;Engineering is disciplined imagination: whether writing a C++17 bytecode VM, soldering traces for Sakhi, or drafting new fiction, the goal is always building what refuses to stay theoretical.&rdquo;</blockquote>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="https://arrawal050-gif.github.io/protfolio/" target="_blank" rel="noopener noreferrer" class="cta-solid-pill">PORTFOLIO &#8599;</a>
+                <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">GITHUB &#8599;</a>
+                <a href="https://www.linkedin.com/in/anujrawal-ar" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">LINKEDIN &#8599;</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">BUS.04 // ARCHITECT</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">BUS.05 // DIRECT UPLINK</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="contact" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-comms-uplink.png');"></div>
-      <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10">
-        <div class="watermark-header reveal mb-10">
-          <span class="watermark-text" aria-hidden="true">UPLINK</span>
-          <div class="relative z-10 flex flex-col gap-3">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>SIGNAL CONSOLE</span></span>
-              <span class="font-label text-label-sm font-bold uppercase text-[#F97316]">05 / DIRECT LINE</span>
-            </div>
-            <h2 class="font-display text-display-xl-mobile md:text-headline-lg uppercase text-[#F8FAFC]">HAVE AN IDEA? <span class="text-[#F97316]">LET&rsquo;S ENGINEER IT.</span></h2>
-            <div class="flex items-center gap-3"><div class="title-accent-bar"></div><svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg></div>
-          </div>
+      <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10 text-center">
+        <div class="reveal max-w-2xl mx-auto mb-12 flex flex-col items-center gap-3.5">
+          <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>LET&rsquo;S CONNECT</span></span>
+          <h2 class="font-display text-display-xl-mobile md:text-display-lg uppercase text-[#F8FAFC]">REACH <span class="text-[#EA580C]">A.R. LABS</span></h2>
+          <p class="text-body-lg text-[#CBD5E1] max-w-xl">For systems engineering collaborations, AI &amp; embedded hardware inquiries, or direct conversation.</p>
         </div>
-        <div class="uplink-console reveal p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div class="lg:col-span-6 flex flex-col justify-between gap-5">
-            <div class="rounded-xl border border-white/10 bg-[#0B0C0F]/85 overflow-hidden">
-              <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/10">
-                <span class="font-label text-[11px] text-[#4ADE80] uppercase inline-flex items-center gap-2"><span class="led-3d led-green led-pulse"></span>COMMS.UPLINK // INDORE, INDIA</span>
-                <span class="font-label text-[11px] text-[#D49B4B] uppercase">STATUS: ONLINE</span>
+        <div class="contact-hub-card reveal">
+          <div class="contact-hub-glow" aria-hidden="true"></div>
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5 mb-9">
+            <a href="https://mail.google.com/mail/?view=cm&amp;to=arproduction050@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-action-tile tile-mail">
+              <div class="contact-icon-circle text-[#F59E0B]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+              <div class="min-w-0 text-left">
+                <span class="block font-label text-[10px] font-bold uppercase tracking-widest text-[#FDBA74]">DROP A MAIL</span>
+                <span class="block font-label text-body-sm font-bold text-[#F8FAFC] truncate">arproduction050@gmail.com</span>
               </div>
-              <div class="aspect-video w-full overflow-hidden"><img src="assets/contact_comms_3d.jpg" alt="A.R. Labs Hardware Communications Uplink Console" class="w-full h-full object-cover" loading="lazy"></div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div class="p-3.5 rounded-xl border border-[#EA580C]/40 bg-[#EA580C]/10 flex items-center justify-between gap-2">
-                <div class="min-w-0"><span class="block font-label text-[10px] text-[#FDBA74] uppercase">EMAIL CHANNEL</span><a href="mailto:rawalanuj50@gmail.com" class="block font-label text-body-sm font-bold text-white truncate hover:underline">rawalanuj50@gmail.com</a></div>
-                <button type="button" onclick="copyDirectEmail(this)" class="shrink-0 px-2.5 py-1 rounded-md border border-[#D49B4B]/60 bg-[#0B0C0F] font-label text-[10px] font-bold text-[#D49B4B] hover:bg-[#D49B4B] hover:text-[#0B0C0F] transition-colors uppercase">COPY</button>
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=918450895868" target="_blank" rel="noopener noreferrer" class="contact-action-tile tile-wa">
+              <div class="contact-icon-circle text-[#22C55E]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+              <div class="min-w-0 text-left">
+                <span class="block font-label text-[10px] font-bold uppercase tracking-widest text-[#4ADE80]">MESSAGE ON</span>
+                <span class="block font-label text-body-sm font-bold text-[#F8FAFC]">+91 84508 95868</span>
               </div>
-              <a href="https://wa.me/918450895868" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/10 flex items-center justify-between gap-2 hover:bg-[#22C55E]/20 transition-colors">
-                <div><span class="block font-label text-[10px] text-[#4ADE80] uppercase">WHATSAPP DIRECT</span><span class="block font-label text-body-sm font-bold text-white">+91 84508 95868</span></div>
-                <span class="font-label text-body-md text-[#4ADE80]">&#8599;</span>
-              </a>
-            </div>
-            <div class="flex items-center gap-3 pt-1">
-              <a href="https://www.linkedin.com/in/anujrawal-ar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl border border-white/15 bg-[#0B0C0F] flex items-center justify-center text-[#E2E8F0] hover:border-[#D49B4B] hover:text-[#D49B4B] transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
-              <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl border border-white/15 bg-[#0B0C0F] flex items-center justify-center text-[#E2E8F0] hover:border-[#4ADE80] hover:text-[#4ADE80] transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
-              <a href="https://www.instagram.com/anujrawal.ar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-xl border border-white/15 bg-[#0B0C0F] flex items-center justify-center text-[#E2E8F0] hover:border-[#F97316] hover:text-[#F97316] transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
-              <a href="https://www.youtube.com/@arpublications005" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-11 h-11 rounded-xl border border-white/15 bg-[#0B0C0F] flex items-center justify-center text-[#E2E8F0] hover:border-[#EF4444] hover:text-[#EF4444] transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3 3 0 0 0-2.11-2.12C19.53 3.57 12 3.57 12 3.57s-7.53 0-9.39.5A3 3 0 0 0 .5 6.19C0 8.06 0 12 0 12s0 3.94.5 5.81a3 3 0 0 0 2.11 2.12c1.86.5 9.39.5 9.39.5s7.53 0 9.39-.5a3 3 0 0 0 2.11-2.12C24 15.94 24 12 24 12s0-3.94-.5-5.81zM9.6 15.57V8.43L15.84 12L9.6 15.57z"/></svg></a>
-            </div>
+            </a>
           </div>
-          <div class="lg:col-span-6 rounded-xl border border-white/10 bg-[#0B0C0F]/80 p-6 flex flex-col justify-between gap-5">
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between"><span class="font-label text-label-sm font-bold uppercase text-[#D49B4B]">TRANSMIT PROJECT BRIEF</span><span class="led-3d led-orange led-pulse"></span></div>
-              <div class="flex flex-col gap-2">
-                <label for="brief-name" class="font-label text-[11px] text-[#9CA3AF] uppercase">YOUR NAME / ORG</label>
-                <input id="brief-name" type="text" placeholder="e.g. Anuj / A.R. Labs" class="w-full rounded-lg border border-white/15 bg-[#12141A] px-3.5 py-2.5 font-label text-body-sm text-[#F3EFEA] focus:border-[#F97316] focus:outline-none">
-                <span class="font-label text-[11px] text-[#9CA3AF] uppercase pt-2">SYSTEM SCOPE</span>
-                <div class="flex flex-wrap gap-2" id="brief-pills">
-                  <button type="button" data-scope="Edge AI / PCB" class="brief-pill px-3 py-1.5 rounded-lg border border-[#F97316] bg-[#EA580C]/20 font-label text-label-sm text-[#F3EFEA]">Edge AI / PCB</button>
-                  <button type="button" data-scope="Compiler / Tooling" class="brief-pill px-3 py-1.5 rounded-lg border border-white/15 bg-[#12141A] font-label text-label-sm text-[#9CA3AF]">Compiler / Tooling</button>
-                  <button type="button" data-scope="Full-Stack" class="brief-pill px-3 py-1.5 rounded-lg border border-white/15 bg-[#12141A] font-label text-label-sm text-[#9CA3AF]">Full-Stack</button>
-                </div>
-                <label for="brief-notes" class="font-label text-[11px] text-[#9CA3AF] uppercase pt-2">MISSION SUMMARY (OPTIONAL)</label>
-                <textarea id="brief-notes" rows="3" placeholder="Hardware spec, custom compiler, or AI system goals..." class="w-full rounded-lg border border-white/15 bg-[#12141A] px-3.5 py-2 font-label text-body-sm text-[#F3EFEA] focus:border-[#F97316] focus:outline-none"></textarea>
-              </div>
-            </div>
-            <button type="button" onclick="sendSignalBrief()" class="w-full py-3.5 rounded-lg bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-lg font-bold uppercase shadow-[0_0_24px_rgba(234,88,12,0.4)] transition-all">TRANSMIT PROJECT BRIEF &rarr;</button>
+          <div class="relative z-10 flex items-center gap-4 mb-8">
+            <div class="flex-1 h-px bg-gradient-to-r from-transparent to-white/15"></div>
+            <span class="font-label text-[11px] font-bold uppercase tracking-[0.2em] text-[#9CA3AF]">OR FOLLOW ALONG</span>
+            <div class="flex-1 h-px bg-gradient-to-l from-transparent to-white/15"></div>
+          </div>
+          <div class="relative z-10 flex items-center justify-center gap-5">
+            <a href="https://www.linkedin.com/in/anujrawal-ar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-squircle social-li"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+            <a href="https://github.com/arrawal050-gif" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-squircle social-gh"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+            <a href="https://www.instagram.com/anujrawal.ar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-squircle social-ig"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3z"/></svg></a>
+            <a href="https://www.youtube.com/@arpublications005" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-squircle social-yt"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3 3 0 0 0-2.11-2.12C19.53 3.57 12 3.57 12 3.57s-7.53 0-9.39.5A3 3 0 0 0 .5 6.19C0 8.06 0 12 0 12s0 3.94.5 5.81a3 3 0 0 0 2.11 2.12c1.86.5 9.39.5 9.39.5s7.53 0 9.39-.5a3 3 0 0 0 2.11-2.12C24 15.94 24 12 24 12s0-3.94-.5-5.81zM9.6 15.57V8.43L15.84 12L9.6 15.57z"/></svg></a>
           </div>
         </div>
       </div>
@@ -599,10 +577,6 @@ shuru {
   </dialog>
   <script src="naag_web_vm.js"></script>
   <script>
-    var projectGrid = document.getElementById('project-grid');
-    document.querySelectorAll('.project-card').forEach(function (card) {
-      card.setAttribute('data-default-span', card.className.indexOf('md:col-span-2') !== -1 ? 'md:col-span-2' : 'md:col-span-3');
-    });
     document.querySelectorAll('.filter-chip').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var filter = btn.getAttribute('data-filter');
@@ -610,23 +584,13 @@ shuru {
           var active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
           b.className = active
-            ? 'filter-chip px-3.5 py-1.5 rounded-full border border-[#EA580C] bg-[#EA580C] text-white font-label text-label-sm font-bold uppercase transition-all shadow-[0_0_16px_rgba(234,88,12,0.35)]'
+            ? 'filter-chip px-3.5 py-1.5 rounded-full border border-[#EA580C] bg-[#EA580C] text-white font-label text-label-sm font-bold uppercase transition-all'
             : 'filter-chip px-3.5 py-1.5 rounded-full border border-white/15 bg-[#12141A]/80 text-[#CBD5E1] font-label text-label-sm font-bold uppercase hover:border-[#D49B4B] transition-colors';
         });
-        var visible = 0;
         document.querySelectorAll('.project-card').forEach(function (card) {
           var match = filter === 'all' || card.getAttribute('data-category') === filter;
           card.classList.toggle('hidden', !match);
-          if (match) visible++;
-          var defSpan = card.getAttribute('data-default-span') || 'md:col-span-3';
-          card.classList.remove('md:col-span-2', 'md:col-span-3', 'md:col-span-1');
-          card.classList.add(filter === 'all' ? defSpan : 'md:col-span-1');
         });
-        if (projectGrid) {
-          projectGrid.className = filter === 'all'
-            ? 'grid grid-cols-1 md:grid-cols-6 gap-6 items-stretch'
-            : (visible >= 3 ? 'grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch' : (visible === 2 ? 'grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch' : 'grid grid-cols-1 max-w-2xl mx-auto gap-6 items-stretch'));
-        }
       });
     });
     (function initHeroTypewriter() {
@@ -712,14 +676,79 @@ shuru {
     if (document.getElementById('inline-naag-src') && window.NaagWebVM) { runInlineNaag(); }
     (function () {
       var revs = Array.from(document.querySelectorAll('.reveal'));
+      function revealInView() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        revs.forEach(function (el, i) {
+          if (el.classList.contains('is-visible')) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh + 40 && r.bottom > -40) {
+            el.style.setProperty('--stagger', (i % 4) * 45 + 'ms');
+            el.classList.add('is-visible');
+          }
+        });
+      }
+      revealInView();
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en, i) {
-            if (en.isIntersecting) { en.target.style.setProperty('--stagger', (i % 4) * 55 + 'ms'); en.target.classList.add('is-visible'); io.unobserve(en.target); }
+            if (en.isIntersecting) { en.target.style.setProperty('--stagger', (i % 4) * 45 + 'ms'); en.target.classList.add('is-visible'); io.unobserve(en.target); }
           });
-        }, { threshold: 0.08 });
-        revs.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+        revs.forEach(function (el) { if (!el.classList.contains('is-visible')) io.observe(el); });
+        window.addEventListener('scroll', revealInView, { passive: true });
       } else { revs.forEach(function (el) { el.classList.add('is-visible'); }); }
+      var rdTrack = document.getElementById('rd-track'), rdCue = document.getElementById('rd-scroll-cue');
+      function syncRdCue() {
+        if (!rdTrack || !rdCue) return;
+        var atEnd = (rdTrack.scrollLeft + rdTrack.clientWidth) >= (rdTrack.scrollWidth - 16);
+        rdTrack.classList.toggle('at-end', atEnd);
+        rdCue.classList.toggle('hidden', atEnd || rdTrack.scrollWidth <= rdTrack.clientWidth + 4);
+      }
+      if (rdTrack) { rdTrack.addEventListener('scroll', syncRdCue, { passive: true }); window.addEventListener('resize', syncRdCue); syncRdCue(); }
+      window.scrollRdTrack = function () { if (rdTrack) rdTrack.scrollBy({ left: 320, behavior: 'smooth' }); };
+      var originTrack = document.getElementById('origin-stage'), originWord = document.getElementById('origin-zoom-word'), originPlaque = document.getElementById('origin-plaque');
+      var manifestoSec = document.getElementById('manifesto-stage'), scrubWords = Array.from(document.querySelectorAll('#manifesto-copy .scrub-word'));
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function updateScrollScenes() {
+        if (reduceMotion) return;
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (originTrack && originWord && originPlaque) {
+          var r = originTrack.getBoundingClientRect();
+          var span = Math.max(1, originTrack.offsetHeight - vh);
+          var p = Math.min(1, Math.max(0, -r.top / span));
+          var zScale = 1 + p * 2.4;
+          var zOpacity = Math.max(0.05, 1 - p * 0.95);
+          originWord.style.transform = 'scale(' + zScale.toFixed(3) + ')';
+          originWord.style.opacity = zOpacity.toFixed(3);
+          var pp = Math.min(1, Math.max(0, (p - 0.08) / 0.55));
+          var eased = 1 - Math.pow(1 - pp, 2.2);
+          originPlaque.style.opacity = eased.toFixed(3);
+          originPlaque.style.transform = 'translateY(' + ((1 - eased) * 24).toFixed(1) + 'px)';
+        }
+        if (manifestoSec && scrubWords.length) {
+          var mr = manifestoSec.getBoundingClientRect();
+          var startY = vh * 0.86, endY = vh * 0.22;
+          var mp = Math.min(1, Math.max(0, (startY - mr.top) / Math.max(1, startY - endY)));
+          var n = scrubWords.length;
+          var cursor = mp * (n + 2.5);
+          scrubWords.forEach(function (w, idx) {
+            var d = cursor - idx;
+            var alpha = Math.max(0.18, Math.min(1, 0.18 + d * 0.36));
+            w.style.opacity = alpha.toFixed(3);
+            w.classList.toggle('is-lit', d >= 0.45);
+          });
+        }
+      }
+      if (!reduceMotion) {
+        var scrollRaf = 0;
+        var scheduleScenes = function () {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(function () { scrollRaf = 0; updateScrollScenes(); });
+        };
+        updateScrollScenes();
+        window.addEventListener('scroll', scheduleScenes, { passive: true });
+        window.addEventListener('resize', scheduleScenes, { passive: true });
+      }
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.pcb-glass-card').forEach(function (card) {
           card.addEventListener('mousemove', function (e) {
@@ -734,28 +763,6 @@ shuru {
           card.addEventListener('mouseleave', function () { card.style.transform = ''; });
         });
       }
-      var activeScope = 'Edge AI / PCB';
-      document.querySelectorAll('.brief-pill').forEach(function (p) {
-        p.addEventListener('click', function () {
-          activeScope = p.getAttribute('data-scope') || 'Engineering';
-          document.querySelectorAll('.brief-pill').forEach(function (b) {
-            var on = b === p;
-            b.className = on ? 'brief-pill px-3 py-1.5 rounded-lg border border-[#F97316] bg-[#EA580C]/20 font-label text-label-sm text-[#F3EFEA]' : 'brief-pill px-3 py-1.5 rounded-lg border border-white/15 bg-[#12141A] font-label text-label-sm text-[#9CA3AF]';
-          });
-        });
-      });
-      window.copyDirectEmail = function (btn) {
-        if (navigator.clipboard) navigator.clipboard.writeText('rawalanuj50@gmail.com').catch(function () {});
-        var orig = btn.textContent; btn.textContent = 'COPIED \u2713';
-        setTimeout(function () { btn.textContent = orig; }, 1800);
-      };
-      window.sendSignalBrief = function () {
-        var nm = (document.getElementById('brief-name') || {}).value || 'Developer';
-        var notes = (document.getElementById('brief-notes') || {}).value || '';
-        var subj = encodeURIComponent('[A.R. Labs Brief] ' + activeScope + ' - ' + nm);
-        var body = notes ? ('&body=' + encodeURIComponent(notes)) : '';
-        window.location.href = 'mailto:rawalanuj50@gmail.com?subject=' + subj + body;
-      };
     })();
   </script>
 </body>

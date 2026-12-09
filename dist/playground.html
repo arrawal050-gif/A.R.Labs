@@ -23,7 +23,7 @@
           'charcoal': '#0B0C0F', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#12141A', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2A2D35',
           'dark-surface': '#0B0C0F', 'dark-surface-container-low': '#12141A', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#9CA3AF', 'dark-secondary': '#D49B4B'
         },
-        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '100px', 'page-margin': '24px' },
         fontFamily: { 'display': ['"Syne"', '"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Inter"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"JetBrains Mono"', '"Space Mono"', 'monospace'] },
         fontSize: {
           'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2.0px', fontWeight: '700' }],
@@ -53,7 +53,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#0B0C0F] text-[#F3EFEA] font-body antialiased selection:bg-[#EA580C] selection:text-white">
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-xl">
+  <header class="site-navbar sticky top-0 z-50 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-[14px]">
     <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-md">
         <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-[#F97316] transition-colors">
@@ -101,7 +101,7 @@
   <div class="pcb-section min-h-screen">
     <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-naag-bytecode.png');"></div>
     <main class="max-w-7xl mx-auto px-page-margin py-10 relative z-10">
-      <div class="watermark-header reveal mb-4">
+      <div class="watermark-header watermark-header-md hero-no-reveal mb-4">
         <span class="watermark-text" aria-hidden="true">PLAYGROUND</span>
         <div class="relative z-10 flex flex-col gap-2.5">
           <div class="flex flex-wrap items-center gap-3">
@@ -124,14 +124,14 @@
           </select>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button id="run-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-sm font-bold uppercase shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-all" type="button">&#9654; Run Code <span style="opacity:.82;font-size:.82em">(&#8984;&#8629;)</span></button>
+          <button id="run-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#F97316] text-white font-label text-label-sm font-bold uppercase shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-all" type="button">&#9654; Run Code <span id="run-shortcut-hint" style="opacity:.85;font-size:.82em">(Ctrl+&#8629;)</span></button>
           <button id="share-btn" class="pcb-cta-pill" type="button">Share Link &#128279;</button>
           <button id="clear-btn" class="pcb-cta-pill" type="button">Clear</button>
         </div>
       </div>
       <div class="ide-split">
         <section class="ide-pane">
-          <div class="pane-head"><span>main.ng (Naag Source)</span><span id="line-count" class="text-[#D49B4B]">1 lines</span></div>
+          <div class="pane-head"><span>main.ng (Naag Source)</span><span id="line-count" class="text-[#D49B4B]">9 lines</span></div>
           <div class="editor-wrap">
             <div id="gutter" class="gutter">1</div>
             <div class="code-stack">
@@ -333,7 +333,10 @@
         return new TextDecoder().decode(bytes);
       } catch (e) { return null; }
     }
-    document.addEventListener('DOMContentLoaded', () => {
+    (function initPlaygroundSync() {
+      var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+      var hintEl = document.getElementById('run-shortcut-hint');
+      if (hintEl) hintEl.textContent = /Mac|iPhone|iPad|iPod/i.test(plat) ? '(\u2318\u21B5)' : '(Ctrl+\u21B5)';
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
       resetCanvasIdle();
       const params = new URLSearchParams(window.location.search);
@@ -360,7 +363,7 @@
           dlg.addEventListener('pointerup', e => { if (pressedOut && outside(e)) dlg.close(); });
         });
       }
-    });
+    })();
   </script>
 </body>
 </html>

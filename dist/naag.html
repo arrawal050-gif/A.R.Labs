@@ -23,7 +23,7 @@
           'charcoal': '#0B0C0F', 'on-charcoal': '#F3EFEA', 'charcoal-card': '#12141A', 'on-charcoal-card': '#E3E2E4', 'charcoal-border': '#2A2D35',
           'dark-surface': '#0B0C0F', 'dark-surface-container-low': '#12141A', 'dark-on-surface': '#F3EFEA', 'dark-on-surface-variant': '#9CA3AF', 'dark-secondary': '#D49B4B'
         },
-        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '80px', 'page-margin': '24px' },
+        spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '100px', 'page-margin': '24px' },
         fontFamily: { 'display': ['"Syne"', '"Space Grotesk"', 'sans-serif'], 'headline': ['"Space Grotesk"', 'sans-serif'], 'body': ['"Geist"', '"Inter"', '"Noto Sans Devanagari"', 'sans-serif'], 'label': ['"JetBrains Mono"', '"Space Mono"', 'monospace'] },
         fontSize: {
           'display-xl': ['72px', { lineHeight: '74px', letterSpacing: '-2.0px', fontWeight: '700' }],
@@ -53,7 +53,7 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#0B0C0F] text-[#F3EFEA] font-body antialiased selection:bg-[#EA580C] selection:text-white">
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-xl">
+  <header class="site-navbar sticky top-0 z-50 border-b border-white/10 bg-[#0B0C0F]/90 backdrop-blur-[14px]">
     <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-md">
         <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-charcoal hover:text-[#F97316] transition-colors">
@@ -86,14 +86,14 @@
     <section class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-naag-bytecode.png');"></div>
       <div class="max-w-7xl mx-auto px-page-margin py-14 lg:py-section relative z-10 flex flex-col gap-7">
-        <div class="watermark-header reveal">
+        <div class="watermark-header hero-no-reveal">
           <span class="watermark-text" aria-hidden="true">NAAG VM</span>
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex flex-wrap items-center gap-3">
               <span class="chamber-pill"><span class="led-3d led-green led-pulse"></span><span>NAAG ENGINE</span></span>
               <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B]">NAAG PROGRAMMING LANGUAGE &middot; NVM v1.0.0</span>
             </div>
-            <h1 class="font-display text-display-xl-mobile md:text-display-xl uppercase text-[#F8FAFC]">N.A.A.G. ARCHITECTURE &amp; DOWNLOADS</h1>
+            <h1 class="font-display text-[25px] leading-[31px] sm:text-display-xl-mobile md:text-display-xl uppercase text-[#F8FAFC]">N.A.A.G. ARCHITECTURE &amp; DOWNLOADS</h1>
             <div class="flex items-center gap-3"><div class="title-accent-bar"></div><svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg></div>
           </div>
         </div>
@@ -102,10 +102,10 @@
           Compiles human-friendly Hinglish <code>.ng</code> source into compact <code>.ngc</code> binary bytecode and executes on the zero-dependency C++17 Naag Virtual Machine.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="pcb-glass-card pcb-top-emerald p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#22C55E]/20 border border-[#22C55E]/40 text-[#4ADE80] font-label font-bold flex items-center justify-center shrink-0">N</span><div><strong class="block text-[#F8FAFC] text-body-sm">Native</strong><span class="text-label-sm text-[#9CA3AF]">C++17 .ngc Bytecode VM</span></div></div>
-          <div class="pcb-glass-card pcb-top-orange p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-[#F8FAFC] text-body-sm">Accessible</strong><span class="text-label-sm text-[#9CA3AF]">Readable Hinglish Syntax</span></div></div>
-          <div class="pcb-glass-card pcb-top-violet p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[#C4B5FD] font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-[#F8FAFC] text-body-sm">Adaptive</strong><span class="text-label-sm text-[#9CA3AF]">Games, Web, CSV &amp; ML</span></div></div>
-          <div class="pcb-glass-card pcb-top-copper p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#D49B4B]/20 border border-[#D49B4B]/40 text-[#FCD34D] font-label font-bold flex items-center justify-center shrink-0">G</span><div><strong class="block text-[#F8FAFC] text-body-sm">General-Purpose</strong><span class="text-label-sm text-[#9CA3AF]">Zero-Dependency Speed</span></div></div>
+          <div class="pcb-glass-card pcb-top-emerald p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#22C55E]/20 border border-[#22C55E]/40 text-[#4ADE80] font-label font-bold flex items-center justify-center shrink-0">N</span><div><strong class="block text-[#F8FAFC] text-body-sm">Native</strong><span class="text-label-sm text-[#CBD5E1]">C++17 .ngc Bytecode VM</span></div></div>
+          <div class="pcb-glass-card pcb-top-orange p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-[#F8FAFC] text-body-sm">Accessible</strong><span class="text-label-sm text-[#CBD5E1]">Readable Hinglish Syntax</span></div></div>
+          <div class="pcb-glass-card pcb-top-violet p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[#C4B5FD] font-label font-bold flex items-center justify-center shrink-0">A</span><div><strong class="block text-[#F8FAFC] text-body-sm">Adaptive</strong><span class="text-label-sm text-[#CBD5E1]">Games, Web, CSV &amp; ML</span></div></div>
+          <div class="pcb-glass-card pcb-top-copper p-4 flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-[#D49B4B]/20 border border-[#D49B4B]/40 text-[#FCD34D] font-label font-bold flex items-center justify-center shrink-0">G</span><div><strong class="block text-[#F8FAFC] text-body-sm">General-Purpose</strong><span class="text-label-sm text-[#CBD5E1]">Zero-Dependency Speed</span></div></div>
         </div>
         <div class="pcb-glass-card p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div><div class="flex justify-between font-label text-[11px] mb-1.5"><span class="text-[#9CA3AF]">BYTECODE COMPACTION</span><span class="text-[#4ADE80] font-bold">31 OPCODES</span></div><div class="cap-bar"><div class="cap-fill" style="width:92%"></div></div></div>
@@ -119,18 +119,7 @@
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">STAGE.01 // RUNTIME</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">STAGE.02 // RELEASES</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="downloads" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-creations-pcb.png');"></div>
       <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10 flex flex-col gap-10">
@@ -142,7 +131,7 @@
             <div class="flex items-center gap-3"><div class="title-accent-bar"></div><svg width="54" height="14" viewBox="0 0 54 14" fill="none" aria-hidden="true"><line x1="0" y1="7" x2="12" y2="7" stroke="#94A3B8" stroke-width="1.5"/><rect x="12" y="2" width="30" height="10" rx="4" fill="#2A231B" stroke="#D49B4B" stroke-width="1.2"/><rect x="17" y="2" width="3" height="10" fill="#EA580C"/><rect x="23" y="2" width="3" height="10" fill="#22C55E"/><rect x="29" y="2" width="3" height="10" fill="#D49B4B"/><rect x="35" y="2" width="2.5" height="10" fill="#F59E0B"/><line x1="42" y1="7" x2="54" y2="7" stroke="#94A3B8" stroke-width="1.5"/></svg></div>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
           <article class="pcb-glass-card pcb-top-orange pcb-trace-bg reveal flex flex-col justify-between p-6 gap-5">
             <div class="flex flex-col gap-2">
               <span class="font-label text-label-sm font-bold text-[#F97316] uppercase">WINDOWS · X64 · v1.0.0</span>
@@ -212,18 +201,7 @@
         </div>
       </div>
     </section>
-    <div class="relative bg-[#0B0C0F] py-3 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-4">
-        <span class="font-label text-[10px] text-[#9CA3AF] uppercase tracking-widest shrink-0">STAGE.02 // RELEASES</span>
-        <svg class="jumper-rail h-6 flex-1" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="rgba(212,155,75,0.28)" stroke-width="1.6"/>
-          <path class="jumper-pulse" d="M0 12 C120 2, 220 22, 340 12 C440 3, 520 20, 600 12" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M0 16 C150 24, 290 4, 430 16 C510 22, 560 12, 600 16" stroke="rgba(34,197,94,0.22)" stroke-width="1.2"/>
-          <circle cx="4" cy="12" r="3" fill="#D49B4B"/><circle cx="596" cy="12" r="3" fill="#22C55E"/>
-        </svg>
-        <span class="font-label text-[10px] text-[#4ADE80] uppercase tracking-widest shrink-0">STAGE.03 // .NG -> .NGC -> NVM</span>
-      </div>
-    </div>
+    <div class="bg-[#0B0C0F] px-6"><div class="max-w-[1120px] mx-auto copper-divider"></div></div>
     <section id="pipeline" class="pcb-section text-[#F3EFEA]">
       <div class="section-backdrop" style="background-image:url('assets/backdrops/bg-experiments-lab.png');"></div>
       <div class="max-w-7xl mx-auto px-page-margin py-section relative z-10 flex flex-col gap-8">
@@ -274,10 +252,10 @@ shuru {
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#F97316] uppercase">01 // GUI IDE</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Naag Studio (1.0.0)</h3><p class="text-body-sm text-[#9CA3AF] mt-2">Native Win32 dark-mode editor &amp; F5 runner.</p></div>
-          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#4ADE80] uppercase">02 // GLOBAL PATH</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Naag CLI &amp; NVM</h3><p class="text-body-sm text-[#9CA3AF] mt-2">Instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p></div>
-          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#D49B4B] uppercase">03 // OFFLINE DOCS</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Manuals &amp; Examples</h3><p class="text-body-sm text-[#9CA3AF] mt-2">Local <code>Doc\docs.html</code> + 7 ready-to-run projects.</p></div>
-          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#C4B5FD] uppercase">04 // EXTENSIONS</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">VS Code &amp; Antigravity</h3><p class="text-body-sm text-[#9CA3AF] mt-2">Automatic <code>.ng</code> syntax highlighting &amp; DAP.</p></div>
+          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#F97316] uppercase">01 // GUI IDE</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Naag Studio (1.0.0)</h3><p class="text-body-sm text-[#CBD5E1] mt-2">Native Win32 dark-mode editor &amp; F5 runner.</p></div>
+          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#4ADE80] uppercase">02 // GLOBAL PATH</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Naag CLI &amp; NVM</h3><p class="text-body-sm text-[#CBD5E1] mt-2">Instant <code>nvm</code>, <code>nvm compile</code>, and <code>nvm run</code>.</p></div>
+          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#D49B4B] uppercase">03 // OFFLINE DOCS</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">Manuals &amp; Examples</h3><p class="text-body-sm text-[#CBD5E1] mt-2">Local <code>Doc\docs.html</code> + 7 ready-to-run projects.</p></div>
+          <div class="pcb-glass-card p-5"><span class="font-label text-label-sm text-[#C4B5FD] uppercase">04 // EXTENSIONS</span><h3 class="font-headline text-headline-sm text-[#F8FAFC] mt-1">VS Code &amp; Antigravity</h3><p class="text-body-sm text-[#CBD5E1] mt-2">Automatic <code>.ng</code> syntax highlighting &amp; DAP.</p></div>
         </div>
       </div>
     </section>
@@ -403,11 +381,24 @@ shuru {
     if (document.getElementById('inline-naag-src') && window.NaagWebVM) { runInlineNaag(); }
     (function () {
       var revs = Array.from(document.querySelectorAll('.reveal'));
+      function revealInView() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        revs.forEach(function (el, i) {
+          if (el.classList.contains('is-visible')) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < vh + 40 && r.bottom > -40) {
+            el.style.setProperty('--stagger', (i % 4) * 45 + 'ms');
+            el.classList.add('is-visible');
+          }
+        });
+      }
+      revealInView();
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en, i) { if (en.isIntersecting) { en.target.style.setProperty('--stagger', (i % 4) * 55 + 'ms'); en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-        }, { threshold: 0.08 });
-        revs.forEach(function (el) { io.observe(el); });
+          entries.forEach(function (en, i) { if (en.isIntersecting) { en.target.style.setProperty('--stagger', (i % 4) * 45 + 'ms'); en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+        }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+        revs.forEach(function (el) { if (!el.classList.contains('is-visible')) io.observe(el); });
+        window.addEventListener('scroll', revealInView, { passive: true });
       } else { revs.forEach(function (el) { el.classList.add('is-visible'); }); }
       if (!('closedBy' in HTMLDialogElement.prototype)) {
         document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {

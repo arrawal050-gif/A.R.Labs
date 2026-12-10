@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A.R. Labs">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
   globalThis.tailwind = globalThis.tailwind || {};
@@ -47,6 +48,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
@@ -146,7 +148,7 @@
             <span class="led-3d led-orange led-pulse"></span>
             <span class="font-label text-label-sm font-bold uppercase text-[#D49B4B] tracking-widest">STAGE.02 // ENGINEERING MANIFESTO</span>
           </div>
-          <p id="manifesto-copy" class="manifesto-copy"><span class="scrub-word">We</span><span class="scrub-word">combine</span><span class="scrub-word scrub-copper">compiler</span><span class="scrub-word scrub-copper">architecture,</span><span class="scrub-word scrub-copper">minimalist</span><span class="scrub-word scrub-copper">circuit</span><span class="scrub-word scrub-copper">design,</span><span class="scrub-word">and</span><span class="scrub-word scrub-accent">applied</span><span class="scrub-word scrub-accent">edge</span><span class="scrub-word scrub-accent">intelligence</span><span class="scrub-word">to</span><span class="scrub-word">turn</span><span class="scrub-word">ambitious</span><span class="scrub-word">ideas</span><span class="scrub-word">into</span><span class="scrub-word scrub-accent">meaningful</span><span class="scrub-word scrub-accent">digital</span><span class="scrub-word scrub-accent">and</span><span class="scrub-word scrub-accent">hardware</span><span class="scrub-word scrub-accent">systems</span><span class="scrub-word">engineered</span><span class="scrub-word">for</span><span class="scrub-word scrub-copper">measurable</span><span class="scrub-word scrub-copper">speed</span><span class="scrub-word">and</span><span class="scrub-word scrub-copper">lasting</span><span class="scrub-word scrub-copper">impact.</span></p>
+          <p id="manifesto-copy" class="manifesto-copy"><span class="scrub-word">We</span> <span class="scrub-word">combine</span> <span class="scrub-word scrub-copper">compiler</span> <span class="scrub-word scrub-copper">architecture,</span> <span class="scrub-word scrub-copper">minimalist</span> <span class="scrub-word scrub-copper">circuit</span> <span class="scrub-word scrub-copper">design,</span> <span class="scrub-word">and</span> <span class="scrub-word scrub-accent">applied</span> <span class="scrub-word scrub-accent">edge</span> <span class="scrub-word scrub-accent">intelligence</span> <span class="scrub-word">to</span> <span class="scrub-word">turn</span> <span class="scrub-word">ambitious</span> <span class="scrub-word">ideas</span> <span class="scrub-word">into</span> <span class="scrub-word scrub-accent">meaningful</span> <span class="scrub-word scrub-accent">digital</span> <span class="scrub-word scrub-accent">and</span> <span class="scrub-word scrub-accent">hardware</span> <span class="scrub-word scrub-accent">systems</span> <span class="scrub-word">engineered</span> <span class="scrub-word">for</span> <span class="scrub-word scrub-copper">measurable</span> <span class="scrub-word scrub-copper">speed</span> <span class="scrub-word">and</span> <span class="scrub-word scrub-copper">lasting</span> <span class="scrub-word scrub-copper">impact.</span> </p>
         </div>
       </div>
     </section>
@@ -176,7 +178,7 @@
           <article data-category="languages" class="project-card showcase-card reveal">
             <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-naag-bytecode.png');"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/naag_chip_3d.jpg" alt="Naag C++17 Compiler and Bytecode VM" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><model-viewer src="models/naag_chip.glb" poster="assets/naag_chip_3d.jpg" alt="Naag C++17 Compiler and Bytecode VM 3D Chip" auto-rotate camera-controls shadow-intensity="1" class="w-full h-full bg-[#0B0C0F]"></model-viewer></div>
               <div class="lg:col-span-7 flex flex-col gap-4">
                 <span class="cat-pill cat-emerald">PROGRAMMING LANGUAGE</span>
                 <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">NAAG &amp; NAAG STUDIO</h3>
@@ -195,7 +197,7 @@
           <article data-category="edge-ai" class="project-card showcase-card reveal">
             <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-sakhi.png');"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#13161C]/90 shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3] p-2"><img src="assets/sakhi_creative.jpg" alt="Sakhi Screenless ESP32 Voice Companion" class="w-full h-full object-contain" loading="lazy"></div>
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#13161C]/90 shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><model-viewer src="models/sakhi_companion.glb" poster="assets/sakhi_creative.jpg" alt="Sakhi Screenless ESP32 Voice Companion 3D Enclosure" auto-rotate camera-controls shadow-intensity="1" class="w-full h-full bg-[#13161C]"></model-viewer></div>
               <div class="lg:col-span-7 flex flex-col gap-4">
                 <span class="cat-pill cat-orange">AI COMPANION</span>
                 <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">SAKHI HARDWARE COMPANION</h3>
@@ -251,7 +253,7 @@
           <article data-category="press" class="project-card showcase-card reveal">
             <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-publications.png');"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><img src="assets/publications_creative.jpg" alt="A.R. Publications Literary Division" class="w-full h-full object-cover" loading="lazy"></div>
+              <div class="lg:col-span-5 rounded-[14px] overflow-hidden bg-[#0B0C0F] shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><model-viewer src="models/ar_book.glb" poster="assets/publications_creative.jpg" alt="A.R. Publications 3D Monograph" auto-rotate camera-controls shadow-intensity="1" class="w-full h-full bg-[#0B0C0F]"></model-viewer></div>
               <div class="lg:col-span-7 flex flex-col gap-4">
                 <span class="cat-pill cat-crimson">PUBLISHING HOUSE</span>
                 <h3 class="font-headline text-headline-md md:text-[28px] text-[#F8FAFC] leading-tight">A.R. PUBLICATIONS</h3>
@@ -281,7 +283,7 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-3 pt-2">
                   <button type="button" onclick="openArchModal('commportal')" class="cta-solid-pill">KNOW MORE &rarr;</button>
-                  <a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="pcb-cta-pill">DOWNLOAD .APK &darr;</a>
+                  <a href="downloads/academic_portal.apk" download="academic_portal.apk" class="pcb-cta-pill">DOWNLOAD .APK &darr;</a>
                 </div>
               </div>
             </div>
@@ -522,7 +524,7 @@ shuru {
           <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">HARDWARE &amp; MOBILE</h3>
           <a href="index.html#work" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Sakhi Hardware Companion</a>
           <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Bluetooth Extender (.APK)</a>
-          <a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Academic Portal (.APK)</a>
+          <a href="downloads/academic_portal.apk" download="academic_portal.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Academic Portal (.APK)</a>
         </div>
         <div class="md:col-span-2 flex flex-col gap-2.5">
           <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">LEADERSHIP</h3>
@@ -616,7 +618,7 @@ shuru {
       var titleEl = document.getElementById('arch-modal-title'), bodyEl = document.getElementById('arch-modal-body');
       if (key === 'sakhi') {
         titleEl.textContent = 'SAKHI HARDWARE COMPANION — EDGE ARCHITECTURE';
-        bodyEl.innerHTML = '<p><strong>Embodied Voice Hardware:</strong> Screenless, low-distraction companion designed for children aged 3&ndash;5 to foster active listening and imagination with zero blue-light screen exposure.</p><p><strong>Pipeline &amp; Silicon:</strong> ESP32 (WROOM) carrier wired to a MAX98357A I2S DAC, full-duplex WebSockets voice relay, Google Gemini reasoning, Piper / EdgeTTS neural synthesis, and a ChromaDB story vector cache.</p>';
+        bodyEl.innerHTML = '<p><strong>Embodied Voice Hardware:</strong> Screenless, low-distraction companion designed for children aged 3&ndash;5 to foster active listening and imagination with zero blue-light screen exposure.</p><p><strong>Pipeline &amp; Silicon:</strong> ESP32 (WROOM) carrier wired to a MAX98357A I2S DAC, full-duplex WebSockets voice relay, Google Gemini reasoning, Piper / EdgeTTS neural synthesis, and a ChromaDB story vector cache.</p><p class="pt-2"><button type="button" onclick="playSakhiVoiceDemo()" class="pcb-cta-pill">uD83DuDD0A TEST SAKHI NEURAL VOICE DEMO</button></p>';
       } else if (key === 'aios') {
         titleEl.textContent = 'AI-OS PLATFORM — AUTONOMOUS WORKFLOWS';
         bodyEl.innerHTML = '<p><strong>Operating Environment:</strong> Unified execution platform engineered for autonomous AI workflows, ICRA multi-agent toolkits, personalized roadmaps, business pages, and interactive model sandboxes.</p><p><strong>Web &amp; Cloud Stack:</strong> Responsive PWA paired with Node.js/Express Serverless Functions on Vercel, Prisma + Neon PostgreSQL, JWT auth, and NotebookLM guide integration.</p><p class="pt-2"><a href="https://ai-os-powerd-by-ar-labs.vercel.app/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">LAUNCH AI-OS &#8599;</a></p>';
@@ -628,7 +630,7 @@ shuru {
         bodyEl.innerHTML = '<p><strong>Creative &amp; Research Press:</strong> Publication division of A.R. Labs housing technical monographs, Sanatan philosophical essays (<em>Sanatan: The Eternal Way</em>, <em>Birth Till Death</em>), and original fiction (<em>The Vankari Debt</em>).</p><p><strong>Distribution:</strong> Direct catalog showcase with worldwide availability across Amazon, Flipkart, Kindle, and Google Play Books.</p><p class="pt-2"><a href="https://arproduction050-byte.github.io/A.R.-Publications/" target="_blank" rel="noopener noreferrer" class="pcb-cta-pill">OPEN BOOK CATALOG &#8599;</a></p>';
       } else if (key === 'commportal') {
         titleEl.textContent = 'ACADEMIC &amp; COMMUNICATION PORTAL (v2.0.4)';
-        bodyEl.innerHTML = '<p><strong>Offline Academic Companion:</strong> Engineered for communication systems, offline DSP audio lecture synchronization, 8086 microprocessor virtual register simulations, and unit-by-unit exam &amp; viva prep.</p><p><strong>Native Build:</strong> Signed Android utility (<code>6.5 MB</code> &middot; Android 8.0+) with live waveform oscilloscopes and structured B.Tech study banks.</p><p class="pt-2"><a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="pcb-cta-pill">DOWNLOAD .APK (6.5 MB) &darr;</a></p>';
+        bodyEl.innerHTML = '<p><strong>Offline Academic Companion:</strong> Engineered for communication systems, offline DSP audio lecture synchronization, 8086 microprocessor virtual register simulations, and unit-by-unit exam &amp; viva prep.</p><p><strong>Native Build:</strong> Signed Android utility (<code>6.5 MB</code> &middot; Android 8.0+) with live waveform oscilloscopes and structured B.Tech study banks.</p><p class="pt-2"><a href="downloads/academic_portal.apk" download="academic_portal.apk" class="pcb-cta-pill">DOWNLOAD .APK (6.5 MB) &darr;</a></p>';
       } else if (key === 'naag2') {
         titleEl.textContent = 'NAAG v2.0 — NEXT-GEN RUNTIME SPEC';
         bodyEl.innerHTML = '<p><strong>Roadmap:</strong> Register-threaded bytecode dispatch, WebAssembly compilation target, and direct GPIO/I2C/UART FFI bindings for ESP32 hardware scripting.</p><p class="pt-2"><a href="naag.html" class="pcb-cta-pill">EXPLORE NAAG v1.0 &rarr;</a></p>';
@@ -637,6 +639,14 @@ shuru {
         bodyEl.innerHTML = '<p><strong>RF &amp; Audio Routing:</strong> Native Android utility engineered to route audio across distributed Bluetooth peripherals, repeat low-energy packets, and monitor active links without disconnecting accessories.</p><p><strong>Package Build:</strong> Signed Android release (<code>17.9 MB</code> &middot; Android 9.0+ &middot; <code>com.anuj.bluetoothextender</code>).</p><p class="pt-2"><a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="pcb-cta-pill">DOWNLOAD .APK (17.9 MB) &darr;</a></p>';
       }
       document.getElementById('arch-modal').showModal();
+    };
+    window.playSakhiVoiceDemo = function () {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var utt = new SpeechSynthesisUtterance('Namaste! Main Sakhi hoon. Chalo ek mazedaar kahani sunte hain.');
+        utt.rate = 0.95; utt.pitch = 1.25; utt.lang = 'hi-IN';
+        window.speechSynthesis.speak(utt);
+      } else { alert('Audio Speech Synthesis is not supported in this browser.'); }
     };
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {

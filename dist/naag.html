@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="A.R. Labs">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
   globalThis.tailwind = globalThis.tailwind || {};
@@ -47,6 +48,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }
@@ -282,7 +284,7 @@ shuru {
           <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">HARDWARE &amp; MOBILE</h3>
           <a href="index.html#work" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Sakhi Hardware Companion</a>
           <a href="downloads/bluetoothExtender.apk" download="bluetoothExtender.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Bluetooth Extender (.APK)</a>
-          <a href="downloads/acadmic_portal.apk" download="acadmic_portal.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Academic Portal (.APK)</a>
+          <a href="downloads/academic_portal.apk" download="academic_portal.apk" class="text-body-sm text-[#9CA3AF] hover:text-[#4ADE80] transition-colors">Academic Portal (.APK)</a>
         </div>
         <div class="md:col-span-2 flex flex-col gap-2.5">
           <h3 class="font-label text-label-sm font-bold uppercase text-[#F3EFEA] tracking-wider mb-1">LEADERSHIP</h3>
@@ -318,7 +320,7 @@ shuru {
   <script src="naag_web_vm.js"></script>
   <script>
     var TERM_CMDS = {
-      win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f=\\\"$env:TEMP\\NaagSetup.exe\\\"; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
+      win: "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$u='https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe'; $f='$env:TEMP\\NaagSetup.exe'; Invoke-WebRequest -Uri $u -OutFile $f; Start-Process -FilePath $f -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS=desktopicon' -Wait; Remove-Item $f\"",
       unix: "curl -fsSL https://raw.githubusercontent.com/arrawal050-gif/Naag_language/main/install.sh | bash"
     };
     function switchTermTab(prefix, os, btn) {

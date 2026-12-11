@@ -730,6 +730,15 @@ shuru {
         window.addEventListener('resize', scheduleScenes, { passive: true });
       }
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.showcase-card').forEach(function (sc) {
+          sc.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'touch' && !e.target.closest('a, button, #helpdesk-pano-box, #pub-books-box, #architect-morph-frame')) {
+              var was = sc.classList.contains('is-card-active');
+              document.querySelectorAll('.showcase-card.is-card-active').forEach(function (x) { x.classList.remove('is-card-active'); });
+              if (!was) sc.classList.add('is-card-active');
+            }
+          });
+        });
         document.querySelectorAll('.pcb-glass-card').forEach(function (card) {
           card.addEventListener('mousemove', function (e) {
             if (e.target && e.target.closest('#helpdesk-pano-box, #pub-books-box, model-viewer')) { card.style.transform = ''; return; }
@@ -803,10 +812,10 @@ shuru {
       var stackGroup = new THREE.Group();
       scene.add(stackGroup);
       var specs = [
-        { url: 'models/book_sanatan_eternal.glb', sx: -0.0825, sz: -0.042, lx: -0.270 },
-        { url: 'models/book_sanatan_hindi.glb',   sx: -0.0275, sz: -0.014, lx: -0.090 },
-        { url: 'models/book_sanatan_english.glb', sx:  0.0275, sz:  0.014, lx:  0.090 },
-        { url: 'models/book_vankari.glb',         sx:  0.0825, sz:  0.042, lx:  0.270 }
+        { url: 'models/book_sanatan_eternal.glb', title: 'Sanatan: The Eternal Way', link: 'https://arproduction050-byte.github.io/A.R.-Publications/products/book_eternal_way.html', sx: -0.0825, sz: -0.042, lx: -0.270 },
+        { url: 'models/book_sanatan_hindi.glb',   title: 'Sanatan: Janm Se Moksh Tak (Hindi)', link: 'https://arproduction050-byte.github.io/A.R.-Publications/products/book_hindi_edition.html', sx: -0.0275, sz: -0.014, lx: -0.090 },
+        { url: 'models/book_sanatan_english.glb', title: 'Sanatan: A Journey From Birth Till Death', link: 'https://arproduction050-byte.github.io/A.R.-Publications/products/book_birth_death.html', sx:  0.0275, sz:  0.014, lx:  0.090 },
+        { url: 'models/book_vankari.glb',         title: 'The Vankari Debt', link: 'https://arproduction050-byte.github.io/A.R.-Publications/products/book_vankari.html', sx:  0.0825, sz:  0.042, lx:  0.270 }
       ];
       var books = [];
       var loader = new GLTFLoader();
@@ -815,22 +824,54 @@ shuru {
         var pivot = new THREE.Group();
         pivot.position.set(sp.sx, 0, sp.sz);
         stackGroup.add(pivot);
-        books[idx] = { pivot: pivot, sp: sp, spin: 0 };
+        books[idx] = { pivot: pivot, sp: sp, spin: 0, sc: 1, yOff: 0 };
         loader.load(sp.url, function (gltf) {
+          gltf.scene.traverse(function (obj) { if (obj.isMesh) obj.userData.bookIdx = idx; });
           pivot.add(gltf.scene);
           loadedCount++;
           if (loadedCount === specs.length && poster) poster.style.opacity = '0';
         });
       });
+      var raycaster = new THREE.Raycaster(), ptr = new THREE.Vector2(), activeBookIdx = -1;
       var hovered = false, hoverT = 0, groupAngle = 0;
-      function setHovered(v) {
-        hovered = v;
-        if (badge) badge.textContent = v ? 'SEPARATED • AXIS SPINNING' : '4 BOOKS • HOVER TO SEPARATE';
+      function syncBadge() {
+        if (!badge) return;
+        if (activeBookIdx >= 0 && specs[activeBookIdx]) { badge.textContent = specs[activeBookIdx].title.toUpperCase() + ' \u2197'; }
+        else { badge.textContent = hovered ? 'SEPARATED • CLICK A BOOK \u2197' : '4 BOOKS • HOVER TO SEPARATE'; }
+      }
+      function setHovered(v) { hovered = v; if (!v) { activeBookIdx = -1; box.title = ''; } syncBadge(); }
+      function pickBook(clientX, clientY) {
+        var r = box.getBoundingClientRect();
+        if (!r.width || !r.height) return -1;
+        ptr.x = ((clientX - r.left) / r.width) * 2 - 1;
+        ptr.y = -((clientY - r.top) / r.height) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        var hits = raycaster.intersectObjects(stackGroup.children, true);
+        for (var h = 0; h < hits.length; h++) {
+          if (typeof hits[h].object.userData.bookIdx === 'number') return hits[h].object.userData.bookIdx;
+        }
+        return -1;
       }
       box.addEventListener('mouseenter', function () { setHovered(true); });
-      box.addEventListener('mouseleave', function () { setHovered(false); });
-      box.addEventListener('click', function () {
-        if (window.matchMedia('(hover: none)').matches) setHovered(!hovered);
+      box.addEventListener('mouseleave', function () { setHovered(false); box.style.cursor = 'pointer'; });
+      box.addEventListener('pointermove', function (e) {
+        var idx = pickBook(e.clientX, e.clientY);
+        if (idx !== activeBookIdx) {
+          activeBookIdx = idx;
+          box.style.cursor = idx >= 0 ? 'pointer' : 'default';
+          box.title = idx >= 0 ? specs[idx].title + ' — Open product page' : '';
+          syncBadge();
+        }
+      });
+      box.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var idx = pickBook(e.clientX, e.clientY);
+        if (window.matchMedia('(hover: none)').matches && !hovered) { setHovered(true); return; }
+        if (idx >= 0 && specs[idx]) {
+          window.open(specs[idx].link, '_blank', 'noopener,noreferrer');
+        } else if (window.matchMedia('(hover: none)').matches) {
+          setHovered(false);
+        }
       });
       function onResize() {
         var w = box.clientWidth, h = box.clientHeight;
@@ -861,6 +902,12 @@ shuru {
             b.spin += (0 - b.spin) * Math.min(1, dt * 7.0);
           }
           b.pivot.rotation.y = b.spin;
+          var targetSc = (i === activeBookIdx) ? 1.09 : 1.0;
+          var targetY = (i === activeBookIdx) ? 0.010 : 0.0;
+          b.sc += (targetSc - b.sc) * Math.min(1, dt * 8.0);
+          b.yOff += (targetY - b.yOff) * Math.min(1, dt * 8.0);
+          b.pivot.scale.setScalar(b.sc);
+          b.pivot.position.y = b.yOff;
         }
         camera.position.z = 0.40 + 0.36 * hoverT;
         camera.lookAt(0, 0, 0);

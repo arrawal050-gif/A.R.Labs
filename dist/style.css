@@ -246,12 +246,37 @@ body {
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.showcase-card:hover {
-  border-color: rgba(212, 155, 75, 0.35);
-  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.6), 0 0 48px rgba(212, 155, 75, 0.1);
+.showcase-card:hover, .showcase-card:focus-within, .showcase-card.is-card-active {
+  border-color: rgba(212, 155, 75, 0.42);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), 0 0 48px rgba(212, 155, 75, 0.12);
 }
-.showcase-card .proj-card-backdrop { opacity: 0.2; }
-.showcase-card:hover .proj-card-backdrop { opacity: 0.3; }
+.showcase-card .proj-card-backdrop { opacity: 0.18; }
+.showcase-card:hover .proj-card-backdrop, .showcase-card:focus-within .proj-card-backdrop, .showcase-card.is-card-active .proj-card-backdrop { opacity: 0.28; transform: scale(1.02); }
+.showcase-card .proj-card-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 12, 16, 0.35) 0%, rgba(10, 12, 16, 0.72) 48%, rgba(10, 12, 16, 0.82) 100%);
+}
+.showcase-card h3, .showcase-card h2, .showcase-card p, .showcase-card span {
+  transition: color 0.22s ease, text-shadow 0.22s ease;
+}
+.showcase-card:hover h3, .showcase-card:focus-within h3, .showcase-card.is-card-active h3,
+.showcase-card:hover h2, .showcase-card:focus-within h2, .showcase-card.is-card-active h2 {
+  color: #FDBA74 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+.showcase-card:hover p, .showcase-card:focus-within p, .showcase-card.is-card-active p {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
+}
+.showcase-card:hover .border-t span:first-child, .showcase-card:focus-within .border-t span:first-child, .showcase-card.is-card-active .border-t span:first-child {
+  color: #D49B4B !important;
+}
+.showcase-card:hover .border-t span:last-child, .showcase-card:focus-within .border-t span:last-child, .showcase-card.is-card-active .border-t span:last-child {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
 .cta-solid-pill {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
   padding: 0.62rem 1.35rem; border-radius: 999px;
@@ -276,7 +301,7 @@ body {
   z-index: 0;
   transition: opacity 0.28s ease, transform 0.35s ease;
 }
-.project-card:hover .proj-card-backdrop { opacity: 0.64; transform: scale(1.03); }
+.project-card:not(.showcase-card):hover .proj-card-backdrop { opacity: 0.64; transform: scale(1.03); }
 .proj-card-scrim {
   background: linear-gradient(180deg, rgba(12, 14, 18, 0.36) 0%, rgba(12, 14, 18, 0.72) 100%);
   backdrop-filter: blur(6px);

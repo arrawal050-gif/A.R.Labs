@@ -352,64 +352,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* Horizontally Scrollable R&D Teaser Track with Edge Fade Affordance */
-.rd-track-wrap { position: relative; }
-.rd-track {
-  display: flex;
-  gap: 1.25rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 2.5rem;
-  padding: 0.35rem 2.75rem 1rem 0.15rem;
-  scrollbar-color: #3A3F4B #0B0C0F;
-  scrollbar-width: thin;
-  mask-image: linear-gradient(to right, black 0%, black calc(100% - 48px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 48px), transparent 100%);
-}
-.rd-track.at-end { mask-image: none; -webkit-mask-image: none; }
-.rd-scroll-cue {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-55%);
-  z-index: 8;
-  width: 36px;
-  height: 36px;
-  border-radius: 9999px;
-  border: 1px solid rgba(212, 155, 75, 0.5);
-  background: rgba(11, 12, 15, 0.9);
-  backdrop-filter: blur(8px);
-  color: #D49B4B;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-  transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
-}
-.rd-scroll-cue:hover { border-color: #EA580C; background: #EA580C; color: #FFFFFF; }
-.rd-scroll-cue.hidden { opacity: 0; pointer-events: none; }
-.rd-teaser-card {
-  flex: 0 0 295px;
-  scroll-snap-align: start;
-  background: rgba(12, 14, 18, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
-  padding: 0.65rem;
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-.rd-teaser-card:hover { transform: translateY(-3px); border-color: rgba(212, 155, 75, 0.5); }
-.rd-inner-dashed {
-  height: 100%;
-  border: 1px dashed rgba(212, 155, 75, 0.32);
-  border-radius: 11px;
-  padding: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-}
-
 /* Architect Portrait Offset Frame & Contact Console */
 .architect-frame-wrap { position: relative; max-width: 400px; margin: 0 auto; }
 .architect-frame-wrap::before {

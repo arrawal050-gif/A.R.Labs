@@ -464,10 +464,7 @@ body {
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
-.architect-layer-sketch {
-  filter: invert(1) hue-rotate(180deg) brightness(1.08) contrast(1.15);
-  mix-blend-mode: screen;
-}
+.architect-layer-sketch { }
 .architect-morph-frame[data-stage="sketch"] .architect-layer-sketch { opacity: 1; }
 .architect-morph-frame[data-stage="sketch"] .architect-layer-mono { opacity: 0; }
 .architect-morph-frame[data-stage="sketch"] .architect-layer-live { opacity: 0; }

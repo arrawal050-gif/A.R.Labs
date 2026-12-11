@@ -48,6 +48,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@500;700&amp;family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     html { scroll-behavior: smooth; }
@@ -256,14 +257,9 @@
           <article data-category="press" class="project-card showcase-card reveal">
             <div class="proj-card-backdrop" style="background-image:url('assets/backdrops/bg-proj-publications.png');"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div class="lg:col-span-5 flex flex-col gap-2.5">
-                <div class="rounded-[14px] overflow-hidden bg-[#0B0C0F] border border-white/10 shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3]"><model-viewer id="pub-book-viewer" src="models/book_sanatan_english.glb" poster="assets/book_sanatan_english_poster.png" alt="A.R. Publications 3D Paperback Edition" auto-rotate camera-controls shadow-intensity="1" camera-orbit="22deg 78deg 105%" class="w-full h-full bg-[#0B0C0F]"></model-viewer></div>
-                <div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Select 3D Book Edition">
-                  <button type="button" onclick="switchPubBook(this,'models/book_sanatan_english.glb')" class="pub-book-tab px-2.5 py-1 rounded-full text-[11px] font-label font-bold border border-[#EA580C] bg-[#EA580C]/20 text-[#FDBA74] transition-all">Sanatan (EN)</button>
-                  <button type="button" onclick="switchPubBook(this,'models/book_sanatan_hindi.glb')" class="pub-book-tab px-2.5 py-1 rounded-full text-[11px] font-label font-bold border border-white/15 bg-[#12141A] text-[#9CA3AF] hover:text-white transition-all">Sanatan (HI)</button>
-                  <button type="button" onclick="switchPubBook(this,'models/book_sanatan_eternal.glb')" class="pub-book-tab px-2.5 py-1 rounded-full text-[11px] font-label font-bold border border-white/15 bg-[#12141A] text-[#9CA3AF] hover:text-white transition-all">Eternal Way</button>
-                  <button type="button" onclick="switchPubBook(this,'models/book_vankari.glb')" class="pub-book-tab px-2.5 py-1 rounded-full text-[11px] font-label font-bold border border-white/15 bg-[#12141A] text-[#9CA3AF] hover:text-white transition-all">Vankari Debt</button>
-                </div>
+              <div id="pub-books-box" class="lg:col-span-5 relative rounded-[14px] overflow-hidden bg-[#0B0C0F] border border-white/10 shadow-[0_16px_38px_rgba(0,0,0,0.55)] aspect-[4/3] cursor-pointer select-none">
+                <img id="pub-books-poster" src="assets/book_sanatan_english_poster.png" alt="A.R. Publications 4 Thin Paperback Editions" class="w-full h-full object-contain p-4 opacity-70 transition-opacity duration-300" loading="lazy">
+                <div class="pointer-events-none absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0C0F]/85 border border-white/15 backdrop-blur-md font-label text-[10px] font-bold uppercase tracking-wider text-[#F8FAFC]"><span class="led-3d led-amber led-pulse"></span><span id="pub-books-badge">4 BOOKS &bull; HOVER TO SEPARATE</span></div>
               </div>
               <div class="lg:col-span-7 flex flex-col gap-4">
                 <span class="cat-pill cat-crimson">PUBLISHING HOUSE</span>
@@ -417,8 +413,15 @@ shuru {
         <div class="showcase-card reveal">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-5">
-              <div class="rounded-[14px] overflow-hidden border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                <img src="assets/anuj-rawal-studio.png" alt="Anuj Rawal — Founder &amp; Systems Architect at A.R. Labs" class="w-full h-full object-cover aspect-[4/4.6]" loading="lazy">
+              <div id="architect-morph-frame" data-stage="sketch" class="architect-morph-frame">
+                <img src="assets/IMG_20261210_125007 (1).png" alt="Anuj Rawal — Schematic Blueprint Sketch" class="architect-layer architect-layer-sketch" loading="lazy">
+                <img src="assets/anuj-rawal-studio.png" alt="Anuj Rawal — Monochrome Studio Portrait" class="architect-layer architect-layer-mono" loading="lazy">
+                <img src="assets/1000416640 (1).png" alt="Anuj Rawal — Full-Color Lab Portrait" class="architect-layer architect-layer-live" loading="lazy">
+                <div class="absolute bottom-3 right-3 z-20 inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[#0B0C0F]/80 border border-white/15 backdrop-blur-md" role="group" aria-label="Portrait Stage">
+                  <button type="button" data-stage-btn="sketch" onclick="setArchitectStage('sketch', true)" class="architect-stage-btn is-active px-2 py-0.5 rounded-full font-label text-[9px] font-bold uppercase tracking-wider">SKETCH</button>
+                  <button type="button" data-stage-btn="mono" onclick="setArchitectStage('mono', true)" class="architect-stage-btn px-2 py-0.5 rounded-full font-label text-[9px] font-bold uppercase tracking-wider">MONO</button>
+                  <button type="button" data-stage-btn="live" onclick="setArchitectStage('live', true)" class="architect-stage-btn px-2 py-0.5 rounded-full font-label text-[9px] font-bold uppercase tracking-wider">LIVE</button>
+                </div>
               </div>
             </div>
             <div class="lg:col-span-7 flex flex-col gap-5">
@@ -729,7 +732,7 @@ shuru {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.pcb-glass-card').forEach(function (card) {
           card.addEventListener('mousemove', function (e) {
-            if (e.target && e.target.closest('#helpdesk-pano-box, model-viewer')) { card.style.transform = ''; return; }
+            if (e.target && e.target.closest('#helpdesk-pano-box, #pub-books-box, model-viewer')) { card.style.transform = ''; return; }
             var r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
             card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
             card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
@@ -742,19 +745,161 @@ shuru {
         });
       }
     })();
-    window.switchPubBook = function (btn, src) {
-      var mv = document.getElementById('pub-book-viewer');
-      if (mv) mv.setAttribute('src', src);
-      document.querySelectorAll('.pub-book-tab').forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle('border-[#EA580C]', active);
-        b.classList.toggle('bg-[#EA580C]/20', active);
-        b.classList.toggle('text-[#FDBA74]', active);
-        b.classList.toggle('border-white/15', !active);
-        b.classList.toggle('bg-[#12141A]', !active);
-        b.classList.toggle('text-[#9CA3AF]', !active);
+    (function () {
+      var frame = document.getElementById('architect-morph-frame');
+      if (!frame) return;
+      var baseStage = 'sketch', pinned = false;
+      function syncBtns(stage) {
+        frame.setAttribute('data-stage', stage);
+        frame.querySelectorAll('[data-stage-btn]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-stage-btn') === stage);
+        });
+      }
+      window.setArchitectStage = function (stage, pin) {
+        if (pin) { pinned = true; baseStage = stage; }
+        syncBtns(stage);
+      };
+      frame.addEventListener('mouseenter', function () { syncBtns('live'); });
+      frame.addEventListener('mouseleave', function () { syncBtns(baseStage); });
+      if ('IntersectionObserver' in window) {
+        var ao = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              setTimeout(function () {
+                if (!pinned) { baseStage = 'mono'; if (!frame.matches(':hover')) syncBtns('mono'); }
+              }, 380);
+              ao.unobserve(frame);
+            }
+          });
+        }, { threshold: 0.25 });
+        ao.observe(frame);
+      } else {
+        baseStage = 'mono'; syncBtns('mono');
+      }
+    })();
+  </script>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+    (function initPubBooks() {
+      var box = document.getElementById('pub-books-box');
+      if (!box) return;
+      var poster = document.getElementById('pub-books-poster');
+      var badge = document.getElementById('pub-books-badge');
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0c0f);
+      var camera = new THREE.PerspectiveCamera(42, Math.max(1, box.clientWidth) / Math.max(1, box.clientHeight), 0.05, 20);
+      camera.position.set(0, 0.015, 0.40);
+      var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(box.clientWidth || 400, box.clientHeight || 300);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
+      box.appendChild(renderer.domElement);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+      scene.add(new THREE.HemisphereLight(0xfff5e8, 0x1a1e28, 0.85));
+      var kLight = new THREE.DirectionalLight(0xfff4e6, 1.35); kLight.position.set(2, 3, 4); scene.add(kLight);
+      var rLight = new THREE.DirectionalLight(0xd49b4b, 0.85); rLight.position.set(-3, 1.5, -3); scene.add(rLight);
+      var stackGroup = new THREE.Group();
+      scene.add(stackGroup);
+      var specs = [
+        { url: 'models/book_sanatan_eternal.glb', sx: -0.0825, sz: -0.042, lx: -0.270 },
+        { url: 'models/book_sanatan_hindi.glb',   sx: -0.0275, sz: -0.014, lx: -0.090 },
+        { url: 'models/book_sanatan_english.glb', sx:  0.0275, sz:  0.014, lx:  0.090 },
+        { url: 'models/book_vankari.glb',         sx:  0.0825, sz:  0.042, lx:  0.270 }
+      ];
+      var books = [];
+      var loader = new GLTFLoader();
+      var loadedCount = 0;
+      specs.forEach(function (sp, idx) {
+        var pivot = new THREE.Group();
+        pivot.position.set(sp.sx, 0, sp.sz);
+        stackGroup.add(pivot);
+        books[idx] = { pivot: pivot, sp: sp, spin: 0 };
+        loader.load(sp.url, function (gltf) {
+          pivot.add(gltf.scene);
+          loadedCount++;
+          if (loadedCount === specs.length && poster) poster.style.opacity = '0';
+        });
       });
-    };
+      var hovered = false, hoverT = 0, groupAngle = 0;
+      function setHovered(v) {
+        hovered = v;
+        if (badge) badge.textContent = v ? 'SEPARATED • AXIS SPINNING' : '4 BOOKS • HOVER TO SEPARATE';
+      }
+      box.addEventListener('mouseenter', function () { setHovered(true); });
+      box.addEventListener('mouseleave', function () { setHovered(false); });
+      box.addEventListener('click', function () {
+        if (window.matchMedia('(hover: none)').matches) setHovered(!hovered);
+      });
+      function onResize() {
+        var w = box.clientWidth, h = box.clientHeight;
+        if (w > 0 && h > 0) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); }
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(box);
+      window.addEventListener('resize', onResize);
+      function shortestZero(a) { return ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; }
+      var lastT = performance.now();
+      (function tick(now) {
+        var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+        hoverT += ((hovered ? 1 : 0) - hoverT) * Math.min(1, dt * 6.5);
+        if (hovered) {
+          groupAngle = shortestZero(groupAngle);
+          groupAngle += (0 - groupAngle) * Math.min(1, dt * 6.5);
+        } else {
+          groupAngle += dt * 0.45;
+        }
+        stackGroup.rotation.y = groupAngle;
+        for (var i = 0; i < books.length; i++) {
+          var b = books[i];
+          b.pivot.position.x = b.sp.sx + (b.sp.lx - b.sp.sx) * hoverT;
+          b.pivot.position.z = b.sp.sz * (1 - hoverT);
+          if (hovered) {
+            b.spin += dt * 0.9;
+          } else {
+            b.spin = shortestZero(b.spin);
+            b.spin += (0 - b.spin) * Math.min(1, dt * 7.0);
+          }
+          b.pivot.rotation.y = b.spin;
+        }
+        camera.position.z = 0.40 + 0.36 * hoverT;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        requestAnimationFrame(tick);
+      })(performance.now());
+    })();
+    (function () {
+      var frame = document.getElementById('architect-morph-frame');
+      if (!frame) return;
+      var baseStage = 'sketch', pinned = false;
+      function syncBtns(stage) {
+        frame.setAttribute('data-stage', stage);
+        frame.querySelectorAll('[data-stage-btn]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-stage-btn') === stage);
+        });
+      }
+      window.setArchitectStage = function (stage, pin) {
+        if (pin) { pinned = true; baseStage = stage; }
+        syncBtns(stage);
+      };
+      frame.addEventListener('mouseenter', function () { syncBtns('live'); });
+      frame.addEventListener('mouseleave', function () { syncBtns(baseStage); });
+      if ('IntersectionObserver' in window) {
+        var ao = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              setTimeout(function () {
+                if (!pinned) { baseStage = 'mono'; if (!frame.matches(':hover')) syncBtns('mono'); }
+              }, 380);
+              ao.unobserve(frame);
+            }
+          });
+        }, { threshold: 0.25 });
+        ao.observe(frame);
+      } else {
+        baseStage = 'mono'; syncBtns('mono');
+      }
+    })();
   </script>
   <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -807,6 +952,38 @@ shuru {
         renderer.render(scene, camera);
         requestAnimationFrame(tick);
       })();
+    })();
+    (function () {
+      var frame = document.getElementById('architect-morph-frame');
+      if (!frame) return;
+      var baseStage = 'sketch', pinned = false;
+      function syncBtns(stage) {
+        frame.setAttribute('data-stage', stage);
+        frame.querySelectorAll('[data-stage-btn]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-stage-btn') === stage);
+        });
+      }
+      window.setArchitectStage = function (stage, pin) {
+        if (pin) { pinned = true; baseStage = stage; }
+        syncBtns(stage);
+      };
+      frame.addEventListener('mouseenter', function () { syncBtns('live'); });
+      frame.addEventListener('mouseleave', function () { syncBtns(baseStage); });
+      if ('IntersectionObserver' in window) {
+        var ao = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              setTimeout(function () {
+                if (!pinned) { baseStage = 'mono'; if (!frame.matches(':hover')) syncBtns('mono'); }
+              }, 380);
+              ao.unobserve(frame);
+            }
+          });
+        }, { threshold: 0.25 });
+        ao.observe(frame);
+      } else {
+        baseStage = 'mono'; syncBtns('mono');
+      }
     })();
   </script>
 </body>

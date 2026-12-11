@@ -442,6 +442,44 @@ body {
 .social-ig:hover { border-color: #F97316; color: #FDBA74; box-shadow: 0 0 22px rgba(249, 115, 22, 0.4); }
 .social-yt:hover { border-color: #EF4444; color: #FCA5A5; box-shadow: 0 0 22px rgba(239, 68, 68, 0.4); }
 
+/* 3-Layer Architect Portrait Morph (Blueprint Sketch -> Monochrome -> Live Color) */
+.architect-morph-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: #0D1117;
+  background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px), radial-gradient(circle at 50% 35%, #122033 0%, #0D1117 75%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.architect-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.architect-layer-sketch {
+  filter: invert(1) hue-rotate(180deg) brightness(1.08) contrast(1.15);
+  mix-blend-mode: screen;
+}
+.architect-morph-frame[data-stage="sketch"] .architect-layer-sketch { opacity: 1; }
+.architect-morph-frame[data-stage="sketch"] .architect-layer-mono { opacity: 0; }
+.architect-morph-frame[data-stage="sketch"] .architect-layer-live { opacity: 0; }
+.architect-morph-frame[data-stage="mono"] .architect-layer-sketch { opacity: 0; }
+.architect-morph-frame[data-stage="mono"] .architect-layer-mono { opacity: 1; }
+.architect-morph-frame[data-stage="mono"] .architect-layer-live { opacity: 0; }
+.architect-morph-frame[data-stage="live"] .architect-layer-sketch { opacity: 0; }
+.architect-morph-frame[data-stage="live"] .architect-layer-mono { opacity: 0; }
+.architect-morph-frame[data-stage="live"] .architect-layer-live { opacity: 1; }
+.architect-stage-btn { color: #9CA3AF; transition: all 0.2s ease; }
+.architect-stage-btn.is-active { background: #EA580C; color: #FFFFFF; }
+
 /* Typewriter Caret */
 .type-caret { display: inline-block; color: #F97316; animation: caretBlink 0.9s steps(2, start) infinite; }
 @keyframes caretBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

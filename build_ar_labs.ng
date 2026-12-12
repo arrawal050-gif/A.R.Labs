@@ -2186,13 +2186,13 @@ shuru {
         dl_items = [
             {
                 "os": "Windows 64-bit",
-                "badge": "WINDOWS · X64 · v1.0.0",
-                "file": "NaagSetup-1.0.0-win64.exe",
-                "btn": "Download .exe (64-bit)",
-                "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win64.exe",
-                "note": "Desktop Suite: Naag Studio IDE, >>> REPL, C++17 NVM &amp; VS Code extension.",
-                "size": "2.56 MB",
-                "sha": "f9173acf20076a44f37765cc6580b0158ac22cdd41667f97c26eacd4a132100c"
+                "badge": "WINDOWS · X64 · LATEST",
+                "file": "naag_idle.exe",
+                "btn": "Download naag_idle.exe (64-bit)",
+                "url": "downloads/naag_idle.exe",
+                "note": "Latest Naag Studio IDE (Beginner + Advanced Modes, Hinglish-first, embedded logo).",
+                "size": "1.69 MB",
+                "sha": "66c91d828bc2d69131e027e4de9b2966d3ac0cb672a31f3c740c3e4a6da66d61"
             },
             {
                 "os": "Windows 32-bit",
@@ -2200,7 +2200,7 @@ shuru {
                 "file": "NaagSetup-1.0.0-win32.exe",
                 "btn": "Download .exe (32-bit)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/NaagSetup-1.0.0-win32.exe",
-                "note": "32-bit Windows 7/10/11 Setup Wizard with Naag Studio &amp; NVM.",
+                "note": "32-bit Windows 7/10/11 Setup Wizard with Naag Studio &amp; NVM (GitHub Release).",
                 "size": "2.67 MB",
                 "sha": "acf747ce60920ac82be3bbc22449bbd9af0ad735a6b590f7aed6c8a95319b873"
             },
@@ -2210,7 +2210,7 @@ shuru {
                 "file": "naag-nvm-1.0.0-linux-amd64.deb",
                 "btn": "Download .deb (Linux)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/naag-nvm-1.0.0-linux-amd64.deb",
-                "note": "Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type.",
+                "note": "Native .deb package installing /usr/local/bin/nvm &amp; .ng MIME type (GitHub Release).",
                 "size": "199 KB",
                 "sha": "47ea1b9eff7d645e88f9256434c904644cbd1b3ec996b527a66463ac99d12340"
             },
@@ -2220,7 +2220,7 @@ shuru {
                 "file": "Naag-1.0.0-macos.pkg",
                 "btn": "Download .pkg (macOS)",
                 "url": "https://github.com/arrawal050-gif/Naag_language/releases/download/v1.0.0/Naag-1.0.0-macos.pkg",
-                "note": "Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm).",
+                "note": "Universal arm64 + x86_64 macOS Installer (/usr/local/bin/nvm, GitHub Release).",
                 "size": "385 KB",
                 "sha": "f1b29941799ce00fd5a1efd1239089a01224d556205eb30d82bcf64f9a52c384"
             }
@@ -2304,6 +2304,7 @@ shuru {
             h = h + "              <div class=\"font-label text-label-sm text-[#CBD5E1] pt-3 border-t border-white/10 mt-2 flex flex-col gap-1.5\"><span>" + d["file"] + " (" + d["size"] + ")</span><div class=\"flex items-center justify-between gap-2\"><span class=\"text-[11px] text-[#9CA3AF] break-all\">SHA256: " + d["sha"] + "</span><button type=\"button\" onclick=\"copySha('" + d["sha"] + "',this)\" class=\"shrink-0 px-2 py-0.5 rounded-md border border-[#D49B4B]/50 bg-[#0B0C0F] text-[10px] font-bold text-[#D49B4B] hover:border-[#4ADE80] hover:text-[#4ADE80]\">COPY</button></div></div>\n"
             h = h + "            </div>\n"
             is_win = 0
+            agar d["file"] == "naag_idle.exe" { is_win = 1 }
             agar d["file"] == "NaagSetup-1.0.0-win64.exe" { is_win = 1 }
             agar d["file"] == "NaagSetup-1.0.0-win32.exe" { is_win = 1 }
             agar is_win {
@@ -2313,6 +2314,13 @@ shuru {
             }
             h = h + "          </article>\n"
         }
+        h = h + "        </div>\n"
+        h = h + "        <div class=\"pcb-glass-card pcb-top-copper p-4 flex flex-wrap items-center justify-between gap-3 reveal\">\n"
+        h = h + "          <span class=\"font-label text-label-sm text-[#D99B52] uppercase\">Direct Windows x64 Portable Bundle &amp; CLI Runtime:</span>\n"
+        h = h + "          <div class=\"flex flex-wrap items-center gap-3\">\n"
+        h = h + "            <a href=\"downloads/naag-1.0.0-rc.1-win64-portable.zip\" download class=\"px-4 py-2 rounded-full border border-[#D99B52]/50 bg-[#D99B52]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#D99B52] hover:text-[#0F1013] transition-all\">naag-1.0.0-rc.1-win64-portable.zip (3.47 MB)</a>\n"
+        h = h + "            <a href=\"downloads/nvm.exe\" download class=\"px-4 py-2 rounded-full border border-[#4ADE80]/50 bg-[#4ADE80]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#4ADE80] hover:text-[#0F1013] transition-all\">nvm.exe CLI (2.24 MB)</a>\n"
+        h = h + "          </div>\n"
         h = h + "        </div>\n"
 
         // Tabbed 1-Line Terminal Installer

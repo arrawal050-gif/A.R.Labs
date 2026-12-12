@@ -26,7 +26,7 @@ shuru {
     html = html + "  <meta property=\"og:description\" content=\"Interactive documentation with live search and 1-click Run in Playground examples.\">\n"
     html = html + "  <meta property=\"og:type\" content=\"website\">\n"
     html = html + "  <meta property=\"og:site_name\" content=\"A.R. Labs\">\n"
-    html = html + "  <link rel=\"icon\" type=\"image/svg+xml\" href=\"favicon.svg\">\n"
+    html = html + "  <link rel=\"icon\" type=\"image/png\" href=\"assets/naag_logo.png\">\n"
     html = html + "  <link rel=\"manifest\" href=\"manifest.json\">\n"
     html = html + "  <script src=\"https://cdn.tailwindcss.com?plugins=forms,container-queries\"></script>\n"
     html = html + "  <script>\n"

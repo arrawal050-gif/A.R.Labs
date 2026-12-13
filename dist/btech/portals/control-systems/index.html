@@ -320,26 +320,78 @@
       .hero { padding: 1rem; }
       .hero h2 { font-size: 1.15rem; }
       .topic-card, .card {
-        padding: 1rem;
+        padding: 16px;
+        margin-bottom: 18px;
         max-width: 100%;
-        overflow-x: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
+      .topic-card > * { margin-top: 0; margin-bottom: 0; }
+      .topic-card h3 { margin-top: 8px; margin-bottom: 2px; }
       .topic-title { font-size: 1.08rem; flex-wrap: wrap; }
-      .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table {
-        display: block;
+      .hinglish-box {
+        padding: 12px 14px;
+        border: 1px solid var(--hinglish-border);
+        border-left: 4px solid var(--hinglish-border);
+        border-radius: 8px;
+        margin: 8px 0;
+      }
+      .formula-box, .math-box {
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        background: var(--math-bg);
+        border-radius: 8px;
+        margin: 8px 0;
+      }
+      .exam-box {
+        padding: 12px 14px;
+        border: 1px solid var(--good);
+        background: var(--good-bg);
+        border-radius: 8px;
+        margin: 8px 0;
+      }
+      details.numerical { margin: 8px 0; }
+      .table-wrap, .table-scroll {
+        width: 100%;
+        max-width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        max-width: 100%;
+        margin: 12px 0;
+        border-radius: 8px;
+      }
+      table {
+        display: table;
         width: 100%;
+        min-width: 480px;
+        border-collapse: collapse;
       }
       th, td {
         white-space: normal;
-        min-width: 82px;
-        font-size: 0.78rem;
-        padding: 6px 8px;
+        min-width: 90px;
+        font-size: 0.8rem;
+        padding: 8px 10px;
       }
-      .katex-display, pre, svg, .formula-box, .fig-wrap {
+      .diagram-box, .svg-wrap, .fig-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        text-align: left;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .diagram-box svg, .svg-wrap svg, .fig-wrap svg {
+        min-width: 460px;
+        max-width: none;
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+      .fig-caption { text-align: center; }
+      .katex-display, pre, .formula-box, .math-box {
         max-width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -2040,6 +2092,27 @@
         });
       }, { rootMargin: '-20% 0px -70% 0px' });
       cards.forEach(c => observer.observe(c));
+
+      // 7. Ensure every table is wrapped in a scrollable container on mobile
+      const wrapTables = () => {
+        document.querySelectorAll('table').forEach(tbl => {
+          const parent = tbl.parentElement;
+          if (!parent) return;
+          if (!parent.classList.contains('table-scroll') && !parent.classList.contains('table-wrap')) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-scroll';
+            parent.insertBefore(wrapper, tbl);
+            wrapper.appendChild(tbl);
+          } else if (parent.classList.contains('table-wrap')) {
+            parent.classList.add('table-scroll');
+          }
+        });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', wrapTables);
+      } else {
+        wrapTables();
+      }
     })();
   </script>
 </body>

@@ -1,0 +1,119 @@
+/* Mobile Responsive Overrides for Communication Systems & Unified Engineering Portals */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
+
+  /* Stack all CSS / Tailwind grids to a single column without blowout */
+  .grid,
+  [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [class*="col-span-"] {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  /* Prevent flex children from overflowing viewport */
+  .flex > *,
+  main,
+  section,
+  article {
+    min-width: 0;
+  }
+
+  /* Tables: horizontal scroll instead of squishing columns */
+  table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  th,
+  td {
+    white-space: normal;
+    min-width: 90px;
+  }
+
+  /* MathJax equations: horizontal scroll within viewport */
+  mjx-container,
+  .MathJax,
+  .mjx-chtml {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  mjx-container[display="true"] {
+    display: block !important;
+    padding: 0.25rem 0;
+  }
+
+  /* Code blocks, diagrams, media, and cards */
+  pre,
+  svg,
+  canvas,
+  iframe,
+  .glass-panel,
+  .window-frame {
+    max-width: 100% !important;
+  }
+
+  pre,
+  .glass-panel {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Adapt fixed sidebars (e.g., documentation.html) to flow cleanly on mobile */
+  aside.fixed {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid #1e293b !important;
+  }
+
+  main.ml-80,
+  main[class*="ml-"] {
+    margin-left: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  /* Adapt fixed/tall headers */
+  header.h-20,
+  header.fixed,
+  header.sticky {
+    position: static !important;
+    height: auto !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+    padding: 0.85rem 1rem !important;
+  }
+
+  /* Comfortable mobile typography & spacing */
+  h1.text-3xl,
+  h1.text-4xl,
+  h2.text-4xl {
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #main-scroll-wrapper {
+    padding: 1rem !important;
+    overflow-y: visible !important;
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Classify the types of addressing modes available in the 8086 microprocessor.",
+    "start_ms": 0,
+    "end_ms": 6528
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The 8086 addressing modes specify how the operational data (operand) is selected. They are broadly classified into three categories: Register Addressing: Operands reside entirely in CPU internal registers. Example: MOV AX, BX Immediate Addressing: The operand data is a constant declared directly inside the instruction byte code. Example: MOV AX, 1234H Memory Addressing: Operands are stored in memory. The offset address is computed dynamically in one of five ways: Direct (e.g., MOV AX, [ 5000H ] ) Register Indirect (e.g., MOV AX, [ SI ] ) Register Relative (e.g., MOV AX, [ BX plus 04H ] ) Base Plus Index (e.g., MOV AX, [ BX plus SI ] ) Base Relative Plus Index (e.g., MOV AX, [ BX plus SI plus 08H ] ) Hinglish Concept: Addressing modes humein batate hain ki target data kahan rakha hua hai. Agar processor ke internal lockers me hai toh Register, agar seedhe constant value de di toh Immediate, aur agar data memory RAM se lana hai toh Memory addressing hota hai jiske 5 subtypes hain.",
+    "start_ms": 7528,
+    "end_ms": 84472
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the purpose of the Stack in the 8086? Explain how PUSH and POP work.",
+    "start_ms": 85972,
+    "end_ms": 92716
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The **Stack** is a dedicated LIFO (Last minus In minus First minus Out) region of memory used to temporarily store register contents, parameters, and return addresses during subroutines (`CALL`) or Interrupt Service Routines (ISRs). Stack Memory Pointers: It is defined by the **Stack Segment (SS)** register (base address) and the **Stack Pointer (SP)** register (offset pointing to the top of the stack). 1. PUSH Operation (e.g., `PUSH AX`): Decrements the Stack Pointer by 2 (as memory is byte minus addressable, and a word is 2 bytes) and writes the 16 minus bit register value into the stack: SP less than or equal to ftarrow SP minus 2 RAM [ SS:SP ] less than or equal to ftarrow AX 2. POP Operation (e.g., `POP BX`): Reads the 16 minus bit word from the current top of the stack into the destination register and increments the Stack Pointer by 2: BX less than or equal to ftarrow RAM [ SS:SP ] SP less than or equal to ftarrow SP plus 2 Hinglish Concept: Stack memory bilkul ek plate minus rack ki tarah kaam karti hai. Jab hum data save karte hain (PUSH), toh pointer 2 se niche khisak jata hai (SP minus 2). Jab data wapas nikalte hain (POP), toh top plate mil jati hai aur pointer 2 se upar aa jata hai (SP plus 2).",
+    "start_ms": 93716,
+    "end_ms": 183908
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Describe any six addressing modes of the 8086 microprocessor with mathematical proofs of their physical addresses.",
+    "start_ms": 185408,
+    "end_ms": 194768
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Full Step minus by minus Step Derivation Proof: 1. Direct Addressing Mode: The effective address (EA) is specified directly in the instruction. s(t) equals MOV AL, [ 1234H ] \\implies EA equals 1234 H Physical Address (PA) equals ( DS times 10 H ) plus EA 2. Register Indirect Addressing Mode: The EA is held inside pointer register BX or index registers SI, DI. s(t) equals MOV AX, [ BX ] \\implies EA equals BX PA equals ( DS times 10 H ) plus BX 3. Register Relative Addressing Mode: EA is the sum of a register and an 8 minus bit or 16 minus bit displacement value. s(t) equals MOV AX, [ BX plus 1000H ] \\implies EA equals BX plus 1000 H PA equals ( DS times 10 H ) plus BX plus 1000 H 4. Base Plus Index Addressing Mode: EA is calculated by adding a base register (BX, BP) and an index register (SI, DI). s(t) equals MOV DX, [ BX plus DI ] \\implies EA equals BX plus DI PA equals ( DS times 10 H ) plus BX plus DI 5. Base Relative Plus Index Addressing Mode: EA is the sum of a base register, an index register, and a displacement constant. s(t) equals MOV AX, [ BX plus SI plus 0020H ] \\implies EA equals BX plus SI plus 0020 H PA equals ( DS times 10 H ) plus BX plus SI plus 0020 H Hinglish Concept: Exam mein full marks ke liye mathematical formulas zaroor likhna. Kisi bhi mode mein Physical Address (PA) hamesha Segment Register ko 10 H se multiply karke offset over Effective Address add karne par hi banta hai. Formula clearly show karna.",
+    "start_ms": 195768,
+    "end_ms": 328992
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Explain the following assembler directives with examples: DB, DW, EQU, ORG, SEGMENT, and ENDS.",
+    "start_ms": 330492,
+    "end_ms": 340836
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Expected Exam Answer Matrix: **Assembler Directives** are instructions to the assembler during compilation, rather than commands executed by the CPU directly. • DB (Define Byte): Directs the assembler to reserve 1 byte (8 bits) of memory for a variable. Example: VAL1 DB 05H • DW (Define Word): Directs the assembler to reserve 2 bytes (16 bits over 1 word) of memory. Example: VAL2 DW 1234H • EQU (Equate): Used to define a constant name for a value (like `#define` in C). Example: PI EQU 3 • ORG (Origin): Directs the assembler to place subsequent code starting at a specific memory offset. Example: ORG 0100H • SEGMENT and ENDS: Define the boundaries of a logical memory segment. Example: DATA SEG SEGMENT NUM1 DB 45H DATA SEG ENDS Hinglish Concept: Directives woh commands hoti hain jo compile minus time par assembler ko rasta dikhati hain, CPU unhe run nahi karta. Jaise memory block allocate karne ke liye DB over DW, constant variable rakhne ke liye EQU, aur execution offset address set karne ke liye **ORG** use hota hai.",
+    "start_ms": 341836,
+    "end_ms": 425452
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Write an 8086 assembly program to calculate the 1's and 2's complement of a 16 minus bit number stored at memory offset 3000H.",
+    "start_ms": 426952,
+    "end_ms": 438616
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: Commented Assembly Program: MOV AX, 2000H ; Load base value for Data Segment MOV DS, AX ; Initialize Data Segment register (DS) MOV AX, [ 3000H ] ; Load 16 minus bit number from memory offset 3000H NOT AX ; Take bitwise logical NOT (AX equals 1's complement) MOV [ 3002H ] , AX ; Store 1s complement result at memory offset 3002H ADD AX, 0001H ; Add 1 to find the 2's complement MOV [ 3004H ] , AX ; Store 2s complement result at memory offset 3004H HLT ; Halt processor execution Hinglish Concept: Sabse pehle DS initialize karna mat bhulna, varna memory locations read nahi ho payengi. NOT AX karne par saari bits ulti ho jati hain (1's complement), aur usme plus 1 karne par 2's complement ban jata hai.",
+    "start_ms": 439616,
+    "end_ms": 502112
+  }
+]

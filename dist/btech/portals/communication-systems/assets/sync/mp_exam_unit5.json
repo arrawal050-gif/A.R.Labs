@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Write an 8051 C program to toggle all bits of Port 1 continuously with some user minus defined delay.",
+    "start_ms": 0,
+    "end_ms": 8736
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Expected Exam C Code: #include <reg51.h> over over Include standard 8051 SFR register definition header over over Optimized Delay Subroutine in Milliseconds (for 11.0592 MHz crystal) void delay ms(unsigned int ms) unsigned int i, j; for(i equals 0; i < ms; i plus plus ) for(j equals 0; j < 112; j plus plus ); over over Inner loop counts approximately 1ms delay void main() while(1) P1 equals 0x55; over over Send 01010101B to Port 1 (Alternative bits high over low) delay ms(500); over over Wait for 500 ms (0.5 seconds) P1 equals 0xAA; over over Send 10101010B to Port 1 (Complemented states) delay ms(500); over over Wait for 500 ms Hinglish Concept: Yeh SVVV end minus sem exam ka sabse direct, scoring code hai. Port 1 ke saare bits ko continuously toggle karne ke liye hum use infinite while(1) loop me daal dete hain. Har cycle me Port 1 par value pehle 0x55 (01010101B) aur fir delay ke baad uska absolute complement 0xAA (10101010B) write karte hain. Delay function me inner index `112` ghoomegi standard 11.0592 MHz crystal ke 1ms offset ko match karne ke liye.",
+    "start_ms": 9736,
+    "end_ms": 117040
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Explain the functions of the following control pins of ADC 0804: \\overline WR , \\overline RD , \\overline INTR , and V_ ref over 2.",
+    "start_ms": 118540,
+    "end_ms": 133924
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The **ADC 0804** is an 8 minus bit, successive minus approximation analog minus to minus digital converter. The roles of its hardware control pins are defined as follows: • \\overline WR (Write minus Pin 3): An active minus low input pin. Pulling \\overline WR low initiates the start of the analog minus to minus digital conversion cycle by clearing internal registers and starting the successive approximation search clock. • \\overline INTR (Interrupt minus Pin 5): An active minus low output pin. Used by the ADC to signal that the conversion is complete. The ADC pulls \\overline INTR low once the analog signal is resolved into the final 8 minus bit digital byte in its output latch. • \\overline RD (Read minus Pin 2): An active minus low input pin. Once \\overline INTR goes low, pulling \\overline RD low activates the internal tri minus state output buffers, allowing the decoded 8 minus bit data byte to be read from pins DB 0 minus DB 7 by the 8051's Port. • V_ ref over 2 (Reference Voltage minus Pin 9): An analog input pin used to set custom reference span thresholds. By default, if left unconnected, the reference voltage V_ ref is 5.0 V (step size equals 5 over 256 equals 19.5 mV ). If we apply 2.5 V to Pin 9, the overall reference range spans exactly 5.0 V , allowing custom analog scaling. Hinglish Concept: ADC0804 ek success minus approximation chips hai. Iske teen control pins hamare system ko coordinate karte hain: \\overline WR (Start signal: low karke conversion shuru hoti hai), \\overline INTR (Complete signal: ADC low karke batata hai ki conversion khatam), aur \\overline RD (Read signal: low karke data bus par byte release kiya jata hai). V_ ref over 2 hamare resolution step values ko adjust karta hai.",
+    "start_ms": 134924,
+    "end_ms": 275228
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Draw the interfacing diagram of a 16x2 LCD with the 8051. Write an 8051 C program to display the string \"SVVV\" on the screen.",
+    "start_ms": 276728,
+    "end_ms": 288944
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Expected Interfacing Schematic (Drawn for Exams): 16x2 LCD Interface with 8051 AT89S51 (8051) Port 1 (P1.0 minus P1.7) P2.0 (RS) | P2.1 (RW) P2.2 (EN) 8 minus Bit Data Bus (D0 minus D7) 16x2 LCD Data: Pin 7 minus 14 (D0 minus D7) RS: Pin 4 | RW: Pin 5 (GND) EN: Pin 6 Keil C Program to Display \"SVVV\": #include <reg51.h> #define LCD DATA P1 over over Data bus connected to Port 1 sbit RS equals P2 raised to the power of 0; over over Register Select: 0 equals Command, 1 equals Data sbit RW equals P2 raised to the power of 1; over over Read over Write: 0 equals Write, 1 equals Read sbit EN equals P2 raised to the power of 2; over over Enable latch pulse void delay(unsigned int ms) unsigned int i, j; for(i equals 0; i < ms; i plus plus ) for(j equals 0; j < 112; j plus plus ); over over Subroutine to write Command bytes void lcd cmd(unsigned char cmd) LCD DATA equals cmd; over over Send command byte to Port 1 RS equals 0; over over Selected Command register RW equals 0; over over Selected Write operations EN equals 1; over over Pull EN high delay(1); over over Brief delay to establish stable voltages EN equals 0; over over Latch the command on High minus to minus Low transition over over Subroutine to write Data bytes void lcd data(unsigned char disp data) LCD DATA equals disp data; over over Send data byte to Port 1 RS equals 1; over over Selected Data register RW equals 0; over over Selected Write operations EN equals 1; over over Pull EN high delay(1); EN equals 0; over over Latch the data void main() delay(50); over over System startup delay lcd cmd(0x38); over over Initialize: 2 lines, 5x7 matrix mode lcd cmd(0x0E); over over Display ON, cursor blinking ON lcd cmd(0x01); over over Clear the screen lcd cmd(0x80); over over Force cursor to Line 1, Position 0 over over Display individual characters of \"SVVV\" lcd data('S'); lcd data('V'); lcd data('V'); lcd data('V'); while(1); over over Infinite idle loop Hinglish Concept: Yeh 16x2 LCD interfacing ka 6 marks ka super hit sawal hai. Interfacing diagram mein dhyan rakhna: data pins (D0 minus D7) ko Port 1 se connect karo, aur teen critical control lines RS, RW, EN ko Port 2 ke starting pins se connect karo. Code mein pehle standard initialization commands (`0x38` minus mode select, `0x0E` minus display on, `0x01` minus clear screen) send karo using `RS equals 0`. Uske baad individual alphabets 'S', 'V', 'V', 'V' ko `RS equals 1` ke sath send kar do.",
+    "start_ms": 289944,
+    "end_ms": 513768
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q5(C) OR: Describe the DAC 0808 interfacing with the 8051. Write an 8051 C program to generate a triangular wave.",
+    "start_ms": 515268,
+    "end_ms": 528060
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Expected Exam Interfacing Model: The **DAC 0808** is an 8 minus bit Digital minus to minus Analog converter. It receives an 8 minus bit digital byte on its input pins (D 0 minus D 7) and converts it into a proportional analog output current I_ out . An external Operational Amplifier (such as UA741) is connected to convert this current into a proportional voltage signal V_ out . 8051 to DAC 0808 Interface Connection AT89S51 (8051) Port 1 (P1.0 minus P1.7) 8 minus Bit Data (D0 minus D7) DAC 0808 Inputs: A1 minus A8 Output Current Iout Iout Op minus Amp 741 Vout Keil C Program to Generate a Triangular Wave: #include <reg51.h> #define DAC DATA P1 over over Connect DAC 0808 input pins directly to Port 1 void main() unsigned char i; over over 8 minus bit unsigned loop variable (0 to 255) while(1) over over Step 1: Generate rising ramp edge (0 to 255) for(i equals 0; i < 255; i plus plus ) DAC DATA equals i; over over Write value to Port 1 (analog voltage rises linearly) over over Step 2: Generate falling ramp edge (255 to 0) for(i equals 255; i > 0; i minus minus ) DAC DATA equals i; over over Write value to Port 1 (analog voltage falls linearly) Hinglish Concept: DAC0808 digital values ko analog current output (I_ out ) mein badalta hai. Continuous voltage wave paane ke liye hum iske aage ek Op minus Amp 741 IC lagate hain jo current ko voltage (V_ out ) mein transform karti hai. Triangular wave generate karne ka C minus code bohot asan hai: ek baar value ko for loop se linearly 0 se 255 badhao, aur fir dusri loop se linearly 255 se decrease karke zero par le aao. Yeh endless cycle triangular shape wave generate karega.",
+    "start_ms": 529060,
+    "end_ms": 678628
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Discuss the significance of the \"code\" memory specifier in 8051 C programming with examples.",
+    "start_ms": 680128,
+    "end_ms": 688168
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The standard 8051 contains only **128 or 256 bytes of internal RAM** (data memory), but can support up to **64 Kilobytes of program ROM**. In default Keil C programming, variable arrays are allocated to internal RAM. If you define a large look minus up table or string array, it will easily consume all available RAM, causing a stack overflow. To prevent this, Keil C51 introduces the **`code`** memory type specifier. It directs the compiler to store the variable array strictly inside the **program ROM** (Flash) space instead of active RAM: ❌ Inefficient RAM minus based Declaration: unsigned char my lookup table [ ] equals 0xC0, 0xF9, 0xA4, 0xB0 ; This array is copied to the limited internal data RAM during execution, consuming 4 precious bytes. ✔️ Optimized ROM minus based Declaration: unsigned char code my lookup table [ ] equals 0xC0, 0xF9, 0xA4, 0xB0 ; The `code` keyword instructs the compiler to keep this array strictly inside the 4KB over 64KB Program ROM. It consumes **0 bytes of active user RAM**. Hinglish Concept: 8051 ke paas RAM bohot choti hai (sirf 128 Bytes), par ROM badi hoti hai (4KB to 64KB). Agar hum normal look minus up tables ya strings ko bina kisi prefix ke declare karenge, toh Keil compiler unhe sasti RAM me store kar dega aur memory khatam ho jayegi. Is problem ko solve karne ke liye hum `code` keyword use karte hain, jo data ko direct badi ROM (Flash) memory mein daal deta hai aur RAM ko completely khali (safe) rakhta hai.",
+    "start_ms": 689168,
+    "end_ms": 810560
+  }
+]

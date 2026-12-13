@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Data Structures Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II (DS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300 font-bold">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">
+                    Unit II: Linked Lists & Dynamic Memory Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit2detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all font-bold">DETAILED STUDY</a>
+                <a href="index.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-cyan-950 border-2 border-cyan-500 text-cyan-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-cyan-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to the Unit II oral evaluation area. I will test your conceptual understanding of Linked Lists as an ADT, Array comparisons, stack/heap allocations, memory leak prevention, dangling pointer risks, and list pointer mutation operations (Insert, Delete, Reverse, and Split). Expand below to practice."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('basics')" id="tab-basics"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Basics & Comparison</button>
+            <button onclick="filterViva('memory')" id="tab-memory"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Memory Management</button>
+            <button onclick="filterViva('operations')" id="tab-operations"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Pointer Algorithms</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div
+                class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-cyan-500 text-cyan-400 font-mono-tech text-xs font-bold"
+                        id="txtScore">
+                        0 / 12
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- Q1 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What does it mean to call a Linked List an "Abstract Data Type" (ADT)?</h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            An **Abstract Data Type (ADT)** is a conceptual definition of a data type that specifies its mathematical properties and operations (like insert, delete, search, isEmpty) without declaring the concrete underlying implementation. 
+                        </p>
+                        <p>
+                            Calling a linked list an ADT means we focus on its functional interface—defining how nodes behave during insertions or queries—regardless of whether it is coded in C++ using classes/structs or simulated inside static arrays.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> ADT ka matlab hai sirf operations aur functional specifications ko define karna, bina actual implementation details (code) par dhyan diye. Jaise car ka accelerator speed badhane ke liye hai (interface), par engine ke andar fuel combustion kaise ho raha hai wo user se hidden hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">Provide a comprehensive runtime complexity comparison between Arrays and Linked Lists.</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The core runtime differences between the two sequential representations are:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-2">
+                            <li><strong class="text-white">Random Access:</strong> Arrays take \(\mathcal{O}(1)\) time using base index offsets. Linked Lists take \(\mathcal{O}(N)\) because they must traverse nodes sequentially.</li>
+                            <li><strong class="text-white">Insert/Delete (Beginning):</strong> Linked Lists take \(\mathcal{O}(1)\) time by updates of pointers. Arrays take \(\mathcal{O}(N)\) because all elements must be shifted.</li>
+                            <li><strong class="text-white">Insert/Delete (End):</strong> Arrays take \(\mathcal{O}(1)\) if size boundary is known. Linked Lists take \(\mathcal{O}(N)\) (unless a tail pointer is maintained, which makes it \(\mathcal{O}(1)\)).</li>
+                            <li><strong class="text-white">Memory Overhead:</strong> Arrays have zero pointer overhead. Linked lists consume additional memory per node for pointer references (\(4\) or \(8\) bytes per link).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Array me direct index check kar sakte hain \(\mathcal{O}(1)\), par linked list me starting (head) se scan karna padega \(\mathcal{O}(N)\). Wahi doosri taraf, head par insert/delete karna linked list me pointers badal kar instantly \(\mathcal{O}(1)\) ho jata hai, par array me baki saare elements ko aage-piche shift (\(\mathcal{O}(N)\)) karna padta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="memory">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between Static and Dynamic Memory allocation?</h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            <strong class="text-white">Static Memory Allocation</strong> is completed at compile-time before execution. Memory is allocated on the Stack segment (e.g. standard arrays). Its size is fixed, execution speed is fast, but it cannot adjust to fluctuating dynamic data requirements at runtime.
+                        </p>
+                        <p>
+                            <strong class="text-white">Dynamic Memory Allocation</strong> is completed at runtime. Memory is requested on the Heap segment dynamically using commands (e.g., `new`, `malloc`). The size can grow or shrink dynamically, but it requires memory management overhead and careful deallocation.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Static allocation program chalne se pehle hi fix size ka card book kar leta hai stack par (jaise standard array). Dynamic allocation run-time par heap memory area se need ke hisab se space leta hai (jaise pointers nodes creation).
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="memory">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do C++ operators <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">new</code> / <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">delete</code> differ from C functions <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">malloc()</code> / <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">free()</code>?</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Type Safety:</strong> `new` is a type-safe operator. It automatically returns a pointer of the correct type (e.g. `Node*`). `malloc` returns a raw `void*`, requiring explicit typecasting: `(Node*)malloc(...)`.</li>
+                            <li><strong class="text-white">Constructors/Destructors:</strong> `new` automatically invokes constructors to initialize objects/structures during instantiation. `delete` automatically calls destructors before releasing memory. `malloc` and `free` do not invoke constructors/destructors, only raw byte allocations.</li>
+                            <li><strong class="text-white">Syntax:</strong> `new` calculates byte width internally. `malloc` requires passing byte values using the `sizeof()` function: `malloc(sizeof(Node))`.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> C++ me `new` and `delete` advance operators hain. Inhe data type batane par size khud calculate ho jata hai aur ye class structure variables ke *constructor* ko automatically call kar dete hain. Jabki C ke `malloc` and `free` purane functional approach hain jo constructor initialize nahi karte aur unsafe type cast seek karte hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="memory">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Memory Leak? How does it occur, and how do we prevent it in linked lists?</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A <strong class="text-white">Memory Leak</strong> occurs when dynamic memory is allocated on the Heap, but the program loses the pointer references to those blocks without deallocating them first. The operating system cannot reclaim this memory, causing RAM usage to escalate.
+                        </p>
+                        <p>
+                            In linked lists, memory leaks commonly happen if you delete a head node or intermediate node without freeing it:
+                            <code class="bg-slate-900 text-cyan-400 px-1 rounded block mt-1 font-mono-tech">head = head->next; // Leak: old head node is still in heap, lost reference!</code>
+                            To prevent this, use temporary tracking pointers to hold the reference, update the list path, and then explicitly free the block:
+                            <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 mt-1 font-mono-tech">Node* temp = head; head = head->next; delete temp; // Prevents leak</pre>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar aapne heap memory book ki par delete call kiya bina pointer values overwrite kar di (jaise direct `head = head->next`), to wo block memory me locked rahega aur references kho jaane se use koi doosra program use nahi kar payega. Isliye pehle temp pointer me address hold karo, fir delete karo.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="memory">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Dangling Pointer? Explain with a short C++ code snippet.</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A <strong class="text-white">Dangling Pointer</strong> is a pointer variable that continues to store the memory address of a heap block that has already been deallocated (freed).
+                        </p>
+                        <p>
+                            Accessing or dereferencing a dangling pointer leads to undefined behavior, memory corruption, or program crash:
+                            <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 mt-1 font-mono-tech">
+Node* ptr = new Node(10); // Allocated at address 0x24A1
+delete ptr;               // Memory freed. ptr is now a DANGLING POINTER!
+cout << ptr->data;        // DANGEROUS! Accessing invalid address.
+ptr = NULL;               // Prevention: reset pointer to NULL.</pre>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Kisi memory location ko free karne ke baad bhi agar hamara pointer usi address ko point karta rahe, to use dangling pointer kehte hain. Is problem se bachne ke liye deallocate karne ke baad turant pointer ko `NULL` set kiya jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is losing the reference of the "head" node catastrophic for a Linked List?</h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            Unlike arrays, which are stored at a fixed base address with index math, linked list nodes are scattered across the Heap. The only entry point to locate and traverse these nodes is the **head pointer** variable.
+                        </p>
+                        <p>
+                            If the head pointer reference is lost or set to `NULL` without saving the chain path, the entire list chain becomes unreachable. The memory allocated for all nodes remains locked in heap space, resulting in a **severe memory leak**, and the program can no longer access or retrieve the stored data.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Kyunki linked list ke saare elements dynamic heap space par bikhre hote hain, isliye poore chain me enter hone ka ek hi door hai—head pointer. Agar head pointer miss ho jaye to poori list chain block ho jati hai aur heap memory leaked ho jati hai kyuki un bikhre nodes ke addresses ab kisi pointer ke paas nahi bache.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(8)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Doubly Linked List (DLL)? Detail its node structure and size overhead.</h4>
+                    </div>
+                    <span id="arrow-8"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-8"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A <strong class="text-white">Doubly Linked List (DLL)</strong> is a bidirectional sequence of nodes. Each node contains three distinct fields: **data** (payload), **next** pointer (points to successor), and **prev** pointer (points to predecessor).
+                        </p>
+                        <p>
+                            The C++ struct definition is:
+                            <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 mt-1 font-mono-tech">
+struct DLLNode {
+    int data;
+    DLLNode* prev; // Points to previous node
+    DLLNode* next; // Points to next node
+};</pre>
+                            DLL allows bidirectional traversal. However, it requires double the link-pointer memory overhead per node compared to SLL (consuming 16 bytes for pointers on 64-bit systems instead of 8 bytes).
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> DLL bidirectional chain hai jisme har node ke paas agle (`next`) aur pichle (`prev`) dono nodes ka address card hota hai. Iska benefit ye hai ki hum backward traverse kar sakte hain, par link maintenance instructions complex ho jati hain aur links space double lagta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(9)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Circular Linked List (CLL)? How do you detect the loop end during traversal?</h4>
+                    </div>
+                    <span id="arrow-9"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-9"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A <strong class="text-white">Circular Linked List (CLL)</strong> is a list where the next pointer of the final (tail) node points back to the first (head) node rather than pointing to `NULL`.
+                        </p>
+                        <p>
+                            Since there is no `NULL` boundary, a standard SLL traversal condition like `while (temp != NULL)` will cause an infinite loop. To detect the end, we save the `head` pointer address and terminate when the traversal pointer wraps around to point back to the head:
+                            <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 mt-1 font-mono-tech">
+Node* temp = head;
+if (head != NULL) {
+    do {
+        cout << temp->data << " ";
+        temp = temp->next;
+    } while (temp != head); // Traversal loop terminates when it wraps around to head
+}</pre>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> CLL me end pointer NULL nahi balki starting point head se connect ho jata hai. Loop end check karne ke liye hum check karte hain ki kya hum ghum kar wapas starting head address par to nahi aa gaye. Isme loop structure bypass karne ke liye `do-while` loop best rehta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="operations">
+                <div onclick="toggleAnswer(10)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the pointer reassignments required to insert a node at a specific index position in SLL.</h4>
+                    </div>
+                    <span id="arrow-10"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-10"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>To insert a new node with data \(X\) at index \(pos\) inside a Singly Linked List:</p>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-400 pl-2">
+                            <li>Instantiate the new node: <code>Node* newNode = new Node(X);</code>.</li>
+                            <li>If \(pos = 0\), update new node next link: <code>newNode->next = head;</code>, then update head: <code>head = newNode;</code>.</li>
+                            <li>Otherwise, traverse list to find node at position \((pos - 1)\). Let this node be <code>temp</code>.</li>
+                            <li>Link the new node forward first: <code>newNode->next = temp->next;</code>.</li>
+                            <li>Re-route <code>temp</code> to point to the new node: <code>temp->next = newNode;</code>.</li>
+                        </ol>
+                        <p class="text-[10px] text-amber-500 font-bold mt-1">Warning: Step 4 must precede Step 5, otherwise the reference to the rest of the list is lost!</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Kisi position index par data fit karne ke liye pehle uski pichli node (`pos - 1`) par jump karte hain. Naye node ke link ko aage connect karte hain (`newNode->next = temp->next`), fir pichle node ke pointer redirect kar dete hain (`temp->next = newNode`). Sequence inverted nahi hona chahiye, warna links toot jayenge!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="operations">
+                <div onclick="toggleAnswer(11)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q11</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do you reverse a Singly Linked List iteratively? Explain pointer roles.</h4>
+                    </div>
+                    <span id="arrow-11"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-11"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Reversing a Singly Linked List iteratively requires three sliding pointers to update direction rules without losing links:</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400 pl-2">
+                            <li><code>curr</code>: Points to the node currently being reversed. Starts at <code>head</code>.</li>
+                            <li><code>prev</code>: Points to the node before `curr`. Acts as the new target of `curr->next`. Starts as <code>NULL</code>.</li>
+                            <li><code>next</code>: Saves the address of the remaining list before reversing links. Starts as <code>NULL</code>.</li>
+                        </ul>
+                        <p class="mt-2 text-[10px] text-emerald-400 font-mono-tech font-bold">C++ Implementation Code:</p>
+                        <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 font-mono-tech">
+Node* prev = NULL; Node* curr = head; Node* next = NULL;
+while (curr != NULL) {
+    next = curr->next; // 1. Save next node address
+    curr->next = prev; // 2. Reverse link direction
+    prev = curr;       // 3. Slide prev forward
+    curr = next;       // 4. Slide curr forward
+}
+head = prev;           // Reset head pointer</pre>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Node ke arrows ko reverse karne ke liye three helpers (`prev`, `curr`, `next`) chahiye. Hum pehle next element ka address save karte hain, fir current node ke arrows ko pichli node `prev` par turn kar dete hain. Aur loop chalakar tab tak aage sliding karte hain jab tak pointers tail cross na kar jaye.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(11, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="operations">
+                <div onclick="toggleAnswer(12)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q12</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do you divide a Singly Linked List into two equal halves?</h4>
+                    </div>
+                    <span id="arrow-12"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-12"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            To divide a Singly Linked List into two equal halves, we use the **Slow and Fast pointer strategy (Tortoise and Hare algorithm)**.
+                        </p>
+                        <p>
+                            We initialize `slow` at `head` and `fast` at `head->next`. In a loop, `slow` advances by 1 node (`slow = slow->next`) while `fast` advances by 2 nodes (`fast = fast->next->next`).
+                        </p>
+                        <p>
+                            When `fast` reaches the end of the list (NULL), `slow` will point exactly to the midpoint node. We then split the list by:
+                            <ol class="list-decimal list-inside space-y-1 text-slate-450 pl-2">
+                                <li>Setting head of second half: <code>head2 = slow->next;</code>.</li>
+                                <li>Breaking link of first half: <code>slow->next = NULL;</code>.</li>
+                                <li>Head of first half remains <code>head1 = head;</code>.</li>
+                            </ol>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> List split ke liye double-speed pointer logic use karte hain. Ek pointer (hare) 2 steps jump leta hai aur doosra (tortoise) 1 step leta hai. Jab speed wala end par pahunchega to slow pointer exact half structure par khada hoga. Usi point se link tood dete hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(12, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 DATA STRUCTURES VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit2detailed.html" class="hover:underline text-rose-400 font-bold">NEXT: DETAILED STUDY &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#06b6d4'; // Active cyan state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            const tabs = ['all', 'basics', 'memory', 'operations'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 12; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 12";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 9) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-cyan-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What does it mean to call a Linked List an \"Abstract Data Type\" (ADT)?", "start_ms": 0, "end_ms": 5568}, {"element_id": "a1", "text": "Answer: An **Abstract Data Type (ADT)** is a conceptual definition of a data type that specifies its mathematical properties and operations (like insert, delete, search, isEmpty) without declaring the concrete underlying implementation. Calling a linked list an ADT means we focus on its functional interface—defining how nodes behave during insertions or queries—regardless of whether it is coded in C plus plus using classes over structs or simulated inside static arrays. Hinglish Concept: ADT ka matlab hai sirf operations aur functional specifications ko define karna, bina actual implementation details (code) par dhyan diye. Jaise car ka accelerator speed badhane ke liye hai (interface), par engine ke andar fuel combustion kaise ho raha hai wo user se hidden hai.", "start_ms": 6568, "end_ms": 60664}, {"element_id": "q2", "text": "Question 2: Provide a comprehensive runtime complexity comparison between Arrays and Linked Lists.", "start_ms": 62164, "end_ms": 69076}, {"element_id": "a2", "text": "Answer: The core runtime differences between the two sequential representations are: Random Access: Arrays take Big O(1) time using base index offsets. Linked Lists take Big O(N) because they must traverse nodes sequentially. Insert over Delete (Beginning): Linked Lists take Big O(1) time by updates of pointers. Arrays take Big O(N) because all elements must be shifted. Insert over Delete (End): Arrays take Big O(1) if size boundary is known. Linked Lists take Big O(N) (unless a tail pointer is maintained, which makes it Big O(1)). Memory Overhead: Arrays have zero pointer overhead. Linked lists consume additional memory per node for pointer references (4 or 8 bytes per link). Hinglish Concept: Array me direct index check kar sakte hain Big O(1), par linked list me starting (head) se scan karna padega Big O(N). Wahi doosri taraf, head par insert over delete karna linked list me pointers badal kar instantly Big O(1) ho jata hai, par array me baki saare elements ko aage minus piche shift (Big O(N)) karna padta hai.", "start_ms": 70076, "end_ms": 142724}, {"element_id": "q3", "text": "Question 3: What is the difference between Static and Dynamic Memory allocation?", "start_ms": 144224, "end_ms": 149840}, {"element_id": "a3", "text": "Answer: Static Memory Allocation is completed at compile minus time before execution. Memory is allocated on the Stack segment (e.g. standard arrays). Its size is fixed, execution speed is fast, but it cannot adjust to fluctuating dynamic data requirements at runtime. Dynamic Memory Allocation is completed at runtime. Memory is requested on the Heap segment dynamically using commands (e.g., `new`, `malloc`). The size can grow or shrink dynamically, but it requires memory management overhead and careful deallocation. Hinglish Concept: Static allocation program chalne se pehle hi fix size ka card book kar leta hai stack par (jaise standard array). Dynamic allocation run minus time par heap memory area se need ke hisab se space leta hai (jaise pointers nodes creation).", "start_ms": 150840, "end_ms": 204408}, {"element_id": "q4", "text": "Question 4: How do C plus plus operators new over delete differ from C functions malloc() over free()?", "start_ms": 205908, "end_ms": 212988}, {"element_id": "a4", "text": "Answer: Type Safety: `new` is a type minus safe operator. It automatically returns a pointer of the correct type (e.g. `Node*`). `malloc` returns a raw `void*`, requiring explicit typecasting: `(Node*)malloc(...)`. Constructors over Destructors: `new` automatically invokes constructors to initialize objects over structures during instantiation. `delete` automatically calls destructors before releasing memory. `malloc` and `free` do not invoke constructors over destructors, only raw byte allocations. Syntax: `new` calculates byte width internally. `malloc` requires passing byte values using the `sizeof()` function: `malloc(sizeof(Node))`. Hinglish Concept: C plus plus me `new` and `delete` advance operators hain. Inhe data type batane par size khud calculate ho jata hai aur ye class structure variables ke *constructor* ko automatically call kar dete hain. Jabki C ke `malloc` and `free` purane functional approach hain jo constructor initialize nahi karte aur unsafe type cast seek karte hain.", "start_ms": 213988, "end_ms": 282460}, {"element_id": "q5", "text": "Question 5: What is a Memory Leak? How does it occur, and how do we prevent it in linked lists?", "start_ms": 283960, "end_ms": 290080}, {"element_id": "a5", "text": "Answer: A Memory Leak occurs when dynamic memory is allocated on the Heap, but the program loses the pointer references to those blocks without deallocating them first. The operating system cannot reclaim this memory, causing RAM usage to escalate. In linked lists, memory leaks commonly happen if you delete a head node or intermediate node without freeing it: head equals head minus >next; over over Leak: old head node is still in heap, lost reference! To prevent this, use temporary tracking pointers to hold the reference, update the list path, and then explicitly free the block: Node* temp equals head; head equals head minus >next; delete temp; over over Prevents leak Hinglish Concept: Agar aapne heap memory book ki par delete call kiya bina pointer values overwrite kar di (jaise direct `head equals head minus >next`), to wo block memory me locked rahega aur references kho jaane se use koi doosra program use nahi kar payega. Isliye pehle temp pointer me address hold karo, fir delete karo.", "start_ms": 291080, "end_ms": 357824}, {"element_id": "q6", "text": "Question 6: What is a Dangling Pointer? Explain with a short C plus plus code snippet.", "start_ms": 359324, "end_ms": 365612}, {"element_id": "a6", "text": "Answer: A Dangling Pointer is a pointer variable that continues to store the memory address of a heap block that has already been deallocated (freed). Accessing or dereferencing a dangling pointer leads to undefined behavior, memory corruption, or program crash: Node* ptr equals new Node(10); over over Allocated at address 0x24A1 delete ptr; over over Memory freed. ptr is now a DANGLING POINTER! cout << ptr minus >data; over over DANGEROUS! Accessing invalid address. ptr equals NULL; over over Prevention: reset pointer to NULL. Hinglish Concept: Kisi memory location ko free karne ke baad bhi agar hamara pointer usi address ko point karta rahe, to use dangling pointer kehte hain. Is problem se bachne ke liye deallocate karne ke baad turant pointer ko `NULL` set kiya jata hai.", "start_ms": 366612, "end_ms": 424692}, {"element_id": "q7", "text": "Question 7: Why is losing the reference of the \"head\" node catastrophic for a Linked List?", "start_ms": 426192, "end_ms": 432024}, {"element_id": "a7", "text": "Answer: Unlike arrays, which are stored at a fixed base address with index math, linked list nodes are scattered across the Heap. The only entry point to locate and traverse these nodes is the **head pointer** variable. If the head pointer reference is lost or set to `NULL` without saving the chain path, the entire list chain becomes unreachable. The memory allocated for all nodes remains locked in heap space, resulting in a **severe memory leak**, and the program can no longer access or retrieve the stored data. Hinglish Concept: Kyunki linked list ke saare elements dynamic heap space par bikhre hote hain, isliye poore chain me enter hone ka ek hi door hai—head pointer. Agar head pointer miss ho jaye to poori list chain block ho jati hai aur heap memory leaked ho jati hai kyuki un bikhre nodes ke addresses ab kisi pointer ke paas nahi bache.", "start_ms": 433024, "end_ms": 486280}, {"element_id": "q8", "text": "Question 8: What is a Doubly Linked List (DLL)? Detail its node structure and size overhead.", "start_ms": 487780, "end_ms": 494812}, {"element_id": "a8", "text": "Answer: A Doubly Linked List (DLL) is a bidirectional sequence of nodes. Each node contains three distinct fields: **data** (payload), **next** pointer (points to successor), and **prev** pointer (points to predecessor). The C plus plus struct definition is: struct DLLNode int data; DLLNode* prev; over over Points to previous node DLLNode* next; over over Points to next node ; DLL allows bidirectional traversal. However, it requires double the link minus pointer memory overhead per node compared to SLL (consuming 16 bytes for pointers on 64 minus bit systems instead of 8 bytes). Hinglish Concept: DLL bidirectional chain hai jisme har node ke paas agle (`next`) aur pichle (`prev`) dono nodes ka address card hota hai. Iska benefit ye hai ki hum backward traverse kar sakte hain, par link maintenance instructions complex ho jati hain aur links space double lagta hai.", "start_ms": 495812, "end_ms": 560204}, {"element_id": "q9", "text": "Question 9: What is a Circular Linked List (CLL)? How do you detect the loop end during traversal?", "start_ms": 561704, "end_ms": 568328}, {"element_id": "a9", "text": "Answer: A Circular Linked List (CLL) is a list where the next pointer of the final (tail) node points back to the first (head) node rather than pointing to `NULL`. Since there is no `NULL` boundary, a standard SLL traversal condition like `while (temp ! equals NULL)` will cause an infinite loop. To detect the end, we save the `head` pointer address and terminate when the traversal pointer wraps around to point back to the head: Node* temp equals head; if (head ! equals NULL) do cout << temp minus >data << \" \"; temp equals temp minus >next; while (temp ! equals head); over over Traversal loop terminates when it wraps around to head Hinglish Concept: CLL me end pointer NULL nahi balki starting point head se connect ho jata hai. Loop end check karne ke liye hum check karte hain ki kya hum ghum kar wapas starting head address par to nahi aa gaye. Isme loop structure bypass karne ke liye `do minus while` loop best rehta hai.", "start_ms": 569328, "end_ms": 630648}, {"element_id": "q10", "text": "Question 10: Explain the pointer reassignments required to insert a node at a specific index position in SLL.", "start_ms": 632148, "end_ms": 639756}, {"element_id": "a10", "text": "Answer: To insert a new node with data X at index pos inside a Singly Linked List: Instantiate the new node: Node* newNode equals new Node(X);. If pos equals 0, update new node next link: newNode minus >next equals head;, then update head: head equals newNode;. Otherwise, traverse list to find node at position (pos minus 1). Let this node be temp. Link the new node forward first: newNode minus >next equals temp minus >next;. Re minus route temp to point to the new node: temp minus >next equals newNode;. Warning: Step 4 must precede Step 5, otherwise the reference to the rest of the list is lost! Hinglish Concept: Kisi position index par data fit karne ke liye pehle uski pichli node (`pos minus 1`) par jump karte hain. Naye node ke link ko aage connect karte hain (`newNode minus >next equals temp minus >next`), fir pichle node ke pointer redirect kar dete hain (`temp minus >next equals newNode`). Sequence inverted nahi hona chahiye, warna links toot jayenge!", "start_ms": 640756, "end_ms": 713548}, {"element_id": "q11", "text": "Question 11: How do you reverse a Singly Linked List iteratively? Explain pointer roles.", "start_ms": 715048, "end_ms": 721192}, {"element_id": "a11", "text": "Answer: Reversing a Singly Linked List iteratively requires three sliding pointers to update direction rules without losing links: curr: Points to the node currently being reversed. Starts at head. prev: Points to the node before `curr`. Acts as the new target of `curr minus >next`. Starts as NULL. next: Saves the address of the remaining list before reversing links. Starts as NULL. C plus plus Implementation Code: Node* prev equals NULL; Node* curr equals head; Node* next equals NULL; while (curr ! equals NULL) next equals curr minus >next; over over 1. Save next node address curr minus >next equals prev; over over 2. Reverse link direction prev equals curr; over over 3. Slide prev forward curr equals next; over over 4. Slide curr forward head equals prev; over over Reset head pointer Hinglish Concept: Node ke arrows ko reverse karne ke liye three helpers (`prev`, `curr`, `next`) chahiye. Hum pehle next element ka address save karte hain, fir current node ke arrows ko pichli node `prev` par turn kar dete hain. Aur loop chalakar tab tak aage sliding karte hain jab tak pointers tail cross na kar jaye.", "start_ms": 722192, "end_ms": 806984}, {"element_id": "q12", "text": "Question 12: How do you divide a Singly Linked List into two equal halves?", "start_ms": 808484, "end_ms": 813332}, {"element_id": "a12", "text": "Answer: To divide a Singly Linked List into two equal halves, we use the **Slow and Fast pointer strategy (Tortoise and Hare algorithm)**. We initialize `slow` at `head` and `fast` at `head minus >next`. In a loop, `slow` advances by 1 node (`slow equals slow minus >next`) while `fast` advances by 2 nodes (`fast equals fast minus >next minus >next`). When `fast` reaches the end of the list (NULL), `slow` will point exactly to the midpoint node. We then split the list by: Setting head of second half: head2 equals slow minus >next;. Breaking link of first half: slow minus >next equals NULL;. Head of first half remains head1 equals head;. Hinglish Concept: List split ke liye double minus speed pointer logic use karte hain. Ek pointer (hare) 2 steps jump leta hai aur doosra (tortoise) 1 step leta hai. Jab speed wala end par pahunchega to slow pointer exact half structure par khada hoga. Usi point se link tood dete hain.", "start_ms": 814332, "end_ms": 880140}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

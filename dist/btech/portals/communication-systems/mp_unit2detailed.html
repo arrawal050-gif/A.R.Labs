@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Detailed - 8086 Instruction Set & Assembly Programming</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.15) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+
+        <!-- HEADER DASHBOARD BANNER -->
+        <header
+            class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1
+                    class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit II: 8086 Instruction Set & Addressing Modes
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Deep-dive analysis of memory access, register
+                    mutation, instruction formats, and assembly programs.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit2exam.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+                    REVISION</a>
+                <a href="mp_unit2viva.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA
+                    PREP</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav
+            class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-modes"
+                class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Addressing
+                Modes</a>
+            <a href="#sec-datatransfer"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Data
+                Transfer</a>
+            <a href="#sec-arithmetic"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Arithmetic
+                & Logic</a>
+            <a href="#sec-control"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Branch &
+                String</a>
+            <a href="#sec-solver"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Live PA
+                Decoder</a>
+            <a href="#sec-programs"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Case
+                Studies</a>
+            <a href="#sec-peripherals"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">7.0
+                Peripherals</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE
+                            SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-modes"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0
+                                Addressing Modes</a>
+                            <a href="#sec-datatransfer"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0
+                                Data Transfer Group</a>
+                            <a href="#sec-arithmetic"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0
+                                Arithmetic & Logic</a>
+                            <a href="#sec-control"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0
+                                Branch & Strings</a>
+                            <a href="#sec-solver"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0
+                                PA Decoder Sandbox</a>
+                            <a href="#sec-programs"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0
+                                Assembly Case Studies</a>
+                            <a href="#sec-peripherals"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0
+                                Peripherals Interfacing</a>
+                        </nav>
+                    </div>
+                    <div
+                        class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTEI401<br>
+                        Department: CSE/IT/EC-IoT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+
+                <!-- MODULE 1: ADDRESSING MODES OF 8086 -->
+                <section id="sec-modes" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 8086 Addressing Modes (Accessing Operands)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An **Addressing Mode** defines how the CPU determines the operand's location (whether it
+                            resides in a register, directly inside the instruction as immediate data, or is calculated
+                            dynamically from memory).
+                        </p>
+
+                        <!-- The 7 Core Addressing Modes -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-cyan-400 font-mono-tech uppercase">1.1 The Seven
+                                Fundamental Addressing Modes</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                As specified in the syllabus, the 8086 uses seven primary ways to access memory,
+                                register, or immediate data:
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">1. Immediate Addressing:</strong>
+                                    <p class="text-slate-400">The operand is a constant data value declared inside the
+                                        instruction itself.</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV AX, 3456H  ; Immediate data 3456H to AX</code>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">2. Register Addressing:</strong>
+                                    <p class="text-slate-400">The operand is stored directly inside one of the 8-bit or
+                                        16-bit registers.</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV BX, CX     ; Copy BX contents to CX</code>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">3. Direct Addressing:</strong>
+                                    <p class="text-slate-400">The 16-bit offset/effective memory address is specified
+                                        directly inside brackets.</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV AL, [1234H] ; PA = (DS * 10H) + 1234H</code>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">4. Register Indirect Addressing:</strong>
+                                    <p class="text-slate-400">The offset address is held inside a pointer or index
+                                        register (BX, SI, or DI).</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV AX, [BX]    ; PA = (DS * 10H) + BX</code>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">5. Register Relative Addressing:</strong>
+                                    <p class="text-slate-400">The offset is calculated by adding an immediate
+                                        displacement value to a register.</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV AX, [BX+1000H] ; Offset = BX + 1000H</code>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white">6. Base Plus Index Addressing:</strong>
+                                    <p class="text-slate-400">The offset is calculated by adding a base register (BX or
+                                        BP) to an index register (SI or DI).</p>
+                                    <code
+                                        class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV DX, [BX+DI] ; Offset = BX + DI</code>
+                                </div>
+                            </div>
+
+                            <div
+                                class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 text-xs font-mono-tech space-y-1">
+                                <strong class="text-white">7. Base Relative Plus Index Addressing:</strong>
+                                <p class="text-slate-400">The offset is calculated by adding a base register, an index
+                                    register, and a displacement constant together:</p>
+                                <code
+                                    class="text-cyan-400 block bg-slate-900 px-2 py-1 rounded mt-1">MOV AX, 50H[BX][SI]  ; Offset = BX + SI + 50H</code>
+                                <p class="text-[10px] text-slate-500 mt-2 italic">Commonly used to index two-dimensional
+                                    arrays, where base BX points to the row, index SI points to the column, and
+                                    displacement points to the array's base memory location.</p>
+                            </div>
+                        </div>
+
+                        <!-- Vector Memory Offset SVG Diagram -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span
+                                class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Memory
+                                Addressing Translation Model: MOV AX, 50H[BX][SI]</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="150" viewBox="0 0 550 150" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Base Register Block -->
+                                    <rect x="20" y="20" width="80" height="30" rx="4" fill="#090d1a" stroke="#06b6d4"
+                                        stroke-width="1.5" />
+                                    <text x="60" y="38" fill="#06b6d4" font-size="10" font-family="monospace"
+                                        text-anchor="middle">BX (Base)</text>
+
+                                    <text x="120" y="40" fill="#cbd5e1" font-size="12" font-family="monospace"
+                                        text-anchor="middle">+</text>
+
+                                    <!-- Index Register Block -->
+                                    <rect x="140" y="20" width="80" height="30" rx="4" fill="#090d1a" stroke="#a855f7"
+                                        stroke-width="1.5" />
+                                    <text x="180" y="38" fill="#a855f7" font-size="10" font-family="monospace"
+                                        text-anchor="middle">SI (Index)</text>
+
+                                    <text x="240" y="40" fill="#cbd5e1" font-size="12" font-family="monospace"
+                                        text-anchor="middle">+</text>
+
+                                    <!-- Displacement Block -->
+                                    <rect x="260" y="20" width="90" height="30" rx="4" fill="#090d1a" stroke="#10b981"
+                                        stroke-width="1.5" />
+                                    <text x="305" y="38" fill="#10b981" font-size="10" font-family="monospace"
+                                        text-anchor="middle">50H (Displ)</text>
+
+                                    <!-- Arrow paths to Adder -->
+                                    <path d="M 60 50 V 90 H 200" stroke="#06b6d4" stroke-width="1.5"
+                                        marker-end="url(#arrow)" />
+                                    <path d="M 180 50 V 90 H 200" stroke="#a855f7" stroke-width="1.5"
+                                        marker-end="url(#arrow)" />
+                                    <path d="M 305 50 V 90 H 220" stroke="#10b981" stroke-width="1.5"
+                                        marker-end="url(#arrow)" />
+
+                                    <!-- Adder Circle -->
+                                    <circle cx="210" cy="90" r="12" fill="#1e293b" stroke="#cbd5e1"
+                                        stroke-width="1.5" />
+                                    <text x="210" y="93" fill="#cbd5e1" font-size="10" font-family="monospace"
+                                        text-anchor="middle">+</text>
+
+                                    <!-- Output to segment adder -->
+                                    <path d="M 222 90 H 340" stroke="#cbd5e1" stroke-width="1.5"
+                                        marker-end="url(#arrow)" />
+                                    <text x="281" y="82" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">Effective Addr (EA)</text>
+
+                                    <!-- Segment Base Multiplication block -->
+                                    <rect x="340" y="75" width="180" height="30" rx="4" fill="#020617" stroke="#3b82f6"
+                                        stroke-width="1.5" />
+                                    <text x="430" y="93" fill="#3b82f6" font-size="9" font-family="monospace"
+                                        text-anchor="middle">PA = (DS x 10H) + EA</text>
+
+                                    <defs>
+                                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6"
+                                            markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div
+                            class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH
+                                    CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Addressing Modes
+                                    Demystified 🏡📍</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech font-mono-tech">
+                                Addressing Modes ka simple matlab hai: <strong class="text-white">"Samaan (operand) kis
+                                    dukan (memory/register) par rakha hai, aur wahan tak pahunchne ka tareeqa (address
+                                    math) kya hai."</strong>
+                                <br><br>
+                                • <strong class="text-white">Immediate (Pockets):</strong> Samaan aapki pocket mein hi
+                                hai, yaani instruction ke andar hi constant data likha hai (`MOV AX, 1234H`).
+                                <br>
+                                • <strong class="text-white">Register (Safe):</strong> Samaan aapki ghar ke locker
+                                (register) mein hai (`MOV AX, BX`).
+                                <br>
+                                • <strong class="text-white">Direct (Street address):</strong> Samaan ka flat number
+                                direct likha hai (`MOV AL, [5000H]`).
+                                <br>
+                                • <strong class="text-white">Register Indirect (Key with friend):</strong> Flat number
+                                aapke ek dost ke register (`BX/SI/DI`) ke paas likha hai (`MOV AX, [BX]`).
+                                <br>
+                                • <strong class="text-white">Base Relative Plus Index (Two-Key Vault):</strong> Yeh
+                                sabse advanced hai (`MOV AX, 50H[BX][SI]`). Socho ek bank locker hai jo do alag chaabi
+                                lagane par khulta hai. Ek chaabi Row base segment (`BX`) hai, dusri Column index (`SI`)
+                                hai, aur base rent fee (`50H`) offset constant displacement hai. Teeno ko mila kar exact
+                                physical flat banta hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: DATA TRANSFER GROUP -->
+                <section id="sec-datatransfer" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Data Transfer Instructions
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Instructions in this group copy byte or word data between source and destination registers,
+                            memory segments, or I/O ports. **Crucial rule:** Standard data transfers in the 8086 *never*
+                            affect any status flag bits.
+                        </p>
+
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">2.1 Key
+                                Data Transfer Instructions Matrix</span>
+
+                            <div class="space-y-3 pl-2">
+                                <div>
+                                    <strong class="text-white">I. MOV (Move Data):</strong>
+                                    <p class="text-slate-400">Copies 8-bit or 16-bit values from source to destination.
+                                    </p>
+                                    <p class="text-rose-400 italic">Core constraint: Memory-to-memory transfers are
+                                        physically illegal. Both operands must be of same size (byte/word).</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">MOV [BX], AL  ; Legitimate (register to memory)</code>
+                                    <code
+                                        class="text-rose-400 block bg-slate-900 px-2 py-1 rounded">MOV [1200H], [2400H] ; ILLEGAL! (Memory to Memory)</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">II. XCHG (Exchange Data):</strong>
+                                    <p class="text-slate-400">Swaps the contents of source and destination
+                                        registers/memory.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">XCHG AX, BX  ; Swaps AX and BX values</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">III. LEA (Load Effective Address):</strong>
+                                    <p class="text-slate-400">Loads the computed 16-bit offset/effective address of a
+                                        variable directly into a register, rather than copying its stored data content.
+                                    </p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">LEA DX, [BX+SI+05H] ; DX holds the calculated offset, not data value</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">IV. PUSH & POP (Stack Operations):</strong>
+                                    <p class="text-slate-400">Decrements/increments the Stack Pointer (SP) and
+                                        pushes/pops word operands to/from Stack Segment (SS).</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">PUSH AX  ; SP = SP - 2, writes AX to Stack</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">POP DX   ; Reads from Stack to DX, SP = SP + 2</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div
+                            class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH
+                                    CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">MOV and LEA Differences
+                                    📦🏷️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Students hamesha **MOV** aur **LEA** instructions ke beech confuse hote hain. Is
+                                difference ko ek simple courier box ke example se samjho:
+                                <br><br>
+                                • <strong class="text-white">MOV AX, [5000H] (Samaan lao):</strong> Iska matlab hai ki
+                                memory address `5000H` par jao, us ghar ka darwaza kholo, aur uske andar rakha hua
+                                <strong class="text-white">samaan (data)</strong> nikal kar AX register me le aao.
+                                <br><br>
+                                • <strong class="text-white">LEA AX, [5000H] (Sirf address label lao):</strong> Iska
+                                matlab hai ki aapko ghar ke andar ka samaan nahi chahiye. Aap sirf ek paper par ghar ka
+                                address <strong class="text-white">"5000H" (Label/Pointer)</strong> likh kar use AX
+                                register me save kar rahe ho. LEA hamesha pointer addresses set karne me kaam aata hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: ARITHMETIC & LOGICAL INSTRUCTIONS -->
+                <section id="sec-arithmetic" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Arithmetic & Logical Instructions
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            This group of instructions performs mathematical and logic operations using the 16-bit ALU.
+                            Unlike the data transfer group, arithmetic and logical instructions **always update the
+                            status flags** based on the result.
+                        </p>
+
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-purple-400 font-bold block uppercase text-[10px] tracking-wider">3.1
+                                Arithmetic Operations Details</span>
+
+                            <div class="space-y-3 pl-2">
+                                <div>
+                                    <strong class="text-white">I. ADD, ADC, SUB, SBB:</strong>
+                                    <p class="text-slate-400">Performs standard binary addition/subtraction, with or
+                                        without including the Carry flag (CF).</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">ADD AX, BX  ; AX = AX + BX (Affects CF, ZF, SF, OF)</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">ADC AX, BX  ; AX = AX + BX + Carry Flag (For multi-word operations)</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">II. MUL (Unsigned Multiplication):</strong>
+                                    <p class="text-slate-400">Multiplies the accumulator by a specified register or
+                                        memory operand.</p>
+                                    <ul class="list-disc list-inside text-[11px] pl-2 space-y-1">
+                                        <li>For **8-bit multiply** (`MUL BL`), AL is multiplied by the operand; the
+                                            16-bit result is stored in **AX**.</li>
+                                        <li>For **16-bit multiply** (`MUL BX`), AX is multiplied by the operand; the
+                                            32-bit result is split across **DX (high word) and AX (low word)**.</li>
+                                    </ul>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">MUL CX       ; DX:AX = AX * CX</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">III. DIV (Unsigned Division):</strong>
+                                    <p class="text-slate-400">Divides the accumulator by a specified register or memory
+                                        operand.</p>
+                                    <ul class="list-disc list-inside text-[11px] pl-2 space-y-1">
+                                        <li>For **8-bit division** (`DIV BL`), AX is divided by the operand; the **AL
+                                            holds the Quotient, and AH holds the Remainder**.</li>
+                                        <li>For **16-bit division** (`DIV CX`), DX:AX is divided by the operand; **AX
+                                            holds the Quotient, and DX holds the Remainder**.</li>
+                                    </ul>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">DIV CX       ; Divide DX:AX by CX</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-purple-400 font-bold block uppercase text-[10px] tracking-wider">3.2
+                                Logical Operations & Bit Manipulation</span>
+
+                            <div class="space-y-3 pl-2">
+                                <div>
+                                    <strong class="text-white">I. AND, OR, XOR, NOT:</strong>
+                                    <p class="text-slate-400">Performs bitwise logical operations. Note: `NOT` does not
+                                        affect any flags, while others clear the Carry (CF) and Overflow (OF) flags
+                                        automatically.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">AND AX, 00FFH ; Masks/clears the upper byte of AX</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">XOR AX, AX    ; Clears AX to 0000H and sets Zero Flag (ZF = 1)</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">II. CMP (Compare):</strong>
+                                    <p class="text-slate-400">Subtracts the source from the destination, updating the
+                                        status flags but **retaining the original destination values** unchanged.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">CMP AX, BX    ; If AX == BX, Zero Flag (ZF) is set to 1</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">III. SHL, SHR, ROL, ROR (Shift & Rotate):</strong>
+                                    <p class="text-slate-400">Shifts or rotates bits. If shifting by more than 1 bit,
+                                        the shift count must be pre-loaded into the CL register.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">MOV CL, 03H   ; Load shift count</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">SHL AX, CL    ; Shift AX left by 3 bits (acts as multiplying by 8)</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: BRANCH & STRING GROUP -->
+                <section id="sec-control" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Control Transfer & String Instructions
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            By default, the 8086 executes instructions sequentially, incrementing the Instruction
+                            Pointer (IP). Control transfer instructions let you break this sequence to implement
+                            conditional branching and loops.
+                        </p>
+
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">4.1
+                                Jumps & Loop Controllers</span>
+
+                            <div class="space-y-3 pl-2">
+                                <div>
+                                    <strong class="text-white">I. Unconditional Jumps (`JMP`):</strong>
+                                    <p class="text-slate-400">Forces execution to jump to a target address by directly
+                                        replacing the contents of the Instruction Pointer (IP).</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">JMP START   ; Jump directly to code block starting with label "START:"</code>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">II. Conditional Jumps (`JE`, `JNE`, `JG`, `JL`):</strong>
+                                    <p class="text-slate-400">Jumps to the target address only if specific status flag
+                                        conditions are met. These work in tandem with the `CMP` instruction.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">CMP AX, BX  ; Compare AX and BX</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">JG  LABEL_A ; Jump to LABEL_A if AX is greater than BX</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">4.2
+                                High-Speed String Operations</span>
+                            <p class="text-slate-400 text-xs">
+                                String instructions are designed to process memory arrays (strings) with minimal code
+                                size. They use index pointers **SI (Source Index, DS segment)** and **DI (Destination
+                                Index, ES segment)**.
+                            </p>
+
+                            <div class="space-y-3 pl-2">
+                                <div>
+                                    <strong class="text-white">I. MOVSB / MOVSW (Move String):</strong>
+                                    <p class="text-slate-400">Copies a byte/word from `[DS:SI]` to `[ES:DI]`, and
+                                        automatically increments or decrements SI and DI based on the Direction Flag
+                                        (DF).</p>
+                                </div>
+                                <div class="border-t border-slate-850 pt-3">
+                                    <strong class="text-white">II. REP (Repeat Prefix):</strong>
+                                    <p class="text-slate-400">Repeatedly executes a string instruction until the loop
+                                        counter register **CX** reaches 0.</p>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded mt-1">CLD          ; Clear Direction Flag (DF=0) for forward scan</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">MOV CX, 05H  ; Loop 5 times</code>
+                                    <code
+                                        class="text-slate-200 block bg-slate-900 px-2 py-1 rounded">REP MOVSB    ; Copy 5 bytes from source to destination</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: INTERACTIVE EFFECTIVE ADDRESS (EA) & PHYSICAL ADDRESS (PA) DECODER -->
+                <section id="sec-solver" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Interactive Effective & Physical Address Solver
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-3xl border border-slate-800 bg-slate-950/40 font-mono-tech text-xs">
+                        <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider mb-2">8086
+                            Segment Address Resolver Sandbox</span>
+                        <p class="text-slate-400 mb-6 leading-relaxed">
+                            Simulate the physical address calculation for the complex base-relative addressing mode:
+                            $$\text{Physical Address} = (\text{DS} \times 10\text{H}) + \text{BX} + \text{SI} +
+                            \text{Displacement}$$
+                        </p>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Data Segment
+                                    (DS)</label>
+                                <input id="solverDS" type="text" value="2000"
+                                    class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Base Reg (BX)</label>
+                                <input id="solverBX" type="text" value="1000"
+                                    class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Index Reg
+                                    (SI)</label>
+                                <input id="solverSI" type="text" value="0050"
+                                    class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Displacement
+                                    (Hex)</label>
+                                <input id="solverDisp" type="text" value="0020"
+                                    class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Solver Math Steps Output -->
+                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900 space-y-3">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED
+                                PHYSICAL ADDRESS SCHEME:</span>
+                            <div class="text-slate-400 space-y-2 leading-relaxed text-[11px]">
+                                <div>1. Calculate Effective Address (Offset):
+                                    <span class="text-slate-200 block font-bold">
+                                        $$\text{EA} = \text{BX} + \text{SI} + \text{Displacement} = \text{<span
+                                            id="txtBXVal">1000</span>H} + \text{<span id="txtSIVal">0050</span>H} +
+                                        \text{<span id="txtDispVal">0020</span>H} = \text{<span
+                                            id="txtEAOutput">1070</span>H}$$
+                                    </span>
+                                </div>
+                                <div class="border-t border-slate-900/80 pt-2">2. Shift Segment Base left by 4 bits:
+                                    <span class="text-slate-200 block font-bold">$$\text{DS} \times 10\text{H} =
+                                        \text{<span id="txtDSVal">2000</span>H} \times 10\text{H} = \text{<span
+                                            id="txtDSShifted">20000</span>H}$$</span>
+                                </div>
+                                <div class="border-t border-slate-900/80 pt-2">3. Sum Segment Base and Effective
+                                    Address:
+                                    <span class="text-emerald-400 block font-bold text-xs">
+                                        $$\text{PA} = (\text{DS} \times 10\text{H}) + \text{EA} = \text{<span
+                                            id="txtDSShifted2">20000</span>H} + \text{<span id="txtEARef">1070</span>H}
+                                        = \text{<span id="txtPAOutput">21070</span>H}$$
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: ASSEMBLY PROGRAMMING CASE STUDIES -->
+                <section id="sec-programs" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Assembly Programming Case Studies
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Let's analyze three complete, commented assembly programs designed directly from the SVVV
+                            practical list.
+                        </p>
+
+                        <!-- Case Study 1: 16-Bit Addition -->
+                        <div class="space-y-2">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Case Study 1: 16-Bit
+                                Arithmetic Addition (Practical 2)</h3>
+                            <p class="text-xs text-slate-400">
+                                This program loads two 16-bit values and performs binary addition, storing the result in
+                                memory:
+                            </p>
+                            <div
+                                class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-[11px] text-emerald-400 overflow-x-auto leading-relaxed">
+                                <pre>
+MOV AX, 2000H   ; Set up segment addressing
+MOV DS, AX      ; Initialize Data Segment
+
+MOV AX, 1234H   ; Load first immediate 16-bit number
+MOV BX, 5678H   ; Load second immediate 16-bit number
+ADD AX, BX      ; AX = AX + BX (Result: 68ACH, flags updated)
+MOV [0200H], AX ; Store result word at memory offset DS:0200H
+HLT             ; Halt execution
+</pre>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 2: 2's Complement -->
+                        <div class="space-y-2 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Case Study 2: Finding 2's
+                                Complement of a 16-Bit Word (Practical 3)</h3>
+                            <p class="text-xs text-slate-400">
+                                First takes the bitwise logical NOT (1's complement) and then adds 1 to calculate the
+                                2's complement:
+                            </p>
+                            <div
+                                class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-[11px] text-emerald-400 overflow-x-auto leading-relaxed">
+                                <pre>
+MOV AX, 1020H   ; Load AX with data
+NOT AX          ; Invert all bits (AX = 1's complement)
+ADD AX, 0001H   ; Add 1 (AX = 2's complement)
+HLT             ; Halt processor
+</pre>
+                            </div>
+                        </div>
+
+                        <!-- Case Study 3: Largest Number -->
+                        <div class="space-y-2 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Case Study 3: Find Larger
+                                of Two Numbers (Practical 4)</h3>
+                            <p class="text-xs text-slate-400">
+                                Uses compare and conditional branch instructions to find the larger number:
+                            </p>
+                            <div
+                                class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-[11px] text-emerald-400 overflow-x-auto leading-relaxed">
+                                <pre>
+MOV AX, [5000H] ; Load first number from DS:5000H
+MOV BX, [5002H] ; Load second number from DS:5002H
+CMP AX, BX      ; Subtract BX from AX without changing them
+JG  AX_LARGER   ; If AX > BX, jump to label AX_LARGER
+
+; BX is larger or equal
+MOV [5004H], BX ; Store BX as the larger value
+JMP EXIT        ; Jump to prevent running AX_LARGER block
+
+AX_LARGER:
+MOV [5004H], AX ; Store AX as the larger value
+
+EXIT:
+HLT             ; Halt processor
+</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 7: INPUT-OUTPUT INTERFACING & PERIPHERAL DEVICES -->
+                <section id="sec-peripherals" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Input-Output Interfacing & Peripheral ICs
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8086 Microprocessor ko external world se communicate karne ke liye peripheral chips ki
+                            zarurat hoti hai. 8086 data transfer ko support karne ke liye I/O mapping (Direct memory I/O
+                            ya Isolated I/O) aur standard programmable interfaces utilize karta hai. Sabhi key
+                            peripherals ke details neeche diye gaye hain.
+                        </p>
+
+                        <!-- 7.1 PPI 8255 -->
+                        <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <h3 class="text-md font-bold text-cyan-400 font-mono-tech uppercase">7.1 Intel 8255
+                                Programmable Peripheral Interface (PPI)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-mono-tech">
+                                8255 ek <strong>40-pin Parallel I/O port chip</strong> hai. Isme teen 8-bit ports (A, B,
+                                aur C) hote hain jo microprocessor aur external systems ke beech inputs/outputs exchange
+                                karte hain.
+                            </p>
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech text-slate-400 leading-relaxed">
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">Modes of Operation:</strong>
+                                    <ul class="list-disc list-inside space-y-1 text-[11px] mt-1">
+                                        <li><strong class="text-slate-300">BSR Mode (Bit Set/Reset):</strong> D7=0. Sirf
+                                            Port C bits ko individually set/reset karta hai.</li>
+                                        <li><strong class="text-slate-300">Mode 0 (Basic I/O):</strong> Simple
+                                            input/output operations bina handshaking signals ke.</li>
+                                        <li><strong class="text-slate-300">Mode 1 (Strobed I/O):</strong> Port A/B
+                                            parameters configure hote hain, and Port C lines are used for handshaking
+                                            control.</li>
+                                        <li><strong class="text-slate-300">Mode 2 (Bidirectional Bus):</strong> Port A
+                                            becomes bidirectional; Port C controls handshake triggers.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">8086 Interfacing (Even Address Bank):</strong>
+                                    <p class="text-[11px] mt-1">
+                                        8255 data bus $D_0-D_7$ connects to 8086 even data bank $D_0-D_7$. Register
+                                        select lines $A_0, A_1$ connect to 8086 address lines $A_1, A_2$ (consecutive
+                                        even offsets: Port A=00H, Port B=02H, Port C=04H, Control Register=06H).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7.2 DMA 8257 -->
+                        <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <h3 class="text-md font-bold text-indigo-400 font-mono-tech uppercase">7.2 Intel 8257 Direct
+                                Memory Access (DMA) Controller</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-mono-tech">
+                                8257 ek <strong>40-pin controller</strong> hai jo high-speed bulk data transfer (e.g.,
+                                Hard Disk to RAM) bin CPU intervention ke direct execute karwata hai, jisse bus cycles
+                                cycle delay zero ho jata hai.
+                            </p>
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech text-slate-400 leading-relaxed">
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">DMA Bus Handshake Protocol (Hinglish):</strong>
+                                    <ol class="list-decimal list-inside space-y-1 text-[11px] mt-1">
+                                        <li>Peripheral bhejta hai <strong class="text-slate-300">DRQ</strong> (DMA
+                                            Request) high signal.</li>
+                                        <li>8257 sends <strong class="text-slate-300">HRQ</strong> (Hold Request) to
+                                            CPU's HOLD pin.</li>
+                                        <li>CPU control release karke <strong class="text-slate-300">HLDA</strong> (Hold
+                                            Ack) reply deta hai aur buses float karta hai.</li>
+                                        <li>8257 drives <strong class="text-slate-300">AEN</strong> high to isolate CPU,
+                                            outputs memory address, and sends active-low <strong
+                                                class="text-slate-300">DACK</strong> to peripheral. Data transfer is
+                                            executed directly!</li>
+                                    </ol>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">Core Registers (per Channel):</strong>
+                                    <ul class="list-disc list-inside space-y-1 text-[11px] mt-1">
+                                        <li><strong class="text-slate-300">DMA Address Register (16-bit):</strong>
+                                            Memory block location track karne ke liye.</li>
+                                        <li><strong class="text-slate-300">Terminal Count Register (16-bit):</strong>
+                                            byte count (14-bits) + transfer mode (2-bits: Read, Write, or Verify).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7.3 PIT 8254 -->
+                        <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <h3 class="text-md font-bold text-emerald-400 font-mono-tech uppercase">7.3 Intel 8254
+                                Programmable Interval Timer (PIT)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-mono-tech">
+                                8254 ek <strong>24-pin chip</strong> hai jisme 3 independent 16-bit down-counters
+                                (Counter 0, 1, 2) hote hain jo clocks aur frequency divide pulse timers ke liye use hote
+                                hain.
+                            </p>
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech text-slate-400 leading-relaxed">
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">Modes 0 to 5 of Operation:</strong>
+                                    <ul class="list-disc list-inside space-y-1 text-[11px] mt-1">
+                                        <li><strong class="text-slate-300">Mode 0 (Interrupt on Terminal
+                                                Count):</strong> count 0 hone par OUT high interrupt line triggers.</li>
+                                        <li><strong class="text-slate-300">Mode 1 (Hardware One-Shot):</strong> GATE
+                                            trigger aate hi low pulse width time start hota hai.</li>
+                                        <li><strong class="text-slate-300">Mode 2 (Rate Generator):</strong> frequency
+                                            divider, pulses OUT pin at counter 0.</li>
+                                        <li><strong class="text-slate-300">Mode 3 (Square Wave):</strong> outputs 50%
+                                            duty cycle square wave clocks.</li>
+                                        <li><strong class="text-slate-300">Mode 4 & 5:</strong> Software / Hardware
+                                            triggered pulse strobes.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">Counter Control Word Format:</strong>
+                                    <code
+                                        class="text-emerald-400 block bg-slate-900 p-1.5 rounded mt-1 font-bold text-center">SC1 SC0 | RW1 RW0 | M2 M1 M0 | BCD</code>
+                                    <p class="text-[10px] text-slate-500 mt-2">SC sets target counter, RW defines
+                                        read/write size byte direction, M configures Modes (0-5), BCD controls counter
+                                        scale.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7.4 USART 8251 -->
+                        <div class="bg-slate-950/40 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <h3 class="text-md font-bold text-amber-400 font-mono-tech uppercase">7.4 Intel 8251
+                                Universal Synchronous/Asynchronous Receiver/Transmitter (USART)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed font-mono-tech">
+                                8251 ek <strong>28-pin serial communications controller</strong> hai. Yeh parallel bytes
+                                (from CPU) ko serial bits stream (TxD output) aur incoming serial bits (RxD) ko parallel
+                                bytes me translate karta hai.
+                            </p>
+                            <div
+                                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech text-slate-400 leading-relaxed">
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">Synchronous vs Asynchronous Modes:</strong>
+                                    <ul class="list-disc list-inside space-y-1 text-[11px] mt-1">
+                                        <li><strong class="text-slate-300">Asynchronous Mode:</strong> Start/Stop bits
+                                            aur parity registers set hote hain (clock rates multipliers 1x, 16x, 64x).
+                                        </li>
+                                        <li><strong class="text-slate-300">Synchronous Mode:</strong> continuous data
+                                            streams transfer. Sync character block header matches synchronization.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900/60">
+                                    <strong class="text-white">C/D' Pin logic control:</strong>
+                                    <p class="text-[11px] mt-1">
+                                        Command/Data Pin controls USART status:
+                                        <br>• <strong>C/D' = 1 (High):</strong> CPU control words config write karta hai
+                                        ya error status registers check karta hai.
+                                        <br>• <strong>C/D' = 0 (Low):</strong> Parallel data bytes direct read/write
+                                        buffer registers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7.5 Interactive Peripherals Lab Sandbox -->
+                        <div class="border-t border-slate-800 pt-6 space-y-4">
+                            <h3 class="text-md font-bold text-white font-mono-tech uppercase">7.5 Interactive
+                                Peripherals Lab Sandbox</h3>
+                            <p class="text-xs text-slate-400">
+                                Click on the chips tabs below to load their SVG representation. You can switch between
+                                their physical **Pinout Layout** or functional **Internal Architecture** and click on
+                                any pin/block to see dynamic Hinglish descriptions.
+                            </p>
+                        </div>
+
+                        <!-- Chip Tabs Selector -->
+                        <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+                            <button id="tab-8255" onclick="setActivePeripheral('8255')"
+                                class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-cyan-500 bg-cyan-950/40 text-cyan-400 font-bold transition-all">
+                                8255 PPI (Parallel I/O)
+                            </button>
+                            <button id="tab-8257" onclick="setActivePeripheral('8257')"
+                                class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white transition-all">
+                                8257 DMA (Direct Memory)
+                            </button>
+                            <button id="tab-8254" onclick="setActivePeripheral('8254')"
+                                class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white transition-all">
+                                8254 PIT (Timer)
+                            </button>
+                            <button id="tab-8251" onclick="setActivePeripheral('8251')"
+                                class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white transition-all">
+                                8251 USART (Serial Comm)
+                            </button>
+                        </div>
+
+                        <!-- Dashboard Control Panel (View Toggle & Search) -->
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <!-- Toggle Button for Pinout / Architecture -->
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-mono-tech text-slate-400 text-[10px]">VISUALIZATION
+                                    MODE:</span>
+                                <div class="inline-flex rounded-lg p-0.5 bg-slate-900 border border-slate-800">
+                                    <button id="togglePinoutBtn" onclick="setPeripheralViewMode('PINOUT')"
+                                        class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold">
+                                        PIN DIAGRAM
+                                    </button>
+                                    <button id="toggleArchBtn" onclick="setPeripheralViewMode('ARCH')"
+                                        class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white">
+                                        INTERNAL ARCHITECTURE
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Search Pin/Block -->
+                            <div class="relative w-full sm:w-64">
+                                <input type="text" id="peripheralSearch" oninput="filterPeripheralVisuals()"
+                                    placeholder="Search pin or block..."
+                                    class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 pl-8 text-xs font-mono-tech text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                                <div class="absolute left-2.5 top-2.5 text-slate-500">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Interactive Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                            <!-- Left: Dynamic SVG Display -->
+                            <div
+                                class="lg:col-span-6 flex justify-center bg-slate-950/40 p-4 rounded-xl border border-slate-900/60 overflow-hidden min-h-[450px]">
+                                <div class="w-full flex items-center justify-center relative">
+                                    <svg id="svgPeripheralVisualizer" viewBox="0 0 400 450" width="100%" height="100%"
+                                        xmlns="http://www.w3.org/2000/svg" class="select-none">
+                                        <!-- Dynamically generated elements will go here -->
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right: Dynamic Details and Static Information -->
+                            <div class="lg:col-span-6 space-y-4">
+                                <!-- Details Card -->
+                                <div id="peripheralDetailsCard"
+                                    class="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4 min-h-[220px] transition-all duration-300 relative overflow-hidden">
+                                    <div
+                                        class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-indigo-500/10 blur-xl rounded-full pointer-events-none">
+                                    </div>
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <span id="pDetailHeader"
+                                                class="text-xs font-mono-tech text-slate-500 block">PIN NO. --</span>
+                                            <h3 id="pDetailName" class="text-2xl font-bold text-white tracking-wide">
+                                                Select a Pin / Block</h3>
+                                        </div>
+                                        <span id="pDetailCategory"
+                                            class="px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850">
+                                            GENERAL
+                                        </span>
+                                    </div>
+                                    <div id="pDetailExplanation"
+                                        class="text-slate-300 text-xs leading-relaxed space-y-2 font-mono-tech">
+                                        Left window mein peripheral block diagram ya pin layout par click karke detailed
+                                        technical functions aur Hinglish explanations explore karein!
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Technical Sheet (Contextual documentation based on active tab) -->
+                                <div id="peripheralTechnicalSheet" class="space-y-4">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 MPMC DETAILED WORKSPACE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit2exam.html" class="hover:underline text-amber-400 font-bold">NEXT: EXAM MODULES
+                    &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active address decoding calculator logic & Peripherals Lab -->
+    <script>
+        function solveAddressMath() {
+            // Select elements
+            const dsInput = document.getElementById('solverDS');
+            const bxInput = document.getElementById('solverBX');
+            const siInput = document.getElementById('solverSI');
+            const dispInput = document.getElementById('solverDisp');
+
+            const txtBXVal = document.getElementById('txtBXVal');
+            const txtSIVal = document.getElementById('txtSIVal');
+            const txtDispVal = document.getElementById('txtDispVal');
+            const txtEAOutput = document.getElementById('txtEAOutput');
+
+            const txtDSVal = document.getElementById('txtDSVal');
+            const txtDSShifted = document.getElementById('txtDSShifted');
+            const txtDSShifted2 = document.getElementById('txtDSShifted2');
+            const txtEARef = document.getElementById('txtEARef');
+            const txtPAOutput = document.getElementById('txtPAOutput');
+
+            // Parse hex values safely
+            let dsHex = dsInput.value.trim() || '2000';
+            let bxHex = bxInput.value.trim() || '1000';
+            let siHex = siInput.value.trim() || '0050';
+            let dispHex = dispInput.value.trim() || '0020';
+
+            let dsInt = parseInt(dsHex, 16) || 0;
+            let bxInt = parseInt(bxHex, 16) || 0;
+            let siInt = parseInt(siHex, 16) || 0;
+            let dispInt = parseInt(dispHex, 16) || 0;
+
+            // Calculate Effective Address (Offset)
+            let eaInt = (bxInt + siInt + dispInt) & 0xFFFF;
+            let eaHex = eaInt.toString(16).toUpperCase();
+
+            // Calculate Physical Address
+            let paInt = (dsInt * 16) + eaInt;
+            let paHex = paInt.toString(16).toUpperCase();
+
+            // Update UI elements
+            txtBXVal.textContent = bxHex.toUpperCase();
+            txtSIVal.textContent = siHex.toUpperCase();
+            txtDispVal.textContent = dispHex.toUpperCase();
+            txtEAOutput.textContent = eaHex;
+
+            txtDSVal.textContent = dsHex.toUpperCase();
+            txtDSShifted.textContent = (dsInt * 16).toString(16).toUpperCase();
+            txtDSShifted2.textContent = (dsInt * 16).toString(16).toUpperCase();
+            txtEARef.textContent = eaHex;
+            txtPAOutput.textContent = paHex;
+
+            // Refresh MathJax rendering for dynamically modified blocks safely
+            MathJax.typesetPromise();
+        }
+
+        // Attach event listeners to solver inputs
+        ['solverDS', 'solverBX', 'solverSI', 'solverDisp'].forEach(id => {
+            document.getElementById(id).addEventListener('input', solveAddressMath);
+        });
+
+        // ================= PERIPHERALS INTERFACING INTERACTIVE LOGIC =================
+        let activePeripheral = '8255';
+        let activePeripheralViewMode = 'PINOUT';
+        let selectedPeripheralPinNum = null;
+        let selectedPeripheralBlockKey = null;
+        let peripheralSearchQuery = '';
+
+        const colorsPeripheral = {
+            "Power": { fill: "#3f1a1a", stroke: "#ef4444", text: "#f43f5e" },
+            "Data Bus": { fill: "#084e58", stroke: "#06b6d4", text: "#22d3ee" },
+            "Control": { fill: "#3b0764", stroke: "#a855f7", text: "#c084fc" },
+            "Control Logic": { fill: "#3b0764", stroke: "#a855f7", text: "#c084fc" },
+            "Port A": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "Port B": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Port C": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" },
+            "DMA Channel 0": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "DMA Channel 1": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "DMA Channel 2": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" },
+            "DMA Channel 3": { fill: "#3f1a1a", stroke: "#ef4444", text: "#f43f5e" },
+            "Address Bus": { fill: "#0c4a6e", stroke: "#0ea5e9", text: "#38bdf8" },
+            "Data/Address": { fill: "#0c4a6e", stroke: "#0ea5e9", text: "#38bdf8" },
+            "Bus Request": { fill: "#180f2b", stroke: "#8b5cf6", text: "#a78bfa" },
+            "System": { fill: "#111827", stroke: "#6b7280", text: "#9ca3af" },
+            "Counter 0": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "Counter 1": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Counter 2": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" },
+            "Transmitter": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "Receiver": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Modem Control": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" },
+            "Sync/Async": { fill: "#111827", stroke: "#6b7280", text: "#9ca3af" }
+        };
+
+        const peripheralsData = {
+            "8255": {
+                fullName: "8255 Programmable Peripheral Interface (PPI)",
+                numPins: 40,
+                pins: {
+                    1: { name: "PA3", category: "Port A", hinglish: "<b>Port A Bit 3:</b> Bidirectional Port A data line. Yeh input ya output port ki tarah configure ki ja sakti hai." },
+                    2: { name: "PA2", category: "Port A", hinglish: "<b>Port A Bit 2:</b> Bidirectional Port A data line." },
+                    3: { name: "PA1", category: "Port A", hinglish: "<b>Port A Bit 1:</b> Bidirectional Port A data line." },
+                    4: { name: "PA0", category: "Port A", hinglish: "<b>Port A Bit 0 (LSB):</b> Bidirectional Port A data line. Yeh standard LSB pin hai." },
+                    5: { name: "RD'", category: "Control Logic", hinglish: "<b>Read Input (Active Low):</b> Agar yeh logic low hai, toh CPU 8255 ports se register contents ko read kar raha hai." },
+                    6: { name: "CS'", category: "Control Logic", hinglish: "<b>Chip Select (Active Low):</b> Address decoder jab zero signal bhejta hai tabhi yeh chip trigger/enable hoti hai. 8086 isolated I/O mapping me use hota hai." },
+                    7: { name: "GND", category: "Power", hinglish: "<b>Ground (0V Reference):</b> Electrical supply reference ground logic point." },
+                    8: { name: "A1", category: "Control Logic", hinglish: "<b>Address 1:</b> Port Select Lines. A1, A0 (00=Port A, 01=Port B, 10=Port C, 11=Control Register)." },
+                    9: { name: "A0", category: "Control Logic", hinglish: "<b>Address 0:</b> Port Select Lines." },
+                    10: { name: "PC7", category: "Port C", hinglish: "<b>Port C Bit 7 (Upper):</b> Handshaking control status output ya General Purpose I/O pin." },
+                    11: { name: "PC6", category: "Port C", hinglish: "<b>Port C Bit 6 (Upper):</b> General I/O ya handshaking signal." },
+                    12: { name: "PC5", category: "Port C", hinglish: "<b>Port C Bit 5 (Upper):</b> General I/O ya handshaking signal." },
+                    13: { name: "PC4", category: "Port C", hinglish: "<b>Port C Bit 4 (Upper):</b> General I/O ya handshaking signal." },
+                    14: { name: "PC0", category: "Port C", hinglish: "<b>Port C Bit 0 (Lower):</b> General I/O line ya Group B handshaking." },
+                    15: { name: "PC1", category: "Port C", hinglish: "<b>Port C Bit 1 (Lower):</b> General I/O line ya Group B handshaking." },
+                    16: { name: "PC2", category: "Port C", hinglish: "<b>Port C Bit 2 (Lower):</b> General I/O line ya Group B handshaking." },
+                    17: { name: "PC3", category: "Port C", hinglish: "<b>Port C Bit 3 (Lower):</b> General I/O line ya Group B handshaking." },
+                    18: { name: "PB0", category: "Port B", hinglish: "<b>Port B Bit 0 (LSB):</b> Port B bidirectional LSB pin." },
+                    19: { name: "PB1", category: "Port B", hinglish: "<b>Port B Bit 1:</b> Port B bidirectional data line." },
+                    20: { name: "PB2", category: "Port B", hinglish: "<b>Port B Bit 2:</b> Port B bidirectional data line." },
+                    21: { name: "PB3", category: "Port B", hinglish: "<b>Port B Bit 3:</b> Port B bidirectional data line." },
+                    22: { name: "PB4", category: "Port B", hinglish: "<b>Port B Bit 4:</b> Port B bidirectional data line." },
+                    23: { name: "PB5", category: "Port B", hinglish: "<b>Port B Bit 5:</b> Port B bidirectional data line." },
+                    24: { name: "PB6", category: "Port B", hinglish: "<b>Port B Bit 6:</b> Port B bidirectional data line." },
+                    25: { name: "PB7", category: "Port B", hinglish: "<b>Port B Bit 7 (MSB):</b> Port B bidirectional MSB data line." },
+                    26: { name: "VCC", category: "Power", hinglish: "<b>Power Supply:</b> Chip ke functioning ke liye standard +5V positive supply line." },
+                    27: { name: "D7", category: "Data Bus", hinglish: "<b>Data Line 7 (MSB):</b> Bidirectional micro-processor system data bus line (MSB)." },
+                    28: { name: "D6", category: "Data Bus", hinglish: "<b>Data Line 6:</b> Data transfer data bus line." },
+                    29: { name: "D5", category: "Data Bus", hinglish: "<b>Data Line 5:</b> Data transfer data bus line." },
+                    30: { name: "D4", category: "Data Bus", hinglish: "<b>Data Line 4:</b> Data transfer data bus line." },
+                    31: { name: "D3", category: "Data Bus", hinglish: "<b>Data Line 3:</b> Data transfer data bus line." },
+                    32: { name: "D2", category: "Data Bus", hinglish: "<b>Data Line 2:</b> Data transfer data bus line." },
+                    33: { name: "D1", category: "Data Bus", hinglish: "<b>Data Line 1:</b> Data transfer data bus line." },
+                    34: { name: "D0", category: "Data Bus", hinglish: "<b>Data Line 0 (LSB):</b> Bidirectional system data bus line (LSB)." },
+                    35: { name: "RESET", category: "Control Logic", hinglish: "<b>Reset Input (Active High):</b> System reset line. Reset edge aane par sabhi 8255 internal registers clean ho jate hain, aur default I/O ports input mode set ho jate hain." },
+                    36: { name: "WR'", category: "Control Logic", hinglish: "<b>Write Input (Active Low):</b> CPU write strobe command. Jab yeh low hota hai, toh CPU data bus content ko ports ya control register me write karta hai." },
+                    37: { name: "PA7", category: "Port A", hinglish: "<b>Port A Bit 7 (MSB):</b> Port A bidirectional MSB data line." },
+                    38: { name: "PA6", category: "Port A", hinglish: "<b>Port A Bit 6:</b> Port A bidirectional data line." },
+                    39: { name: "PA5", category: "Port A", hinglish: "<b>Port A Bit 5:</b> Port A bidirectional data line." },
+                    40: { name: "PA4", category: "Port A", hinglish: "<b>Port A Bit 4:</b> Port A bidirectional data line." }
+                },
+                blocks: {
+                    "data_buffer": { name: "Data Bus Buffer", category: "Data Bus", x: 20, y: 50, w: 110, h: 65, hinglish: "<b>Data Bus Buffer:</b> Bidirectional tri-state buffer hai. Yeh 8255 ko system data bus ($D_0-D_7$) se directly connect karta hai. CPU dwara bheje gaye commands aur data isi block se pass hote hain." },
+                    "rw_logic": { name: "Read/Write Control Logic", category: "Control Logic", x: 20, y: 160, w: 110, h: 90, hinglish: "<b>Read/Write Control Logic:</b> Chip control room hai! Yeh $CS', RD', WR', A_0, A_1$ inputs ko decode karta hai aur group registers ko control signals pass karta hai." },
+                    "group_a": { name: "Group A Control", category: "Port A", x: 160, y: 40, w: 100, h: 75, hinglish: "<b>Group A Control:</b> Yeh block Port A aur Port C ke Upper half ($PC_4-PC_7$) ko control karta hai. CPU control register programming ke dynamic parameters yahan set hote hain." },
+                    "group_b": { name: "Group B Control", category: "Port B", x: 160, y: 175, w: 100, h: 75, hinglish: "<b>Group B Control:</b> Yeh block Port B aur Port C ke Lower half ($PC_0-PC_3$) ko handle karta hai." },
+                    "port_a": { name: "Port A Latch", category: "Port A", x: 285, y: 40, w: 95, h: 75, hinglish: "<b>Port A Latch/Buffer:</b> Modes 0, 1 aur 2 ko support karne wala register. CPU parallel transfer data isi port block se exchange karta hai." },
+                    "port_b": { name: "Port B Latch", category: "Port B", x: 285, y: 155, w: 95, h: 75, hinglish: "<b>Port B Latch/Buffer:</b> Modes 0 aur 1 ko support karta hai. Parallel data exchange target." },
+                    "port_c": { name: "Port C Latch", category: "Port C", x: 285, y: 270, w: 95, h: 75, hinglish: "<b>Port C Latch/Buffer:</b> Do parts (Upper aur Lower) me program kiya ja sakta hai. Yeh handshaking, interrupt signals, aur general input/output data signals generate karne me help karta hai." }
+                },
+                overviewHtml: `
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 space-y-3 font-mono-tech text-xs">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">8255 PPI Ref Cheat Sheet 📑</span>
+                        <div class="space-y-2 leading-relaxed text-slate-400">
+                            <div>• <b>Modes of Operation:</b> 
+                                <ul class="list-disc list-inside pl-2 space-y-1 text-[11px] text-slate-300">
+                                    <li><b>BSR Mode (Bit Set/Reset):</b> Control Word $D_7=0$. Sirf Port C ke kisi ek custom pin ko Set ya Reset karne ke liye.</li>
+                                    <li><b>Mode 0 (Basic I/O):</b> Simple parallel read/write bina kisi handshaking ke.</li>
+                                    <li><b>Mode 1 (Strobed I/O):</b> Port A/B data transfer control karne ke liye Port C ke lines ko handshaking signals ki tarah use karte hain.</li>
+                                    <li><b>Mode 2 (Bidirectional):</b> Port A bidirectional bus ban jata hai, handshake signals Port C ke 5 pins block karte hain.</li>
+                                </ul>
+                            </div>
+                            <div>• <b>8086 Even Bank Interfacing:</b>
+                                <div class="bg-slate-900 p-2.5 rounded mt-1 text-[11px] text-slate-300 space-y-1">
+                                    - 8255 data pins $D_0-D_7 \leftrightarrow$ 8086 $D_0-D_7$ (Even Data Bus).<br>
+                                    - 8255 select lines $A_0, A_1 \leftrightarrow$ 8086 $A_1, A_2$ (To skip $A_0$ bank selection).<br>
+                                    - Addresses generated: Port A = 00H, Port B = 02H, Port C = 04H, Control Register = 06H.
+                                </div>
+                            </div>
+                            <div>• <b>Control Word Structure (Mode Set):</b>
+                                <div class="bg-slate-900 p-2 rounded mt-1 overflow-x-auto text-[10px] text-emerald-400 font-bold text-center">
+                                    D7=1 | D6-D5 (Mode A) | D4 (Dir A) | D3 (Dir C_Up) | D2 (Mode B) | D1 (Dir B) | D0 (Dir C_Lo)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            "8257": {
+                fullName: "8257 Programmable DMA Controller",
+                numPins: 40,
+                pins: {
+                    1: { name: "IOR'", category: "Control", hinglish: "<b>I/O Read (Active Low):</b> In slave mode, CPU uses this to read status; in master mode, 8257 uses this to read from peripheral." },
+                    2: { name: "IOW'", category: "Control", hinglish: "<b>I/O Write (Active Low):</b> In slave mode, CPU writes parameters; in master mode, 8257 writes data to peripheral." },
+                    3: { name: "MEMR'", category: "Control", hinglish: "<b>Memory Read (Active Low):</b> Output pin during master mode. Used to read data byte from memory." },
+                    4: { name: "MEMW'", category: "Control", hinglish: "<b>Memory Write (Active Low):</b> Output pin during master mode. Writes data byte directly into memory." },
+                    5: { name: "MARK", category: "Control", hinglish: "<b>Modulo 128 Mark:</b> High output signal when 128th, 256th, 384th... bytes of data block are transferred, alerting peripheral." },
+                    6: { name: "READY", category: "Control", hinglish: "<b>Ready Input:</b> Slow memory devices inserts wait states into 8257 DMA cycles." },
+                    7: { name: "HLDA", category: "Bus Request", hinglish: "<b>Hold Ack Input:</b> Received from CPU. CPU signals that it has released control of system buses." },
+                    8: { name: "ADSTB", category: "Control", hinglish: "<b>Address Strobe:</b> Output pin to latch high-order address bits ($A_8-A_{15}$) demultiplexed from data lines." },
+                    9: { name: "AEN", category: "Control", hinglish: "<b>Address Enable:</b> Disables system bus buffers, letting 8257 own system lines." },
+                    10: { name: "HRQ", category: "Bus Request", hinglish: "<b>Hold Request:</b> Connects to CPU's HOLD pin, requesting bus mastership." },
+                    11: { name: "CS'", category: "Control", hinglish: "<b>Chip Select (Active Low):</b> CPU programming select line (Slave Mode)." },
+                    12: { name: "CLK", category: "System", hinglish: "<b>Clock Input:</b> Internal timings and state operations reference clock." },
+                    13: { name: "RESET", category: "System", hinglish: "<b>Reset Input:</b> Active high. Clears command/control registers and disables channels." },
+                    14: { name: "DACK2'", category: "DMA Channel 2", hinglish: "<b>DMA Acknowledge 2:</b> Active-low grant confirmation line to channel 2 peripheral." },
+                    15: { name: "DACK3'", category: "DMA Channel 3", hinglish: "<b>DMA Acknowledge 3:</b> Active-low grant confirmation line to channel 3 peripheral." },
+                    16: { name: "DACK0'", category: "DMA Channel 0", hinglish: "<b>DMA Acknowledge 0:</b> Active-low grant confirmation line to channel 0 peripheral." },
+                    17: { name: "DACK1'", category: "DMA Channel 1", hinglish: "<b>DMA Acknowledge 1:</b> Active-low grant confirmation line to channel 1 peripheral." },
+                    18: { name: "DRQ3", category: "DMA Channel 3", hinglish: "<b>DMA Request 3:</b> Peripheral device 3 requests DMA cycles." },
+                    19: { name: "DRQ2", category: "DMA Channel 2", hinglish: "<b>DMA Request 2:</b> Peripheral device 2 requests DMA cycles." },
+                    20: { name: "GND", category: "Power", hinglish: "<b>Ground (0V Reference):</b> Logic reference ground voltage level pin." },
+                    21: { name: "DRQ1", category: "DMA Channel 1", hinglish: "<b>DMA Request 1:</b> Peripheral device 1 requests DMA cycles." },
+                    22: { name: "DRQ0", category: "DMA Channel 0", hinglish: "<b>DMA Request 0:</b> Peripheral device 0 requests DMA cycles (highest default priority)." },
+                    23: { name: "D7 / A15", category: "Data/Address", hinglish: "<b>Data/Address Bit 7/15:</b> Bidirectional data line 7 (Slave Mode) / Address bit 15 output (Master Mode)." },
+                    24: { name: "D6 / A14", category: "Data/Address", hinglish: "<b>Data/Address Bit 6/14:</b> Bidirectional data 6 / Address bit 14 output." },
+                    25: { name: "D5 / A13", category: "Data/Address", hinglish: "<b>Data/Address Bit 5/13:</b> Bidirectional data 5 / Address bit 13 output." },
+                    26: { name: "D4 / A12", category: "Data/Address", hinglish: "<b>Data/Address Bit 4/12:</b> Bidirectional data 4 / Address bit 12 output." },
+                    27: { name: "D3 / A11", category: "Data/Address", hinglish: "<b>Data/Address Bit 3/11:</b> Bidirectional data 3 / Address bit 11 output." },
+                    28: { name: "D2 / A10", category: "Data/Address", hinglish: "<b>Data/Address Bit 2/10:</b> Bidirectional data 2 / Address bit 10 output." },
+                    29: { name: "D1 / A9", category: "Data/Address", hinglish: "<b>Data/Address Bit 1/9:</b> Bidirectional data 1 / Address bit 9 output." },
+                    30: { name: "D0 / A8", category: "Data/Address", hinglish: "<b>Data/Address Bit 0/8 (LSB):</b> Bidirectional data 0 / Address bit 8 output." },
+                    31: { name: "A7", category: "Address Bus", hinglish: "<b>Address Bit A7:</b> Output address bit 7 during Master mode." },
+                    32: { name: "A6", category: "Address Bus", hinglish: "<b>Address Bit A6:</b> Output address bit 6." },
+                    33: { name: "A5", category: "Address Bus", hinglish: "<b>Address Bit A5:</b> Output address bit 5." },
+                    34: { name: "A4", category: "Address Bus", hinglish: "<b>Address Bit A4:</b> Output address bit 4." },
+                    35: { name: "TC", category: "Control", hinglish: "<b>Terminal Count:</b> Count values reaching 0 triggers this pin high, signaling block transfer complete." },
+                    36: { name: "A3", category: "Address Bus", hinglish: "<b>Address Bit A3:</b> Input pin in slave mode (selects registers) / Output pin in master mode." },
+                    37: { name: "A2", category: "Address Bus", hinglish: "<b>Address Bit A2:</b> Register select input / Output address bit." },
+                    38: { name: "A1", category: "Address Bus", hinglish: "<b>Address Bit A1:</b> Register select input / Output address bit." },
+                    39: { name: "A0", category: "Address Bus", hinglish: "<b>Address Bit A0:</b> Register select input / Output address bit." },
+                    40: { name: "VCC", category: "Power", hinglish: "<b>Power Supply:</b> Standard positive +5V supply line connection." }
+                },
+                blocks: {
+                    "data_buffer": { name: "Data Bus Buffer", category: "Data Bus", x: 20, y: 50, w: 110, h: 65, hinglish: "<b>Data Bus Buffer:</b> Bidirectional buffer data gateway. In slave mode, reads control bytes; in master mode, outputs the MSB byte of memory address ($A_8-A_{15}$) multiplexed." },
+                    "dma_ctrl": { name: "DMA Control Logic", category: "Control Logic", x: 20, y: 160, w: 110, h: 90, hinglish: "<b>DMA Control Logic:</b> Handles HOLD/HLDA requests to CPU, controls MEMR'/MEMW'/IOR'/IOW' signals, and governs transfer states." },
+                    "priority_res": { name: "Priority Resolver", category: "Bus Request", x: 160, y: 40, w: 100, h: 75, hinglish: "<b>Priority Resolver:</b> Evaluates concurrent channel requests (DRQ0-3) and decides active service based on Fixed (Ch0 highest) or Rotating priorities." },
+                    "dma_channels": { name: "DMA Channels (0-3)", category: "DMA Channel 0", x: 285, y: 40, w: 95, h: 100, hinglish: "<b>DMA Channels 0-3:</b> Contains four independent blocks. Each holds a 16-bit DMA Address Register and a 16-bit Terminal Count Register." },
+                    "ctrl_regs": { name: "Mode/Status Registers", category: "Control Logic", x: 160, y: 165, w: 100, h: 80, hinglish: "<b>Mode/Status Registers:</b> Holds configuration bits (channel enable, read/write/verify modes, autoload, priority) and status flags." }
+                },
+                overviewHtml: `
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 space-y-3 font-mono-tech text-xs">
+                        <span class="text-indigo-400 font-bold block uppercase text-[10px] tracking-wider">8257 DMA Ref Cheat Sheet 📑</span>
+                        <div class="space-y-2 leading-relaxed text-slate-400">
+                            <div>• <b>DMA Concept (Hinglish):</b>
+                                <p class="bg-slate-900 p-2.5 rounded mt-1 text-[11px] text-slate-300">
+                                    Bhai, agar dynamic high-speed hard disk se memory me bulk data transfer karna ho, toh CPU ke through block-by-block read/write karne me bohot time waist hota hai. <strong class="text-cyan-400">DMA 8257</strong> CPU ko side line kar deta hai. Peripheral request bhejta hai DRQ par, 8257 requests HOLD to CPU, CPU grants HLDA, tab buses ka master 8257 ban jata hai aur directly speed se transfer karwata hai!
+                                </p>
+                            </div>
+                            <div>• <b>Registers Array:</b>
+                                <ul class="list-disc list-inside pl-2 space-y-1 text-[11px] text-slate-300">
+                                    <li><b>Address Register (16-bit):</b> Target memory block address reference.</li>
+                                    <li><b>Terminal Count Register (16-bit):</b> Lower 14 bits describe byte counts to transfer; upper 2 bits select transfer mode (Read/Write/Verify).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            "8254": {
+                fullName: "8254 Programmable Interval Timer (PIT)",
+                numPins: 24,
+                pins: {
+                    1: { name: "D7", category: "Data Bus", hinglish: "<b>Data Line 7 (MSB):</b> Bidirectional system data bus MSB interface pin." },
+                    2: { name: "D6", category: "Data Bus", hinglish: "<b>Data Line 6:</b> System data bus interface line." },
+                    3: { name: "D5", category: "Data Bus", hinglish: "<b>Data Line 5:</b> System data bus interface line." },
+                    4: { name: "D4", category: "Data Bus", hinglish: "<b>Data Line 4:</b> System data bus interface line." },
+                    5: { name: "D3", category: "Data Bus", hinglish: "<b>Data Line 3:</b> System data bus interface line." },
+                    6: { name: "D2", category: "Data Bus", hinglish: "<b>Data Line 2:</b> System data bus interface line." },
+                    7: { name: "D1", category: "Data Bus", hinglish: "<b>Data Line 1:</b> System data bus interface line." },
+                    8: { name: "D0", category: "Data Bus", hinglish: "<b>Data Bit 0 (LSB):</b> Bidirectional data bus LSB line." },
+                    9: { name: "CLK0", category: "Counter 0", hinglish: "<b>Clock 0 Input:</b> External timer reference clock source for Counter 0." },
+                    10: { name: "OUT0", category: "Counter 0", hinglish: "<b>Output 0:</b> Counter 0 output wave/strobe signal line." },
+                    11: { name: "GATE0", category: "Counter 0", hinglish: "<b>Gate 0 Input:</b> Hardware trigger or enable control for Counter 0." },
+                    12: { name: "GND", category: "Power", hinglish: "<b>Ground (0V Reference):</b> Logic ground connection." },
+                    13: { name: "OUT1", category: "Counter 1", hinglish: "<b>Output 1:</b> Counter 1 output signal line." },
+                    14: { name: "GATE1", category: "Counter 1", hinglish: "<b>Gate 1 Input:</b> Hardware control for Counter 1." },
+                    15: { name: "CLK1", category: "Counter 1", hinglish: "<b>Clock 1 Input:</b> Counter 1 timing reference source." },
+                    16: { name: "GATE2", category: "Counter 2", hinglish: "<b>Gate 2 Input:</b> Hardware control for Counter 2." },
+                    17: { name: "OUT2", category: "Counter 2", hinglish: "<b>Output 2:</b> Counter 2 output signal line." },
+                    18: { name: "CLK2", category: "Counter 2", hinglish: "<b>Clock 2 Input:</b> Counter 2 timing reference source." },
+                    19: { name: "A0", category: "Control Logic", hinglish: "<b>Address 0:</b> Selects counters/register: A1, A0 (00=C0, 01=C1, 10=C2, 11=Control Word)." },
+                    20: { name: "A1", category: "Control Logic", hinglish: "<b>Address 1:</b> Register selection line." },
+                    21: { name: "CS'", category: "Control Logic", hinglish: "<b>Chip Select (Active Low):</b> Enables CPU read/write bus operations." },
+                    22: { name: "RD'", category: "Control Logic", hinglish: "<b>Read Input (Active Low):</b> CPU read counter values command." },
+                    23: { name: "WR'", category: "Control Logic", hinglish: "<b>Write Input (Active Low):</b> CPU load counters/control word values." },
+                    24: { name: "VCC", category: "Power", hinglish: "<b>Power Supply:</b> Standard positive +5V supply line." }
+                },
+                blocks: {
+                    "data_buffer": { name: "Data Bus Buffer", category: "Data Bus", x: 20, y: 50, w: 110, h: 65, hinglish: "<b>Data Bus Buffer:</b> Interfacing buffer for system data bus lines ($D_0-D_7$). Data writes and status checks flow here." },
+                    "rw_logic": { name: "Read/Write Control Logic", category: "Control Logic", x: 20, y: 160, w: 110, h: 95, hinglish: "<b>Read/Write Control Logic:</b> Decodes $CS', RD', WR', A_0, A_1$ inputs to coordinate register updates." },
+                    "ctrl_reg": { name: "Control Word Register", category: "Control Logic", x: 155, y: 40, w: 105, h: 80, hinglish: "<b>Control Word Register:</b> Stores configuration parameters loaded by CPU. Used to configure modes, counting schemes (Binary/BCD), and R/W byte selection." },
+                    "counter0": { name: "Counter 0", category: "Counter 0", x: 285, y: 40, w: 95, h: 75, hinglish: "<b>Counter 0:</b> 16-bit independent down-counter. Often used for real-time interrupts generation." },
+                    "counter1": { name: "Counter 1", category: "Counter 1", x: 285, y: 135, w: 95, h: 75, hinglish: "<b>Counter 1:</b> 16-bit down-counter. Used for system RAM refresh cycles timing checks in classic PC architectures." },
+                    "counter2": { name: "Counter 2", category: "Counter 2", x: 285, y: 230, w: 95, h: 75, hinglish: "<b>Counter 2:</b> 16-bit down-counter. Used for internal tone/beeper sound synthesis." }
+                },
+                overviewHtml: `
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 space-y-3 font-mono-tech text-xs">
+                        <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">8254 PIT Ref Cheat Sheet 📑</span>
+                        <div class="space-y-2 leading-relaxed text-slate-400">
+                            <div>• <b>Modes of Operation (0 to 5):</b>
+                                <div class="bg-slate-900 p-2.5 rounded mt-1 text-[11px] text-slate-300 space-y-1">
+                                    - <b>Mode 0:</b> Interrupt on Terminal Count. Count 0 hone par OUT high ho jata hai.<br>
+                                    - <b>Mode 1:</b> Hardware One-Shot. GATE line high level triggered pulse generator.<br>
+                                    - <b>Mode 2:</b> Rate Generator. Divide-by-N counter (generates a periodic single clock low pulse).<br>
+                                    - <b>Mode 3:</b> Square Wave Generator. Standard clock divider, output has 50% duty cycle square wave.<br>
+                                    - <b>Mode 4:</b> Software Triggered Strobe.<br>
+                                    - <b>Mode 5:</b> Hardware Triggered Strobe.
+                                </div>
+                            </div>
+                            <div>• <b>Control Word Register (8-Bit):</b>
+                                <div class="bg-slate-900 p-2 rounded mt-1 overflow-x-auto text-[10px] text-emerald-400 font-bold text-center">
+                                    SC1-SC0 (Select Counter) | RW1-RW0 (Read/Write Mode) | M2-M0 (Mode select) | BCD (0=Bin, 1=BCD)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            "8251": {
+                fullName: "8251 USART (Serial Communications Interface)",
+                numPins: 28,
+                pins: {
+                    1: { name: "D2", category: "Data Bus", hinglish: "<b>Data Bit 2:</b> Bidirectional data bus line 2." },
+                    2: { name: "D3", category: "Data Bus", hinglish: "<b>Data Bit 3:</b> Bidirectional data bus line 3." },
+                    3: { name: "RxD", category: "Receiver", hinglish: "<b>Receive Data Input:</b> Incoming serial bit stream input pin." },
+                    4: { name: "GND", category: "Power", hinglish: "<b>Ground:</b> Power common ground reference point." },
+                    5: { name: "D4", category: "Data Bus", hinglish: "<b>Data Bit 4:</b> Bidirectional data bus line 4." },
+                    6: { name: "D5", category: "Data Bus", hinglish: "<b>Data Bit 5:</b> Bidirectional data bus line 5." },
+                    7: { name: "D6", category: "Data Bus", hinglish: "<b>Data Bit 6:</b> Bidirectional data bus line 6." },
+                    8: { name: "D7", category: "Data Bus", hinglish: "<b>Data Bit 7 (MSB):</b> Bidirectional data bus line 7 (MSB)." },
+                    9: { name: "TxC'", category: "Transmitter", hinglish: "<b>Transmitter Clock (Active Low):</b> Governs transmission baud rates." },
+                    10: { name: "WR'", category: "Control Logic", hinglish: "<b>Write Strobe (Active Low):</b> Write command indicator from CPU." },
+                    11: { name: "CS'", category: "Control Logic", hinglish: "<b>Chip Select (Active Low):</b> Enables CPU communications." },
+                    12: { name: "C/D'", category: "Control Logic", hinglish: "<b>Control/Data Select:</b> High selects Control/Status register; Low selects Data buffer register." },
+                    13: { name: "RD'", category: "Control Logic", hinglish: "<b>Read Strobe (Active Low):</b> Read command indicator from CPU." },
+                    14: { name: "RxRDY", category: "Receiver", hinglish: "<b>Receiver Ready:</b> High indicates a character is ready to be fetched by CPU." },
+                    15: { name: "TxRDY", category: "Transmitter", hinglish: "<b>Transmitter Ready:</b> High indicates transmit register is ready to receive next byte from CPU." },
+                    16: { name: "SYNDET/BD", category: "Sync/Async", hinglish: "<b>Sync Detect / Break Detect:</b> Identifies SYNC byte match (Sync Mode) or line break condition (Async Mode)." },
+                    17: { name: "CTS'", category: "Modem Control", hinglish: "<b>Clear To Send (Active Low):</b> Low triggers actual serial transmission start." },
+                    18: { name: "TxEMPTY", category: "Transmitter", hinglish: "<b>Transmitter Empty:</b> High indicates serial output transmit buffers are completely empty." },
+                    19: { name: "TxD", category: "Transmitter", hinglish: "<b>Transmit Data Output:</b> Output pin for serial transmission stream." },
+                    20: { name: "CLK", category: "System", hinglish: "<b>Internal clock input:</b> CPU state timing source." },
+                    21: { name: "RESET", category: "System", hinglish: "<b>Reset Input:</b> Reset triggers internal registers reset, asynchronous idle mode." },
+                    22: { name: "DSR'", category: "Modem Control", hinglish: "<b>Data Set Ready (Active Low):</b> Input indicating external modem is ready." },
+                    23: { name: "RTS'", category: "Modem Control", hinglish: "<b>Request To Send (Active Low):</b> Output indicating CPU wishes to transmit data serial." },
+                    24: { name: "DTR'", category: "Modem Control", hinglish: "<b>Data Terminal Ready (Active Low):</b> Output indicating USART is online." },
+                    25: { name: "RxC'", category: "Receiver", hinglish: "<b>Receive Clock (Active Low):</b> Controls serial data sampling speed." },
+                    26: { name: "VCC", category: "Power", hinglish: "<b>Power:</b> +5V positive supply voltage pin." },
+                    27: { name: "D0", category: "Data Bus", hinglish: "<b>Data Bit 0 (LSB):</b> Bidirectional system data bus LSB line." },
+                    28: { name: "D1", category: "Data Bus", hinglish: "<b>Data Bit 1:</b> Bidirectional data bus line." }
+                },
+                blocks: {
+                    "data_buffer": { name: "Data Bus Buffer", category: "Data Bus", x: 20, y: 50, w: 110, h: 65, hinglish: "<b>Data Bus Buffer:</b> Interface gate connecting $D_0-D_7$ system data bus lines. CPU commands and data exchange pathway." },
+                    "rw_logic": { name: "Read/Write Control Logic", category: "Control Logic", x: 20, y: 155, w: 110, h: 90, hinglish: "<b>Read/Write Control Logic:</b> Decodes $CS', RD', WR', RESET,$ and $C/D'$ signals to orchestrate internal reads and writes." },
+                    "modem_ctrl": { name: "Modem Control", category: "Modem Control", x: 20, y: 275, w: 110, h: 70, hinglish: "<b>Modem Control:</b> Handles telephone/modem line handshaking inputs/outputs ($DSR', DTR', RTS', CTS'$)." },
+                    "tx_buffer": { name: "Transmitter Buffer", category: "Transmitter", x: 155, y: 40, w: 100, h: 70, hinglish: "<b>Transmitter Buffer (P-to-S):</b> Receives byte from CPU in parallel, converts it to serial bits, and shifts them out onto TxD pin." },
+                    "tx_ctrl": { name: "Transmitter Control", category: "Transmitter", x: 155, y: 140, w: 100, h: 70, hinglish: "<b>Transmitter Control:</b> Governs baud timings and signals indicators ($TxRDY, TxEMPTY$)." },
+                    "rx_buffer": { name: "Receiver Buffer", category: "Receiver", x: 280, y: 40, w: 100, h: 70, hinglish: "<b>Receiver Buffer (S-to-P):</b> Accumulates serial bits from RxD pin, organizes them into parallel byte, and alerts CPU." },
+                    "rx_ctrl": { name: "Receiver Control", category: "Receiver", x: 280, y: 140, w: 100, h: 70, hinglish: "<b>Receiver Control:</b> Tracks framing/overrun/parity errors, manages RxRDY status." }
+                },
+                overviewHtml: `
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 space-y-3 font-mono-tech text-xs">
+                        <span class="text-amber-400 font-bold block uppercase text-[10px] tracking-wider">8251 USART Ref Cheat Sheet 📑</span>
+                        <div class="space-y-2 leading-relaxed text-slate-400">
+                            <div>• <b>Synchronous vs Asynchronous (Hinglish):</b>
+                                <p class="bg-slate-900 p-2.5 rounded mt-1 text-[11px] text-slate-300">
+                                    - <b>Asynchronous:</b> Data transfers frame-by-frame with start/stop bits. No shared clock line needed. <br>
+                                    - <b>Synchronous:</b> Data transfers in block streams using a shared sync character block at startup. Extremely fast since framing overhead is eliminated.
+                                </p>
+                            </div>
+                            <div>• <b>C/D' Pin Control Rule:</b>
+                                <ul class="list-disc list-inside pl-2 space-y-1 text-[11px] text-slate-300">
+                                    <li><b>C/D' = 1 (High):</b> Mode/Command Control instructions setup ya status register checks.</li>
+                                    <li><b>C/D' = 0 (Low):</b> Parallel data exchange to Tx/Rx buffers.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function setActivePeripheral(chipName) {
+            activePeripheral = chipName;
+            selectedPeripheralPinNum = null;
+            selectedPeripheralBlockKey = null;
+
+            // Update Tab buttons styling
+            const chips = ['8255', '8257', '8254', '8251'];
+            chips.forEach(chip => {
+                const btn = document.getElementById(`tab-${chip}`);
+                if (chip === chipName) {
+                    btn.className = "px-4 py-2 text-xs font-mono-tech rounded-lg border border-cyan-500 bg-cyan-950/40 text-cyan-400 font-bold transition-all";
+                } else {
+                    btn.className = "px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-white transition-all";
+                }
+            });
+
+            // Update static technical sheet
+            document.getElementById('peripheralTechnicalSheet').innerHTML = peripheralsData[chipName].overviewHtml;
+
+            // Reset Details Card
+            resetPeripheralDetailsCard();
+
+            // Re-render visualizer
+            renderPeripheralVisualizer();
+
+            // Refresh math symbols
+            MathJax.typesetPromise();
+        }
+
+        function setPeripheralViewMode(mode) {
+            activePeripheralViewMode = mode;
+            selectedPeripheralPinNum = null;
+            selectedPeripheralBlockKey = null;
+
+            const pinBtn = document.getElementById('togglePinoutBtn');
+            const archBtn = document.getElementById('toggleArchBtn');
+
+            if (mode === 'PINOUT') {
+                pinBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold";
+                archBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+            } else {
+                pinBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+                archBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold";
+            }
+
+            resetPeripheralDetailsCard();
+            renderPeripheralVisualizer();
+        }
+
+        function resetPeripheralDetailsCard() {
+            document.getElementById('pDetailHeader').textContent = "SELECT AN ELEMENT";
+            document.getElementById('pDetailName').textContent = activePeripheralViewMode === 'PINOUT' ? "Select a Pin" : "Select an Arch Block";
+            document.getElementById('pDetailCategory').textContent = "GENERAL";
+            document.getElementById('pDetailCategory').className = "px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850";
+            document.getElementById('pDetailExplanation').innerHTML = `Left window mein peripheral ${activePeripheralViewMode === 'PINOUT' ? 'pinout diagram' : 'block architecture'} par click karke details aur Hinglish explanations padhein.`;
+        }
+
+        function selectPeripheralPin(pinNum) {
+            selectedPeripheralPinNum = pinNum;
+            selectedPeripheralBlockKey = null;
+
+            const chipData = peripheralsData[activePeripheral];
+            const pin = chipData.pins[pinNum];
+
+            document.getElementById('pDetailHeader').textContent = `PIN NO. ${pinNum}`;
+            document.getElementById('pDetailName').textContent = pin.name;
+            document.getElementById('pDetailCategory').textContent = pin.category;
+            document.getElementById('pDetailExplanation').innerHTML = pin.hinglish;
+
+            // Apply category-based color styling to category badge
+            const catColors = colorsPeripheral[pin.category] || { text: "#a855f7", fill: "#3b0764", stroke: "#a855f7" };
+            const badge = document.getElementById('pDetailCategory');
+            badge.style.color = catColors.text;
+            badge.style.backgroundColor = catColors.fill;
+            badge.style.borderColor = catColors.stroke;
+
+            renderPeripheralVisualizer();
+        }
+
+        function selectPeripheralBlock(blockKey) {
+            selectedPeripheralBlockKey = blockKey;
+            selectedPeripheralPinNum = null;
+
+            const chipData = peripheralsData[activePeripheral];
+            const block = chipData.blocks[blockKey];
+
+            document.getElementById('pDetailHeader').textContent = `INTERNAL ARCHITECTURE BLOCK`;
+            document.getElementById('pDetailName').textContent = block.name;
+            document.getElementById('pDetailCategory').textContent = block.category;
+            document.getElementById('pDetailExplanation').innerHTML = block.hinglish;
+
+            const catColors = colorsPeripheral[block.category] || { text: "#a855f7", fill: "#3b0764", stroke: "#a855f7" };
+            const badge = document.getElementById('pDetailCategory');
+            badge.style.color = catColors.text;
+            badge.style.backgroundColor = catColors.fill;
+            badge.style.borderColor = catColors.stroke;
+
+            renderPeripheralVisualizer();
+        }
+
+        function filterPeripheralVisuals() {
+            peripheralSearchQuery = document.getElementById('peripheralSearch').value.trim().toLowerCase();
+            renderPeripheralVisualizer();
+        }
+
+        function renderPeripheralVisualizer() {
+            const svg = document.getElementById('svgPeripheralVisualizer');
+            svg.innerHTML = ''; // Clear previous SVG contents
+
+            const chipData = peripheralsData[activePeripheral];
+
+            if (activePeripheralViewMode === 'PINOUT') {
+                // RENDER PINOUT LAYOUT
+                const numPins = chipData.numPins;
+                const halfPins = numPins / 2;
+
+                // Draw Guidelines/Grid Art
+                const lines = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                lines.setAttribute("d", "M 130 40 H 270 M 130 140 H 270 M 130 240 H 270 M 130 340 H 270 M 200 20 V 430");
+                lines.setAttribute("stroke", "#1e293b");
+                lines.setAttribute("stroke-width", "1");
+                lines.setAttribute("opacity", "0.2");
+                lines.setAttribute("stroke-dasharray", "4,4");
+                svg.appendChild(lines);
+
+                // Draw Chip Body
+                const chipBody = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                chipBody.setAttribute("x", "120");
+                chipBody.setAttribute("y", "25");
+                chipBody.setAttribute("width", "160");
+                chipBody.setAttribute("height", "400");
+                chipBody.setAttribute("rx", "10");
+                chipBody.setAttribute("fill", "#090d1a");
+                chipBody.setAttribute("stroke", "#1e293b");
+                chipBody.setAttribute("stroke-width", "2.5");
+                svg.appendChild(chipBody);
+
+                // Draw Top Notch
+                const notch = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                notch.setAttribute("d", "M 180 25 A 20 20 0 0 0 220 25 Z");
+                notch.setAttribute("fill", "#020617");
+                notch.setAttribute("stroke", "#1e293b");
+                notch.setAttribute("stroke-width", "2");
+                svg.appendChild(notch);
+
+                // Center Label
+                const centerText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                centerText.setAttribute("x", "200");
+                centerText.setAttribute("y", "210");
+                centerText.setAttribute("fill", "#3b82f6");
+                centerText.setAttribute("font-size", "14");
+                centerText.setAttribute("font-family", "monospace");
+                centerText.setAttribute("font-weight", "bold");
+                centerText.setAttribute("text-anchor", "middle");
+                centerText.setAttribute("letter-spacing", "0.5");
+                centerText.textContent = `Intel ${activePeripheral}`;
+                svg.appendChild(centerText);
+
+                const centerSubText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                centerSubText.setAttribute("x", "200");
+                centerSubText.setAttribute("y", "230");
+                centerSubText.setAttribute("fill", "#64748b");
+                centerSubText.setAttribute("font-size", "8");
+                centerSubText.setAttribute("font-family", "monospace");
+                centerSubText.setAttribute("text-anchor", "middle");
+                centerSubText.textContent = `${numPins}-PIN DIP`;
+                svg.appendChild(centerSubText);
+
+                // Calculate Pin placements based on pins size
+                let pinHeight = 11;
+                let stepY = 370 / (halfPins - 1);
+
+                // Loop through pins
+                for (let i = 1; i <= numPins; i++) {
+                    const pin = chipData.pins[i];
+                    const isLeft = i <= halfPins;
+                    const index = isLeft ? i - 1 : (numPins - i);
+
+                    const y = 40 + index * stepY;
+                    const x = isLeft ? 85 : 280;
+                    const width = 35;
+
+                    // Match Search Query
+                    let matchesSearch = false;
+                    if (peripheralSearchQuery !== '') {
+                        if (pin.name.toLowerCase().includes(peripheralSearchQuery) ||
+                            pin.category.toLowerCase().includes(peripheralSearchQuery) ||
+                            i.toString() === peripheralSearchQuery) {
+                            matchesSearch = true;
+                        }
+                    }
+
+                    const isSelected = selectedPeripheralPinNum === i;
+
+                    // Draw Metal Lead
+                    const lead = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                    lead.setAttribute("x", x);
+                    lead.setAttribute("y", y);
+                    lead.setAttribute("width", width);
+                    lead.setAttribute("height", pinHeight);
+                    lead.setAttribute("rx", "2");
+
+                    // Set dynamic styling
+                    let fill = "#1e293b";
+                    let stroke = "transparent";
+                    if (isSelected) {
+                        fill = "#0e7490";
+                        stroke = "#06b6d4";
+                    } else if (matchesSearch) {
+                        fill = "#1e1b4b";
+                        stroke = "#8b5cf6";
+                    } else {
+                        // Color scheme based on pin category
+                        const catColors = colorsPeripheral[pin.category];
+                        if (catColors) {
+                            fill = catColors.fill;
+                        }
+                    }
+
+                    lead.setAttribute("fill", fill);
+                    lead.setAttribute("stroke", stroke);
+                    lead.setAttribute("stroke-width", stroke !== "transparent" ? "1.5" : "0");
+                    lead.setAttribute("class", "cursor-pointer transition-all duration-200 hover:opacity-80");
+                    lead.addEventListener("click", () => selectPeripheralPin(i));
+                    svg.appendChild(lead);
+
+                    // Pin Number text
+                    const pinNumText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    pinNumText.setAttribute("x", isLeft ? 75 : 325);
+                    pinNumText.setAttribute("y", y + pinHeight - 2);
+                    pinNumText.setAttribute("fill", isSelected ? "#06b6d4" : matchesSearch ? "#a78bfa" : "#64748b");
+                    pinNumText.setAttribute("font-size", "8");
+                    pinNumText.setAttribute("font-family", "monospace");
+                    pinNumText.setAttribute("font-weight", isSelected || matchesSearch ? "bold" : "normal");
+                    pinNumText.setAttribute("text-anchor", isLeft ? "end" : "start");
+                    pinNumText.textContent = i;
+                    svg.appendChild(pinNumText);
+
+                    // Pin Signal text (Inside Chip body)
+                    const sigText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    sigText.setAttribute("x", isLeft ? 130 : 270);
+                    sigText.setAttribute("y", y + pinHeight - 2);
+                    sigText.setAttribute("fill", isSelected ? "#22d3ee" : matchesSearch ? "#c084fc" : "#cbd5e1");
+                    sigText.setAttribute("font-size", "9");
+                    sigText.setAttribute("font-family", "monospace");
+                    sigText.setAttribute("font-weight", isSelected || matchesSearch ? "bold" : "normal");
+                    sigText.setAttribute("text-anchor", isLeft ? "start" : "end");
+                    sigText.textContent = pin.name;
+                    sigText.setAttribute("class", "cursor-pointer");
+                    sigText.addEventListener("click", () => selectPeripheralPin(i));
+                    svg.appendChild(sigText);
+                }
+
+            } else {
+                // RENDER INTERNAL ARCHITECTURE
+                // Central internal bus drawing
+                const centralBus = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                centralBus.setAttribute("x", "142");
+                centralBus.setAttribute("y", "30");
+                centralBus.setAttribute("width", "16");
+                centralBus.setAttribute("height", "370");
+                centralBus.setAttribute("rx", "3");
+                centralBus.setAttribute("fill", "url(#busGradient)");
+                svg.appendChild(centralBus);
+
+                // Add gradient definitions dynamically
+                const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+                const grad = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+                grad.setAttribute("id", "busGradient");
+                grad.setAttribute("x1", "0%");
+                grad.setAttribute("y1", "0%");
+                grad.setAttribute("x2", "100%");
+                grad.setAttribute("y2", "0%");
+
+                const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+                stop1.setAttribute("offset", "0%");
+                stop1.setAttribute("stop-color", "#1e293b");
+                const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+                stop2.setAttribute("offset", "50%");
+                stop2.setAttribute("stop-color", "#0ea5e9");
+                const stop3 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+                stop3.setAttribute("offset", "100%");
+                stop3.setAttribute("stop-color", "#1e293b");
+
+                grad.appendChild(stop1);
+                grad.appendChild(stop2);
+                grad.appendChild(stop3);
+                defs.appendChild(grad);
+                svg.appendChild(defs);
+
+                // Central Bus Label
+                const busLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                busLabel.setAttribute("x", "150");
+                busLabel.setAttribute("y", "215");
+                busLabel.setAttribute("fill", "#020617");
+                busLabel.setAttribute("font-size", "9");
+                busLabel.setAttribute("font-family", "monospace");
+                busLabel.setAttribute("font-weight", "bold");
+                busLabel.setAttribute("text-anchor", "middle");
+                busLabel.setAttribute("transform", "rotate(-90 150 215)");
+                busLabel.textContent = "INTERNAL SYSTEM DATA BUS";
+                svg.appendChild(busLabel);
+
+                // Draw Blocks
+                for (const key in chipData.blocks) {
+                    const block = chipData.blocks[key];
+                    const isSelected = selectedPeripheralBlockKey === key;
+
+                    // Match Search Query
+                    let matchesSearch = false;
+                    if (peripheralSearchQuery !== '') {
+                        if (block.name.toLowerCase().includes(peripheralSearchQuery) ||
+                            block.category.toLowerCase().includes(peripheralSearchQuery)) {
+                            matchesSearch = true;
+                        }
+                    }
+
+                    // Block Container
+                    const blockRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                    blockRect.setAttribute("x", block.x);
+                    blockRect.setAttribute("y", block.y);
+                    blockRect.setAttribute("width", block.w);
+                    blockRect.setAttribute("height", block.h);
+                    blockRect.setAttribute("rx", "6");
+
+                    let fill = "#090d1a";
+                    let stroke = "#1e293b";
+
+                    const catColors = colorsPeripheral[block.category] || { stroke: "#1e293b", fill: "#090d1a" };
+
+                    if (isSelected) {
+                        fill = catColors.fill;
+                        stroke = "#06b6d4";
+                    } else if (matchesSearch) {
+                        fill = "#1e1b4b";
+                        stroke = "#8b5cf6";
+                    } else {
+                        stroke = catColors.stroke;
+                    }
+
+                    blockRect.setAttribute("fill", fill);
+                    blockRect.setAttribute("stroke", stroke);
+                    blockRect.setAttribute("stroke-width", isSelected || matchesSearch ? "2" : "1.5");
+                    blockRect.setAttribute("class", "cursor-pointer transition-all duration-200 hover:opacity-80");
+                    blockRect.addEventListener("click", () => selectPeripheralBlock(key));
+                    svg.appendChild(blockRect);
+
+                    // Block Name Label
+                    // Break block names containing spaces to keep clean
+                    const words = block.name.split(" ");
+                    const textY = block.y + (block.h / 2) - ((words.length - 1) * 5) + 3;
+
+                    words.forEach((word, idx) => {
+                        const wordText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                        wordText.setAttribute("x", block.x + (block.w / 2));
+                        wordText.setAttribute("y", textY + (idx * 11));
+                        wordText.setAttribute("fill", isSelected ? "#22d3ee" : matchesSearch ? "#c084fc" : "#cbd5e1");
+                        wordText.setAttribute("font-size", "8");
+                        wordText.setAttribute("font-weight", isSelected || matchesSearch ? "bold" : "normal");
+                        wordText.setAttribute("font-family", "monospace");
+                        wordText.setAttribute("text-anchor", "middle");
+                        wordText.textContent = word;
+                        wordText.setAttribute("class", "cursor-pointer");
+                        wordText.addEventListener("click", () => selectPeripheralBlock(key));
+                        svg.appendChild(wordText);
+                    });
+
+                    // Draw linking lines to the central bus
+                    const connLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    const centerY = block.y + (block.h / 2);
+                    let pathD = '';
+
+                    if (block.x + block.w <= 142) {
+                        // Left block connection to bus
+                        pathD = `M ${block.x + block.w} ${centerY} H 142`;
+                    } else if (block.x >= 158) {
+                        // Right block connection to bus
+                        pathD = `M ${block.x} ${centerY} H 158`;
+                    }
+
+                    if (pathD !== '') {
+                        connLine.setAttribute("d", pathD);
+                        connLine.setAttribute("stroke", isSelected ? "#06b6d4" : matchesSearch ? "#8b5cf6" : "#1e293b");
+                        connLine.setAttribute("stroke-width", isSelected || matchesSearch ? "1.5" : "1");
+                        connLine.setAttribute("stroke-dasharray", isSelected ? "none" : "2,2");
+                        svg.appendChild(connLine);
+                    }
+                }
+            }
+        }
+
+        // Initialize calculations and dashboards on load
+        window.onload = function () {
+            solveAddressMath();
+            setActivePeripheral('8255');
+        }
+    </script>
+</body>
+
+</html>

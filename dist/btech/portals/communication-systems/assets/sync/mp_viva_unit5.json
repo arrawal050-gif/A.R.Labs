@@ -1,0 +1,134 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Why is unsigned char preferred over int for variables in 8051 C?",
+    "start_ms": 0,
+    "end_ms": 5904
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The 8051 is an 8 minus bit microcontroller with an 8 minus bit data bus and ALU. An `unsigned char` occupies exactly 1 byte (8 bits) of memory, which can be loaded and processed in a single machine instruction. In contrast, an `int` in Keil C51 is a 16 minus bit (2 bytes) data type. The compiler must emit multiple instructions to handle byte minus swapping, carries, and multi minus register math for 16 minus bit numbers, resulting in slower execution speed and larger program hex file sizes. Hinglish Concept: 8051 ek 8 minus bit chip hai. Uske pass registers aur buses 1 byte ke hain. Agar hum `int` use karte hain toh compiler ko 16 minus bit data handle karne ke liye bohot saare registers aur instructions lagane padenge, jisse code heavy aur slow ho jayega. Isliye `unsigned char` use karte hain, jo sidhe 1 byte leta hai aur CPU use fatfat single cycle me run kar deta hai.",
+    "start_ms": 6904,
+    "end_ms": 72496
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: How is a software time delay generated in 8051 C? Why do crystal frequencies affect it?",
+    "start_ms": 73996,
+    "end_ms": 81508
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Software delays are generated using nested `for` loops that execute empty iterations to consume machine cycles. Since 1 Machine Cycle (MC) requires 12 oscillator clock cycles: T_ mc equals \\frac 12 f_ osc For an 11.0592 MHz crystal, T_ mc equals 1.085\\,mu s . A nested loop calibrated to run 112 times generates an approximate 1ms delay. If using a 12 MHz crystal, T_ mc equals 1.000\\,mu s , which requires a loop constant of about 120 iterations. Because the C compiler modifies loop instructions based on optimization levels, these constants must be calibrated experimentally. Hinglish Concept: Nested `for` loop se MCU ko empty iteration chalane par majboor kiya jata hai jisse time consume ho. Kyunki different crystals (11.0592 MHz vs 12 MHz) alag minus alag speed ke ticks generate karti hain ( 1.085\\,mu s vs 1\\,mu s per Machine Cycle), isliye 1ms delay ke liye loop counter constants (jaise 112 ya 120) badalna padta hai.",
+    "start_ms": 82508,
+    "end_ms": 170612
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Explain the difference and use cases of Keil keywords sfr and sbit.",
+    "start_ms": 172112,
+    "end_ms": 178352
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Both are Keil C51 extension keywords used to declare hardware registers and pins directly in C code: sfr (Special Function Register): Used to define an 8 minus bit SFR register by linking it to its physical byte address (e.g., `sfr P1 equals 0x90;`). sbit (Single Bit): Used to define a single bit minus addressable pin inside an SFR or port register (e.g., `sbit MY LED equals P1 raised to the power of 5;` or `sbit OV equals 0xD0 raised to the power of 2;`). They do not consume standard internal RAM variables, but act as hardware pin mappings. Hinglish Concept: Standard C compiler ko 8051 ke unique hardware compartments ke baare me nahi pata hota. `sfr` se hum pure register latch address (jaise Port 1 at `0x90`) ko define karte hain. Aur `sbit` se us register ki single pin (jaise Pin 5 using `P1 raised to the power of 5`) ko map karte hain taaki code me directly pin control kar sakein.",
+    "start_ms": 179352,
+    "end_ms": 248520
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What is the purpose of the code keyword in Keil C51?",
+    "start_ms": 250020,
+    "end_ms": 254820
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: By default, the Keil C51 compiler allocates variables and array tables inside the internal data RAM space. Since 8051 internal RAM is extremely small (only 128 or 256 bytes), large constant lookup tables (like 7 minus segment segment codes or LCD message strings) can easily saturate the RAM. The `code` keyword directs the compiler to store the variable array strictly in the **Program Code Flash ROM space** (up to 64KB). This consumes **zero bytes** of active execution RAM, leaving it free for program stack variables. Hinglish Concept: 8051 ke paas sirf 128 over 256 bytes ki choti RAM hoti hai par 64KB ki badi ROM (Flash) hoti hai. Agar hum large constant tables ko direct declare karenge to RAM turant full ho jayegi. `code` keyword lagane se hum tables ko permanent library book (ROM) me save karte hain, jisse desktop minus like RAM bilkul safe rehti hai.",
+    "start_ms": 255820,
+    "end_ms": 325276
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Why must we write a 1 to a port pin before reading from it?",
+    "start_ms": 326776,
+    "end_ms": 331528
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The 8051 port pins use quasi minus bidirectional internal pull minus ups. When the port latch is loaded with `0`, the internal driver MOSFET transistor is turned ON, shorting the pin directly to Ground (0V). To use the pin as an input, we must write a `1` to the latch. This turns OFF the internal driver MOSFET, putting the pin in a high minus impedance state. Now, the pin is pulled high internally but can be easily pulled low (0) or high (1) by any external device or sensor, allowing correct reading. Hinglish Concept: Ports bidirectional behave karte hain. Agar hume sensor se input lena hai, to pehle latch switch ko open (`1` write karke) karna hoga taaki pin high minus impedance mode me chali jaye. Tabhi bahar se aane wala signal 0 ya 1 correctly sense ho sake. Agar latch `0` reh gaya, to pin internally shorted to ground rahegi aur data hamesha 0 hi milega.",
+    "start_ms": 332528,
+    "end_ms": 395480
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: What is a Read minus Modify minus Write (RMW) instruction? Why is it important in port programming?",
+    "start_ms": 396980,
+    "end_ms": 405428
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Read minus Modify minus Write instructions (such as `ORL`, `ANL`, `XRL`, or C bitwise operations like `P1 | equals 0x01`) read the value stored in the **port output latch register** instead of the physical status of the pin. They modify the value and write it back to the latch. This avoids errors: if a pin is connected to an external transistor base, the physical pin voltage might drop to 0.7V (logic 0). If the CPU read the physical pin, it would read '0' instead of the '1' we wrote. Reading the latch instead of the pin prevents overwriting the output state accidentally. Hinglish Concept: Jab hum pin state badalte hain (jaise `P1 ^ equals 0x01`), to CPU physical wire ki value check nahi karta (kyuki hardware load ke chalte signal drop ho sakte hain), balki internal latch memory se read karta hai, modify karta hai, fir write karta hai. Isse hardware glitches se bachav hota hai.",
+    "start_ms": 406428,
+    "end_ms": 470700
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: How do you convert a packed BCD byte to two ASCII characters? Write the C logic.",
+    "start_ms": 472200,
+    "end_ms": 479040
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: Packed BCD stores two decimal digits per byte (e.g. `0x45` represents 45). To convert them to displayable ASCII characters, we must isolate each 4 minus bit nibble using bitwise masking, shift the upper nibble, and add the ASCII offset of `0x30` (48 decimal): unsigned char bcd equals 0x45; unsigned char low equals (bcd & 0x0F) | 0x30; over over Mask lower nibble, result: 0x35 ('5') unsigned char high equals ((bcd & 0xF0) >> 4) | 0x30; over over Mask & shift upper, result: 0x34 ('4') Hinglish Concept: Packed BCD me single byte me do numbers packed hote hain. Unhe alag karne ke liye hum mask (`& 0x0F` aur `& 0xF0`) lagate hain. Left side vale number ko 4 baar shift (`>> 4`) karke aage late hain. ASCII character screen par print karne ke liye dono digits me character offset code `0x30` (48 decimal) add kar dete hain.",
+    "start_ms": 480040,
+    "end_ms": 554224
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: Why is the Active minus Low configuration preferred when driving LEDs from 8051 Port pins?",
+    "start_ms": 555724,
+    "end_ms": 563764
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: The 8051's internal pull minus up structures have very weak current sourcing capabilities (only a few micro minus amperes for logic 1 outputs). However, the port pins have strong current sinking capabilities (up to 10 minus 15mA when logic 0 is written, pulling the pin to Ground). Therefore, we connect the LED anode to plus 5V and cathode to the Port pin (Active minus Low configuration). Writing `0` to the pin lights the LED by sinking the current safely into the chip. Driving the LED in Active minus High mode directly from weak pull minus ups would result in extremely dim or unlit LEDs. Hinglish Concept: 8051 pins ki current nikalne ki power (source capability) bohot weak hoti hai, lekin current hazard ko apne andar absorb karne ki capacity (sink capability) strong hoti hai. Isiliye hum LEDs ko plus 5V se connect karke pin par `0` output bhejte hain (Active minus Low) taaki current pin ke andar sink ho aur LED properly bright jale.",
+    "start_ms": 564764,
+    "end_ms": 636068
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: Explain the functions of control pins RS, R over W, and EN during LCD 16x2 interfacing.",
+    "start_ms": 637568,
+    "end_ms": 646352
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: These 3 control pins are essential for managing data transfers to the LCD's HD44780 controller: RS (Register Select): Selects internal registers. `RS equals 0` selects the Command Register (to clear screen, change cursor settings). `RS equals 1` selects the Data Register (to display characters). R over W (Read over Write): Selects operation direction. `R over W equals 0` for Write mode (sending commands over data to LCD). `R over W equals 1` for Read mode (reading busy flag). It is usually grounded. EN (Enable): Acts as a strobe pulse. The LCD latches data from the bus on the **High minus to minus Low transition** of this pin. Hinglish Concept: RS pin register decide karta hai: RS equals 0 matlab commands (screenclear, settings), RS equals 1 matlab characters print karna. R over W writing ke liye hamesha `0` rehta hai. Aur EN (Enable) pin par High minus to minus Low pulse dene se data bus se read hokar LCD memory block me lock ho jata hai.",
+    "start_ms": 647352,
+    "end_ms": 720720
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: Explain the sequence of handshaking signals (\\overline WR , \\overline RD , and \\overline INTR ) when reading from ADC0804.",
+    "start_ms": 722220,
+    "end_ms": 736884
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: To read analog values using the successive minus approximation ADC0804, the 8051 executes the following control sequence: Apply a High minus to minus Low pulse to the **\\overline WR ** pin. This resets internal registers and triggers the start of analog minus to minus digital conversion. The ADC sets its **\\overline INTR ** pin high. When the 8 minus bit conversion is complete, the ADC pulls **\\overline INTR ** low to indicate End of Conversion (EOC). The 8051 polls this pin or uses an interrupt. Once detected low, the 8051 pulls the **\\overline RD ** pin low. This enables the ADC's digital output buffers. The 8051 reads the 8 minus bit digital byte from Port 1 and sets **\\overline RD ** back to high. Hinglish Concept: Conversion start karne ke liye MCU pehle WR pin ko high minus to minus low pulse deta hai. Jab ADC conversion poora kar leta hai, to woh INTR pin ko low karke processor ko message bhejta hai 'Conversion Done!'. Phir MCU output buffers ko open karne ke liye RD pin ko low karta hai aur data line se digital values read kar leta hai.",
+    "start_ms": 737884,
+    "end_ms": 820588
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: How is DAC0808 interfaced to the 8051? Why is an Op minus Amp (LM741) required at its output?",
+    "start_ms": 822088,
+    "end_ms": 832600
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: The DAC0808 is an 8 minus bit R minus 2R ladder DAC. Its 8 digital input pins (A1 minus A8) are connected to an 8051 Port (e.g. Port 1). The DAC0808's output is an analog current (I_ out ) proportional to the binary input value: I_ out equals I_ ref less than or equal to ft( D 7 over 2 plus D 6 over 4 plus and so on plus D 0 over 256 \\right) Since most display and control equipment require voltage signals rather than current, an **Op minus Amp (LM741)** is connected in an **inverting transimpedance amplifier** configuration. This Op minus Amp converts the output current into a stable analog voltage: V_ out equals I_ out times R_ f . Hinglish Concept: DAC0808 direct analog voltage nahi, balki analog *current* ( I out ) generate karta hai. Is current ko standard readable voltage output me badalne ke liye hum inverting amplifier mode me LM741 Op minus Amp lagate hain, jo current ko proportional voltage output ( V out ) me translate kar deta hai.",
+    "start_ms": 833600,
+    "end_ms": 914504
+  }
+]

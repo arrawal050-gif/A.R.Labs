@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Detailed - Trees & Graphs</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300 font-bold">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit IV: Trees & Graphs Master Guide
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Syllabus: Binary trees, conversion algorithms, BST operations, AVL rotations, Multi-way search trees, Matrix/List graphs, DFS/BFS traversals, and Spanning Trees.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit4viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all font-bold">VIVA PREP</a>
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-tree-concepts" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Tree Basics</a>
+            <a href="#sec-bst-ops" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 BST & Traversals</a>
+            <a href="#sec-balanced-trees" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Height Balanced Trees</a>
+            <a href="#sec-graphs" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Graphs & Traversals</a>
+            <a href="#sec-spanning" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Spanning Trees (MST)</a>
+            <a href="#sec-sandbox" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Interactive Sandbox</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-tree-concepts" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 Binary Trees & Conversions</a>
+                            <a href="#sec-bst-ops" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Binary Search Tree (BST)</a>
+                            <a href="#sec-balanced-trees" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Height Balanced Trees</a>
+                            <a href="#sec-graphs" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Graphs & Representations</a>
+                            <a href="#sec-spanning" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Spanning Trees & MST Math</a>
+                            <a href="#sec-sandbox" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Interactive Lab Sandbox</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTCS306M<br>
+                        Department: CSE/IT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: BINARY TREES & CONVERSIONS -->
+                <section id="sec-tree-concepts" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Binary Trees, Representations &amp; General Tree Conversions
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A **Tree** is a non-linear, hierarchical data structure consisting of a root node and zero or more subtrees. A **Binary Tree** is a specialized tree where every node has **at most two children**, designated as the **Left Child** and the **Right Child**.
+                        </p>
+
+                        <!-- Definitions & Concepts Grid -->
+                        <div class="bg-slate-950/65 p-5 rounded-xl border border-slate-900/60 space-y-3 text-xs leading-relaxed text-slate-350">
+                            <span class="text-white font-bold font-mono-tech text-[10px] tracking-wider uppercase block border-b border-slate-800 pb-2">Core Tree Terminology</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <p><strong class="text-cyan-400">Root Node:</strong> The top-most node in a tree with no parent.</p>
+                                    <p><strong class="text-cyan-400">Leaf Node (External):</strong> A node with no children (Degree = 0).</p>
+                                    <p><strong class="text-cyan-400">Internal Node:</strong> A node with at least one child.</p>
+                                    <p><strong class="text-cyan-400">Path:</strong> A sequence of edges connecting a node to another.</p>
+                                </div>
+                                <div>
+                                    <p><strong class="text-purple-400">Degree of Node:</strong> Total number of subtrees/children connected to it.</p>
+                                    <p><strong class="text-purple-400">Height of Node:</strong> Length of the longest path from that node to a leaf.</p>
+                                    <p><strong class="text-purple-400">Depth of Node:</strong> Length of the path from the root to that node.</p>
+                                    <p><strong class="text-purple-400">Forest:</strong> A collection of disjoint trees (removing the root of a tree yields a forest).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Types of Binary Tree Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1.5">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">1.1 Full (Strict) Binary Tree</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Every node other than leaves has **exactly zero or two children**. No node has only a single child.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1.5">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">1.2 Complete Binary Tree</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    All levels are completely filled except possibly the last, which must be filled progressively from **left to right** without empty gaps.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1.5">
+                                <span class="text-rose-400 font-bold block text-[10px] tracking-wider uppercase">1.3 Perfect Binary Tree</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    All internal nodes have exactly two children, and all leaf nodes are on the exact same depth level.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Representations of Binary Tree -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60 text-xs">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">1.4 Representation of Binary Tree</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 leading-relaxed">
+                                <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                    <strong class="text-white block font-mono-tech text-[10px] uppercase text-cyan-400">A. Array (Sequential) Representation</strong>
+                                    <p class="text-slate-400">
+                                        Useful for Complete or Perfect binary trees. The nodes are stored in a 1D array. For any node at index \(i\) (0-indexed):
+                                    </p>
+                                    <ul class="list-disc list-inside text-slate-500 space-y-1 pl-2 font-mono-tech text-[11px]">
+                                        <li>$$\text{Left Child Index} = 2i + 1$$</li>
+                                        <li>$$\text{Right Child Index} = 2i + 2$$</li>
+                                        <li>$$\text{Parent Index} = \lfloor (i - 1) / 2 \rfloor$$</li>
+                                    </ul>
+                                    <p class="text-slate-500 italic">Disadvantage: Causes massive memory holes/wastage in skewed trees.</p>
+                                </div>
+                                <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                    <strong class="text-white block font-mono-tech text-[10px] uppercase text-purple-400">B. Linked List Representation</strong>
+                                    <p class="text-slate-400">
+                                        Uses dynamic memory node blocks. Each node contains a data field and two child pointers:
+                                    </p>
+                                    <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 font-mono-tech">
+struct Node {
+    int data;
+    Node* left;  // Points to left subtree
+    Node* right; // Points to right subtree
+};</pre>
+                                    <p class="text-slate-500 italic">Advantage: Extreme space flexibility, no size boundary overflows.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expression Tree -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60 text-xs">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">1.5 Expression Trees</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                An **Expression Tree** is a binary tree where internal nodes are **operators** (e.g. \(+, -, \times, /\)) and leaf nodes are **operands** (variables or values).
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center font-mono-tech text-[10px]">
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900">
+                                    <span class="text-cyan-400 font-bold block mb-1">INORDER TRAVERSAL</span>
+                                    Yields: **Infix Expression**
+                                    <div class="text-slate-500 mt-1">Example: A + B * C</div>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900">
+                                    <span class="text-purple-400 font-bold block mb-1">PREORDER TRAVERSAL</span>
+                                    Yields: **Prefix Expression**
+                                    <div class="text-slate-500 mt-1">Example: + A * B C</div>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900">
+                                    <span class="text-rose-400 font-bold block mb-1">POSTORDER TRAVERSAL</span>
+                                    Yields: **Postfix Expression**
+                                    <div class="text-slate-500 mt-1">Example: A B C * +</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- General Tree/Forest to Binary Tree Conversion -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">1.6 General Tree / Forest to Binary Tree Conversion</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                To represent a general tree (where a node can have an arbitrary number of children) as a structured binary tree, we use the **Left-Child Right-Sibling (LCRS)** representation:
+                            </p>
+                            
+                            <!-- Vector SVG of LCRS Conversion -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">LCRS General to Binary Tree Mapping</span>
+                                <div class="w-full overflow-x-auto">
+                                    <svg class="mx-auto" width="550" height="130" viewBox="0 0 550 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- General Tree -->
+                                        <text x="80" y="20" fill="#64748b" font-size="10" font-family="monospace" text-anchor="middle">GENERAL TREE (Multi-child)</text>
+                                        <circle cx="80" cy="40" r="12" fill="#090d1a" stroke="#06b6d4" stroke-width="1.5"/>
+                                        <text x="80" y="43" fill="#06b6d4" font-size="9" font-family="monospace" text-anchor="middle">A</text>
+                                        
+                                        <line x1="80" y1="52" x2="40" y2="90" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="80" y1="52" x2="80" y2="90" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="80" y1="52" x2="120" y2="90" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="40" cy="100" r="10" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="40" y="103" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">B</text>
+                                        <circle cx="80" cy="100" r="10" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="80" y="103" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">C</text>
+                                        <circle cx="120" cy="100" r="10" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="120" y="103" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">D</text>
+
+                                        <!-- Conversion Arrow -->
+                                        <path d="M 190 65 H 290" stroke="#10b981" stroke-width="2" marker-end="url(#arrow_lcrs)"/>
+                                        <text x="240" y="55" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">LCRS Rule</text>
+
+                                        <!-- Binary Tree -->
+                                        <text x="420" y="20" fill="#10b981" font-size="10" font-family="monospace" text-anchor="middle">BINARY TREE (LCRS Representation)</text>
+                                        <circle cx="420" cy="40" r="12" fill="#090d1a" stroke="#06b6d4" stroke-width="1.5"/>
+                                        <text x="420" y="43" fill="#06b6d4" font-size="9" font-family="monospace" text-anchor="middle">A</text>
+
+                                        <!-- Left Child Connection (B) -->
+                                        <line x1="412" y1="49" x2="380" y2="80" stroke="#8b5cf6" stroke-width="1.5"/>
+                                        <circle cx="375" cy="88" r="10" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+                                        <text x="375" y="91" fill="#8b5cf6" font-size="8" font-family="monospace" text-anchor="middle">B</text>
+                                        <text x="382" y="60" fill="#8b5cf6" font-size="7" font-family="monospace">Left Child</text>
+
+                                        <!-- Sibling Connection (C) -->
+                                        <line x1="385" y1="88" x2="425" y2="88" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <circle cx="435" cy="88" r="10" fill="#090d1a" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <text x="435" y="91" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">C</text>
+                                        <text x="410" y="100" fill="#f43f5e" font-size="7" font-family="monospace">Right Sibling</text>
+
+                                        <!-- Sibling Connection (D) -->
+                                        <line x1="445" y1="88" x2="485" y2="88" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <circle cx="495" cy="88" r="10" fill="#090d1a" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <text x="495" y="91" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">D</text>
+
+                                        <defs>
+                                            <marker id="arrow_lcrs" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                                            </marker>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                **The LCRS Conversion Protocol:**
+                                <br>
+                                • **Step 1:** Connect all siblings (nodes sharing the same parent) sequentially from left to right using horizontal links.
+                                <br>
+                                • **Step 2:** For every parent, break links to all children except the first (leftmost) child.
+                                <br>
+                                • **Step 3:** Rotate the entire topology 45 degrees. The leftmost child becomes the **Left Child** pointer, and the siblings become the chain of **Right Child** pointers.
+                            </p>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Family Tree Hierarchy 👨‍👩‍👧‍👦</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                General Tree to Binary Tree conversion ko ek real family hierarchy ke through samjho:
+                                <br><br>
+                                Maan lo ek Pita (Parent) A hai aur uske teen bacche hain: B, C, aur D. Yeh ek General Tree hai. Binary computer systems ko do se zyada branches handle karna tough lagta hai. Isiliye hum LCRS (Left-Child Right-Sibling) strategy use karte hain:
+                                <br><br>
+                                • <strong class="text-white">Left Child (First Child):</strong> Pita A ke niche left branch par sirf uske sabse bade bacche (<strong class="text-purple-400">B</strong>) ko point karte hain.
+                                <br>
+                                • <strong class="text-white">Right Child (Immediate Sibling):</strong> Baki bacchon ko bolte hain ki woh pita se direct connect hone ke bajaye ek-dusre ke haath pakad ke khade ho jayein. B ke right side par uske sibling <strong class="text-rose-400">C</strong> ko rakhte hain, aur C ke right par <strong class="text-rose-400">D</strong> ko.
+                                <br><br>
+                                Is tarah har node ke pass maximum do hi paths (Left: pehla baccha, Right: agla bhai) bachti hain, aur poora general framework binary structure me fit ho jata hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: BINARY SEARCH TREES & TRAVERSALS -->
+                <section id="sec-bst-ops" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Binary Search Tree (BST) Properties, Operations &amp; Traversals
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A **Binary Search Tree (BST)** is a binary tree that satisfies the **Binary Search Property** at every node:
+                        </p>
+                        
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-center font-mono-tech text-xs text-slate-400">
+                            <p class="text-center font-bold text-slate-200 text-sm bg-slate-900 p-2.5 rounded-lg border border-slate-850">
+                                $$\text{Keys}(\text{Left Subtree}) < \text{Key}(\text{Parent Node}) < \text{Keys}(\text{Right Subtree})$$
+                            </p>
+                        </div>
+
+                        <!-- Operations on BST -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">1. Search Element</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Compare target with root. If smaller, recurse left. If larger, recurse right. Average search complexity is \(\mathcal{O}(\log N)\).
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">2. Insertion</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Traverse the tree following BST rules until you reach a NULL leaf node pointer, and insert the new node as a child.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-rose-400 font-bold block text-[10px] tracking-wider uppercase">3. BST Creation</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Iteratively call the insertion routine for a sequence of values, building the tree level-by-level dynamically.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- BST Deletion cases -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">2.1 Detailed Node Deletion Cases in BST</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Deleting a node is more complex because we must re-link child nodes to keep the search order intact:
+                            </p>
+                            <ul class="list-decimal pl-6 text-xs text-slate-400 space-y-2">
+                                <li><strong class="text-white">Case A: Node is a Leaf (No Children):</strong> Safely remove the node and update its parent's pointer to `NULL`.</li>
+                                <li><strong class="text-white">Case B: Node has One Child:</strong> Bypass the node by linking its parent directly to its child, then free its memory.</li>
+                                <li><strong class="text-white">Case C: Node has Two Children:</strong> Locate its **Inorder Successor** (minimum value in right subtree) or its **Inorder Predecessor** (maximum value in left subtree). Copy that successor's key/value to the node to be deleted, then recursively delete the successor node (which will fall into Case A or B).</li>
+                            </ul>
+                        </div>
+
+                        <!-- C++ Code for BST -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800/60">
+                            <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">2.2 C++ Implementation of BST Insertion &amp; Deletion</span>
+                            <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">
+Node* insert(Node* root, int val) {
+    if (root == NULL) return new Node(val);
+    if (val < root->data) root->left = insert(root->left, val);
+    else if (val > root->data) root->right = insert(root->right, val);
+    return root;
+}
+
+Node* minValueNode(Node* node) {
+    Node* current = node;
+    while (current && current->left != NULL) current = current->left;
+    return current;
+}
+
+Node* deleteNode(Node* root, int key) {
+    if (root == NULL) return root;
+    if (key < root->data) root->left = deleteNode(root->left, key);
+    else if (key > root->data) root->right = deleteNode(root->right, key);
+    else {
+        // Node with only one child or no child
+        if (root->left == NULL) {
+            Node* temp = root->right;
+            delete root;
+            return temp;
+        } else if (root->right == NULL) {
+            Node* temp = root->left;
+            delete root;
+            return temp;
+        }
+        // Node with two children: Get inorder successor
+        Node* temp = minValueNode(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
+    }
+    return root;
+}</pre>
+                        </div>
+
+                        <!-- Depth-First Traversals -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">2.3 Tree Traversals Algorithms (Depth-First)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Traversing means visiting every node in the tree exactly once. There are three standard recursive orderings:
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold block mb-1">INORDER (L-Root-R)</span>
+                                    <p class="text-slate-400">1. Traverse Left Subtree<br>2. Visit Root Node<br>3. Traverse Right Subtree</p>
+                                    <p class="text-emerald-400 font-bold mt-2 italic">Yields sorted values in a BST!</p>
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-purple-400 font-bold block mb-1">PREORDER (Root-L-R)</span>
+                                    <p class="text-slate-400">1. Visit Root Node<br>2. Traverse Left Subtree<br>3. Traverse Right Subtree</p>
+                                    <p class="text-slate-500 mt-2 italic">Used to clone or copy trees.</p>
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-rose-400 font-bold block mb-1">POSTORDER (L-R-Root)</span>
+                                    <p class="text-slate-400">1. Traverse Left Subtree<br>2. Traverse Right Subtree<br>3. Visit Root Node</p>
+                                    <p class="text-slate-500 mt-2 italic">Used for mathematical expression evaluation and directory deletion.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Inorder is always Sorted! 📈</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Binary Search Tree ka sabse simple rule yeh hai: **Inorder Traversal (\(\text{Left} \to \text{Root} \to \text{Right}\)) hamesha sorted output deta hai!**
+                                <br><br>
+                                Kyun? Kyunki BST me chote elements Left me hote hain aur bade elements Right me. Jab aap Inorder traversal use karte ho, toh aap choti values (left) se shuru karke beech wale root par aate ho, aur phir aakhir mein badi values (right side) par jate ho. Is simple recursive logic ki wajah se output humesha ascending order me arrange ho kar milta hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: HEIGHT BALANCED TREES (AVL, B-TREES, 2-3 TREES) -->
+                <section id="sec-balanced-trees" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Height-Balanced Trees: AVL, 2-3 Tree, B-Tree, &amp; B+ Tree
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            When elements are inserted into a BST in sorted order (e.g., \(10, 20, 30, 40\)), the tree degrades into a straight chain called a **Skewed Tree**. The search complexity collapses from \(\mathcal{O}(\log N)\) to linear \(\mathcal{O}(N)\). To prevent this, we use **Height-Balanced Trees** to force logarithmic search limits.
+                        </p>
+
+                        <!-- AVL Trees -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-purple-400">3.1 Adelson-Velsky and Landis (AVL) Trees</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                An **AVL Tree** is a self-balancing binary search tree where the difference in heights of left and right subtrees (called the **Balance Factor, BF**) of any node must be at most 1:
+                                $$BF = \text{Height}(\text{Left Subtree}) - \text{Height}(\text{Right Subtree}) \in \{-1, 0, 1\}$$
+                                If a node insertion or deletion causes \(|BF| \ge 2\), balance is restored using **Rotations**:
+                            </p>
+                            
+                            <!-- Vector SVG of AVL Rotations -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">AVL Single and Double Rotation Mechanics</span>
+                                <div class="w-full overflow-x-auto">
+                                    <svg class="mx-auto" width="550" height="130" viewBox="0 0 550 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- LL Imbalance -->
+                                        <circle cx="60" cy="30" r="10" fill="#090d1a" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <text x="60" y="33" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">30</text>
+                                        <line x1="53" y1="37" x2="37" y2="53" stroke="#334155" stroke-width="1.5"/>
+                                        
+                                        <circle cx="30" cy="60" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="30" y="63" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">20</text>
+                                        <line x1="23" y1="67" x2="13" y2="77" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="10" cy="84" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="10" y="87" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">10</text>
+                                        <text x="60" y="110" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">LL Imbalance</text>
+
+                                        <!-- Single Right Rotation Arrow -->
+                                        <path d="M 90 60 H 130" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow_rot)"/>
+                                        <text x="110" y="52" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">R Rotation</text>
+
+                                        <!-- Rotated Output -->
+                                        <circle cx="170" cy="50" r="10" fill="#090d1a" stroke="#10b981" stroke-width="1.5"/>
+                                        <text x="170" y="53" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">20</text>
+                                        <line x1="163" y1="57" x2="153" y2="73" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="177" y1="57" x2="187" y2="73" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="145" cy="80" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="145" y="88" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">10</text>
+                                        <circle cx="195" cy="80" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="195" y="88" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">30</text>
+
+                                        <!-- LR Imbalance -->
+                                        <circle cx="360" cy="30" r="10" fill="#090d1a" stroke="#f43f5e" stroke-width="1.5"/>
+                                        <text x="360" y="33" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">30</text>
+                                        <line x1="353" y1="37" x2="337" y2="53" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="330" cy="60" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="330" y="63" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">10</text>
+                                        <line x1="337" y1="67" x2="347" y2="77" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="350" cy="84" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="350" y="87" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">20</text>
+                                        <text x="350" y="110" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">LR Imbalance</text>
+
+                                        <!-- Double Rotation Arrow -->
+                                        <path d="M 390 60 H 440" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrow_rot)"/>
+                                        <text x="415" y="52" fill="#8b5cf6" font-size="8" font-family="monospace" text-anchor="middle">LR Rotation</text>
+
+                                        <!-- Double Rotated Output -->
+                                        <circle cx="490" cy="50" r="10" fill="#090d1a" stroke="#10b981" stroke-width="1.5"/>
+                                        <text x="490" y="53" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">20</text>
+                                        <line x1="483" y1="57" x2="473" y2="73" stroke="#334155" stroke-width="1.5"/>
+                                        <line x1="497" y1="57" x2="507" y2="73" stroke="#334155" stroke-width="1.5"/>
+
+                                        <circle cx="465" cy="80" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="465" y="88" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">10</text>
+                                        <circle cx="515" cy="80" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                        <text x="515" y="88" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">30</text>
+
+                                        <defs>
+                                            <marker id="arrow_rot" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                                            </marker>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-3 Trees -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60 text-xs">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-purple-400">3.2 The 2-3 Tree (Order 3 Balanced Tree)</h3>
+                            <p class="text-slate-400 leading-relaxed">
+                                A **2-3 Tree** is a self-balancing search tree structure where every internal node is either:
+                            </p>
+                            <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-500 font-mono-tech">
+                                <li><strong class="text-white">A 2-Node:</strong> Stores exactly **1 key** and has **2 children** (values smaller than key go left, larger go right).</li>
+                                <li><strong class="text-white">A 3-Node:</strong> Stores exactly **2 keys** (\(K_1, K_2\)) and has **3 children** (left child has values \(< K_1\), middle has values between \(K_1\) and \(K_2\), right child has values \(> K_2\)).</li>
+                            </ul>
+                            <p class="text-slate-400">
+                                **Creation & Insertion:** Leaves are kept at the exact same depth level. When an insertion pushes a leaf beyond 2 keys (creating a temporary 4-Node with 3 keys), the node **splits**: the middle key is promoted to the parent, and the left and right keys become two separate 2-Nodes.
+                            </p>
+                        </div>
+
+                        <!-- B-Trees and B+ Trees -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-purple-400">3.3 Multi-Way Search Trees: B-Tree &amp; B+ Tree</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                B-Trees are **balanced multi-way search trees** of order \(m\) optimized for high-volume storage devices. Unlike binary search trees, a B-Tree node can contain multiple keys and have multiple children, which minimizes disk access steps.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed text-slate-400">
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                    <strong class="text-white block mb-1 font-mono-tech text-[10px] uppercase text-cyan-400">I. B-Tree Properties &amp; Mutations</strong>
+                                    <ul class="list-disc list-inside space-y-1 pl-1 text-[11px]">
+                                        <li>Every node (except root) has at least \(\lceil m/2 \rceil\) children.</li>
+                                        <li>All leaves are at the exact same level.</li>
+                                        <li>**Insertion:** If a node overflows (gets \(m\) keys), it splits at the middle key, promoting it to the parent.</li>
+                                        <li>**Deletion:** If a node underflows, it borrows a key from its sibling or merges with it.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                    <strong class="text-white block mb-1 font-mono-tech text-[10px] uppercase text-purple-400">II. B+ Tree properties (Database Indexing)</strong>
+                                    <ul class="list-disc list-inside space-y-1 pl-1 text-[11px]">
+                                        <li>All actual data/record values are stored **strictly in leaf nodes**.</li>
+                                        <li>Internal nodes store only keys and act as index routers.</li>
+                                        <li>All leaf nodes are linked in a sequential **doubly linked list**, allowing fast range queries and linear scanning.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">AVL Rotations &amp; Multiway trees 🔄</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Maan lo ek tarazu (Balance scale) hai. Jab ek side zyada bhari ho jaye (Balance factor +2 ya -2), toh use barabar karne ke liye hum elements ko thoda shift karte hain, jise **Rotations** kehte hain. 
+                                <br><br>
+                                Agar imbalance seedha hai (LL ya RR), toh ek single rotation se kaam chal jata hai. Agar zigzag hai (LR ya RL), toh pehle use seedha kiya jata hai aur phir rotation ki jati hai (Double Rotation).
+                                <br><br>
+                                **B-Tree** aur **B+ Tree** ko library ke shelves ki tarah samjho. Agar hum ek-ek book rakhne ke bajaye, ek rack me multiple shelves (multiple keys) bana dein, toh humein correct book tak pahunchne ke liye bohot kam dooriyaan (minimum levels) tay karni padengi. B+ Tree me saari books (data) niche ki row me hain aur ek chain se linked hain, jisse sequential range queries bohot smooth ho jati hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: GRAPHS & REPRESENTATIONS -->
+                <section id="sec-graphs" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Graphs, Representations &amp; Traversals (DFS &amp; BFS)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A **Graph** \(G = (V, E)\) is a non-linear network data structure consisting of a set of vertices (nodes, \(V\)) connected by edges (links, \(E\)). Graphs do not have a strict hierarchical tree structure and can contain loops (cycles).
+                        </p>
+
+                        <!-- Graph Representations -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">4.1 Detailed Graph Storage Representations</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                To represent a graph in computer memory, we use one of three main data structures:
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                    <div>
+                                        <strong class="text-white block mb-1">1. Adjacency Matrix</strong>
+                                        <p class="text-slate-400 leading-relaxed">
+                                            A 2D array of size \(V \times V\). The cell \(A[i][j] = 1\) if an edge exists from vertex \(i\) to \(j\), otherwise \(0\).
+                                        </p>
+                                    </div>
+                                    <p class="text-rose-400 mt-2 font-bold">Space: \(\mathcal{O}(V^2)\)</p>
+                                </div>
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                    <div>
+                                        <strong class="text-white block mb-1">2. Adjacency List</strong>
+                                        <p class="text-slate-400 leading-relaxed">
+                                            An array of linked lists of size \(V\). Each list index \(i\) stores all vertices adjacent to vertex \(i\).
+                                        </p>
+                                    </div>
+                                    <p class="text-emerald-400 mt-2 font-bold">Space: \(\mathcal{O}(V + E)\)</p>
+                                </div>
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                    <div>
+                                        <strong class="text-white block mb-1">3. Incidence Matrix</strong>
+                                        <p class="text-slate-400 leading-relaxed">
+                                            A 2D array of size \(V \times E\). Cell \(M[i][j]\) indicates if vertex \(i\) is incident to edge \(j\) (stores \(1\) for start, \(-1\) for end in directed graphs, or \(1\) for connected in undirected).
+                                        </p>
+                                    </div>
+                                    <p class="text-purple-405 mt-2 font-bold">Space: \(\mathcal{O}(V \times E)\)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C++ code for representations -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800/60">
+                            <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">4.2 C++ Structures for Adjacency Matrix &amp; List</span>
+                            <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">
+// 1. Adjacency Matrix representation
+class GraphMatrix {
+    int V;
+    int** adjMatrix;
+public:
+    GraphMatrix(int V) {
+        this->V = V;
+        adjMatrix = new int*[V];
+        for (int i = 0; i < V; i++) {
+            adjMatrix[i] = new int[V]{0};
+        }
+    }
+    void addEdge(int u, int v) {
+        adjMatrix[u][v] = 1;
+        adjMatrix[v][u] = 1; // For undirected graphs
+    }
+};
+
+// 2. Adjacency List representation
+class GraphList {
+    int V;
+    vector<int>* adjList;
+public:
+    GraphList(int V) {
+        this->V = V;
+        adjList = new vector<int>[V];
+    }
+    void addEdge(int u, int v) {
+        adjList[u].push_back(v);
+        adjList[v].push_back(u);
+    }
+};</pre>
+                        </div>
+
+                        <!-- Graph Traversals -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">4.3 Graph Traversals: BFS vs DFS</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Traversing a graph requires systematic algorithms that visit all vertices without getting stuck in cyclic loops.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech leading-relaxed">
+                                <div class="bg-slate-950 p-5 rounded-xl border border-slate-900">
+                                    <strong class="text-white block mb-2 uppercase text-cyan-400">I. Breadth-First Search (BFS)</strong>
+                                    <p class="text-slate-400 mb-3">
+                                        Starts from a selected source vertex, visits all neighbor vertices at the current level, and then moves to the next level.
+                                    </p>
+                                    <p class="text-white"><strong class="text-cyan-400">Helper Structure:</strong> Queue (FIFO) + Visited array.</p>
+                                    <p class="text-slate-500 mt-1">Application: Shortest path search in unweighted graphs.</p>
+                                </div>
+                                <div class="bg-slate-950 p-5 rounded-xl border border-slate-900">
+                                    <strong class="text-white block mb-2 uppercase text-purple-400">II. Depth-First Search (DFS)</strong>
+                                    <p class="text-slate-400 mb-3">
+                                        Starts from a selected vertex and travels as deep as possible along each branch before backtracking.
+                                    </p>
+                                    <p class="text-white"><strong class="text-purple-400">Helper Structure:</strong> Stack (LIFO) or recursive call stack + Visited array.</p>
+                                    <p class="text-slate-500 mt-1">Application: Topological sorting and loop/cycle detection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: MINIMUM COST SPANNING TREES -->
+                <section id="sec-spanning" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Minimum Cost Spanning Trees (MST): Prim's vs. Kruskal's
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed font-mono-tech">
+                        <p class="font-sans text-slate-300">
+                            A **Spanning Tree** of a connected graph is a subgraph that connects all vertices of the graph with the minimum number of edges, without forming any cycles. A graph with \(V\) vertices has a spanning tree with exactly **\(V-1\) edges**.
+                        </p>
+                        <p class="font-sans text-slate-300">
+                            In a weighted graph, the **Minimum Cost Spanning Tree (MST)** is the spanning tree with the minimum total edge weight. We use two greedy algorithms to find it:
+                        </p>
+
+                        <!-- Prim's and Kruskal's -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                            <!-- Prim's -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between font-sans">
+                                <div>
+                                    <span class="text-cyan-400 font-bold font-mono-tech text-xs block mb-2 uppercase">1. PRIM'S ALGORITHM (Vertex-Based)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4">
+                                        Starts from a single root vertex and **grows the tree** by adding the cheapest adjacent edge that connects a visited vertex to an unvisited vertex.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-cyan-500">Best for dense graphs (many edges)</span>
+                            </div>
+
+                            <!-- Kruskal's -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between font-sans">
+                                <div>
+                                    <span class="text-purple-400 font-bold font-mono-tech text-xs block mb-2 uppercase">2. KRUSKAL'S ALGORITHM (Edge-Based)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4">
+                                        Sorts all edges in the graph in ascending order of their weights. It then **adds the cheapest edges one by one**, unless adding an edge forms a cycle (checked using the Disjoint Set Union-Find data structure).
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-purple-500">Best for sparse graphs (fewer edges)</span>
+                            </div>
+                        </div>
+
+                        <!-- C++ code for Kruskal's DSU -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800/60 font-sans">
+                            <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">5.1 Kruskal's Union-Find C++ Algorithm</span>
+                            <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">
+struct Edge {
+    int src, dest, weight;
+};
+
+// DSU structure for Cycle Detection
+struct DisjointSets {
+    int *parent, *rnk;
+    int n;
+    DisjointSets(int n) {
+        this->n = n;
+        parent = new int[n+1];
+        rnk = new int[n+1]{0};
+        for (int i = 0; i <= n; i++) parent[i] = i;
+    }
+    int find(int u) {
+        if (u != parent[u]) parent[u] = find(parent[u]);
+        return parent[u];
+    }
+    void merge(int x, int y) {
+        x = find(x), y = find(y);
+        if (rnk[x] > rnk[y]) parent[y] = x;
+        else parent[x] = y;
+        if (rnk[x] == rnk[y]) rnk[y]++;
+    }
+};</pre>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-rose-500 bg-rose-950/20 rounded-r-2xl p-6 border border-slate-800/80 font-sans">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-rose-300 font-mono-tech font-bold">Connecting Cities with Roads 🛣️🏙️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Spanning Tree ko ek government plan se samjho jisme humein 4 shehron (Vertices) ko roads (Edges) ke through connect karna hai taaki har shehar se kisi bhi dusre shehar tak rasta ho, par kharcha (Total Weight) sabse kam ho. 
+                                <br><br>
+                                • <strong class="text-white">Prim's (Growing Network):</strong> Hum Indore (Root node) se shuru karte hain. Indore se connect karne wali sabse sasti road chunenge. Ab humare paas do connected cities hain. Phir un dono cities se bahar kisi unvisited city tak jaane wali sabse sasti road chunenge, aur aise ek solid network banate hain.
+                                <br><br>
+                                • <strong class="text-white">Kruskal's (Global Sale):</strong> Hum pure network ki sabhi proposed roads ki list mangwate hain aur unhe saste se mehnge ke order me sort kar dete hain. Sabse sasti road chunte hain aur banate hain, phir agla sasta... tab tak jab tak saare shehar connect na ho jayein. Bas dhyan rakhte hain ki roads aapas mein milkar koi <strong class="text-white">closed loop/circle (cycle)</strong> na banayein, jiske liye DSU (Disjoint Set Union) checks lagate hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: INTERACTIVE BST & MST EXPERIMENTAL PLAYGROUND -->
+                <section id="sec-sandbox" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive BST Traversals &amp; Graph MST Solver
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech">
+                            Toggle between **Binary Search Tree** simulator and the **Spanning Tree Solver** tabs. Try inserting nodes or solving step-by-step edge paths to view equivalent traversals or Kruskal weights.
+                        </p>
+
+                        <!-- Sandbox Selector Tabs -->
+                        <div class="flex gap-2 p-1 bg-slate-950 border border-slate-850 rounded-xl mb-6 font-mono-tech text-[10px] uppercase font-bold max-w-sm">
+                            <button id="tabBst" onclick="switchSandboxMode('bst')" class="w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all font-bold">BST & Traversals</button>
+                            <button id="tabMst" onclick="switchSandboxMode('mst')" class="w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all font-bold">MST Solver (Kruskal)</button>
+                        </div>
+
+                        <!-- Dynamic Interactive Box Split Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            
+                            <!-- Left: Virtual Graph Canvas/Drawings (7 cols) -->
+                            <div class="lg:col-span-7 bg-[#040914] p-6 rounded-3xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[350px]">
+                                <div class="absolute inset-0 scanlines pointer-events-none opacity-20 z-10"></div>
+                                
+                                <div class="flex justify-between items-center text-[9px] font-mono-tech text-slate-500 border-b border-slate-900 pb-3 mb-4 z-20">
+                                    <span id="telLabel">BST DYNAMIC TOPOLOGY DIAGRAM</span>
+                                    <span id="telStatus" class="text-cyan-400 font-bold">ONLINE</span>
+                                </div>
+
+                                <!-- Dynamic Drawing Canvas inside SVG -->
+                                <div class="flex-grow flex items-center justify-center p-4 z-20 font-mono-tech text-xs">
+                                    <svg id="sandboxSvg" class="w-full h-64 block" viewBox="0 0 500 240"></svg>
+                                </div>
+                            </div>
+
+                            <!-- Right: Operations Panel & Code (5 cols) -->
+                            <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850 flex flex-col justify-between font-mono-tech text-xs">
+                                <!-- BST Controls (Visible under BST tab) -->
+                                <div id="panelBst" class="space-y-4">
+                                    <div class="space-y-1">
+                                        <label class="text-[9px] text-slate-500 block uppercase font-bold">Insert node into BST</label>
+                                        <div class="flex gap-2">
+                                            <input id="inputBstNode" type="number" value="50" class="w-20 bg-slate-950 border border-slate-800 rounded px-2 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                                            <button onclick="insertNodeSandbox()" class="px-3.5 py-1.5 bg-cyan-500 text-black font-bold rounded-lg transition-colors hover:bg-cyan-600">Insert</button>
+                                            <button onclick="resetBstSandbox()" class="px-2.5 py-1.5 bg-slate-950 border border-slate-800 text-slate-400 hover:text-white rounded-lg transition-colors">Clear</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-2 border-t border-slate-800 pt-3">
+                                        <span class="text-[9px] text-slate-500 block uppercase font-bold">Generated Traversals:</span>
+                                        <div class="space-y-1.5 font-mono-tech text-[10px] text-slate-350">
+                                            <div>Preorder: <span id="txtPreorder" class="text-cyan-400 font-bold"></span></div>
+                                            <div>Inorder: <span id="txtInorder" class="text-purple-400 font-bold"></span></div>
+                                            <div>Postorder: <span id="txtPostorder" class="text-rose-400 font-bold"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- MST Controls (Visible under MST tab) -->
+                                <div id="panelMst" class="hidden space-y-4">
+                                    <span class="text-[9px] text-slate-500 block uppercase font-bold">Kruskal's Edge Selection Trace</span>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">Greedily choosing sorted edges without forming cycles:</p>
+                                    
+                                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-900 space-y-1 text-[9px] text-slate-450 leading-relaxed">
+                                        <div class="flex justify-between" id="edge0"><span>Edge A-B (Weight 1)</span> <span class="text-emerald-450 font-bold">Selected ✓</span></div>
+                                        <div class="flex justify-between" id="edge1"><span>Edge C-D (Weight 2)</span> <span class="text-emerald-455 font-bold">Selected ✓</span></div>
+                                        <div class="flex justify-between" id="edge2"><span>Edge B-D (Weight 3)</span> <span class="text-emerald-460 font-bold">Selected ✓</span></div>
+                                        <div class="flex justify-between" id="edge3"><span>Edge A-C (Weight 4)</span> <span class="text-rose-405 font-bold">Rejected (Forms Cycle) ❌</span></div>
+                                    </div>
+
+                                    <div class="border-t border-slate-800 pt-2.5 flex justify-between font-bold text-slate-200">
+                                        <span>TOTAL MST COST:</span>
+                                        <span class="text-emerald-400 font-bold text-sm">6</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT IV TREES &amp; GRAPHS STUDY RESOURCE COMPLETE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit4viva.html" class="hover:underline text-rose-400 font-bold">UNIT IV VIVA ARENA &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active interactive logic script -->
+    <script>
+        let sandboxMode = 'bst'; // 'bst' or 'mst'
+
+        // Virtual Binary Search Tree memory structure
+        class Node {
+            constructor(val) {
+                this.val = val;
+                this.left = null;
+                this.right = null;
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        let bstRoot = null;
+
+        // Populate a neat initial default tree (highly visual)
+        function initDefaultBst() {
+            bstRoot = null;
+            const values = [50, 30, 70, 20, 40, 60, 80];
+            values.forEach(v => {
+                bstRoot = insertNode(bstRoot, v);
+            });
+            updateSandboxOutputs();
+        }
+
+        function insertNode(root, val) {
+            if (!root) return new Node(val);
+            if (val < root.val) root.left = insertNode(root.left, val);
+            else if (val > root.val) root.right = insertNode(root.right, val);
+            return root;
+        }
+
+        function switchSandboxMode(mode) {
+            sandboxMode = mode;
+            const tabBst = document.getElementById('tabBst');
+            const tabMst = document.getElementById('tabMst');
+            const panelBst = document.getElementById('panelBst');
+            const panelMst = document.getElementById('panelMst');
+            const telLabel = document.getElementById('telLabel');
+
+            if (mode === 'bst') {
+                tabBst.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all font-bold";
+                tabMst.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all font-bold";
+                panelBst.classList.remove('hidden');
+                panelMst.classList.add('hidden');
+                telLabel.textContent = "BST DYNAMIC TOPOLOGY DIAGRAM";
+                updateSandboxOutputs();
+            } else {
+                tabMst.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all font-bold";
+                tabBst.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all font-bold";
+                panelMst.classList.remove('hidden');
+                panelBst.classList.add('hidden');
+                telLabel.textContent = "4-NODE MINIMUM COST SPANNING TREE (MST)";
+                drawMstGraph();
+            }
+        }
+
+        // --- BST PLOTTING AND CALCULATIONS ---
+        function insertNodeSandbox() {
+            const val = parseInt(document.getElementById('inputBstNode').value);
+            if (isNaN(val)) return;
+            bstRoot = insertNode(bstRoot, val);
+            updateSandboxOutputs();
+        }
+
+        function resetBstSandbox() {
+            bstRoot = null;
+            updateSandboxOutputs();
+        }
+
+        function updateSandboxOutputs() {
+            if (sandboxMode !== 'bst') return;
+            calculateNodeCoordinates(bstRoot, 250, 40, 100);
+            drawBstTree();
+
+            // Compute Traversals
+            let inorderArr = [];
+            let preorderArr = [];
+            let postorderArr = [];
+
+            const runInorder = (node) => {
+                if (!node) return;
+                runInorder(node.left);
+                inorderArr.push(node.val);
+                runInorder(node.right);
+            };
+
+            const runPreorder = (node) => {
+                if (!node) return;
+                preorderArr.push(node.val);
+                runPreorder(node.left);
+                runPreorder(node.right);
+            };
+
+            const runPostorder = (node) => {
+                if (!node) return;
+                runPostorder(node.left);
+                runPostorder(node.right);
+                postorderArr.push(node.val);
+            };
+
+            runInorder(bstRoot);
+            runPreorder(bstRoot);
+            runPostorder(bstRoot);
+
+            document.getElementById('txtInorder').textContent = inorderArr.join(', ') || 'Empty';
+            document.getElementById('txtPreorder').textContent = preorderArr.join(', ') || 'Empty';
+            document.getElementById('txtPostorder').textContent = postorderArr.join(', ') || 'Empty';
+        }
+
+        function calculateNodeCoordinates(node, x, y, spacing) {
+            if (!node) return;
+            node.x = x;
+            node.y = y;
+            calculateNodeCoordinates(node.left, x - spacing, y + 50, spacing / 1.7);
+            calculateNodeCoordinates(node.right, x + spacing, y + 50, spacing / 1.7);
+        }
+
+        function drawBstTree() {
+            const svg = document.getElementById('sandboxSvg');
+            svg.innerHTML = '';
+
+            if (!bstRoot) {
+                svg.innerHTML = `<text x="250" y="120" fill="#64748b" font-size="12" font-family="monospace" text-anchor="middle">Tree is empty. Insert nodes to begin.</text>`;
+                return;
+            }
+
+            // Draw link lines first recursively
+            const drawLines = (node) => {
+                if (!node) return;
+                if (node.left) {
+                    svg.innerHTML += `<line x1="${node.x}" y1="${node.y}" x2="${node.left.x}" y2="${node.left.y}" stroke="#1e293b" stroke-width="2"/>`;
+                    drawLines(node.left);
+                }
+                if (node.right) {
+                    svg.innerHTML += `<line x1="${node.x}" y1="${node.y}" x2="${node.right.x}" y2="${node.right.y}" stroke="#1e293b" stroke-width="2"/>`;
+                    drawLines(node.right);
+                }
+            };
+            drawLines(bstRoot);
+
+            // Draw Node circles second recursively
+            const drawNodes = (node) => {
+                if (!node) return;
+                svg.innerHTML += `
+                    <circle cx="${node.x}" cy="${node.y}" r="14" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                    <text x="${node.x}" y="${node.y + 3}" fill="#cbd5e1" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">${node.val}</text>
+                `;
+                drawNodes(node.left);
+                drawNodes(node.right);
+            };
+            drawNodes(bstRoot);
+        }
+
+        // --- MST GRAPH PLOTTER ---
+        function drawMstGraph() {
+            if (sandboxMode !== 'mst') return;
+            const svg = document.getElementById('sandboxSvg');
+            svg.innerHTML = '';
+
+            // 4 Node locations: A, B, C, D
+            const nodes = {
+                A: { x: 150, y: 60, label: "A" },
+                B: { x: 350, y: 60, label: "B" },
+                C: { x: 150, y: 180, label: "C" },
+                D: { x: 350, y: 180, label: "D" }
+            };
+
+            // All edges
+            const edges = [
+                { from: "A", to: "B", weight: 1, color: "#10b981", strokeWidth: "3.5", dash: "" }, // Selected
+                { from: "C", to: "D", weight: 2, color: "#10b981", strokeWidth: "3.5", dash: "" }, // Selected
+                { from: "B", to: "D", weight: 3, color: "#10b981", strokeWidth: "3.5", dash: "" }, // Selected
+                { from: "A", to: "C", weight: 4, color: "#ef4444", strokeWidth: "1.5", dash: "3,3" } // Rejected
+            ];
+
+            // Draw edge links
+            edges.forEach(e => {
+                const n1 = nodes[e.from];
+                const n2 = nodes[e.to];
+                svg.innerHTML += `
+                    <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${e.color}" stroke-width="${e.strokeWidth}" stroke-dasharray="${e.dash}"/>
+                    <rect x="${(n1.x + n2.x)/2 - 10}" y="${(n1.y + n2.y)/2 - 10}" width="20" height="16" rx="3" fill="#020617" stroke="#1e293b"/>
+                    <text x="${(n1.x + n2.x)/2}" y="${(n1.y + n2.y)/2 + 2}" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">${e.weight}</text>
+                `;
+            });
+
+            // Draw Node Circles
+            Object.keys(nodes).forEach(key => {
+                const n = nodes[key];
+                svg.innerHTML += `
+                    <circle cx="${n.x}" cy="${n.y}" r="16" fill="#090d1a" stroke="#a855f7" stroke-width="2"/>
+                    <text x="${n.x}" y="${n.y + 3}" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">${n.label}</text>
+                `;
+            });
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initDefaultBst();
+            switchSandboxMode('bst');
+        };
+    </script>
+</body>
+</html>

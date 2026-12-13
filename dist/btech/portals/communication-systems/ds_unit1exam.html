@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit I: FDS Exam Revision Console
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank, Complexity Analysis, & Address Derivations.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit1detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">EXAM READY</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Dimension Boundary Counting Error:</strong> When calculating total rows \(M\) or columns \(N\) for arrays with custom bounds, students often do simple subtraction without adding 1. For example, if row indices range from \([-2...8]\), the total rows \(M\) is \(8 - (-2) + 1 = 11\), NOT \(8 - (-2) = 10\). Skipping the \(+1\) results in complete structural failure of the subsequent address math.</li>
+                    <li><strong class="text-rose-300">Swapping RMO and CMO Variables:</strong> In Row-Major Order, you multiply row offsets by total columns \(N\): \([ (i - L_r) \times N + (j - L_c) ]\). In Column-Major Order, you multiply column offsets by total rows \(M\): \([ (j - L_c) \times M + (i - L_r) ]\). Memorize which multiplier goes with which scheme!</li>
+                    <li><strong class="text-rose-300">Forgetting the Word Size (W):</strong> When calculating memory locations, always multiply the offset index sum by the element size \(W\) (e.g., 4 bytes for integer or float, 8 bytes for double) before adding the Base Address.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Classification & Asymptotic Notations -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Define Data Structures and explain their classifications. State the mathematical definitions of Big-O, Big-Omega, and Big-Theta notations.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Data Structure Definition & Classifications:</strong></p>
+                    <p class="text-xs text-slate-400">A Data Structure is a systematic way of organizing and storing data in computer memory so that operations can be executed efficiently. They are classified as follows:</p>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs text-slate-400 font-mono-tech">
+                        <li><strong class="text-white">Linear Data Structures:</strong> Elements are arranged sequentially. Each element is linked to its predecessor and successor.
+                            <br>&bull; <span class="text-slate-200">Static:</span> Arrays (fixed memory size, contiguous allocation).
+                            <br>&bull; <span class="text-slate-200">Dynamic:</span> Stacks, Queues, Linked Lists (variable memory size, connected via pointers).
+                        </li>
+                        <li><strong class="text-white">Non-Linear Data Structures:</strong> Elements are arranged in hierarchies or interconnected networks.
+                            <br>&bull; <span class="text-slate-200">Hierarchical:</span> Trees (represent parent-child structures).
+                            <br>&bull; <span class="text-slate-200">Networked:</span> Graphs (represent vertices connected by edges).
+                        </li>
+                    </ul>
+
+                    <p class="font-bold text-white mt-4">2. Mathematical Asymptotic Notations:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">I. Big-O Notation (\(O\) - Worst Case / Upper Bound):</strong>
+                            <p>An algorithm's runtime \(f(n)\) is \(O(g(n))\) if there exist positive constants \(c\) and \(n_0\) such that:</p>
+                            <p class="text-center font-bold text-white my-1">$$0 \le f(n) \le c \cdot g(n) \quad \forall\ n \ge n_0$$</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-purple-400 block mb-1">II. Big-Omega Notation (\(\Omega\) - Best Case / Lower Bound):</strong>
+                            <p>An algorithm's runtime \(f(n)\) is \(\Omega(g(n))\) if there exist positive constants \(c\) and \(n_0\) such that:</p>
+                            <p class="text-center font-bold text-white my-1">$$0 \le c \cdot g(n) \le f(n) \quad \forall\ n \ge n_0$$</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-emerald-400 block mb-1">III. Big-Theta Notation (\(\Theta\) - Average Case / Tight Bound):</strong>
+                            <p>An algorithm's runtime \(f(n)\) is \(\Theta(g(n))\) if there exist positive constants \(c_1\), \(c_2\) and \(n_0\) such that:</p>
+                            <p class="text-center font-bold text-white my-1">$$c_1 \cdot g(n) \le f(n) \le c_2 \cdot g(n) \quad \forall\ n \ge n_0$$</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Linear block ka matlab data line me chalega (jaise stack, queue, arrays). Non-linear matlab branch banengi (jaise tree, graph). <strong class="text-white">Asymptotic Notations</strong> humein program run-time ki boundaries batati hain. <strong class="text-white">Big-O</strong> humesha worst-case (maximum time duration) ko prove karta hai, <strong class="text-white">Big-Omega</strong> best-case (minimum time duration) ko, aur <strong class="text-white">Big-Theta</strong> tight middle-bound ko.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: RMO vs CMO Derivation Proof -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Derive the physical memory address equations for an element \(A[i][j]\) in a 2D array of size \(M \times N\) in both Row-Major and Column-Major storage schemes.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Derivation Proof:</p>
+                    <p class="text-xs text-slate-400">Let a 2D array \(A\) have \(M\) rows and \(N\) columns. The row indices range from \(L_r\) to \(U_r\) (total rows \(M = U_r - L_r + 1\)), and column indices range from \(L_c\) to \(U_c\) (total columns \(N = U_c - L_c + 1\)). Let \(BA\) be the Base Address and \(W\) be the size of each element in bytes.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">1. Row-Major Order (RMO) Derivation:</strong>
+                            <p class="mb-1">In RMO, elements are stored row-by-row. To locate \(A[i][j]\), the CPU must bypass all elements in the preceding rows and then locate the element within the current row:</p>
+                            <ul class="list-decimal list-inside pl-2 space-y-1">
+                                <li>The number of fully completed preceding rows is \((i - L_r)\).</li>
+                                <li>Since each row contains \(N\) elements, the total elements in completed rows is: \((i - L_r) \times N\).</li>
+                                <li>The number of elements bypassed in the current row before reaching index \(j\) is: \((j - L_c)\).</li>
+                                <li>Total elements bypassed before reaching \(A[i][j]\) is: \([ (i - L_r) \times N + (j - L_c) ]\).</li>
+                            </ul>
+                            <p class="text-center font-bold text-slate-100 mt-2 bg-slate-900 p-2 rounded">
+                                $$\text{Address}(A[i][j]) = BA + W \times [ (i - L_r) \times N + (j - L_c) ]$$
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-purple-400 block mb-1">2. Column-Major Order (CMO) Derivation:</strong>
+                            <p class="mb-1">In CMO, elements are stored column-by-column. To locate \(A[i][j]\), the CPU must bypass all elements in the preceding columns and then locate the element within the current column:</p>
+                            <ul class="list-decimal list-inside pl-2 space-y-1">
+                                <li>The number of fully completed preceding columns is \((j - L_c)\).</li>
+                                <li>Since each column contains \(M\) elements, the total elements in completed columns is: \((j - L_c) \times M\).</li>
+                                <li>The number of elements bypassed in the current column before reaching index \(i\) is: \((i - L_r)\).</li>
+                                <li>Total elements bypassed before reaching \(A[i][j]\) is: \([ (j - L_c) \times M + (i - L_r) ]\).</li>
+                            </ul>
+                            <p class="text-center font-bold text-slate-100 mt-2 bg-slate-900 p-2 rounded">
+                                $$\text{Address}(A[i][j]) = BA + W \times [ (j - L_c) \times M + (i - L_r) ]$$
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Derivation me basic logic clear rakhna. <strong class="text-white">RMO</strong> me hum horizontal row-by-row chalte hain, isliye target row ke pehle kitni rows complete ho gayi \((i - L_r)\) use total columns \(N\) se multiply karte hain. <strong class="text-white">CMO</strong> me hum vertical column-by-column chalte hain, isliye target column ke pehle kitne columns complete ho gaye \((j - L_c)\) use total rows \(M\) se multiply karte hain. Baaki index offsets direct add ho jate hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: Step-by-Step Solved Array Numerical -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: An array \(A[-2...8][-5...10]\) is stored in memory starting at base address 1000. If each element requires 4 bytes of storage, calculate the physical address of element \(A[3][2]\) in both RMO and CMO.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Solved Solution:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs">
+                        <span class="text-rose-400 font-bold block uppercase text-[10px]">1. Step 1: Extract Given Parameters and Dimensions:</span>
+                        <div class="text-slate-400 space-y-1 pl-2">
+                            <div>&bull; Base Address (\(BA\)) = \(1000\)</div>
+                            <div>&bull; Element word size (\(W\)) = \(4\text{ bytes}\)</div>
+                            <div>&bull; Row index range: \([-2...8] \implies L_r = -2, U_r = 8\). Total rows \(M = U_r - L_r + 1 = 8 - (-2) + 1 = 11\).</div>
+                            <div>&bull; Col index range: \([-5...10] \implies L_c = -5, U_c = 10\). Total columns \(N = U_c - L_c + 1 = 10 - (-5) + 1 = 16\).</div>
+                            <div>&bull; Target element: \(A[i][j]\) where \(i = 3, j = 2\).</div>
+                        </div>
+
+                        <span class="text-rose-400 font-bold block uppercase text-[10px] pt-3">2. Step 2: Row-Major Order (RMO) Calculation:</span>
+                        <p class="text-slate-400">Applying the RMO formula:</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[i][j]) = BA + W \times [ (i - L_r) \times N + (j - L_c) ]$$</p>
+                        <p class="text-slate-450">Substitute values:</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ (3 - (-2)) \times 16 + (2 - (-5)) ]$$</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ 5 \times 16 + 7 ]$$</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ 80 + 7 ] = 1000 + 4 \times [87] = 1000 + 348$$</p>
+                        <p class="text-center text-cyan-400 font-bold text-sm">$$\text{Address}(A[3][2])_{\text{RMO}} = 1348$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase text-[10px] pt-3">3. Step 3: Column-Major Order (CMO) Calculation:</span>
+                        <p class="text-slate-400">Applying the CMO formula:</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[i][j]) = BA + W \times [ (j - L_c) \times M + (i - L_r) ]$$</p>
+                        <p class="text-slate-450">Substitute values:</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ (2 - (-5)) \times 11 + (3 - (-2)) ]$$</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ 7 \times 11 + 5 ]$$</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Address}(A[3][2]) = 1000 + 4 \times [ 77 + 5 ] = 1000 + 4 \times [82] = 1000 + 328$$</p>
+                        <p class="text-center text-purple-400 font-bold text-sm">$$\text{Address}(A[3][2])_{\text{CMO}} = 1328$$</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Yeh numerical university exams ka sabse bada score booster hai! Sabse badi galti \(M\) aur \(N\) calculate karne mein hoti hai. Jab bounds negative hon, toh \(Upper - Lower + 1\) dhyan se calculate karna: \(8 - (-2) + 1 = 11\) and \(10 - (-5) + 1 = 16\). Formula mein bracket solve karte waqt BODMAS rule dhyan se apply karna, answer ekdum solid sahi aayega.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Polynomial Addition using Arrays -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Write an algorithm/program in C++ to represent and perform the addition of two single-variable polynomials using arrays.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Commented C++ Implementation:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <pre class="bg-slate-900 p-4 rounded text-emerald-400 overflow-x-auto leading-relaxed">
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+// Define maximum term limit
+#define MAX_DEGREE 100
+
+// Function to add two polynomials represented as arrays
+// Indexes of arrays represent exponents, and values store the coefficients
+void addPolynomials(int poly1[], int poly2[], int result[], int deg1, int deg2) {
+    int maxDegree = max(deg1, deg2);
+    
+    // Initialize the result polynomial with 0 coefficients
+    for (int i = 0; i <= maxDegree; i++) {
+        result[i] = 0;
+    }
+    
+    // Add corresponding terms
+    for (int i = 0; i <= maxDegree; i++) {
+        if (i <= deg1) {
+            result[i] += poly1[i]; // Add coefficient of first polynomial
+        }
+        if (i <= deg2) {
+            result[i] += poly2[i]; // Add coefficient of second polynomial
+        }
+    }
+}
+
+// Helper function to print polynomial expression
+void printPolynomial(int poly[], int degree) {
+    bool first = true;
+    for (int i = degree; i >= 0; i--) {
+        if (poly[i] != 0) {
+            if (!first && poly[i] > 0) cout << " + ";
+            else if (poly[i] < 0) cout << " - ";
+            
+            int absCoeff = abs(poly[i]);
+            if (i == 0) cout << absCoeff;
+            else if (i == 1) cout << absCoeff << "x";
+            else cout << absCoeff << "x^" << i;
+            
+            first = false;
+        }
+    }
+    cout << endl;
+}</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Polynomial addition ko array se implement karte waqt hum array ka <strong class="text-white">index exponent (power)</strong> ki tarah treat karte hain, aur us index par store kiya gaya data <strong class="text-white">coefficient</strong> hota hai. Addition process bilkul simple hai: hum pehle maximum degree dhoondhte hain, aur fir corresponding indices ke values (coefficients) ko simple indices iteration loop ke through add kar dete hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Loop Complexity Frequency Count -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Analyze the time complexity of the following code segment using the Frequency Count method:</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-purple-400 overflow-x-auto leading-relaxed">
+<pre>
+int count = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = i; j < n; j++) {
+        count++;
+    }
+}</pre>
+                    </div>
+
+                    <p class="font-bold text-white">Frequency Count Derivation Proof:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <p>To find the total number of operations, we trace the execution limits of the inner loop relative to the outer loop variable \(i\):</p>
+                        <ul class="list-disc list-inside space-y-2 pl-2">
+                            <li>When \(i = 0\), the inner loop \(j\) runs from \(0\) to \(n-1\) \(\implies\) executes exactly \(n\) times.</li>
+                            <li>When \(i = 1\), the inner loop \(j\) runs from \(1\) to \(n-1\) \(\implies\) executes exactly \(n-1\) times.</li>
+                            <li>When \(i = 2\), the inner loop \(j\) runs from \(2\) to \(n-1\) \(\implies\) executes exactly \(n-2\) times.</li>
+                            <li>... ...</li>
+                            <li>When \(i = n-1\), the inner loop \(j\) runs from \(n-1\) to \(n-1\) \(\implies\) executes exactly \(1\) time.</li>
+                        </ul>
+                        <p class="border-t border-slate-900/80 pt-3">Summing all operations to find total execution counts:</p>
+                        <p class="text-center font-bold text-slate-200">$$\text{Total Steps} = n + (n-1) + (n-2) + \dots + 2 + 1$$</p>
+                        <p class="text-slate-450">This is a standard Arithmetic Progression (AP) sum. Applying the summation formula:</p>
+                        <p class="text-center font-bold text-slate-100">$$\text{Total Steps} = \sum_{i=1}^{n} i = \frac{n(n + 1)}{2} = \frac{n^2}{2} + \frac{n}{2}$$</p>
+                        <p class="text-center font-bold text-cyan-400 text-sm">$$\text{Time Complexity} = O(n^2)$$</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Iss loops analysis ko ratne ki zaroorat nahi hai. Dhyan se dekho: inner loop har bar \(i\) se start ho rahi hai, yaani pehli baar \(n\) steps chalegi, dusri baar \(n-1\) steps, teesri baar \(n-2\)... aur aakhiri mein sirf \(1\) step. Jab in sabhi steps ko jodte hain, toh sum \(\frac{n(n+1)}{2}\) aata hai. Big-O notation mein hum hamesha highest power bit ko rakhte hain aur constants ko phek dete hain, isiliye iska answer <strong class="text-white">\(O(n^2)\)</strong> hai.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE 2D ARRAY ADDRESS DECODER & COMPLEXITY ANALYZER SOLVER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">2D Array Address & Complexity Solver Sandbox</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter your matrix specifications below (supports positive and negative bounds) to instantly compute RMO & CMO physical addresses, complete with step-by-step mathematical proofs formatted for exams.
+                </p>
+
+                <!-- Part A: 2D Address Solver Inputs -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 font-mono-tech text-xs">
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">BASE ADDRESS</label>
+                        <input id="solveBase" type="number" value="1000" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">ELEMENT SIZE (W)</label>
+                        <select id="solveW" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300 focus:outline-none focus:border-cyan-400 font-bold" onchange="runMatrixDecoder()">
+                            <option value="1">Char (1 Byte)</option>
+                            <option value="2">Short (2 Bytes)</option>
+                            <option value="4" selected>Int / Float (4 Bytes)</option>
+                            <option value="8">Double (8 Bytes)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">ROW RANGE (Lr to Ur)</label>
+                        <div class="flex gap-1 items-center">
+                            <input id="solveLr" type="number" value="-2" class="w-1/2 bg-slate-900 border border-slate-800 rounded py-1 px-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                            <span class="text-slate-600 font-bold">to</span>
+                            <input id="solveUr" type="number" value="8" class="w-1/2 bg-slate-900 border border-slate-800 rounded py-1 px-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">COL RANGE (Lc to Uc)</label>
+                        <div class="flex gap-1 items-center">
+                            <input id="solveLc" type="number" value="-5" class="w-1/2 bg-slate-900 border border-slate-800 rounded py-1 px-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                            <span class="text-slate-600 font-bold">to</span>
+                            <input id="solveUc" type="number" value="10" class="w-1/2 bg-slate-900 border border-slate-800 rounded py-1 px-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 font-mono-tech text-xs">
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">TARGET ROW (i)</label>
+                        <input id="solveI" type="number" value="3" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-slate-500 block">TARGET COL (j)</label>
+                        <input id="solveJ" type="number" value="2" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runMatrixDecoder()">
+                    </div>
+                    <div class="p-3.5 bg-slate-950 border border-slate-900 rounded-xl flex flex-col justify-center text-slate-500 text-[10px]">
+                        <span>TOTAL ROWS (M):</span>
+                        <span id="lblM" class="text-white font-bold text-xs">11 Rows</span>
+                    </div>
+                    <div class="p-3.5 bg-slate-950 border border-slate-900 rounded-xl flex flex-col justify-center text-slate-500 text-[10px]">
+                        <span>TOTAL COLS (N):</span>
+                        <span id="lblN" class="text-white font-bold text-xs">16 Cols</span>
+                    </div>
+                </div>
+
+                <!-- Part B: Solver Output display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED UNIVERSITY EXAM ANSWERS SHEETS:</span>
+                    <div class="text-slate-400 space-y-2 leading-relaxed">
+                        <div>1. **Row-Major Order (RMO) Physical Address:**
+                            <span class="text-slate-200 block font-bold">
+                                $$\text{PA}_{\text{RMO}} = BA + W \cdot [ (i - L_r) \cdot N + (j - L_c) ]$$
+                                $$\text{PA}_{\text{RMO}} = \text{<span id="solBase">1000</span>} + \text{<span id="solW">4</span>} \cdot [ (3 - (\text{<span id="solLr">2</span>})) \cdot \text{<span id="solN">16</span>} + (2 - (\text{<span id="solLc">5</span>})) ] = \text{<span id="solRmoPA">1348</span>}$$
+                            </span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">2. **Column-Major Order (CMO) Physical Address:**
+                            <span class="text-slate-200 block font-bold">
+                                $$\text{PA}_{\text{CMO}} = BA + W \cdot [ (j - L_c) \cdot M + (i - L_r) ]$$
+                                $$\text{PA}_{\text{CMO}} = \text{<span id="solBase2">1000</span>} + \text{<span id="solW2">4</span>} \cdot [ (2 - (\text{<span id="solLc2">5</span>})) \cdot \text{<span id="solM">11</span>} + (3 - (\text{<span id="solLr2">2</span>})) ] = \text{<span id="solCmoPA">1328</span>}$$
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 DATA STRUCTURES EXAM HUB</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-emerald-400 font-bold">PORTAL REVISIONS ACTIVE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // 2D Array Address Decoder Logic
+        function runMatrixDecoder() {
+            const base = parseInt(document.getElementById('solveBase').value) || 1000;
+            const w = parseInt(document.getElementById('solveW').value) || 4;
+            const lr = parseInt(document.getElementById('solveLr').value) || 0;
+            const ur = parseInt(document.getElementById('solveUr').value) || 0;
+            const lc = parseInt(document.getElementById('solveLc').value) || 0;
+            const uc = parseInt(document.getElementById('solveUc').value) || 0;
+            const i = parseInt(document.getElementById('solveI').value) || 0;
+            const j = parseInt(document.getElementById('solveJ').value) || 0;
+
+            // Dimensions math
+            let m = ur - lr + 1;
+            let n = uc - lc + 1;
+
+            if (m <= 0 || n <= 0) {
+                document.getElementById('lblM').textContent = "ERROR: Invalid boundaries";
+                document.getElementById('lblN').textContent = "ERROR: Invalid boundaries";
+                return;
+            }
+
+            document.getElementById('lblM').textContent = m + " Rows";
+            document.getElementById('lblN').textContent = n + " Cols";
+
+            // RMO: Base + W * [ (i - Lr) * N + (j - Lc) ]
+            let rmoOffset = (i - lr) * n + (j - lc);
+            let rmoPA = base + w * rmoOffset;
+
+            // CMO: Base + W * [ (j - Lc) * M + (i - Lr) ]
+            let cmoOffset = (j - lc) * m + (i - lr);
+            let cmoPA = base + w * cmoOffset;
+
+            // Sync RMO LaTeX Variables
+            document.getElementById('solBase').textContent = base;
+            document.getElementById('solW').textContent = w;
+            document.getElementById('solLr').textContent = lr < 0 ? `(${lr})` : lr;
+            document.getElementById('solN').textContent = n;
+            document.getElementById('solLc').textContent = lc < 0 ? `(${lc})` : lc;
+            document.getElementById('solRmoPA').textContent = rmoPA;
+
+            // Sync CMO LaTeX Variables
+            document.getElementById('solBase2').textContent = base;
+            document.getElementById('solW2').textContent = w;
+            document.getElementById('solLc2').textContent = lc < 0 ? `(${lc})` : lc;
+            document.getElementById('solM').textContent = m;
+            document.getElementById('solLr2').textContent = lr < 0 ? `(${lr})` : lr;
+            document.getElementById('solCmoPA').textContent = cmoPA;
+
+            // Typeset equations with MathJax safely
+            MathJax.typesetPromise();
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            runMatrixDecoder();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Define Data Structures and explain their classifications. State the mathematical definitions of Big minus O, Big minus Omega, and Big minus Theta notations.", "start_ms": 0, "end_ms": 12336}, {"element_id": "a1", "text": "Answer: 1. Data Structure Definition & Classifications: A Data Structure is a systematic way of organizing and storing data in computer memory so that operations can be executed efficiently. They are classified as follows: Linear Data Structures: Elements are arranged sequentially. Each element is linked to its predecessor and successor. • Static: Arrays (fixed memory size, contiguous allocation). • Dynamic: Stacks, Queues, Linked Lists (variable memory size, connected via pointers). Non minus Linear Data Structures: Elements are arranged in hierarchies or interconnected networks. • Hierarchical: Trees (represent parent minus child structures). • Networked: Graphs (represent vertices connected by edges). 2. Mathematical Asymptotic Notations: I. Big minus O Notation (O minus Worst Case over Upper Bound): An algorithm's runtime f(n) is O(g(n)) if there exist positive constants c and n 0 such that: 0 less than or equal to f(n) less than or equal to c times g(n) for all \\ n greater than or equal to n 0 II. Big minus Omega Notation (Big Omega minus Best Case over Lower Bound): An algorithm's runtime f(n) is Big Omega(g(n)) if there exist positive constants c and n 0 such that: 0 less than or equal to c times g(n) less than or equal to f(n) for all \\ n greater than or equal to n 0 III. Big minus Theta Notation (Big Theta minus Average Case over Tight Bound): An algorithm's runtime f(n) is Big Theta(g(n)) if there exist positive constants c 1, c 2 and n 0 such that: c 1 times g(n) less than or equal to f(n) less than or equal to c 2 times g(n) for all \\ n greater than or equal to n 0 Hinglish Concept: Linear block ka matlab data line me chalega (jaise stack, queue, arrays). Non minus linear matlab branch banengi (jaise tree, graph). Asymptotic Notations humein program run minus time ki boundaries batati hain. Big minus O humesha worst minus case (maximum time duration) ko prove karta hai, Big minus Omega best minus case (minimum time duration) ko, aur Big minus Theta tight middle minus bound ko.", "start_ms": 13336, "end_ms": 172456}, {"element_id": "q2", "text": "Question 2: Derive the physical memory address equations for an element A [ i ] [ j ] in a 2D array of size M times N in both Row minus Major and Column minus Major storage schemes.", "start_ms": 173956, "end_ms": 187420}, {"element_id": "a2", "text": "Answer: Full Step minus by minus Step Derivation Proof: Let a 2D array A have M rows and N columns. The row indices range from L r to U r (total rows M equals U r minus L r plus 1), and column indices range from L c to U c (total columns N equals U c minus L c plus 1). Let BA be the Base Address and W be the size of each element in bytes. 1. Row minus Major Order (RMO) Derivation: In RMO, elements are stored row minus by minus row. To locate A [ i ] [ j ] , the CPU must bypass all elements in the preceding rows and then locate the element within the current row: The number of fully completed preceding rows is (i minus L r). Since each row contains N elements, the total elements in completed rows is: (i minus L r) times N. The number of elements bypassed in the current row before reaching index j is: (j minus L c). Total elements bypassed before reaching A [ i ] [ j ] is: [ (i minus L r) times N plus (j minus L c) ] . Address (A [ i ] [ j ] ) equals BA plus W times [ (i minus L r) times N plus (j minus L c) ] 2. Column minus Major Order (CMO) Derivation: In CMO, elements are stored column minus by minus column. To locate A [ i ] [ j ] , the CPU must bypass all elements in the preceding columns and then locate the element within the current column: The number of fully completed preceding columns is (j minus L c). Since each column contains M elements, the total elements in completed columns is: (j minus L c) times M. The number of elements bypassed in the current column before reaching index i is: (i minus L r). Total elements bypassed before reaching A [ i ] [ j ] is: [ (j minus L c) times M plus (i minus L r) ] . Address (A [ i ] [ j ] ) equals BA plus W times [ (j minus L c) times M plus (i minus L r) ] Hinglish Concept: Derivation me basic logic clear rakhna. RMO me hum horizontal row minus by minus row chalte hain, isliye target row ke pehle kitni rows complete ho gayi (i minus L r) use total columns N se multiply karte hain. CMO me hum vertical column minus by minus column chalte hain, isliye target column ke pehle kitne columns complete ho gaye (j minus L c) use total rows M se multiply karte hain. Baaki index offsets direct add ho jate hain.", "start_ms": 188420, "end_ms": 359540}, {"element_id": "q3", "text": "Question 3: An array A [ minus 2...8 ] [ minus 5...10 ] is stored in memory starting at base address 1000. If each element requires 4 bytes of storage, calculate the physical address of element A [ 3 ] [ 2 ] in both RMO and CMO.", "start_ms": 361040, "end_ms": 379592}, {"element_id": "a3", "text": "Answer: 1. Step 1: Extract Given Parameters and Dimensions: • Base Address (BA) equals 1000 • Element word size (W) equals 4 bytes • Row index range: [ minus 2...8 ] \\implies L r equals minus 2, U r equals 8. Total rows M equals U r minus L r plus 1 equals 8 minus ( minus 2) plus 1 equals 11. • Col index range: [ minus 5...10 ] \\implies L c equals minus 5, U c equals 10. Total columns N equals U c minus L c plus 1 equals 10 minus ( minus 5) plus 1 equals 16. • Target element: A [ i ] [ j ] where i equals 3, j equals 2. 2. Step 2: Row minus Major Order (RMO) Calculation: Applying the RMO formula: Address (A [ i ] [ j ] ) equals BA plus W times [ (i minus L r) times N plus (j minus L c) ] Substitute values: Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ (3 minus ( minus 2)) times 16 plus (2 minus ( minus 5)) ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 5 times 16 plus 7 ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 80 plus 7 ] equals 1000 plus 4 times [ 87 ] equals 1000 plus 348 Address (A [ 3 ] [ 2 ] )_ RMO equals 1348 3. Step 3: Column minus Major Order (CMO) Calculation: Applying the CMO formula: Address (A [ i ] [ j ] ) equals BA plus W times [ (j minus L c) times M plus (i minus L r) ] Substitute values: Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ (2 minus ( minus 5)) times 11 plus (3 minus ( minus 2)) ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 7 times 11 plus 5 ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 77 plus 5 ] equals 1000 plus 4 times [ 82 ] equals 1000 plus 328 Address (A [ 3 ] [ 2 ] )_ CMO equals 1328 Hinglish Concept: Yeh numerical university exams ka sabse bada score booster hai! Sabse badi galti M aur N calculate karne mein hoti hai. Jab bounds negative hon, toh Upper minus Lower plus 1 dhyan se calculate karna: 8 minus ( minus 2) plus 1 equals 11 and 10 minus ( minus 5) plus 1 equals 16. Formula mein bracket solve karte waqt BODMAS rule dhyan se apply karna, answer ekdum solid sahi aayega.", "start_ms": 380592, "end_ms": 568200}, {"element_id": "q4", "text": "Question 4: Write an algorithm over program in C plus plus to represent and perform the addition of two single minus variable polynomials using arrays.", "start_ms": 569700, "end_ms": 580476}, {"element_id": "a4", "text": "Answer: #include <iostream> #include <algorithm> using namespace std; over over Define maximum term limit #define MAX DEGREE 100 over over Function to add two polynomials represented as arrays over over Indexes of arrays represent exponents, and values store the coefficients void addPolynomials(int poly1 [ ] , int poly2 [ ] , int result [ ] , int deg1, int deg2) int maxDegree equals max(deg1, deg2); over over Initialize the result polynomial with 0 coefficients for (int i equals 0; i < equals maxDegree; i plus plus ) result [ i ] equals 0; over over Add corresponding terms for (int i equals 0; i < equals maxDegree; i plus plus ) if (i < equals deg1) result [ i ] plus equals poly1 [ i ] ; over over Add coefficient of first polynomial if (i < equals deg2) result [ i ] plus equals poly2 [ i ] ; over over Add coefficient of second polynomial over over Helper function to print polynomial expression void printPolynomial(int poly [ ] , int degree) bool first equals true; for (int i equals degree; i > equals 0; i minus minus ) if (poly [ i ] ! equals 0) if (!first && poly [ i ] > 0) cout << \" plus \"; else if (poly [ i ] < 0) cout << \" minus \"; int absCoeff equals abs(poly [ i ] ); if (i equals equals 0) cout << absCoeff; else if (i equals equals 1) cout << absCoeff << \"x\"; else cout << absCoeff << \"x^\" << i; first equals false; cout << endl; Hinglish Concept: Polynomial addition ko array se implement karte waqt hum array ka index exponent (power) ki tarah treat karte hain, aur us index par store kiya gaya data coefficient hota hai. Addition process bilkul simple hai: hum pehle maximum degree dhoondhte hain, aur fir corresponding indices ke values (coefficients) ko simple indices iteration loop ke through add kar dete hain.", "start_ms": 581476, "end_ms": 715684}, {"element_id": "q5", "text": "Question 5: Analyze the time complexity of the following code segment using the Frequency Count method:", "start_ms": 717184, "end_ms": 723904}, {"element_id": "a5", "text": "Answer: int count equals 0; for (int i equals 0; i < n; i plus plus ) for (int j equals i; j < n; j plus plus ) count plus plus ; Frequency Count Derivation Proof: To find the total number of operations, we trace the execution limits of the inner loop relative to the outer loop variable i: When i equals 0, the inner loop j runs from 0 to n minus 1 \\implies executes exactly n times. When i equals 1, the inner loop j runs from 1 to n minus 1 \\implies executes exactly n minus 1 times. When i equals 2, the inner loop j runs from 2 to n minus 1 \\implies executes exactly n minus 2 times. ... ... When i equals n minus 1, the inner loop j runs from n minus 1 to n minus 1 \\implies executes exactly 1 time. Summing all operations to find total execution counts: Total Steps equals n plus (n minus 1) plus (n minus 2) plus and so on plus 2 plus 1 This is a standard Arithmetic Progression (AP) sum. Applying the summation formula: Total Steps equals \\sum i equals 1 raised to the power of n i equals n(n plus 1) over 2 equals n raised to the power of 2 over 2 plus n over 2 Time Complexity equals O(n raised to the power of 2) Hinglish Concept: Iss loops analysis ko ratne ki zaroorat nahi hai. Dhyan se dekho: inner loop har bar i se start ho rahi hai, yaani pehli baar n steps chalegi, dusri baar n minus 1 steps, teesri baar n minus 2... aur aakhiri mein sirf 1 step. Jab in sabhi steps ko jodte hain, toh sum n(n plus 1) over 2 aata hai. Big minus O notation mein hum hamesha highest power bit ko rakhte hain aur constants ko phek dete hain, isiliye iska answer O(n raised to the power of 2) hai.", "start_ms": 724904, "end_ms": 850736}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

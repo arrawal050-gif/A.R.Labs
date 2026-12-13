@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 DS Viva - Sorting Algorithms Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">
+                    Unit V: Sorting Algorithms Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit5detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+                    STUDY</a>
+                <a href="index.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">BACK
+                    TO HUB</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-cyan-950 border-2 border-cyan-500 text-cyan-400 font-bold text-lg font-mono-tech">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-cyan-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner:</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit V oral assessment on Sorting Algorithms. I will evaluate your knowledge on Sorting Concepts, Stable & Unstable sorting, O(N²) Quadratic Sorts (Bubble, Selection, Insertion), O(N log N) Divide-and-Conquer Sorts (Merge, Quick), Heap Sort structures, Shell intervals, and Radix digit buckets. Expand the cards below to see expected answers and simple Hinglish explanations."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('concepts')" id="tab-concepts"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Sorting Concepts</button>
+            <button onclick="filterViva('quadratic')" id="tab-quadratic"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Quadratic Sorts [O(N²)]</button>
+            <button onclick="filterViva('advanced')" id="tab-advanced"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Advanced & Divide-and-Conquer</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div
+                class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-cyan-500 text-cyan-400 font-mono-tech text-xs font-bold"
+                        id="txtScore">
+                        0 / 12
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- Q1 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="concepts">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between Internal and External sorting? When is external sorting required?</h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+                            <li><strong>Internal Sorting</strong>: Occurs entirely within the computer's primary random-access memory (RAM). This is chosen when the dataset size is small enough to fit into memory, allowing extremely fast random-access reads and writes. (Examples: Quick Sort, Bubble Sort, Insertion Sort).</li>
+                            <li><strong>External Sorting</strong>: Required when the dataset size is too massive to fit into RAM, forcing the data to reside in slower secondary storage (like SSDs/HDDs). The algorithm loads small pieces of data into memory, sorts them, writes them back to disk as temporary files, and recursively merges them (Example: External Merge Sort).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Internal sorting tab hota hai jab data ka size chota ho aur hum poore data ko ek sath RAM me load karke jaldi-jaldi sort kar sakein. Lekin agar data bohot bada ho (jaise GBs ya TBs me), to hum use ek sath RAM me nahi rakh sakte. Aise me hum chunk-by-chunk data memory me lane aur disk par save karne ke liye External Sorting (jaise External Merge Sort) ka use karte hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="concepts">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between Stable and Unstable sorting algorithms? Give examples.</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p><strong>Stable Sort</strong>: Maintains the relative spatial order of duplicate/equal records after the array is sorted. If key value of item \(A\) equals \(B\), and \(A\) appears before \(B\) initially, \(A\) will remain before \(B\) in the sorted array (Examples: Merge Sort, Insertion Sort, Bubble Sort).</p>
+                        <p><strong>Unstable Sort</strong>: Does not guarantee relative spatial preservation of equal keys. The elements might get swapped arbitrarily during partition/selection cycles (Examples: Quick Sort, Heap Sort, Selection Sort, Shell Sort).</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar array me do duplicate numbers hain (jaise do `5`), aur stable sort lagaya, to jo `5` pehle tha wo sorted output me bhi pehle hi rahega. Agar unka aapsi relative order badal jata hai, to wo unstable sorting hai. Selection, Quick, aur Heap sort unstable hote hain jabki Bubble, Insertion, aur Merge sort stable hote hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="quadratic">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is Bubble Sort called a "sinking sort"? How can we optimize it to run in \(O(N)\) time?</h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>It is called sinking sort because smaller elements gradually "sink" to the beginning of the array, while larger elements "bubble up" to the end of the array, pass-by-pass.</p>
+                        <p><strong>Optimization</strong>: A standard bubble sort runs in \(O(N^2)\) comparisons regardless of the input array pattern. By introducing a boolean flag (e.g. `swapped`), we can track if any swap happened during an inner loop pass. If `swapped == false`, it implies the array is already sorted, so we break early. For a pre-sorted array, this optimized version needs only \(N-1\) comparisons, executing in <strong>\(O(N)\) best-case time</strong>.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Bubble sort me hum padosi numbers ko check karke aage-piche swap karte hain. Sabse bada value har round ke baad glass ke bubble ki tarah upar (aakhir me) chala jata hai. Agar hum ek check lagayein ki pure pass me ek bhi swap nahi hua (matlab array already sorted hai), to hum loop se bahar nikal sakte hain. Is optimization se sorted array me time limit ghat kar sirf \(O(N)\) reh jati hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="quadratic">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why does Selection Sort always execute in \(O(N^2)\) time across all cases? What is its unique advantage?</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Selection sort is strictly non-adaptive. In each of the \(N-1\) outer iterations, the algorithm must scan the entire remaining unsorted sub-array to find the minimum element. The number of comparison operations is mathematically fixed to:</p>
+                        <p class="text-center font-bold text-slate-200">$$\text{Comparisons} = \frac{N(N-1)}{2} = O(N^2)$$</p>
+                        <p>Thus, Selection Sort runs in \(O(N^2)\) time for best, average, and worst cases.</p>
+                        <p><strong>Advantage</strong>: The unique advantage is that it performs at most \(O(N)\) swaps (specifically, maximum \(N-1\) swaps). It minimizes write cycles, which is highly beneficial in flash memory or hardware systems where writing data is significantly more expensive than reading.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Selection sort bohot linear chalta hai. Use isse matlab nahi ki data pehle se sorted hai ya nahi, wo har element ke liye pure bachay hue array ko scan karke sabse chota elements dhoondhega hi. Isliye best case me bhi ye \(O(N^2)\) comparisons leta hai. Par iska bada fayda ye hai ki poore process me elements ki swapping maximum \(N-1\) baar hi hoti hai, jo ki flash memories me memory wear-out bachata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="quadratic">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does Insertion Sort work? Why is it highly efficient for nearly sorted datasets?</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Insertion sort works by dividing the array conceptually into a sorted prefix and an unsorted suffix. It picks elements sequentially from the unsorted region and inserts them into their correct sorted position inside the prefix region by shifting larger elements one position to the right (like arranging playing cards).</p>
+                        <p><strong>Nearly Sorted Datasets</strong>: For an already sorted or nearly sorted array, the inner loop shifting condition fails almost immediately. This results in an \(O(N)\) time complexity with only \(N-1\) comparisons in the best case. The algorithm has negligible administrative overhead, making it faster than Quick/Merge Sort for very small arrays (e.g. \(N < 15\)).</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Insertion sort cards set karne jaisa hai. Hum ek card ko uthate hain (key) aur use left side ke sorted area me check karke insert karte hain. Agar numbers pehle se hi thode organized (nearly sorted) hain, to cards ko piche slide karne ki mehnat (shifting loops) bohot kam ho jati hai. Isliye ye small and partially sorted sets ke liye super fast chal jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the partitioning step in Quick Sort. When does its time complexity collapse to \(O(N^2)\)?</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p><strong>Partitioning</strong>: It selects a pivot element (e.g. the last element in Lomuto's scheme) and rearranges the array so that all elements smaller than or equal to the pivot are placed to its left, and all larger elements are placed to its right, positioning the pivot at its exact sorted index.</p>
+                        <p><strong>Worst-case Collapse</strong>: If the input array is already sorted (ascending/descending) and we always pick a boundary element (like the last element) as the pivot, the partition splits are extremely skewed (size \(0\) and \(N-1\)). The recurrence collapses to:</p>
+                        <p class="text-center font-bold text-slate-200">$$T(N) = T(N-1) + O(N) = O(N^2)$$</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Quick sort me partition ka matlab hai ki pivot ke left me choti values aur right me badi values set kar dena. Agar array pehle se hi fully sorted ho aur hum aakhri element ko pivot chunein, to hume divide karne par ek side 0 aur dusri side \(N-1\) elements milenge. Har step par yahi unbalanced partition banne se code recursively slow ho jata hai aur complexity \(O(N^2)\) ban jati hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the recurrence relation for Merge Sort? Why does it require \(O(N)\) space?</h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p><strong>Recurrence Relation</strong>: In all execution cases (best, average, worst), Merge Sort recursively splits the array into two equal halves. This results in the strict recurrence relation:</p>
+                        <p class="text-center font-bold text-slate-200">$$T(N) = 2T(N/2) + O(N)$$</p>
+                        <p>According to Master's Theorem, this evaluates to a guaranteed <strong>\(O(N \log N)\)</strong> time complexity.</p>
+                        <p><strong>Space Penalty</strong>: Merging two sorted subarrays in-place without using extra memory takes \(O(N^2)\) shift operations, which ruins the time bound. To achieve linear \(O(N)\) merge operations, we must copy the elements into an auxiliary temporary array and select them back in order. Hence, it requires \(O(N)\) helper space.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Merge sort hamesha array ko beech se do barabar hisso me todta hai, isliye iska formula hamesha \(T(N) = 2T(N/2) + O(N)\) banta hai aur time fix \(O(N \log N)\) rehta hai. Par issue ye hai ki split elements ko wapas order me jodne (merge karne) ke liye ek temporary array ki zaroorat padti hai, jis wajah se ye algorithm memory me \(O(N)\) space consume karta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(8)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is Quick Sort practically faster than Merge Sort and Heap Sort in production?</h4>
+                    </div>
+                    <span id="arrow-8"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-8"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+                            <li><strong>Locality of Reference</strong>: Quick sort performs partitioning in-place and reads contiguous memory blocks. This leverages modern CPU cache hierarchies, keeping cache misses to a minimum.</li>
+                            <li><strong>No Allocation Overhead</strong>: Unlike Merge sort, which allocates and frees auxiliary arrays continuously during recursion, Quick sort uses zero extra helper arrays.</li>
+                            <li><strong>Fewer Tree Pointer Jumps</strong>: Heap sort references indexes like \(2i+1\) and \(2i+2\) which forces the CPU to jump non-contiguously in memory, leading to continuous cache misses.</li>
+                            <li><strong>Worst-Case Avoidance</strong>: By implementing randomized pivots or Median-of-Three techniques, the probability of encountering the \(O(N^2)\) worst case in production is statistically negligible.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Quick sort in-place swap karta hai aur sequential data access use karta hai, jisse CPU cache memory fatfat data read karti hai (good locality). Merge sort me memory memory allocation cycles bar-bar chalte hain, aur Heap sort me indexes randomly skip hote hain (jaise tree links) jis se speed slow ho jati hai. Randomized pivot se Quick Sort ka worst case bypass ho jata hai, isliye systems me isse sabse fast mana jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(9)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Binary Heap? Detail parent-child index relations in a 0-indexed array.</h4>
+                    </div>
+                    <span id="arrow-9"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-9"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>A **Binary Heap** is a complete binary tree (all levels are completely filled except possibly the lowest, which is filled from left to right) stored inside a single linear array without pointers.</p>
+                        <p>In a **Max-Heap**, every parent node's value is greater than or equal to its children. In a **Min-Heap**, parent node values are less than or equal to children.</p>
+                        <p><strong>0-indexed Array Mapping</strong>:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-400">
+                            <li>Left Child of index \(i\) = \(2i + 1\)</li>
+                            <li>Right Child of index \(i\) = \(2i + 2\)</li>
+                            <li>Parent of index \(i\) = \(\lfloor (i - 1) / 2 \rfloor\)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Binary Heap ek complete binary tree hai jisme bina pointers ke directly array me data store kiya jata hai. Max-heap me topmost value hamesha sabse badi hoti hai. Array me parent aur child ke addresses fix hote hain: parent \(i\) ke children hamesha \(2i+1\) aur \(2i+2\) par honge, aur child \(i\) ka parent hamesha math floor logic `(i-1)/2` par milega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(10)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the role of the `heapify()` routine. What is the time complexity of Heap Sort?</h4>
+                    </div>
+                    <span id="arrow-10"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-10"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p><strong>heapify()</strong>: A recursive down-heap routine that maintains the max-heap property. Given an array, its size, and a target root index \(i\), it compares the root with its left and right children. If a child is larger, it swaps the root with that child and recursively heapifies the affected subtree to sink the smaller parent value down.</p>
+                        <p><strong>Heap Sort Process & Complexity</strong>:</p>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400">
+                            <li>Build Max-Heap from the input array in-place: takes \(O(N)\) time.</li>
+                            <li>Repeatedly swap root (index 0, largest) with the last unsorted element, shrink heap size, and call `heapify(0)` to restore balance. This takes \(N\) steps of \(O(\log N)\) each.</li>
+                        </ol>
+                        <p>Thus, Heap Sort guarantees a time complexity of <strong>\(O(N \log N)\)</strong> in best, average, and worst cases, and requires <strong>\(O(1)\)</strong> auxiliary space.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> `heapify()` function Max-Heap property ko maintain karta hai. Agar root element baccho se chota hai, to use largest child ke sath swap karke neeche dhakel deta hai. Heap sort me pehle hum array ko Max-Heap banate hain ($O(N)$), fir top elements ko nikal kar end me swap karte jate hain aur bache elements par `heapify` lagate hain. Iski performance constant space \(O(1)\) ke sath absolute guaranteed \(O(N \log N)\) rehti hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(11)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q11</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does Shell Sort optimize Insertion Sort? What is a gap sequence?</h4>
+                    </div>
+                    <span id="arrow-11"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-11"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Standard Insertion Sort is slow because it only compares and shifts adjacent elements (gap = 1), causing a high volume of copy operations if a small value is at the far right. Shell Sort generalizes this by comparing elements separated by a <strong>gap</strong>.</p>
+                        <p><strong>Gap Sequence</strong>: The gap starts large (e.g. \(gap = N/2\)) and decreases (e.g. \(N/4, N/8, \dots, 1\)). Elements at distance \(gap\) are compared and sorted using an insertion-sort subroutine. By sorting distant elements first, small values move to their correct side quickly. When the final pass with \(gap = 1\) runs as a standard insertion sort, the array is nearly sorted, reducing element shifts to near zero.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Insertion sort me adjacent element swap hone ke karan data khisakane me bohot cycles waste hote hain. Shell sort isme ek `gap` concept lata hai. Pehle hum door-door ke elements ko check karke swap karte hain aur fir gap ko chota karte jate hain. Last pass me jab gap 1 (standard insertion sort) hota hai, tab tak array almost sorted ho chuka hota hai aur shifts na ke barabar karne padte hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(11, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="advanced">
+                <div onclick="toggleAnswer(12)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q12</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does Radix Sort sort numbers without direct comparisons? Why does it require a stable sort subroutine?</h4>
+                    </div>
+                    <span id="arrow-12"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-12"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Radix sort is a non-comparison sorting algorithm that avoids the \(\Omega(N \log N)\) lower bound. It sorts numbers digit-by-digit, starting from the Least Significant Digit (LSD) to the Most Significant Digit (MSD).</p>
+                        <p><strong>Stable Sort Requirement</strong>: At each digit position (e.g. units, tens, hundreds), we distribute elements into 10 buckets (0-9) using a subroutine (typically Counting Sort). This subroutine <strong>must be stable</strong>. If it is unstable, the sorting order established in previous digit passes will be scrambled and overwritten during the current digit pass, rendering the entire sort incorrect.</p>
+                        <p><strong>Time Complexity</strong>: \(O(d \cdot (N + k))\) where \(d\) is the number of digits and \(k\) is the digit base (radix).</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Radix sort data ko aapas me compare nahi karta. Ye numbers ko unit place (last digit), fir tens place, fir hundreds place par discrete stable sorting (Counting Sort) laga kar sort karta hai. Counting sort ka stable hona isliye zaroori hai kyuki agar wo unstable hua, to tens place sort karte waqt units place ki pehle se ki hui sorting bigad jayegi. Iska time complexity linear \(O(d \cdot (N+k))\) hota hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(12, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500 font-bold">
+            <span>UNIT 5 DATA STRUCTURES VIVA ARENA</span>
+            <div class="flex gap-4">
+                <a href="ds_unit5detailed.html" class="hover:underline text-cyan-400">&larr; BACK TO DETAILED STUDY</a>
+                <span>|</span>
+                <a href="index.html" class="hover:underline text-rose-400">BACK TO HUB</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic visualizer engine script -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#06b6d4'; // Active cyan state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active state styling on tabs
+            const tabs = ['all', 'concepts', 'quadratic', 'advanced'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 12; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 12";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 8) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-cyan-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the difference between Internal and External sorting? When is external sorting required?", "start_ms": 0, "end_ms": 7032}, {"element_id": "a1", "text": "Answer: Internal Sorting: Occurs entirely within the computer's primary random minus access memory (RAM). This is chosen when the dataset size is small enough to fit into memory, allowing extremely fast random minus access reads and writes. (Examples: Quick Sort, Bubble Sort, Insertion Sort). External Sorting: Required when the dataset size is too massive to fit into RAM, forcing the data to reside in slower secondary storage (like SSDs over HDDs). The algorithm loads small pieces of data into memory, sorts them, writes them back to disk as temporary files, and recursively merges them (Example: External Merge Sort). Hinglish Concept: Internal sorting tab hota hai jab data ka size chota ho aur hum poore data ko ek sath RAM me load karke jaldi minus jaldi sort kar sakein. Lekin agar data bohot bada ho (jaise GBs ya TBs me), to hum use ek sath RAM me nahi rakh sakte. Aise me hum chunk minus by minus chunk data memory me lane aur disk par save karne ke liye External Sorting (jaise External Merge Sort) ka use karte hain.", "start_ms": 8032, "end_ms": 81616}, {"element_id": "q2", "text": "Question 2: What is the difference between Stable and Unstable sorting algorithms? Give examples.", "start_ms": 83116, "end_ms": 90052}, {"element_id": "a2", "text": "Answer: Stable Sort: Maintains the relative spatial order of duplicate over equal records after the array is sorted. If key value of item A equals B, and A appears before B initially, A will remain before B in the sorted array (Examples: Merge Sort, Insertion Sort, Bubble Sort). Unstable Sort: Does not guarantee relative spatial preservation of equal keys. The elements might get swapped arbitrarily during partition over selection cycles (Examples: Quick Sort, Heap Sort, Selection Sort, Shell Sort). Hinglish Concept: Agar array me do duplicate numbers hain (jaise do `5`), aur stable sort lagaya, to jo `5` pehle tha wo sorted output me bhi pehle hi rahega. Agar unka aapsi relative order badal jata hai, to wo unstable sorting hai. Selection, Quick, aur Heap sort unstable hote hain jabki Bubble, Insertion, aur Merge sort stable hote hain.", "start_ms": 91052, "end_ms": 149852}, {"element_id": "q3", "text": "Question 3: Why is Bubble Sort called a \"sinking sort\"? How can we optimize it to run in O(N) time?", "start_ms": 151352, "end_ms": 158144}, {"element_id": "a3", "text": "Answer: It is called sinking sort because smaller elements gradually \"sink\" to the beginning of the array, while larger elements \"bubble up\" to the end of the array, pass minus by minus pass. Optimization: A standard bubble sort runs in O(N raised to the power of 2) comparisons regardless of the input array pattern. By introducing a boolean flag (e.g. `swapped`), we can track if any swap happened during an inner loop pass. If `swapped equals equals false`, it implies the array is already sorted, so we break early. For a pre minus sorted array, this optimized version needs only N minus 1 comparisons, executing in O(N) best minus case time. Hinglish Concept: Bubble sort me hum padosi numbers ko check karke aage minus piche swap karte hain. Sabse bada value har round ke baad glass ke bubble ki tarah upar (aakhir me) chala jata hai. Agar hum ek check lagayein ki pure pass me ek bhi swap nahi hua (matlab array already sorted hai), to hum loop se bahar nikal sakte hain. Is optimization se sorted array me time limit ghat kar sirf O(N) reh jati hai.", "start_ms": 159144, "end_ms": 232680}, {"element_id": "q4", "text": "Question 4: Why does Selection Sort always execute in O(N raised to the power of 2) time across all cases? What is its unique advantage?", "start_ms": 234180, "end_ms": 243924}, {"element_id": "a4", "text": "Answer: Selection sort is strictly non minus adaptive. In each of the N minus 1 outer iterations, the algorithm must scan the entire remaining unsorted sub minus array to find the minimum element. The number of comparison operations is mathematically fixed to: Comparisons equals N(N minus 1) over 2 equals O(N raised to the power of 2) Thus, Selection Sort runs in O(N raised to the power of 2) time for best, average, and worst cases. Advantage: The unique advantage is that it performs at most O(N) swaps (specifically, maximum N minus 1 swaps). It minimizes write cycles, which is highly beneficial in flash memory or hardware systems where writing data is significantly more expensive than reading. Hinglish Concept: Selection sort bohot linear chalta hai. Use isse matlab nahi ki data pehle se sorted hai ya nahi, wo har element ke liye pure bachay hue array ko scan karke sabse chota elements dhoondhega hi. Isliye best case me bhi ye O(N raised to the power of 2) comparisons leta hai. Par iska bada fayda ye hai ki poore process me elements ki swapping maximum N minus 1 baar hi hoti hai, jo ki flash memories me memory wear minus out bachata hai.", "start_ms": 244924, "end_ms": 327244}, {"element_id": "q5", "text": "Question 5: How does Insertion Sort work? Why is it highly efficient for nearly sorted datasets?", "start_ms": 328744, "end_ms": 335296}, {"element_id": "a5", "text": "Answer: Insertion sort works by dividing the array conceptually into a sorted prefix and an unsorted suffix. It picks elements sequentially from the unsorted region and inserts them into their correct sorted position inside the prefix region by shifting larger elements one position to the right (like arranging playing cards). Nearly Sorted Datasets: For an already sorted or nearly sorted array, the inner loop shifting condition fails almost immediately. This results in an O(N) time complexity with only N minus 1 comparisons in the best case. The algorithm has negligible administrative overhead, making it faster than Quick over Merge Sort for very small arrays (e.g. N < 15). Hinglish Concept: Insertion sort cards set karne jaisa hai. Hum ek card ko uthate hain (key) aur use left side ke sorted area me check karke insert karte hain. Agar numbers pehle se hi thode organized (nearly sorted) hain, to cards ko piche slide karne ki mehnat (shifting loops) bohot kam ho jati hai. Isliye ye small and partially sorted sets ke liye super fast chal jata hai.", "start_ms": 336296, "end_ms": 407552}, {"element_id": "q6", "text": "Question 6: Explain the partitioning step in Quick Sort. When does its time complexity collapse to O(N raised to the power of 2)?", "start_ms": 409052, "end_ms": 417668}, {"element_id": "a6", "text": "Answer: Partitioning: It selects a pivot element (e.g. the last element in Lomuto's scheme) and rearranges the array so that all elements smaller than or equal to the pivot are placed to its left, and all larger elements are placed to its right, positioning the pivot at its exact sorted index. Worst minus case Collapse: If the input array is already sorted (ascending over descending) and we always pick a boundary element (like the last element) as the pivot, the partition splits are extremely skewed (size 0 and N minus 1). The recurrence collapses to: T(N) equals T(N minus 1) plus O(N) equals O(N raised to the power of 2) Hinglish Concept: Quick sort me partition ka matlab hai ki pivot ke left me choti values aur right me badi values set kar dena. Agar array pehle se hi fully sorted ho aur hum aakhri element ko pivot chunein, to hume divide karne par ek side 0 aur dusri side N minus 1 elements milenge. Har step par yahi unbalanced partition banne se code recursively slow ho jata hai aur complexity O(N raised to the power of 2) ban jati hai.", "start_ms": 418668, "end_ms": 492492}, {"element_id": "q7", "text": "Question 7: What is the recurrence relation for Merge Sort? Why does it require O(N) space?", "start_ms": 493992, "end_ms": 500376}, {"element_id": "a7", "text": "Answer: Recurrence Relation: In all execution cases (best, average, worst), Merge Sort recursively splits the array into two equal halves. This results in the strict recurrence relation: T(N) equals 2T(N over 2) plus O(N) According to Master's Theorem, this evaluates to a guaranteed O(N \\log N) time complexity. Space Penalty: Merging two sorted subarrays in minus place without using extra memory takes O(N raised to the power of 2) shift operations, which ruins the time bound. To achieve linear O(N) merge operations, we must copy the elements into an auxiliary temporary array and select them back in order. Hence, it requires O(N) helper space. Hinglish Concept: Merge sort hamesha array ko beech se do barabar hisso me todta hai, isliye iska formula hamesha T(N) equals 2T(N over 2) plus O(N) banta hai aur time fix O(N \\log N) rehta hai. Par issue ye hai ki split elements ko wapas order me jodne (merge karne) ke liye ek temporary array ki zaroorat padti hai, jis wajah se ye algorithm memory me O(N) space consume karta hai.", "start_ms": 501376, "end_ms": 584440}, {"element_id": "q8", "text": "Question 8: Why is Quick Sort practically faster than Merge Sort and Heap Sort in production?", "start_ms": 585940, "end_ms": 592084}, {"element_id": "a8", "text": "Answer: Locality of Reference: Quick sort performs partitioning in minus place and reads contiguous memory blocks. This leverages modern CPU cache hierarchies, keeping cache misses to a minimum. No Allocation Overhead: Unlike Merge sort, which allocates and frees auxiliary arrays continuously during recursion, Quick sort uses zero extra helper arrays. Fewer Tree Pointer Jumps: Heap sort references indexes like 2i plus 1 and 2i plus 2 which forces the CPU to jump non minus contiguously in memory, leading to continuous cache misses. Worst minus Case Avoidance: By implementing randomized pivots or Median minus of minus Three techniques, the probability of encountering the O(N raised to the power of 2) worst case in production is statistically negligible. Hinglish Concept: Quick sort in minus place swap karta hai aur sequential data access use karta hai, jisse CPU cache memory fatfat data read karti hai (good locality). Merge sort me memory memory allocation cycles bar minus bar chalte hain, aur Heap sort me indexes randomly skip hote hain (jaise tree links) jis se speed slow ho jati hai. Randomized pivot se Quick Sort ka worst case bypass ho jata hai, isliye systems me isse sabse fast mana jata hai.", "start_ms": 593084, "end_ms": 678476}, {"element_id": "q9", "text": "Question 9: What is a Binary Heap? Detail parent minus child index relations in a 0 minus indexed array.", "start_ms": 679976, "end_ms": 687920}, {"element_id": "a9", "text": "Answer: A **Binary Heap** is a complete binary tree (all levels are completely filled except possibly the lowest, which is filled from left to right) stored inside a single linear array without pointers. In a **Max minus Heap**, every parent node's value is greater than or equal to its children. In a **Min minus Heap**, parent node values are less than or equal to children. 0 minus indexed Array Mapping: Left Child of index i equals 2i plus 1 Right Child of index i equals 2i plus 2 Parent of index i equals \\lfloor (i minus 1) over 2 \\rfloor Hinglish Concept: Binary Heap ek complete binary tree hai jisme bina pointers ke directly array me data store kiya jata hai. Max minus heap me topmost value hamesha sabse badi hoti hai. Array me parent aur child ke addresses fix hote hain: parent i ke children hamesha 2i plus 1 aur 2i plus 2 par honge, aur child i ka parent hamesha math floor logic `(i minus 1) over 2` par milega.", "start_ms": 688920, "end_ms": 754872}, {"element_id": "q10", "text": "Question 10: Explain the role of the `heapify()` routine. What is the time complexity of Heap Sort?", "start_ms": 756372, "end_ms": 762636}, {"element_id": "a10", "text": "Answer: heapify(): A recursive down minus heap routine that maintains the max minus heap property. Given an array, its size, and a target root index i, it compares the root with its left and right children. If a child is larger, it swaps the root with that child and recursively heapifies the affected subtree to sink the smaller parent value down. Heap Sort Process & Complexity: Build Max minus Heap from the input array in minus place: takes O(N) time. Repeatedly swap root (index 0, largest) with the last unsorted element, shrink heap size, and call `heapify(0)` to restore balance. This takes N steps of O(\\log N) each. Thus, Heap Sort guarantees a time complexity of O(N \\log N) in best, average, and worst cases, and requires O(1) auxiliary space. Hinglish Concept: `heapify()` function Max minus Heap property ko maintain karta hai. Agar root element baccho se chota hai, to use largest child ke sath swap karke neeche dhakel deta hai. Heap sort me pehle hum array ko Max minus Heap banate hain ( O(N) ), fir top elements ko nikal kar end me swap karte jate hain aur bache elements par `heapify` lagate hain. Iski performance constant space O(1) ke sath absolute guaranteed O(N \\log N) rehti hai.", "start_ms": 763636, "end_ms": 853252}, {"element_id": "q11", "text": "Question 11: How does Shell Sort optimize Insertion Sort? What is a gap sequence?", "start_ms": 854752, "end_ms": 860368}, {"element_id": "a11", "text": "Answer: Standard Insertion Sort is slow because it only compares and shifts adjacent elements (gap equals 1), causing a high volume of copy operations if a small value is at the far right. Shell Sort generalizes this by comparing elements separated by a gap. Gap Sequence: The gap starts large (e.g. gap equals N over 2) and decreases (e.g. N over 4, N over 8, and so on , 1). Elements at distance gap are compared and sorted using an insertion minus sort subroutine. By sorting distant elements first, small values move to their correct side quickly. When the final pass with gap equals 1 runs as a standard insertion sort, the array is nearly sorted, reducing element shifts to near zero. Hinglish Concept: Insertion sort me adjacent element swap hone ke karan data khisakane me bohot cycles waste hote hain. Shell sort isme ek `gap` concept lata hai. Pehle hum door minus door ke elements ko check karke swap karte hain aur fir gap ko chota karte jate hain. Last pass me jab gap 1 (standard insertion sort) hota hai, tab tak array almost sorted ho chuka hota hai aur shifts na ke barabar karne padte hain.", "start_ms": 861368, "end_ms": 938456}, {"element_id": "q12", "text": "Question 12: How does Radix Sort sort numbers without direct comparisons? Why does it require a stable sort subroutine?", "start_ms": 939956, "end_ms": 947612}, {"element_id": "a12", "text": "Answer: Radix sort is a non minus comparison sorting algorithm that avoids the Big Omega(N \\log N) lower bound. It sorts numbers digit minus by minus digit, starting from the Least Significant Digit (LSD) to the Most Significant Digit (MSD). Stable Sort Requirement: At each digit position (e.g. units, tens, hundreds), we distribute elements into 10 buckets (0 minus 9) using a subroutine (typically Counting Sort). This subroutine must be stable. If it is unstable, the sorting order established in previous digit passes will be scrambled and overwritten during the current digit pass, rendering the entire sort incorrect. Time Complexity: O(d times (N plus k)) where d is the number of digits and k is the digit base (radix). Hinglish Concept: Radix sort data ko aapas me compare nahi karta. Ye numbers ko unit place (last digit), fir tens place, fir hundreds place par discrete stable sorting (Counting Sort) laga kar sort karta hai. Counting sort ka stable hona isliye zaroori hai kyuki agar wo unstable hua, to tens place sort karte waqt units place ki pehle se ki hui sorting bigad jayegi. Iska time complexity linear O(d times (N plus k)) hota hai.", "start_ms": 948612, "end_ms": 1032804}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

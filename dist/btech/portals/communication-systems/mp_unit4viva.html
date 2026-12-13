@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 MPMC Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit IV: 8051 Assembly & Delay Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit4detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+                    STUDY</a>
+                <a href="mp_unit4exam.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+                    REVISION</a>
+                <a href="mp_experiments.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">LAB
+                    WORKSTATION</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit IV oral assessment. I will be evaluating your conceptual understanding of
+                        8051 assembly directives, memory addressing pointers, bit-addressable SFR regions, signed number
+                        constraints, loop time delays, and interrupt structures. Expand the cards below to see expected
+                        answers and simple Hinglish guides."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('basics')" id="tab-basics"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Basics
+                & Addressing</button>
+            <button onclick="filterViva('math')" id="tab-math"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Instructions
+                & Math</button>
+            <button onclick="filterViva('delays')" id="tab-delays"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Interrupts
+                & Delays</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div
+                class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically
+                        update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-emerald-500 text-emerald-400 font-mono-tech text-xs font-bold"
+                        id="txtScore">
+                        0 / 10
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- Q1: # Symbol vs No # Symbol -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV A, #25H</code>
+                            and <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV A, 25H</code>?
+                        </h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The difference lies in the addressing mode used to locate the source operand:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">MOV A, #25H (Immediate Addressing Mode):</strong> The `#`
+                                symbol indicates that \(25\text{H}\) is a constant immediate data value. The CPU
+                                directly loads this value into the Accumulator. No memory access is required.</li>
+                            <li><strong class="text-white">MOV A, 25H (Direct Addressing Mode):</strong> The absence of
+                                the `#` symbol indicates that \(25\text{H}\) is a direct memory address in the internal
+                                RAM. The CPU reads the byte value stored at RAM address \(25\text{H}\) and loads it into
+                                the Accumulator.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong>
+                        • <strong class="text-white"># (Immediate):</strong> `#` ka matlab hai "Direct Samaan". Aapne
+                        seedhe \(25\text{H}\) uthakar pocket (Accumulator) mein daal diya.
+                        <br>
+                        • <strong class="text-white">No # (Direct RAM address):</strong> Bina `#` ke, \(25\text{H}\) ek
+                        cupboard ka box number (address) hai. Aapko pehle us room ke dabba number \(25\text{H}\) par
+                        jana padega, usme jo data rakha hai use nikal kar Accumulator mein lana padega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: Register Indirect Pointer Constraints -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">Which registers can be used for indirect addressing
+                            with the <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">@</code> symbol?
+                            Why can't we use R2 to R7?</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>In the 8051, only registers <strong class="text-white">R0</strong> and <strong
+                                class="text-white">R1</strong> can be used as pointer registers for indirect addressing
+                            of the internal RAM using the `@` symbol (e.g., `MOV A, @R0` or `MOV @R1, #05H`). For
+                            external data memory, the 16-bit **DPTR** is used (e.g., `MOVX A, @DPTR`).</p>
+                        <p><strong>Why R2-R7 cannot be used:</strong> This is a physical constraint of the instruction
+                            set design. The 8051 opcode allocates only 1 bit in its binary instruction format to select
+                            the pointer register during indirect operations (0 select maps to R0, 1 select maps to R1).
+                            There are no additional bits in the control unit path to decode R2 through R7 as pointer
+                            registers.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 mein pointer register ka kaam sirf <strong
+                            class="text-white">R0</strong> aur <strong class="text-white">R1</strong> hi kar sakte hain
+                        (using `@R0` or `@R1`). Baki ke registers (\(R_2 - R_7\)) sirf direct data store kar sakte hain,
+                        pointer ki tarah address hold nahi kar sakte. Aisa isliye hai kyunki hardware level par
+                        instruction frame mein select switch sirf 1 bit ka hai (0 = R0, 1 = R1), baaki registers ko
+                        decode karne ki wiring hi nahi hai!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Indexed Addressing & MOVC -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is Indexed Addressing Mode, and why is the
+                            <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOVC</code>
+                            instruction used instead of <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV</code>?</h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p><strong>Indexed Addressing Mode:</strong> The effective address is calculated as the sum of a
+                            base pointer register and an offset register (e.g., `A + DPTR` or `A + PC`). </p>
+                        <p><strong>Why `MOVC` is used:</strong> The 8051 uses a Harvard architecture with separate
+                            physical memory spaces for program code (ROM) and user data (RAM). </p>
+                        <ul class="list-disc list-inside space-y-1 pl-1 text-slate-400">
+                            <li>The standard <code class="text-white">MOV</code> instruction can only access internal
+                                data RAM.</li>
+                            <li>To read constants, lookup tables, or display profiles stored in the **Program ROM**, the
+                                CPU must assert the \(\overline{PSEN}\) (Program Store Enable) strobe. This is triggered
+                                exclusively by the <strong class="text-white">`MOVC` (Move Code)</strong> instruction:
+                                <p class="text-center font-bold text-cyan-400 my-1">$$A \leftarrow ROM[A + DPTR]$$</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 Harvard architecture use karta hai, jisme program
+                        (ROM) aur data (RAM) ke raste alag hain. Normal `MOV` sirf RAM se baat kar sakta hai. Agar aapko
+                        program ROM mein rakhi lookup table ya constant data (jaise LCD character codes) padhna hai, toh
+                        aapko <strong class="text-white">`MOVC` (Move Code)</strong> use karna padega. Yeh base DPTR aur
+                        offset ACC ko add karke direct ROM se data khinch leta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: LJMP vs AJMP vs SJMP -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">Compare SJMP, AJMP, and LJMP in terms of
+                            instruction size and addressing range.</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 offers three jump instructions to optimize code size in memory-constrained designs:
+                        </p>
+                        <ul class="list-disc list-inside space-y-3 text-slate-400">
+                            <li><strong class="text-white">1. SJMP (Short Jump - 2 Bytes):</strong> Uses an 8-bit signed
+                                relative displacement.
+                                <br>• **Range:** \(-128 \text{ to } +127\) bytes relative to the next instruction
+                                address.
+                            </li>
+                            <li><strong class="text-white">2. AJMP (Absolute Jump - 2 Bytes):</strong> Uses an 11-bit
+                                absolute address. The 11 address bits are packed directly into the 2-byte instruction (3
+                                bits in opcode, 8 bits in the second byte).
+                                <br>• **Range:** The jump must be within the same **2KB page** of code memory.
+                            </li>
+                            <li><strong class="text-white">3. LJMP (Long Jump - 3 Bytes):</strong> Uses a full 16-bit
+                                absolute destination address.
+                                <br>• **Range:** Allows branching anywhere within the entire **64KB** program code
+                                space.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 mein jumps teen types ke hote hain:
+                        <br>
+                        • <strong class="text-white">SJMP (Short):</strong> Ek chota jump jo sirf aaspas ke gharon
+                        (\(-128 \text{ to } +127\) bytes) me kood sakta hai (2 bytes size).
+                        <br>
+                        • <strong class="text-white">AJMP (Absolute):</strong> Yeh chota ghoomaav hai jo sirf apne hi
+                        block (2KB page boundary) ke andar jump kar sakta hai (2 bytes size).
+                        <br>
+                        • <strong class="text-white">LJMP (Long):</strong> Yeh sabse bada jump hai jo bina kisi limit ke
+                        pure <strong class="text-white">64KB ROM</strong> mein kahin bhi chala jata hai (3 bytes size).
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: Signed Overflow Math & OV Flag -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="math">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the Overflow (OV) flag calculated during
+                            signed addition? Give its XOR logical expression.</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>During signed arithmetic operations, the MSB (bit 7) represents the sign (0 for positive, 1
+                            for negative). If the result of an addition exceeds the signed limit (\(-128\) to \(+127\)),
+                            the sign bit flips incorrectly, producing a signed overflow error.</p>
+                        <p>The hardware detects this error and sets the **OV (Overflow) flag** (bit 2 in PSW) by
+                            performing an exclusive-OR (XOR) of the carry generated from bit 6 and bit 7:</p>
+                        <p class="text-center font-bold text-cyan-400">$$OV = CY_7 \oplus CY_6$$</p>
+                        <p>Where \(CY_7\) is the carry from bit 7 (stored in the Carry flag), and \(CY_6\) is the carry
+                            generated from bit 6.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Signed addition mein agar result \(+127\) se upar
+                        nikal jaye, toh sign bit galti se flip ho jayegi aur system negative numbers dikhane lagega
+                        (Signed Error). Is error ko pakadne ke liye CPU ki digital circuit carry bits ka XOR operation
+                        karti hai: <strong class="text-white">\(OV = CY_7 \oplus CY_6\)</strong>. Agar dono carries
+                        different hain, toh OV flag set (1) ho jata hai, jiska matlab hai result out of range hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: Role of B Register in Math -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="math">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the B Register utilized during MUL and DIV
+                            operations? Where are results stored?</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The **B Register** (SFR address `F0H`) is an auxiliary register used specifically during
+                            multiplication and division operations:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">During Multiplication (`MUL AB`):</strong> The 8-bit unsigned
+                                value in ACC is multiplied by the 8-bit value in B. The 16-bit result is split: **B
+                                holds the higher byte (MSB)**, and **ACC holds the lower byte (LSB)**.</li>
+                            <li><strong class="text-white">During Division (`DIV AB`):</strong> The 8-bit value in ACC
+                                is divided by the 8-bit value in B. The resulting **Quotient is stored in ACC**, and the
+                                **Remainder is stored in the B Register**. (If B contains 0, the Overflow flag is set).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Register B ka main role multiplication aur division
+                        mein hi hota hai:
+                        <br>
+                        • <strong class="text-white">MUL AB:</strong> ACC aur B ke multiplication ka 16-bit product
+                        split hota hai—bada aadha (high byte) <strong class="text-white">B register</strong> mein aur
+                        chota aadha (low byte) <strong class="text-white">ACC</strong> mein jata hai.
+                        <br>
+                        • <strong class="text-white">DIV AB:</strong> ACC ko B se divide karne par, <strong
+                            class="text-white">ACC (Quotient)</strong> holds the answer, and <strong
+                            class="text-white">B (Remainder)</strong> holds the leftover.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: Rotate Instructions Differences -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="math">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">RL A</code> and
+                            <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">RLC A</code>?
+                        </h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Both instructions rotate the bits of the Accumulator to the left, but they differ in how they
+                            handle the Carry (CY) flag:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">RL A (Rotate Left):</strong> Rotates the 8 bits of ACC left
+                                by 1 bit. The MSB (bit 7) wraps around directly to become the LSB (bit 0):
+                                <p class="text-center font-bold text-slate-200">$$ACC_0 \leftarrow ACC_7$$</p>
+                                The Carry flag is completely unaffected by this operation.
+                            </li>
+                            <li><strong class="text-white">RLC A (Rotate Left through Carry):</strong> Rotates a total
+                                of 9 bits (the 8 bits of ACC plus the 1-bit Carry flag). The MSB (bit 7) moves into the
+                                Carry flag, and the old Carry flag value moves into Bit 0:
+                                <p class="text-center font-bold text-slate-200">$$CY \leftarrow ACC_7 \quad \text{and}
+                                    \quad ACC_0 \leftarrow \text{old } CY$$</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong>
+                        • <strong class="text-white">RL A:</strong> Yeh ek closed loop hai jisme sirf Accumulator ke
+                        8-bits aapas mein ghoomte hain. Bit 7 jump karke direct Bit 0 par aa jati hai, Carry flag se koi
+                        lena-dena nahi hota.
+                        <br>
+                        • <strong class="text-white">RLC A:</strong> Is loop mein <strong class="text-white">Carry Flag
+                            (CY)</strong> ko bhi ek node bana diya jata hai (total 9-bits circular shift). Bit 7 pehle
+                        Carry flag mein jati hai, aur Carry flag ka purana data Bit 0 mein enter karta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: Bit Addresses for I/O & RAM -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(8)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the concept of bit-addressing. What is the
+                            physical bit address of Port 1 Pin 5 (P1.5)?</h4>
+                    </div>
+                    <span id="arrow-8"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-8"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 contains a specialized Boolean Processor. It supports direct bit manipulation (using
+                            commands like `SETB`, `CLR`, `CPL`) inside two distinct memory regions:</p>
+                        <ol class="list-decimal list-inside space-y-1.5 pl-1">
+                            <li><strong>Bit-Addressable RAM (20H - 2FH):</strong> 16 bytes representing 128 individual
+                                bit-addresses from `00H` to `7FH`.</li>
+                            <li><strong>Bit-Addressable SFRs:</strong> Registers whose hex byte addresses end in 0 or 8
+                                (P0, P1, P2, P3, TCON, SCON, PSW, IE, IP, ACC, B).</li>
+                        </ol>
+                        <p><strong>Calculating Bit Address for P1.5:</strong></p>
+                        <p>The byte address of Port 1 is **`90H`**. Since Port 1 is bit-addressable, the individual bits
+                            start at bit-address `90H` (for P1.0) and end at `97H` (for P1.7):</p>
+                        <p class="text-center font-bold text-cyan-400">$$\text{Bit Address of P1.5} = \text{Base Address
+                            } (90\text{H}) + \text{Pin Index } (5) = 95\text{H}$$</p>
+                        <p>Thus, writing `SETB P1.5` compiles directly to the instruction `SETB 95H`.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 ke paas direct single-bit control wires hote
+                        hain. Jab humein kisi LED ko bina poore Port ko disturb kiye sirf ek pin par toggle karna ho,
+                        toh hum bit addressing use karte hain. Jaise Port 1 ka byte address <strong
+                            class="text-white">`90H`</strong> hai, toh P1.5 ka direct physical address <strong
+                            class="text-white">`95H` (`90H + 5`)</strong> ho jayega. Compiler is `SETB P1.5` ko machine
+                        code me `SETB 95H` likhta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: Hardware Interrupts & Vector Addresses -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="delays">
+                <div onclick="toggleAnswer(9)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">How many hardware interrupts does the 8051 support?
+                            State their vector addresses.</h4>
+                    </div>
+                    <span id="arrow-9"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-9"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Excluding System Reset (which starts execution at vector `0000H`), the 8051 supports **5
+                            active hardware interrupts**. Each interrupt is mapped to a specific starting memory
+                            address, known as its **Vector Address**:</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 max-w-sm">
+                            <table class="w-full text-left border-collapse text-[10px] font-mono-tech text-slate-400">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-2">Interrupt Source</th>
+                                        <th class="p-2 text-center">Vector Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60">
+                                    <tr>
+                                        <td class="p-2">1. External Interrupt 0 (INT0)</td>
+                                        <td class="p-2 text-center text-white font-bold">0003H</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">2. Timer 0 Overflow (TF0)</td>
+                                        <td class="p-2 text-center text-white font-bold">000BH</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">3. External Interrupt 1 (INT1)</td>
+                                        <td class="p-2 text-center text-white font-bold">0013H</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">4. Timer 1 Overflow (TF1)</td>
+                                        <td class="p-2 text-center text-white font-bold">001BH</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">5. Serial Port Transmit/Receive (RI/TI)</td>
+                                        <td class="p-2 text-center text-white font-bold">0023H</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 mein total 5 interrupts hote hain jo main program
+                        ko rok kar directly unke assigned addresses (<strong class="text-white">Vector
+                            addresses</strong>) par jump karwa dete hain taaki unki service routine run ho sake. Inn
+                        vector addresses ko ratna asan hai: sabhi addresses ke beech ka gap exact <strong
+                            class="text-white">8 bytes</strong> ka hota hai (jaise `0003H`, use 8 badhao `000BH`, fir 8
+                        badhao `0013H`, aur aage).
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: Time Delay Calculation Math -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="delays">
+                <div onclick="toggleAnswer(10)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do you calculate the exact software time delay
+                            generated by a nested loop in the 8051?</h4>
+                    </div>
+                    <span id="arrow-10"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-10"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>To calculate the exact software delay, we multiply the total number of **Machine Cycles
+                            (MC)** executed in the loop by the single machine cycle duration period (\(T_{\text{mc}}\)):
+                        </p>
+                        <p class="text-center">$$\text{Delay} = \text{Total MC} \times T_{\text{mc}}$$</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400 pl-1">
+                            <li><strong>1. Calculate \(T_{\text{mc}}\):</strong> In a standard 12T 8051 chip running
+                                with crystal frequency \(XTAL\):
+                                $$\omega_{\text{mc}} = \frac{XTAL}{12} \implies T_{\text{mc}} =
+                                \frac{1}{\omega_{\text{mc}}} = \frac{12}{XTAL}$$
+                                For an \(11.0592\text{ MHz}\) crystal: \(T_{\text{mc}} = 1.085\ \mu\text{s}\).
+                            </li>
+                            <li><strong>2. Count Machine Cycles (MC):</strong> Analyze loop instructions: `MOV` takes 1
+                                MC, and `DJNZ` takes 2 MC. Multiply the counts by loop iterations to find total machine
+                                cycles:
+                                <p class="text-center">$$MC_{\text{total}} = \text{Cycles}(\text{Outer loop setup}) +
+                                    R_1 \times [\text{Cycles}(\text{Inner loop setup}) + R_0 \times
+                                    \text{Cycles}(\text{DJNZ}) + \text{Cycles}(\text{DJNZ})]$$</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Loop delay nikalna bohot simple hai. Sabse pehle, ek
+                        single machine cycle ka time nikalo: standard 8051 mein \(12/\text{XTAL}\) (e.g., \(1.085
+                        \mu\text{s}\) for \(11.0592\text{ MHz}\)). Phir, instructions ke standard execution cycles jod
+                        lo (jaise `DJNZ` hamesha 2 cycles leta hai). Total cycles ko single machine step duration se
+                        multiply karne par exact delay time mil jata hai!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 MPMC VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_experiments.html" class="hover:underline text-rose-400 font-bold">NEXT: VIRTUAL LAB BENCH
+                    &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Active emerald state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active state styling on tabs
+            const tabs = ['all', 'basics', 'math', 'delays'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 10; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 10";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 8) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the difference between MOV A, #25H and MOV A, 25H?", "start_ms": 0, "end_ms": 7896}, {"element_id": "a1", "text": "Answer: The difference lies in the addressing mode used to locate the source operand: MOV A, #25H (Immediate Addressing Mode): The `#` symbol indicates that 25 H is a constant immediate data value. The CPU directly loads this value into the Accumulator. No memory access is required. MOV A, 25H (Direct Addressing Mode): The absence of the `#` symbol indicates that 25 H is a direct memory address in the internal RAM. The CPU reads the byte value stored at RAM address 25 H and loads it into the Accumulator. Hinglish Concept: • # (Immediate): `#` ka matlab hai \"Direct Samaan\". Aapne seedhe 25 H uthakar pocket (Accumulator) mein daal diya. • No # (Direct RAM address): Bina `#` ke, 25 H ek cupboard ka box number (address) hai. Aapko pehle us room ke dabba number 25 H par jana padega, usme jo data rakha hai use nikal kar Accumulator mein lana padega.", "start_ms": 8896, "end_ms": 75712}, {"element_id": "q2", "text": "Question 2: Which registers can be used for indirect addressing with the @ symbol? Why can't we use R2 to R7?", "start_ms": 77212, "end_ms": 84484}, {"element_id": "a2", "text": "Answer: In the 8051, only registers R0 and R1 can be used as pointer registers for indirect addressing of the internal RAM using the `@` symbol (e.g., `MOV A, @R0` or `MOV @R1, #05H`). For external data memory, the 16 minus bit **DPTR** is used (e.g., `MOVX A, @DPTR`). Why R2 minus R7 cannot be used: This is a physical constraint of the instruction set design. The 8051 opcode allocates only 1 bit in its binary instruction format to select the pointer register during indirect operations (0 select maps to R0, 1 select maps to R1). There are no additional bits in the control unit path to decode R2 through R7 as pointer registers. Hinglish Concept: 8051 mein pointer register ka kaam sirf R0 aur R1 hi kar sakte hain (using `@R0` or `@R1`). Baki ke registers (R 2 minus R 7) sirf direct data store kar sakte hain, pointer ki tarah address hold nahi kar sakte. Aisa isliye hai kyunki hardware level par instruction frame mein select switch sirf 1 bit ka hai (0 equals R0, 1 equals R1), baaki registers ko decode karne ki wiring hi nahi hai!", "start_ms": 85484, "end_ms": 167636}, {"element_id": "q3", "text": "Question 3: What is Indexed Addressing Mode, and why is the MOVC instruction used instead of MOV?", "start_ms": 169136, "end_ms": 176216}, {"element_id": "a3", "text": "Answer: Indexed Addressing Mode: The effective address is calculated as the sum of a base pointer register and an offset register (e.g., `A plus DPTR` or `A plus PC`). Why `MOVC` is used: The 8051 uses a Harvard architecture with separate physical memory spaces for program code (ROM) and user data (RAM). The standard MOV instruction can only access internal data RAM. To read constants, lookup tables, or display profiles stored in the **Program ROM**, the CPU must assert the \\overline PSEN (Program Store Enable) strobe. This is triggered exclusively by the `MOVC` (Move Code) instruction: A less than or equal to ftarrow ROM [ A plus DPTR ] Hinglish Concept: 8051 Harvard architecture use karta hai, jisme program (ROM) aur data (RAM) ke raste alag hain. Normal `MOV` sirf RAM se baat kar sakta hai. Agar aapko program ROM mein rakhi lookup table ya constant data (jaise LCD character codes) padhna hai, toh aapko `MOVC` (Move Code) use karna padega. Yeh base DPTR aur offset ACC ko add karke direct ROM se data khinch leta hai.", "start_ms": 177216, "end_ms": 255408}, {"element_id": "q4", "text": "Question 4: Compare SJMP, AJMP, and LJMP in terms of instruction size and addressing range.", "start_ms": 256908, "end_ms": 265260}, {"element_id": "a4", "text": "Answer: The 8051 offers three jump instructions to optimize code size in memory minus constrained designs: 1. SJMP (Short Jump minus 2 Bytes): Uses an 8 minus bit signed relative displacement. • **Range:** minus 128 to plus 127 bytes relative to the next instruction address. 2. AJMP (Absolute Jump minus 2 Bytes): Uses an 11 minus bit absolute address. The 11 address bits are packed directly into the 2 minus byte instruction (3 bits in opcode, 8 bits in the second byte). • **Range:** The jump must be within the same **2KB page** of code memory. 3. LJMP (Long Jump minus 3 Bytes): Uses a full 16 minus bit absolute destination address. • **Range:** Allows branching anywhere within the entire **64KB** program code space. Hinglish Concept: 8051 mein jumps teen types ke hote hain: • SJMP (Short): Ek chota jump jo sirf aaspas ke gharon ( minus 128 to plus 127 bytes) me kood sakta hai (2 bytes size). • AJMP (Absolute): Yeh chota ghoomaav hai jo sirf apne hi block (2KB page boundary) ke andar jump kar sakta hai (2 bytes size). • LJMP (Long): Yeh sabse bada jump hai jo bina kisi limit ke pure 64KB ROM mein kahin bhi chala jata hai (3 bytes size).", "start_ms": 266260, "end_ms": 358276}, {"element_id": "q5", "text": "Question 5: How is the Overflow (OV) flag calculated during signed addition? Give its XOR logical expression.", "start_ms": 359776, "end_ms": 367744}, {"element_id": "a5", "text": "Answer: During signed arithmetic operations, the MSB (bit 7) represents the sign (0 for positive, 1 for negative). If the result of an addition exceeds the signed limit ( minus 128 to plus 127), the sign bit flips incorrectly, producing a signed overflow error. The hardware detects this error and sets the **OV (Overflow) flag** (bit 2 in PSW) by performing an exclusive minus OR (XOR) of the carry generated from bit 6 and bit 7: OV equals CY 7 \\oplus CY 6 Where CY 7 is the carry from bit 7 (stored in the Carry flag), and CY 6 is the carry generated from bit 6. Hinglish Concept: Signed addition mein agar result plus 127 se upar nikal jaye, toh sign bit galti se flip ho jayegi aur system negative numbers dikhane lagega (Signed Error). Is error ko pakadne ke liye CPU ki digital circuit carry bits ka XOR operation karti hai: OV equals CY 7 \\oplus CY 6. Agar dono carries different hain, toh OV flag set (1) ho jata hai, jiska matlab hai result out of range hai.", "start_ms": 368744, "end_ms": 448184}, {"element_id": "q6", "text": "Question 6: How is the B Register utilized during MUL and DIV operations? Where are results stored?", "start_ms": 449684, "end_ms": 457100}, {"element_id": "a6", "text": "Answer: The **B Register** (SFR address `F0H`) is an auxiliary register used specifically during multiplication and division operations: During Multiplication (`MUL AB`): The 8 minus bit unsigned value in ACC is multiplied by the 8 minus bit value in B. The 16 minus bit result is split: **B holds the higher byte (MSB)**, and **ACC holds the lower byte (LSB)**. During Division (`DIV AB`): The 8 minus bit value in ACC is divided by the 8 minus bit value in B. The resulting **Quotient is stored in ACC**, and the **Remainder is stored in the B Register**. (If B contains 0, the Overflow flag is set). Hinglish Concept: Register B ka main role multiplication aur division mein hi hota hai: • MUL AB: ACC aur B ke multiplication ka 16 minus bit product split hota hai—bada aadha (high byte) B register mein aur chota aadha (low byte) ACC mein jata hai. • DIV AB: ACC ko B se divide karne par, ACC (Quotient) holds the answer, and B (Remainder) holds the leftover.", "start_ms": 458100, "end_ms": 529452}, {"element_id": "q7", "text": "Question 7: What is the difference between RL A and RLC A?", "start_ms": 530952, "end_ms": 535944}, {"element_id": "a7", "text": "Answer: Both instructions rotate the bits of the Accumulator to the left, but they differ in how they handle the Carry (CY) flag: RL A (Rotate Left): Rotates the 8 bits of ACC left by 1 bit. The MSB (bit 7) wraps around directly to become the LSB (bit 0): ACC 0 less than or equal to ftarrow ACC 7 The Carry flag is completely unaffected by this operation. RLC A (Rotate Left through Carry): Rotates a total of 9 bits (the 8 bits of ACC plus the 1 minus bit Carry flag). The MSB (bit 7) moves into the Carry flag, and the old Carry flag value moves into Bit 0: CY less than or equal to ftarrow ACC 7 and ACC 0 less than or equal to ftarrow old CY Hinglish Concept: • RL A: Yeh ek closed loop hai jisme sirf Accumulator ke 8 minus bits aapas mein ghoomte hain. Bit 7 jump karke direct Bit 0 par aa jati hai, Carry flag se koi lena minus dena nahi hota. • RLC A: Is loop mein Carry Flag (CY) ko bhi ek node bana diya jata hai (total 9 minus bits circular shift). Bit 7 pehle Carry flag mein jati hai, aur Carry flag ka purana data Bit 0 mein enter karta hai.", "start_ms": 536944, "end_ms": 619144}, {"element_id": "q8", "text": "Question 8: Explain the concept of bit minus addressing. What is the physical bit address of Port 1 Pin 5 (P1.5)?", "start_ms": 620644, "end_ms": 629380}, {"element_id": "a8", "text": "Answer: The 8051 contains a specialized Boolean Processor. It supports direct bit manipulation (using commands like `SETB`, `CLR`, `CPL`) inside two distinct memory regions: Bit minus Addressable RAM (20H minus 2FH): 16 bytes representing 128 individual bit minus addresses from `00H` to `7FH`. Bit minus Addressable SFRs: Registers whose hex byte addresses end in 0 or 8 (P0, P1, P2, P3, TCON, SCON, PSW, IE, IP, ACC, B). Calculating Bit Address for P1.5: The byte address of Port 1 is **`90H`**. Since Port 1 is bit minus addressable, the individual bits start at bit minus address `90H` (for P1.0) and end at `97H` (for P1.7): Bit Address of P1.5 equals Base Address (90 H ) plus Pin Index (5) equals 95 H Thus, writing `SETB P1.5` compiles directly to the instruction `SETB 95H`. Hinglish Concept: 8051 ke paas direct single minus bit control wires hote hain. Jab humein kisi LED ko bina poore Port ko disturb kiye sirf ek pin par toggle karna ho, toh hum bit addressing use karte hain. Jaise Port 1 ka byte address `90H` hai, toh P1.5 ka direct physical address `95H` (`90H plus 5`) ho jayega. Compiler is `SETB P1.5` ko machine code me `SETB 95H` likhta hai.", "start_ms": 630380, "end_ms": 734564}, {"element_id": "q9", "text": "Question 9: How many hardware interrupts does the 8051 support? State their vector addresses.", "start_ms": 736064, "end_ms": 743096}, {"element_id": "a9", "text": "Answer: Excluding System Reset (which starts execution at vector `0000H`), the 8051 supports **5 active hardware interrupts**. Each interrupt is mapped to a specific starting memory address, known as its **Vector Address**: Interrupt Source Vector Address 1. External Interrupt 0 (INT0) 0003H 2. Timer 0 Overflow (TF0) 000BH 3. External Interrupt 1 (INT1) 0013H 4. Timer 1 Overflow (TF1) 001BH 5. Serial Port Transmit over Receive (RI over TI) 0023H Hinglish Concept: 8051 mein total 5 interrupts hote hain jo main program ko rok kar directly unke assigned addresses (Vector addresses) par jump karwa dete hain taaki unki service routine run ho sake. Inn vector addresses ko ratna asan hai: sabhi addresses ke beech ka gap exact 8 bytes ka hota hai (jaise `0003H`, use 8 badhao `000BH`, fir 8 badhao `0013H`, aur aage).", "start_ms": 744096, "end_ms": 821376}, {"element_id": "q10", "text": "Question 10: How do you calculate the exact software time delay generated by a nested loop in the 8051?", "start_ms": 822876, "end_ms": 829788}, {"element_id": "a10", "text": "Answer: To calculate the exact software delay, we multiply the total number of **Machine Cycles (MC)** executed in the loop by the single machine cycle duration period (T_ mc ): Delay equals Total MC times T_ mc 1. Calculate T_ mc : In a standard 12T 8051 chip running with crystal frequency XTAL: omega_ mc equals XTAL over 12 \\implies T_ mc equals \\frac 1 omega_ mc equals 12 over XTAL For an 11.0592 MHz crystal: T_ mc equals 1.085\\ mu s . 2. Count Machine Cycles (MC): Analyze loop instructions: `MOV` takes 1 MC, and `DJNZ` takes 2 MC. Multiply the counts by loop iterations to find total machine cycles: MC_ total equals Cycles ( Outer loop setup ) plus R 1 times [ Cycles ( Inner loop setup ) plus R 0 times Cycles ( DJNZ ) plus Cycles ( DJNZ ) ] Hinglish Concept: Loop delay nikalna bohot simple hai. Sabse pehle, ek single machine cycle ka time nikalo: standard 8051 mein 12 over XTAL (e.g., 1.085 mu s for 11.0592 MHz ). Phir, instructions ke standard execution cycles jod lo (jaise `DJNZ` hamesha 2 cycles leta hai). Total cycles ko single machine step duration se multiply karne par exact delay time mil jata hai!", "start_ms": 830788, "end_ms": 932788}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

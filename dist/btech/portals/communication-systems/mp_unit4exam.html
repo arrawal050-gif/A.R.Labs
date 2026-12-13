@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit IV: 8051 Assembly & Delay Exam Console
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Delay Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit4detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="mp_unit4viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="mp_experiments.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">LAB WORKSTATION</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Using standard decimal arithmetic for Hex limits:</strong> In 8051 assembly, any immediate hexadecimal constant must end with an 'H'. If the first digit of the hexadecimal constant is an alphabet (A to F), you must prepend a zero. For example, write `MOV A, #0A5H` instead of `MOV A, #A5H` to prevent compiler syntax errors.</li>
+                    <li><strong class="text-rose-300">Forgetting the opposite stack directions of 8086 and 8051:</strong> In 8086, pushing to the stack decrements the stack pointer. In 8051, <strong class="text-rose-300">pushing increments SP by 1</strong> (\(SP \leftarrow SP + 1\)). Also, the 8051 SP is initialized to `07H` by default on reset, meaning the first pushed byte goes to RAM address `08H`.</li>
+                    <li><strong class="text-rose-300">The 12T machine cycle clock divider:</strong> In standard 8051 chips, 1 machine cycle takes exactly **12 oscillator clock periods**. For an \(11.0592\text{ MHz}\) crystal, the machine frequency is \(\frac{11.0592}{12} = 921.6\text{ kHz}\), giving an instruction cycle duration of \(1.085 \mu\text{s}\) (not \(1 \mu\text{s}\)).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Assembly Language Structure & Directives (Q4A from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Explain the structure of an 8051 Assembly language instruction and the roles of standard directives.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Structure of an Assembly Instruction:</strong></p>
+                    <p class="text-xs">Each line of an 8051 assembly program follows a structured four-field syntax:</p>
+                    <div class="bg-slate-950/60 p-3 rounded-lg border border-slate-850/80 text-xs font-mono-tech text-cyan-400 text-center mb-4">
+                        [LABEL:] &nbsp; MNEMONIC &nbsp; [OPERAND(S)] &nbsp; [; COMMENT]
+                    </div>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs text-slate-400 font-mono-tech">
+                        <li><strong class="text-white">Label (Optional):</strong> A user-defined name representing a memory address (e.g., `START:`). It must end with a colon.</li>
+                        <li><strong class="text-white">Mnemonic (Opcode):</strong> The executable instruction command that tells the CPU what operation to perform (e.g., `MOV`, `ADD`, `DJNZ`).</li>
+                        <li><strong class="text-white">Operands:</strong> The data or registers being manipulated. It can have zero, one, or two arguments (e.g., `A, #25H` where A is the destination and #25H is the source).</li>
+                        <li><strong class="text-white">Comment (Optional):</strong> Explains the code logic. Must begin with a semicolon (`;`).</li>
+                    </ul>
+
+                    <p class="font-bold text-white mt-4">2. Core Assembler Directives:</p>
+                    <p class="text-xs">Assembler directives (pseudo-opcodes) are instructions to the compiler/assembler during compilation, rather than commands executed by the CPU directly:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <p>• <strong>ORG (Origin):</strong> Tells the assembler where to locate subsequent code starting at a specific memory address.</p>
+                        <p class="pl-4"><span class="text-cyan-400">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">ORG 0000H</code> (starts main program at code address 0000H).</p>
+                        <p>• <strong>DB (Define Byte):</strong> Reserves 1 byte (8 bits) of memory for a variable or constant.</p>
+                        <p class="pl-4"><span class="text-cyan-400">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">DATA_VAL DB 45H</code>.</p>
+                        <p>• <strong>EQU (Equate):</strong> Used to define a constant name for a value (like `#define` in C).</p>
+                        <p class="pl-4"><span class="text-cyan-400">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">COUNT EQU 05H</code>.</p>
+                        <p>• <strong>END:</strong> Required at the absolute end of the source file to terminate the assembly process.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> 8051 assembly code ki har line 4 parts me likhi jati hai: `Label` (pata tag), `Mnemonic` (kaam ka command), `Operands` (registers/data jise badalna hai), aur `Comment` (samjhne ke liye). <strong class="text-white">Directives</strong> jaise `ORG`, `DB`, `EQU` actual CPU commands nahi hote—ye compile karte waqt compiler ko instruction dene ke kaam aate hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: LCALL vs ACALL (Q4B from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Differentiate between LCALL (Long Call) and ACALL (Absolute Call) instructions in the 8051.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Both instructions are used to call a subroutine. However, they differ in size, address range, and execution:</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-3">PARAMETER</th>
+                                    <th class="p-3 text-cyan-400">LCALL (LONG CALL)</th>
+                                    <th class="p-3 text-purple-400">ACALL (ABSOLUTE CALL)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Instruction Size</td>
+                                    <td class="p-3 text-cyan-300">**3 Bytes** (1 byte opcode, 2 bytes target address)</td>
+                                    <td class="p-3 text-purple-300">**2 Bytes** (1 byte opcode combined with 3 address bits, 1 byte address)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Addressing Range</td>
+                                    <td class="p-3 text-cyan-300">Allows calling a subroutine anywhere within the full **64KB** program memory range.</td>
+                                    <td class="p-3 text-purple-300">Allows calling a subroutine within a **2KB** page range.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Target Address</td>
+                                    <td class="p-3 text-cyan-300">A full 16-bit address is loaded into the Program Counter (PC).</td>
+                                    <td class="p-3 text-purple-300">An 11-bit target address replaces the lower 11 bits of the PC. The upper 5 bits of PC remain unchanged.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Subroutines ko call karne ke liye hum use karte hain. <strong class="text-white">LCALL</strong> lamba call hai—yeh 3-byte ka hota hai aur pure 64KB memory range me kahin bhi jump kar sakta hai. <strong class="text-white">ACALL</strong> sasta (chota) call hai—yeh 2-byte ka hota hai aur sirf 2KB ke chote boundary blocks ke andar hi subroutines ko call kar sakta hai, jisse memory space bachti hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: 8051 Addressing Modes (Q4C from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Explain the various addressing modes available in the 8051 microcontroller with examples of each.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Addressing modes define how the CPU determines the operand's location (whether it resides in a register, directly inside the instruction as immediate data, or is calculated dynamically from memory). The 8051 uses five primary addressing modes:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white block mb-1">1. Immediate Addressing Mode:</strong>
+                            <p>The operand is a constant value preceded by the `#` symbol, declared inside the instruction itself.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">MOV A, #25H</code> (loads immediate value 25H into the Accumulator).</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">2. Register Addressing Mode:</strong>
+                            <p>The operand is stored directly inside one of the active registers (A, B, or R0-R7).</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">MOV A, R1</code> (copies contents of register R1 into the Accumulator).</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">3. Direct Addressing Mode:</strong>
+                            <p>The 8-bit RAM memory address is specified directly inside the instruction.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">MOV A, 30H</code> (copies data from RAM memory location 30H into the Accumulator).</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">4. Register Indirect Addressing Mode:</strong>
+                            <p>A register acts as a pointer holding the operand's memory address. Uses `@` symbol with registers R0 or R1 only.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">MOV A, @R0</code> (copies data from the memory location pointed to by R0 into the Accumulator).</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">5. Indexed Addressing Mode:</strong>
+                            <p>Used strictly to read constant lookup tables stored in Program ROM. The address is calculated as the sum of a base pointer (DPTR or PC) and an offset index stored in ACC. Uses the `MOVC` instruction.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> <code class="bg-slate-900 px-1.5 py-0.5 rounded text-cyan-300">MOVC A, @A+DPTR</code> (reads code byte from ROM address: ACC + DPTR).</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Data access karne ke tareeqe ko addressing mode kehte hain. Agar value direct de di ho toh <strong class="text-white">Immediate</strong> (has `#`), agar register to register transfer ho toh <strong class="text-white">Register</strong>, agar memory address direct likha ho toh <strong class="text-white">Direct</strong>, agar register pointer hold kar raha ho toh <strong class="text-white">Indirect</strong> (has `@`), aur agar ROM se constant dhoondhna ho toh <strong class="text-white">Indexed</strong> (has `MOVC`).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: 2 kHz Square Wave Generation (Q4C OR from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4(C) OR: Write an 8051 assembly program to generate a square wave of 2 kHz frequency on Port pin P1.5. Show step-by-step mathematical calculations for the delay (assume crystal frequency = 11.0592 MHz).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Mathematical Derivation:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <p>1. <strong>Calculate the Time Period (\(T\)) of the 2 kHz Wave:</strong></p>
+                        <p class="text-center">$$T = \frac{1}{f} = \frac{1}{2\text{ kHz}} = 0.5\text{ ms} = 500\ \mu\text{s}$$</p>
+                        
+                        <p>2. <strong>Calculate the required High/Low Half-Cycle Delay (\(T_d\)):</strong></p>
+                        <p class="text-slate-450">A square wave is symmetric, so the delay required for the high/low state is half the total period:</p>
+                        <p class="text-center font-bold text-slate-200">$$T_d = \frac{T}{2} = \frac{500\ \mu\text{s}}{2} = 250\ \mu\text{s}$$</p>
+
+                        <p>3. <strong>Determine the Machine Cycle Period (\(T_{\text{mc}}\)) of the 8051:</strong></p>
+                        <p class="text-slate-450">Using crystal frequency \(XTAL = 11.0592\text{ MHz}\):</p>
+                        <p class="text-center font-bold">$$f_{\text{mc}} = \frac{XTAL}{12} = \frac{11.0592\text{ MHz}}{12} = 921.6\text{ kHz}$$</p>
+                        <p class="text-center font-bold text-cyan-300">$$T_{\text{mc}} = \frac{1}{f_{\text{mc}}} = \frac{1}{921.6\text{ kHz}} = 1.085\ \mu\text{s}$$</p>
+
+                        <p>4. <strong>Calculate the required Timer Counts (\(N\)):</strong></p>
+                        <p class="text-center">$$N = \frac{\text{Target Delay } T_d}{T_{\text{mc}}} = \frac{250\ \mu\text{s}}{1.085\ \mu\text{s}} \approx 230 \text{ counts}$$</p>
+
+                        <p>5. <strong>Determine the Hex values to load into Timer Registers (using Timer 0, Mode 1):</strong></p>
+                        <p class="text-slate-450">Since Timer 0 Mode 1 is a 16-bit up-counter, the register values must be: \(65536 - N\):</p>
+                        <p class="text-center font-bold">$$\text{Load Value} = 65536 - 230 = 65306 = \text{FF1AH}$$</p>
+                        <p class="text-center font-bold text-cyan-400">$$\text{TH0} = \text{FFH} \quad \text{and} \quad \text{TL0} = \text{1AH}$$</p>
+                    </div>
+
+                    <p class="font-bold text-white mt-4">Fully Commented Assembly Program:</p>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+            ORG 0000H       ; Reset Vector
+            LJMP MAIN       ; Jump to Main Program
+
+            ORG 0030H       ; Avoid Interrupt Vector Table
+MAIN:       MOV TMOD, #01H  ; Configure Timer 0 in Mode 1 (16-bit)
+LOOP:       CPL P1.5        ; Complement Port pin P1.5 (toggle high/low)
+            ACALL DELAY     ; Call sub-routine to wait 250 microseconds
+            SJMP LOOP       ; Infinite Loop
+
+DELAY:      MOV TH0, #0FFH  ; Load higher 8-bit timer values
+            MOV TL0, #01AH  ; Load lower 8-bit timer values
+            SETB TR0        ; Start Timer 0
+WAIT:       JNB TF0, WAIT   ; Wait here until Timer 0 overflows (TF0=1)
+            CLR TR0         ; Stop Timer 0
+            CLR TF0         ; Clear Overflow Flag
+            RET             ; Return from subroutine
+            END             ; End of compiler program
+</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Wave generate karne ke liye pin ko lagatar Toggle (`CPL`) karna hota hai. \(2\text{ kHz}\) ka half-cycle delay nikalne ke liye calculation dhyan se dikhana: \(1/2\text{kHz} = 0.5\text{ms}\), jiska half-cycle \(250 \mu\text{s}\) hoga. Crystal frequency ko 12 se divide karke \(1.085 \mu\text{s}\) cycle time milta hai. \(250 \mu\text{s} / 1.085 \mu\text{s} \approx 230\) counts. Isko \(65536\) se minus karke hex load values (`TH0=FFH, TL0=1AH`) register mein daal denge!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Signed Number Arithmetic & OV Flag (Syllabus Core) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">SYLLABUS COMPLIANT</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain how the 8051 handles signed number arithmetic. How does the Overflow (OV) flag indicate errors in signed addition?</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Signed Numbers Representation:</strong></p>
+                    <p class="text-xs">The 8051 represents signed numbers using **8-bit 2's complement**. The most significant bit (MSB, bit 7) is reserved as the sign bit: **0 represents positive, and 1 represents negative**. The dynamic range is:</p>
+                    <p class="text-center font-bold text-slate-200 font-mono-tech">$$-128 \text{ to } +127 \quad (\text{Hexadecimal: } 80\text{H} \to 7\text{FH})$$</p>
+
+                    <p class="font-bold text-white mt-4">2. Role of the Overflow (OV) Flag:</p>
+                    <p class="text-xs">During signed arithmetic operations, if the result exceeds the capacity limit (\(-128\) or \(+127\)), an **Overflow** has occurred, leading to an incorrect sign change. The CPU's hardware logic automatically sets the **OV flag (bit 2 in PSW)** to 1 if there is a signed error.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-2 font-mono-tech text-xs text-slate-400">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px]">Mathematical Hardware Logic of OV Flag:</span>
+                        <p>The ALU computes the status of the OV flag using the XOR logic of carries generated from bit 6 and bit 7:</p>
+                        <p class="text-center font-bold text-slate-200">$$OV = CY_7 \oplus CY_6$$</p>
+                        <p class="text-slate-450 italic">Where \(CY_7\) is the carry from bit 7 (stored in the Carry flag), and \(CY_6\) is the carry from bit 6.</p>
+                        <p class="mt-2 text-white"><strong>Example:</strong> Add \(+96\) (`60H`) and \(+70\) (`46H`).</p>
+                        <pre class="bg-slate-900 p-2 rounded text-cyan-300 text-[10px]">
+  0110 0000   (+96)  -> No carry from bit 6 (CY6 = 0)
++ 0100 0110   (+70)
+-----------
+  1010 0110   (-90 in 2's complement - WRONG SIGN!) -> Carry out of bit 7 is 0 (CY7 = 0)
+
+Since CY7 = 0 and CY6 = 1: OV = 0 XOR 1 = 1.
+The OV flag is set to 1, indicating that the result exceeds +127.</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Signed numbers mein bit 7 sign bit hoti hai (0 = positive, 1 = negative). Agar do positive numbers ko add karne par result \(+127\) se zyada aa jaye, toh sign bit galti se 1 ho jayegi aur answer negative dikhane lagega (Signed Error). Is error ko hardware level par pakadne ke liye CPU <strong class="text-white">OV (Overflow) flag</strong> ko set kar deta hai. Iska mathematical logic carry bits XOR (\(CY_7 \oplus CY_6\)) se decide hota hai.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE ASSEMBLY NESTED-LOOP DELAY CALCULATOR -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">8051 Assembly Nested-Loop Delay Solver Sandbox</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter your desired time delay, select your chip's cycle ratio, and enter the crystal speed to instantly generate the required 8051 Assembly nested loop code with step-by-step mathematical proofs.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">DESIRED DELAY (ms)</label>
+                        <input id="simDelay" type="number" value="10" step="1" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">CRYSTAL FREQ (XTAL) MHz</label>
+                        <input id="simXtal" type="number" value="11.0592" step="0.0001" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">CHIP FAMILY</label>
+                        <select id="simRatio" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400">
+                            <option value="12" selected>Standard 8051 (12T)</option>
+                            <option value="4">Dallas Semi (4T)</option>
+                            <option value="1">High-Speed Core (1T)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">INNER LOOP CONST (R0)</label>
+                        <input id="simR0" type="number" value="230" min="10" max="255" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <!-- Outputs and proofs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950 p-5 rounded-2xl border border-slate-900/80">
+                    <!-- Left: Mathematical Proof -->
+                    <div class="font-mono-tech text-xs space-y-2.5 text-slate-400">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px]">Step-by-Step Derivation Proof:</span>
+                        <div>• Machine Cycle Period (\(T_{\text{mc}}\)):
+                            <span class="text-slate-200 font-bold block">
+                                $$T_{\text{mc}} = \frac{T_{\text{ratio}}}{XTAL} = \frac{\text{<span id="txtSimRatio">12</span>}}{\text{<span id="txtSimXtal">11.0592</span>}\text{ MHz}} = \text{<span id="txtSimTmc">1.085</span>}\ \mu\text{s}$$
+                            </span>
+                        </div>
+                        <div class="border-t border-slate-900 pt-2">• Loop cycles calculation:
+                            <span class="text-slate-200 font-bold block">
+                                $$MC = 1 + R_1 \times (3 + 2 \times R_0)$$
+                                $$MC = \frac{\text{Target Delay}}{T_{\text{mc}}} = \frac{\text{<span id="txtSimDelay">10</span>}\text{ ms}}{\text{<span id="txtSimTmc2">1.085</span>}\ \mu\text{s}} \approx \text{<span id="txtSimMcRequired">9216</span>} \text{ cycles}$$
+                            </span>
+                        </div>
+                        <div class="border-t border-slate-900 pt-2">• Outer loop multiplier (\(R_1\)) solver:
+                            <span class="text-emerald-400 font-bold block">
+                                $$R_1 = \frac{MC - 1}{3 + 2 \times R_0} = \frac{\text{<span id="txtSimMcRef">9216</span>}}{\text{<span id="txtSimDenom">463</span>}} \approx \text{<span id="txtSimR1Output">20</span>}$$
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Executable Assembly Code -->
+                    <div class="space-y-2">
+                        <span class="text-purple-400 font-bold block uppercase text-[10px] font-mono-tech">Auto-Generated 8051 Assembly:</span>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-xs font-mono-tech text-purple-400 overflow-x-auto leading-relaxed" id="txtAsmOutput">
+                            <!-- Generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 8051 BIT-ADDRESS DECODER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">8051 Hardware Bit-Address Decoder Console</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Syllabus: "Bit addresses for I/O and RAM". Select any hardware node or pin below to instantly decode its unique 8-bit hardware bit-address in hexadecimal and binary.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SELECT BIT-ADDRESSABLE GROUP</label>
+                        <select id="bitGroup" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400" onchange="populateBitSubNodes()">
+                            <option value="RAM">Lower RAM region (20H to 2FH)</option>
+                            <option value="P0">Port 0 Register (80H)</option>
+                            <option value="P1">Port 1 Register (90H)</option>
+                            <option value="P2">Port 2 Register (A0H)</option>
+                            <option value="P3">Port 3 Register (B0H)</option>
+                            <option value="PSW">PSW Flag Register (D0H)</option>
+                            <option value="ACC">Accumulator ACC (E0H)</option>
+                            <option value="B">B Register (F0H)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SELECT INDIVIDUAL PIN / NODE</label>
+                        <select id="bitNode" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400" onchange="runBitDecoder()">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-cyan-950/40 flex flex-col justify-center font-mono-tech text-xs">
+                        <span class="text-slate-500 block text-[9px] uppercase font-bold">Resolved Bit Address:</span>
+                        <span id="txtBitDecoded" class="text-emerald-400 font-bold text-sm mt-1">00H (Binary: 00000000B)</span>
+                    </div>
+                </div>
+
+                <!-- Informational Note -->
+                <div class="p-3 bg-purple-950/20 rounded-xl border border-purple-900/40 font-mono-tech text-[10px] text-purple-300 leading-relaxed">
+                    <strong>Syllabus Code Demonstration:</strong> If you write the instruction <code class="bg-slate-900 px-1 py-0.5 rounded text-white">SETB <span id="demoBitName">P1.5</span></code> in an exam, the compiler actually translates it to <code class="bg-slate-900 px-1 py-0.5 rounded text-white">SETB <span id="demoBitAddr">95H</span></code>. The CPU uses this decoded address to toggle the hardware pin instantly.
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 EXAM WORKSPACE COMPLETE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit4viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // Loop Delay Solver Logic
+        const simDelay = document.getElementById('simDelay');
+        const simXtal = document.getElementById('simXtal');
+        const simRatio = document.getElementById('simRatio');
+        const simR0 = document.getElementById('simR0');
+
+        function runDelaySolver() {
+            let delayMs = parseFloat(simDelay.value) || 10.0;
+            let xtal = parseFloat(simXtal.value) || 11.0592;
+            let ratio = parseInt(simRatio.value) || 12;
+            let r0 = parseInt(simR0.value) || 230;
+
+            // Enforce limits
+            r0 = Math.min(255, Math.max(1, r0));
+            simR0.value = r0;
+
+            // Calculations
+            let tmc = ratio / xtal; // in microseconds
+            let delayUs = delayMs * 1000;
+            let mcRequired = Math.round(delayUs / tmc);
+
+            // MC = 1 + R1 * (3 + 2*R0)
+            let denom = 3 + (2 * r0);
+            let r1 = Math.round((mcRequired - 1) / denom);
+            r1 = Math.min(255, Math.max(1, r1));
+
+            // Output math parameters
+            document.getElementById('txtSimRatio').textContent = ratio;
+            document.getElementById('txtSimXtal').textContent = xtal.toFixed(4);
+            document.getElementById('txtSimTmc').textContent = tmc.toFixed(3);
+            document.getElementById('txtSimTmc2').textContent = tmc.toFixed(3);
+
+            document.getElementById('txtSimDelay').textContent = delayMs.toFixed(1);
+            document.getElementById('txtSimMcRequired').textContent = mcRequired.toLocaleString();
+            document.getElementById('txtSimMcRef').textContent = (mcRequired - 1).toLocaleString();
+            document.getElementById('txtSimDenom').textContent = denom;
+            document.getElementById('txtSimR1Output').textContent = r1;
+
+            // Format hex representation
+            let r1Hex = r1.toString(16).toUpperCase().padStart(2, '0');
+            if (isNaN(r1[0])) r1Hex = "0" + r1Hex;
+            let r0Hex = r0.toString(16).toUpperCase().padStart(2, '0');
+            if (isNaN(r0[0])) r0Hex = "0" + r0Hex;
+
+            // Output Code
+            const codeBox = document.getElementById('txtAsmOutput');
+            codeBox.innerHTML = `
+<pre class="text-left leading-relaxed">
+            MOV R1, #0${r1Hex}H   ; [1 MC] Load outer loop
+L1:         MOV R0, #0${r0Hex}H   ; [1 MC * R1] Load inner loop
+L2:         DJNZ R0, L2     ; [2 MC * R1 * R0] Wait
+            DJNZ R1, L1     ; [2 MC * R1] Decrement outer
+            RET             ; Return
+</pre>
+            `;
+
+            // Typeset MathJax
+            MathJax.typesetPromise();
+        }
+
+        // Bit-Address Decoder Logic
+        const bitGroupSelect = document.getElementById('bitGroup');
+        const bitNodeSelect = document.getElementById('bitNode');
+
+        const subNodesData = {
+            RAM: Array.from({ length: 16 }, (_, idx) => {
+                let startAddr = 0x20 + idx;
+                return Array.from({ length: 8 }, (_, bIdx) => {
+                    let bitAddr = idx * 8 + bIdx;
+                    return { label: `Byte ${startAddr.toString(16).toUpperCase()}H Bit ${bIdx}`, val: bitAddr };
+                });
+            }).flat(),
+            P0: Array.from({ length: 8 }, (_, bIdx) => ({ label: `Port 0 Pin P0.${bIdx}`, val: 0x80 + bIdx })),
+            P1: Array.from({ length: 8 }, (_, bIdx) => ({ label: `Port 1 Pin P1.${bIdx}`, val: 0x90 + bIdx })),
+            P2: Array.from({ length: 8 }, (_, bIdx) => ({ label: `Port 2 Pin P2.${bIdx}`, val: 0xA0 + bIdx })),
+            P3: Array.from({ length: 8 }, (_, bIdx) => {
+                const alt = ["RXD", "TXD", "INT0'", "INT1'", "T0", "T1", "WR'", "RD'"];
+                return { label: `Port 3 Pin P3.${bIdx} (${alt[bIdx]})`, val: 0xB0 + bIdx };
+            }),
+            PSW: [
+                { label: "PSW.7 (CY - Carry)", val: 0xD7 },
+                { label: "PSW.6 (AC - Aux Carry)", val: 0xD6 },
+                { label: "PSW.5 (F0 - User 0)", val: 0xD5 },
+                { label: "PSW.4 (RS1 - Bank select)", val: 0xD4 },
+                { label: "PSW.3 (RS0 - Bank select)", val: 0xD3 },
+                { label: "PSW.2 (OV - Overflow)", val: 0xD2 },
+                { label: "PSW.1 (UD - User defined)", val: 0xD1 },
+                { label: "PSW.0 (P - Parity)", val: 0xD0 }
+            ],
+            ACC: Array.from({ length: 8 }, (_, bIdx) => ({ label: `ACC Bit ACC.${bIdx}`, val: 0xE0 + bIdx })),
+            B: Array.from({ length: 8 }, (_, bIdx) => ({ label: `B Reg Bit B.${bIdx}`, val: 0xF0 + bIdx }))
+        };
+
+        function populateBitSubNodes() {
+            const group = bitGroupSelect.value;
+            const nodes = subNodesData[group];
+            bitNodeSelect.innerHTML = '';
+            
+            nodes.forEach(node => {
+                const opt = document.createElement('option');
+                opt.value = node.val;
+                opt.textContent = node.label;
+                bitNodeSelect.appendChild(opt);
+            });
+
+            runBitDecoder();
+        }
+
+        function runBitDecoder() {
+            let bitAddressVal = parseInt(bitNodeSelect.value) || 0;
+            let hexStr = bitAddressVal.toString(16).toUpperCase() + "H";
+            let binStr = bitAddressVal.toString(2).padStart(8, '0') + "B";
+
+            document.getElementById('txtBitDecoded').textContent = `${hexStr} (Binary: ${binStr})`;
+            document.getElementById('demoBitName').textContent = bitNodeSelect.options[bitNodeSelect.selectedIndex]?.text.split(' ')[0] || "Pin";
+            document.getElementById('demoBitAddr').textContent = hexStr;
+        }
+
+        // Attach event listeners for inputs
+        [simDelay, simXtal, simRatio, simR0].forEach(input => {
+            input.addEventListener('input', runDelaySolver);
+        });
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            runDelaySolver();
+            populateBitSubNodes();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Explain the structure of an 8051 Assembly language instruction and the roles of standard directives.", "start_ms": 0, "end_ms": 8040}, {"element_id": "a1", "text": "Answer: 1. Structure of an Assembly Instruction: Each line of an 8051 assembly program follows a structured four minus field syntax: [ LABEL: ] MNEMONIC [ OPERAND(S) ] [ ; COMMENT ] Label (Optional): A user minus defined name representing a memory address (e.g., `START:`). It must end with a colon. Mnemonic (Opcode): The executable instruction command that tells the CPU what operation to perform (e.g., `MOV`, `ADD`, `DJNZ`). Operands: The data or registers being manipulated. It can have zero, one, or two arguments (e.g., `A, #25H` where A is the destination and #25H is the source). Comment (Optional): Explains the code logic. Must begin with a semicolon (`;`). 2. Core Assembler Directives: Assembler directives (pseudo minus opcodes) are instructions to the compiler over assembler during compilation, rather than commands executed by the CPU directly: • ORG (Origin): Tells the assembler where to locate subsequent code starting at a specific memory address. Example: ORG 0000H (starts main program at code address 0000H). • DB (Define Byte): Reserves 1 byte (8 bits) of memory for a variable or constant. Example: DATA VAL DB 45H. • EQU (Equate): Used to define a constant name for a value (like `#define` in C). Example: COUNT EQU 05H. • END: Required at the absolute end of the source file to terminate the assembly process. Hinglish Concept: 8051 assembly code ki har line 4 parts me likhi jati hai: `Label` (pata tag), `Mnemonic` (kaam ka command), `Operands` (registers over data jise badalna hai), aur `Comment` (samjhne ke liye). Directives jaise `ORG`, `DB`, `EQU` actual CPU commands nahi hote—ye compile karte waqt compiler ko instruction dene ke kaam aate hain.", "start_ms": 9040, "end_ms": 140896}, {"element_id": "q2", "text": "Question 2: Differentiate between LCALL (Long Call) and ACALL (Absolute Call) instructions in the 8051.", "start_ms": 142396, "end_ms": 150868}, {"element_id": "a2", "text": "Answer: Both instructions are used to call a subroutine. However, they differ in size, address range, and execution: PARAMETER LCALL (LONG CALL) ACALL (ABSOLUTE CALL) Instruction Size **3 Bytes** (1 byte opcode, 2 bytes target address) **2 Bytes** (1 byte opcode combined with 3 address bits, 1 byte address) Addressing Range Allows calling a subroutine anywhere within the full **64KB** program memory range. Allows calling a subroutine within a **2KB** page range. Target Address A full 16 minus bit address is loaded into the Program Counter (PC). An 11 minus bit target address replaces the lower 11 bits of the PC. The upper 5 bits of PC remain unchanged. Hinglish Concept: Subroutines ko call karne ke liye hum use karte hain. LCALL lamba call hai—yeh 3 minus byte ka hota hai aur pure 64KB memory range me kahin bhi jump kar sakta hai. ACALL sasta (chota) call hai—yeh 2 minus byte ka hota hai aur sirf 2KB ke chote boundary blocks ke andar hi subroutines ko call kar sakta hai, jisse memory space bachti hai.", "start_ms": 151868, "end_ms": 228356}, {"element_id": "q3", "text": "Question 3: Explain the various addressing modes available in the 8051 microcontroller with examples of each.", "start_ms": 229856, "end_ms": 238304}, {"element_id": "a3", "text": "Answer: Addressing modes define how the CPU determines the operand's location (whether it resides in a register, directly inside the instruction as immediate data, or is calculated dynamically from memory). The 8051 uses five primary addressing modes: 1. Immediate Addressing Mode: The operand is a constant value preceded by the `#` symbol, declared inside the instruction itself. Example: MOV A, #25H (loads immediate value 25H into the Accumulator). 2. Register Addressing Mode: The operand is stored directly inside one of the active registers (A, B, or R0 minus R7). Example: MOV A, R1 (copies contents of register R1 into the Accumulator). 3. Direct Addressing Mode: The 8 minus bit RAM memory address is specified directly inside the instruction. Example: MOV A, 30H (copies data from RAM memory location 30H into the Accumulator). 4. Register Indirect Addressing Mode: A register acts as a pointer holding the operand's memory address. Uses `@` symbol with registers R0 or R1 only. Example: MOV A, @R0 (copies data from the memory location pointed to by R0 into the Accumulator). 5. Indexed Addressing Mode: Used strictly to read constant lookup tables stored in Program ROM. The address is calculated as the sum of a base pointer (DPTR or PC) and an offset index stored in ACC. Uses the `MOVC` instruction. Example: MOVC A, @A plus DPTR (reads code byte from ROM address: ACC plus DPTR). Hinglish Concept: Data access karne ke tareeqe ko addressing mode kehte hain. Agar value direct de di ho toh Immediate (has `#`), agar register to register transfer ho toh Register, agar memory address direct likha ho toh Direct, agar register pointer hold kar raha ho toh Indirect (has `@`), aur agar ROM se constant dhoondhna ho toh Indexed (has `MOVC`).", "start_ms": 239304, "end_ms": 372432}, {"element_id": "q4", "text": "Question 4: Q4(C) OR: Write an 8051 assembly program to generate a square wave of 2 kHz frequency on Port pin P1.5. Show step minus by minus step mathematical calculations for the delay (assume crystal frequency equals 11.0592 MHz).", "start_ms": 373932, "end_ms": 396228}, {"element_id": "a4", "text": "Answer: Full Step minus by minus Step Mathematical Derivation: 1. Calculate the Time Period (T) of the 2 kHz Wave: T equals 1 over f equals \\frac 1 2 kHz equals 0.5 ms equals 500\\ mu s 2. Calculate the required High over Low Half minus Cycle Delay (T d): A square wave is symmetric, so the delay required for the high over low state is half the total period: T d equals T over 2 equals \\frac 500\\ mu s 2 equals 250\\ mu s 3. Determine the Machine Cycle Period (T_ mc ) of the 8051: Using crystal frequency XTAL equals 11.0592 MHz : f_ mc equals XTAL over 12 equals \\frac 11.0592 MHz 12 equals 921.6 kHz T_ mc equals \\frac 1 f_ mc equals \\frac 1 921.6 kHz equals 1.085\\ mu s 4. Calculate the required Timer Counts (N): N equals \\frac Target Delay T d T_ mc equals \\frac 250\\ mu s 1.085\\ mu s is approximately 230 counts 5. Determine the Hex values to load into Timer Registers (using Timer 0, Mode 1): Since Timer 0 Mode 1 is a 16 minus bit up minus counter, the register values must be: 65536 minus N: Load Value equals 65536 minus 230 equals 65306 equals FF1AH TH0 equals FFH and TL0 equals 1AH Fully Commented Assembly Program: ORG 0000H ; Reset Vector LJMP MAIN ; Jump to Main Program ORG 0030H ; Avoid Interrupt Vector Table MAIN: MOV TMOD, #01H ; Configure Timer 0 in Mode 1 (16 minus bit) LOOP: CPL P1.5 ; Complement Port pin P1.5 (toggle high over low) ACALL DELAY ; Call sub minus routine to wait 250 microseconds SJMP LOOP ; Infinite Loop DELAY: MOV TH0, #0FFH ; Load higher 8 minus bit timer values MOV TL0, #01AH ; Load lower 8 minus bit timer values SETB TR0 ; Start Timer 0 WAIT: JNB TF0, WAIT ; Wait here until Timer 0 overflows (TF0 equals 1) CLR TR0 ; Stop Timer 0 CLR TF0 ; Clear Overflow Flag RET ; Return from subroutine END ; End of compiler program Hinglish Concept: Wave generate karne ke liye pin ko lagatar Toggle (`CPL`) karna hota hai. 2 kHz ka half minus cycle delay nikalne ke liye calculation dhyan se dikhana: 1 over 2 kHz equals 0.5 ms , jiska half minus cycle 250 mu s hoga. Crystal frequency ko 12 se divide karke 1.085 mu s cycle time milta hai. 250 mu s over 1.085 mu s is approximately 230 counts. Isko 65536 se minus karke hex load values (`TH0 equals FFH, TL0 equals 1AH`) register mein daal denge!", "start_ms": 397228, "end_ms": 634420}, {"element_id": "q5", "text": "Question 5: Explain how the 8051 handles signed number arithmetic. How does the Overflow (OV) flag indicate errors in signed addition?", "start_ms": 635920, "end_ms": 645856}, {"element_id": "a5", "text": "Answer: 1. Signed Numbers Representation: The 8051 represents signed numbers using **8 minus bit 2's complement**. The most significant bit (MSB, bit 7) is reserved as the sign bit: **0 represents positive, and 1 represents negative**. The dynamic range is: minus 128 to plus 127 ( Hexadecimal: 80 H \\to 7 FH ) 2. Role of the Overflow (OV) Flag: During signed arithmetic operations, if the result exceeds the capacity limit ( minus 128 or plus 127), an **Overflow** has occurred, leading to an incorrect sign change. The CPU's hardware logic automatically sets the **OV flag (bit 2 in PSW)** to 1 if there is a signed error. Mathematical Hardware Logic of OV Flag: The ALU computes the status of the OV flag using the XOR logic of carries generated from bit 6 and bit 7: OV equals CY 7 \\oplus CY 6 Where CY 7 is the carry from bit 7 (stored in the Carry flag), and CY 6 is the carry from bit 6. Example: Add plus 96 (`60H`) and plus 70 (`46H`). 0110 0000 ( plus 96) minus > No carry from bit 6 (CY6 equals 0) plus 0100 0110 ( plus 70) minus minus minus minus minus minus minus minus minus minus minus 1010 0110 ( minus 90 in 2's complement minus WRONG SIGN!) minus > Carry out of bit 7 is 0 (CY7 equals 0) Since CY7 equals 0 and CY6 equals 1: OV equals 0 XOR 1 equals 1. The OV flag is set to 1, indicating that the result exceeds plus 127. Hinglish Concept: Signed numbers mein bit 7 sign bit hoti hai (0 equals positive, 1 equals negative). Agar do positive numbers ko add karne par result plus 127 se zyada aa jaye, toh sign bit galti se 1 ho jayegi aur answer negative dikhane lagega (Signed Error). Is error ko hardware level par pakadne ke liye CPU OV (Overflow) flag ko set kar deta hai. Iska mathematical logic carry bits XOR (CY 7 \\oplus CY 6) se decide hota hai.", "start_ms": 646856, "end_ms": 805424}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

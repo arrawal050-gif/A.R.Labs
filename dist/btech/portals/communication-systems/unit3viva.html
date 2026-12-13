@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Viva - Digital Conversion Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit III: Interactive Digital Conversion Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit3detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <a href="unit3exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all hover:scale-105">EXAM REVISION</a>
+                <a href="unit3experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all hover:scale-105">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8 animate-slide-up">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to the Unit III Oral Examination Room. Today, we evaluate the digital conversion pipeline: Sampling, Quantization, PCM framing, and Delta Modulation. I want to see deep conceptual clarity, mathematical bounds, and logical reasoning. Use the filters below to navigate, and click any question card to reveal expected exam answers with my bilingual guides."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold animate-slide-up">
+            <button onclick="filterViva('all')" id="tab-all" class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('sampling')" id="tab-sampling" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Sampling & Aliasing</button>
+            <button onclick="filterViva('quantization')" id="tab-quantization" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Quantization & PCM</button>
+            <button onclick="filterViva('differential')" id="tab-differential" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">DM & DPCM Systems</button>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4 animate-slide-up" id="vivaContainer">
+            
+            <!-- Q1: Three Steps of ADC -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="sampling">
+                <div onclick="toggleAnswer(1)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What are the three fundamental operations required to convert a continuous analog signal into digital data?</h4>
+                    </div>
+                    <span id="arrow-1" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-1" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">The analog-to-digital conversion (ADC) process consists of three sequential operations:</p>
+                        <ol class="list-decimal list-inside space-y-1.5 pl-1">
+                            <li><strong class="text-white">Sampling:</strong> Discretizes the continuous-time analog signal by taking amplitude readings at uniform time intervals \(T_s\). This converts the signal from continuous-time to discrete-time.</li>
+                            <li><strong class="text-white">Quantization:</strong> Discretizes the continuous-amplitude values by rounding each sample to the nearest pre-determined voltage representation level \(L\). This converts the signal from continuous-amplitude to discrete-amplitude.</li>
+                            <li><strong class="text-white">Encoding:</strong> Maps each of the quantized levels to an \(n\)-bit unique binary sequence (\(0\)s and \(1\)s) for digital transmission.</li>
+                        </ol>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Analog signal ko digital banane ke liye use teen processes se guzarna padta hai: <strong class="text-white">Time ko katna (Sampling)</strong>, phir <strong class="text-white">Value/Height ko round-off karna (Quantization)</strong>, aur aakhiri mein un values ko <strong class="text-white">Binary code 0 aur 1 mein badalna (Encoding)</strong>. In teenon ke bina digital data nahi ban sakta!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: Aliasing vs Guard Band -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="sampling">
+                <div onclick="toggleAnswer(2)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is Aliasing, and how does oversampling create a Guard Band to prevent it?</h4>
+                    </div>
+                    <span id="arrow-2" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-2" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">If sampling frequency \(f_s\) is less than the Nyquist rate (\(f_s < 2f_m\)), adjacent frequency spectra of the sampled signal overlap. High-frequency components fold back into lower frequency bands, causing irreversible distortion called <strong>Aliasing</strong>.</p>
+                        <p>When we oversample (\(f_s > 2f_m\)), it creates an empty frequency gap between adjacent spectral replicas. This gap is known as a <strong>Guard Band</strong>:</p>
+                        <div class="p-2 bg-slate-900 rounded font-mono-tech text-cyan-400 text-center my-2">
+                            Guard Band \(= f_s - 2f_m\) Hz
+                        </div>
+                        <p>The guard band provides a comfortable transition region, allowing simple, cost-effective analog low-pass filters to reconstruct the signal without any overlap distortion.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar hum gaadi ko bohot pass-pass park karenge, toh gaadiyan aapas mein takra jayengi—is takraane ko communication spectrum mein <strong class="text-white">Aliasing</strong> bolte hain. Lekin agar hum gaadiyon ke beech khali jagah chhod dein, toh safely unhe nikala ja sakta hai. Wahi khali jagah <strong class="text-white">Guard Band</strong> hai! Yeh tabhi milti hai jab hum bare minimum Nyquist rate se zyada speed par sample karte hain.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Flat-Top vs Natural Sampling -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="sampling">
+                <div onclick="toggleAnswer(3)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Differentiate clearly between Natural Sampling and Flat-Top Sampling.</h4>
+                    </div>
+                    <span id="arrow-3" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-3" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">The key differences reside in pulse shape and circuit execution:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-1">
+                            <li><strong>Natural Sampling:</strong> The amplitude of the sampled pulse follows the exact analog curvature and natural slope of the message signal during its on-time interval \(\tau\). It is easy to filter but harder to design in high-frequency hardware.</li>
+                            <li><strong>Flat-Top Sampling:</strong> The amplitude of each pulse is held completely flat across the interval \(\tau\) using a sample-and-hold circuit. It is easier to process and digitize, but holding the pulse flat introduces high-frequency roll-off distortion known as the <strong>Aperture Effect</strong>, which requires equalizer circuits to correct.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Natural sampling mein discrete pulses ke sir (top profile) curve shape mein rehte hain jaise original wave chal rahi thi. Lekin Flat-top sampling mein, pulse aate hi generator use pakad kar hold kar leta hai, jisse pulse ka sir ekdum seedha (flat) ho jata hai. Flat-top design karna easy hota hai, par is flat-hold ki wajah se <strong class="text-white">Aperture Effect</strong> ki frequency error aa jati hai jise hatane ke liye Equalizer circuit lagana padta hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: Quantization Noise Power derivation -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="quantization">
+                <div onclick="toggleAnswer(4)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is Quantization Noise defined, and why is its noise power mathematically represented as \(S^2/12\)?</h4>
+                    </div>
+                    <span id="arrow-4" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-4" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">Quantization noise is the round-off error \(e_q\) introduced when a continuous-amplitude sample is mapped to the nearest discrete representation step level. The maximum error is half of step size: \(\pm S/2\).</p>
+                        <p>Assuming this quantization error is uniformly distributed over the step size interval \([-S/2, S/2]\), its probability density function (PDF) is a constant \(1/S\). The noise power is the variance (mean-square value) of this error:</p>
+                        <p class="text-center font-bold text-slate-100">$$N_q = \int_{-S/2}^{S/2} e_q^2 f(e_q) de_q = \int_{-S/2}^{S/2} e_q^2 \left(\frac{1}{S}\right) de_q = \frac{1}{3S}\left[e_q^3\right]_{-S/2}^{S/2} = \frac{S^2}{12}$$</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Jab hum continuous value ko round-off karte hain, toh thodi information dhoop ki tarah udd jati hai. Wahi gap humara <strong class="text-white">Quantization Error</strong> hai. Agar error uniformly faila hua hai, toh integration solve karke noise ki average power <strong class="text-white">\(S^2/12\)</strong> nikalti hai. Jitna chota step size (\(S\)) hoga, utni hi kam noise power hogi!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: The 6dB Rule of SQNR -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="quantization">
+                <div onclick="toggleAnswer(5)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the "6 dB Rule" in Pulse Code Modulation (PCM).</h4>
+                    </div>
+                    <span id="arrow-5" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-5" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">For a sinusoidal signal, the Signal-to-Quantization Noise Ratio (SQNR) in decibels is modeled by the formula:</p>
+                        <p class="text-center font-bold text-slate-100">$$SQNR_{\text{dB}} \approx 1.76 + 6n \text{ dB}$$</p>
+                        <p>Where \(n\) is the number of encoding bits per sample. From this equation, we see that if we increase the bit-depth of each sample by \(1\text{ bit}\) (\(n \to n+1\)), the SQNR increases by exactly:</p>
+                        <p class="text-center font-bold text-cyan-400">$$\Delta SQNR = 6(n + 1) - 6n = 6 \text{ dB}$$</p>
+                        <p>This means adding just one extra bit reduces the quantization noise power by a factor of 4, boosting the signal quality by \(6\text{ dB}\).</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Isey <strong class="text-white">6 dB Rule</strong> kehte hain. Jab bhi aap coding bit-depth mein 1 bit badhate ho, toh seedhiyon (quantization levels) ki sankhya doguni (\(2 \times\)) ho jati hai. Levels double hone se step size aadha ho jata hai, aur noise power sidha 4 guna kam ho jati hai. Decibel scale mein is reduction ko hum <strong class="text-white">+6 dB signal quality boost</strong> bolte hain.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: Regenerative repeaters -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="quantization">
+                <div onclick="toggleAnswer(6)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do Regenerative Repeaters eliminate channel noise in a digital link?</h4>
+                    </div>
+                    <span id="arrow-6" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-6" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">In analog links, repeaters are simple amplifiers that amplify both the faded signal and the channel noise, degrading SNR over distance. Digital links use <strong>Regenerative Repeaters</strong> that perform three distinct operations (the 3R Principles):</p>
+                        <ol class="list-decimal list-inside space-y-1.5 pl-1">
+                            <li><strong class="text-white">Reshaping (Equalization):</strong> Compares the distorted pulses to compensate for high-frequency transmission losses.</li>
+                            <li><strong class="text-white">Retiming:</strong> Extracts a synchronized clock timing signal from the incoming bit transitions to locate the center of each bit.</li>
+                            <li><strong class="text-white">Regeneration (Decision Making):</strong> Samples the pulse at the optimum instant and decides whether a '1' or '0' was transmitted, creating a brand new, noise-free replica of the original digital signal.</li>
+                        </ol>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Analog communication mein agar aawaz mein shor (noise) aa jaye, toh amplifier use aur bada kar deta hai, shor dur nahi hota. Par digital mein regenerative repeaters signal ko dhyan se dekhte hain aur "0" ya "1" ka decision lekar, pichle saare shor ko kachre ke dibbe mein phek kar ek naya, saaf pulses wala waveform dobara generate karte hain (3R Principle). Isse noise accumulate nahi ho pati!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: Delta Modulation trade-off -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="differential">
+                <div onclick="toggleAnswer(7)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">What are the two primary distortions in Delta Modulation, and why do they form a trade-off?</h4>
+                    </div>
+                    <span id="arrow-7" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-7" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">Delta Modulation utilizes a single-bit quantizer with a fixed step size \(\Delta\). This creates a fundamental trade-off between two types of distortion:</p>
+                        <ol class="list-decimal list-inside space-y-2 pl-1">
+                            <li><strong class="text-white">Slope Overload Distortion (Step is too small):</strong> Occurs when the input signal \(m(t)\) rises faster than the tracker can step up: \(\left|\frac{dm(t)}{dt}\right| > \Delta \cdot f_s\). The tracker fails to follow the rapid changes, introducing lag.</li>
+                            <li><strong class="text-white">Granular/Idle Noise (Step is too large):</strong> Occurs when the input signal \(m(t)\) is relatively flat. The modulator is forced to constantly oscillate up and down by \(\pm \Delta\), creating unwanted ripples.</li>
+                        </ol>
+                        <p>To avoid slope overload, \(\Delta\) must be large. To avoid granular noise, \(\Delta\) must be small. This conflict forms the core trade-off of standard Delta Modulation.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Step size (\(\Delta\)) ko bada rakhoge toh steep chadhai (slope) toh cover ho jayegi, par flat raste par system upar-niche koodta rahega, jise <strong class="text-white">Granular Noise</strong> kehte hain. Agar step size ko chota rakhoge toh flat areas smooth ho jayenge, par khadi chadhai par kachhua (tracker) piche chhoot jayega, jise <strong class="text-white">Slope Overload</strong> kehte hain. Dono errors ko ek sath standard DM se theek nahi kiya ja sakta!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: ADM Operation -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="differential">
+                <div onclick="toggleAnswer(8)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does Adaptive Delta Modulation (ADM) solve the step-size dilemma of DM?</h4>
+                    </div>
+                    <span id="arrow-8" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-8" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">Adaptive Delta Modulation (ADM) solves this trade-off by using a **variable step size** \(\Delta(t)\) instead of a fixed one. The modulator monitors the output bits to dynamically adjust step size:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-1">
+                            <li>If successive bits are identical (e.g., \(1, 1, 1\) or \(0, 0, 0\)), it indicates the input signal is rising or falling rapidly. The step size increases exponentially to catch up, preventing slope overload.</li>
+                            <li>If the output bits alternate between \(1\) and \(0\), it indicates the input signal is relatively flat. The step size automatically scales down to a minimum value, suppressing granular oscillations.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> ADM humara kachhue (tracker) ko smart bana deta hai! Agar kachhua dekhta hai ki pahad ki khadi chadhai (slope) aa gayi hai aur use lagatar upar koodna pad raha hai, toh woh apni koodne ki step size ko badha deta hai taaki jaldi upar pahunch sake. Aur jaise hi flat rasta aata hai, kachhua chote-chote steps lene lagta hai taaki kood-kood kar shor na paida ho!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: DPCM Redundancy reduction -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="differential">
+                <div onclick="toggleAnswer(9)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the need of DPCM over standard PCM, and how does it achieve bandwidth savings?</h4>
+                    </div>
+                    <span id="arrow-9" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-9" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">In standard PCM, adjacent samples of speech or video signals are highly correlated and contain redundant information. Transmitting these absolute values uses significant, unnecessary bandwidth.</p>
+                        <p><strong>DPCM (Differential PCM)</strong> uses a prediction filter to predict the next sample's amplitude based on past samples. Instead of transmitting the absolute sample value, the system quantizes and transmits only the **difference (prediction error)** between the actual and predicted values:</p>
+                        <div class="p-2 bg-slate-900 rounded font-mono-tech text-cyan-400 text-center my-2">
+                            \(e(nT_s) = x(nT_s) - \hat{x}(nT_s)\)
+                        </div>
+                        <p>Because this difference is much smaller than the absolute signal amplitude, it requires significantly fewer quantization levels and fewer encoding bits \(n\), reducing the transmission bit rate (\(R_b\)) and saving channel bandwidth.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar hum gaana bhej rahe hain, toh aawaz har microsecond mein achanak se badal nahi jati, dheere-dheere change hoti hai. Standard PCM mein hum har point ki unchai ka poora binary code bhejte hain, jisse bohot data waste hota hai. DPCM mein hum agle sample ki value ko pehle hi guess (predict) kar lete hain, aur sirf us guess aur actual wave ke beech ka **antar (difference)** transmit karte hain. Chota antar = chota binary code = kam bandwidth!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: Companding and Mu-law / A-law -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="quantization">
+                <div onclick="toggleAnswer(10)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is Companding, and why is it crucial for speech signals in telephony?</h4>
+                    </div>
+                    <span id="arrow-10" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                <div id="ans-10" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div>
+                        <span class="font-mono-tech font-bold text-slate-400 block mb-2">EXAMINER EXPECTED ANSWER:</span>
+                        <p class="mb-2">Speech signals contain loud, high-amplitude bursts as well as quiet, low-amplitude whispers. In a uniform quantizer, step size is constant. This means quiet whispers suffer from a very poor Signal-to-Noise Ratio (SQNR) compared to loud sounds.</p>
+                        <p><strong>Companding</strong> (Compressing + Expanding) resolves this using non-uniform quantization:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li><strong>At the Transmitter (Compression):</strong> Low-amplitude signals are boosted while high-amplitude signals are compressed before quantization. This uses two standard logarithmic standards: \(\mu\)-law (used in North America/Japan) and A-law (used in Europe/India).</li>
+                            <li><strong>At the Receiver (Expansion):</strong> The reverse logarithmic operation is performed to restore the original relative signal dynamics.</li>
+                        </ul>
+                        <p>This ensures quiet whispers are quantized with smaller, precise steps, providing a constant, high SQNR across all audio levels.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Telephony mein humari baaton mein dheemi aawaz (whisper) aur tezz chillana dono shamil hote hain. Agar seedhiyon (step size) ka size uniform rakhenge, toh whisper par shor (noise) bohot bhaari lagega. Iska ilaaj hai <strong class="text-white">Companding</strong> (Compress + Expand). Hum dheemi aawaz ko compressor se boost kar dete hain aur loud aawaz ko daba dete hain taaki dono ko acchi step accuracy mile, aur baad mein receiver par use unwrap (expand) kar lete hain. Iski standard schemes \(\mu\)-law aur A-law hain.
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 VIVA SYSTEM ACTIVE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit3experiment.html" class="hover:underline text-purple-400 font-bold">NEXT: VIRTUAL LAB BENCH &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Interactive script triggers -->
+    <script>
+        // Collapsible trigger logic
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if(answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Active emerald green
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate
+            }
+        }
+
+        // Active dynamic filter controls
+        function filterViva(category) {
+            // Reset active state styles on tabs
+            const filterTabs = ['all', 'sampling', 'quantization', 'differential'];
+            filterTabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What are the three fundamental operations required to convert a continuous analog signal into digital data?", "start_ms": 0, "end_ms": 7584}, {"element_id": "a1", "text": "Answer: EXAMINER EXPECTED ANSWER: The analog minus to minus digital conversion (ADC) process consists of three sequential operations: Sampling: Discretizes the continuous minus time analog signal by taking amplitude readings at uniform time intervals T s. This converts the signal from continuous minus time to discrete minus time. Quantization: Discretizes the continuous minus amplitude values by rounding each sample to the nearest pre minus determined voltage representation level L. This converts the signal from continuous minus amplitude to discrete minus amplitude. Encoding: Maps each of the quantized levels to an n minus bit unique binary sequence (0s and 1s) for digital transmission. Hinglish Concept Samjho: Analog signal ko digital banane ke liye use teen processes se guzarna padta hai: Time ko katna (Sampling), phir Value over Height ko round minus off karna (Quantization), aur aakhiri mein un values ko Binary code 0 aur 1 mein badalna (Encoding). In teenon ke bina digital data nahi ban sakta! Hinglish Concept: Analog signal ko digital banane ke liye use teen processes se guzarna padta hai: Time ko katna (Sampling), phir Value over Height ko round minus off karna (Quantization), aur aakhiri mein un values ko Binary code 0 aur 1 mein badalna (Encoding). In teenon ke bina digital data nahi ban sakta!", "start_ms": 8584, "end_ms": 103024}, {"element_id": "q2", "text": "Question 2: What is Aliasing, and how does oversampling create a Guard Band to prevent it?", "start_ms": 104524, "end_ms": 110788}, {"element_id": "a2", "text": "Answer: EXAMINER EXPECTED ANSWER: If sampling frequency f s is less than the Nyquist rate (f s < 2f m), adjacent frequency spectra of the sampled signal overlap. High minus frequency components fold back into lower frequency bands, causing irreversible distortion called Aliasing. When we oversample (f s > 2f m), it creates an empty frequency gap between adjacent spectral replicas. This gap is known as a Guard Band: Guard Band equals f s minus 2f m Hz The guard band provides a comfortable transition region, allowing simple, cost minus effective analog low minus pass filters to reconstruct the signal without any overlap distortion. Hinglish Concept Samjho: Agar hum gaadi ko bohot pass minus pass park karenge, toh gaadiyan aapas mein takra jayengi—is takraane ko communication spectrum mein Aliasing bolte hain. Lekin agar hum gaadiyon ke beech khali jagah chhod dein, toh safely unhe nikala ja sakta hai. Wahi khali jagah Guard Band hai! Yeh tabhi milti hai jab hum bare minimum Nyquist rate se zyada speed par sample karte hain. Hinglish Concept: Agar hum gaadi ko bohot pass minus pass park karenge, toh gaadiyan aapas mein takra jayengi—is takraane ko communication spectrum mein Aliasing bolte hain. Lekin agar hum gaadiyon ke beech khali jagah chhod dein, toh safely unhe nikala ja sakta hai. Wahi khali jagah Guard Band hai! Yeh tabhi milti hai jab hum bare minimum Nyquist rate se zyada speed par sample karte hain.", "start_ms": 111788, "end_ms": 214052}, {"element_id": "q3", "text": "Question 3: Differentiate clearly between Natural Sampling and Flat minus Top Sampling.", "start_ms": 215552, "end_ms": 222224}, {"element_id": "a3", "text": "Answer: Natural Sampling: The amplitude of the sampled pulse follows the exact analog curvature and natural slope of the message signal during its on minus time interval tau. It is easy to filter but harder to design in high minus frequency hardware. Flat minus Top Sampling: The amplitude of each pulse is held completely flat across the interval tau using a sample minus and minus hold circuit. It is easier to process and digitize, but holding the pulse flat introduces high minus frequency roll minus off distortion known as the Aperture Effect, which requires equalizer circuits to correct. Hinglish Concept: Natural sampling mein discrete pulses ke sir (top profile) curve shape mein rehte hain jaise original wave chal rahi thi. Lekin Flat minus top sampling mein, pulse aate hi generator use pakad kar hold kar leta hai, jisse pulse ka sir ekdum seedha (flat) ho jata hai. Flat minus top design karna easy hota hai, par is flat minus hold ki wajah se Aperture Effect ki frequency error aa jati hai jise hatane ke liye Equalizer circuit lagana padta hai.", "start_ms": 223224, "end_ms": 227184}, {"element_id": "q4", "text": "Question 4: How is Quantization Noise defined, and why is its noise power mathematically represented as S raised to the power of 2 over 12?", "start_ms": 228684, "end_ms": 238812}, {"element_id": "a4", "text": "Answer: EXAMINER EXPECTED ANSWER: Quantization noise is the round minus off error e q introduced when a continuous minus amplitude sample is mapped to the nearest discrete representation step level. The maximum error is half of step size: plus or minus S over 2. Assuming this quantization error is uniformly distributed over the step size interval [ minus S over 2, S over 2 ] , its probability density function (PDF) is a constant 1 over S. The noise power is the variance (mean minus square value) of this error: N q equals in t minus S over 2 raised to the power of S over 2 e q raised to the power of 2 f(e q) de q equals in t minus S over 2 raised to the power of S over 2 e q raised to the power of 2 less than or equal to ft(1 over S\\right) de q equals 1 over 3S less than or equal to ft [ e q raised to the power of 3\\right ] minus S over 2 raised to the power of S over 2 equals S raised to the power of 2 over 12 Hinglish Concept Samjho: Jab hum continuous value ko round minus off karte hain, toh thodi information dhoop ki tarah udd jati hai. Wahi gap humara Quantization Error hai. Agar error uniformly faila hua hai, toh integration solve karke noise ki average power S raised to the power of 2 over 12 nikalti hai. Jitna chota step size (S) hoga, utni hi kam noise power hogi! Hinglish Concept: Jab hum continuous value ko round minus off karte hain, toh thodi information dhoop ki tarah udd jati hai. Wahi gap humara Quantization Error hai. Agar error uniformly faila hua hai, toh integration solve karke noise ki average power S raised to the power of 2 over 12 nikalti hai. Jitna chota step size (S) hoga, utni hi kam noise power hogi!", "start_ms": 239812, "end_ms": 361660}, {"element_id": "q5", "text": "Question 5: Explain the \"6 dB Rule\" in Pulse Code Modulation (PCM).", "start_ms": 363160, "end_ms": 369256}, {"element_id": "a5", "text": "Answer: EXAMINER EXPECTED ANSWER: For a sinusoidal signal, the Signal minus to minus Quantization Noise Ratio (SQNR) in decibels is modeled by the formula: SQNR_ dB is approximately 1.76 plus 6n dB Where n is the number of encoding bits per sample. From this equation, we see that if we increase the bit minus depth of each sample by 1 bit (n \\to n plus 1), the SQNR increases by exactly: delta SQNR equals 6(n plus 1) minus 6n equals 6 dB This means adding just one extra bit reduces the quantization noise power by a factor of 4, boosting the signal quality by 6 dB . Hinglish Concept Samjho: Isey 6 dB Rule kehte hain. Jab bhi aap coding bit minus depth mein 1 bit badhate ho, toh seedhiyon (quantization levels) ki sankhya doguni (2 times ) ho jati hai. Levels double hone se step size aadha ho jata hai, aur noise power sidha 4 guna kam ho jati hai. Decibel scale mein is reduction ko hum plus 6 dB signal quality boost bolte hain. Hinglish Concept: Isey 6 dB Rule kehte hain. Jab bhi aap coding bit minus depth mein 1 bit badhate ho, toh seedhiyon (quantization levels) ki sankhya doguni (2 times ) ho jati hai. Levels double hone se step size aadha ho jata hai, aur noise power sidha 4 guna kam ho jati hai. Decibel scale mein is reduction ko hum plus 6 dB signal quality boost bolte hain.", "start_ms": 370256, "end_ms": 470648}, {"element_id": "q6", "text": "Question 6: How do Regenerative Repeaters eliminate channel noise in a digital link?", "start_ms": 472148, "end_ms": 477668}, {"element_id": "a6", "text": "Answer: EXAMINER EXPECTED ANSWER: In analog links, repeaters are simple amplifiers that amplify both the faded signal and the channel noise, degrading SNR over distance. Digital links use Regenerative Repeaters that perform three distinct operations (the 3R Principles): Reshaping (Equalization): Compares the distorted pulses to compensate for high minus frequency transmission losses. Retiming: Extracts a synchronized clock timing signal from the incoming bit transitions to locate the center of each bit. Regeneration (Decision Making): Samples the pulse at the optimum instant and decides whether a '1' or '0' was transmitted, creating a brand new, noise minus free replica of the original digital signal. Hinglish Concept Samjho: Analog communication mein agar aawaz mein shor (noise) aa jaye, toh amplifier use aur bada kar deta hai, shor dur nahi hota. Par digital mein regenerative repeaters signal ko dhyan se dekhte hain aur \"0\" ya \"1\" ka decision lekar, pichle saare shor ko kachre ke dibbe mein phek kar ek naya, saaf pulses wala waveform dobara generate karte hain (3R Principle). Isse noise accumulate nahi ho pati! Hinglish Concept: Analog communication mein agar aawaz mein shor (noise) aa jaye, toh amplifier use aur bada kar deta hai, shor dur nahi hota. Par digital mein regenerative repeaters signal ko dhyan se dekhte hain aur \"0\" ya \"1\" ka decision lekar, pichle saare shor ko kachre ke dibbe mein phek kar ek naya, saaf pulses wala waveform dobara generate karte hain (3R Principle). Isse noise accumulate nahi ho pati!", "start_ms": 478668, "end_ms": 588996}, {"element_id": "q7", "text": "Question 7: What are the two primary distortions in Delta Modulation, and why do they form a trade minus off?", "start_ms": 590496, "end_ms": 598128}, {"element_id": "a7", "text": "Answer: Slope Overload Distortion (Step is too small): Occurs when the input signal m(t) rises faster than the tracker can step up: less than or equal to ft|dm(t) over dt\\right| > delta times f s. The tracker fails to follow the rapid changes, introducing lag. Granular over Idle Noise (Step is too large): Occurs when the input signal m(t) is relatively flat. The modulator is forced to constantly oscillate up and down by plus or minus delta, creating unwanted ripples. Hinglish Concept: Step size (delta) ko bada rakhoge toh steep chadhai (slope) toh cover ho jayegi, par flat raste par system upar minus niche koodta rahega, jise Granular Noise kehte hain. Agar step size ko chota rakhoge toh flat areas smooth ho jayenge, par khadi chadhai par kachhua (tracker) piche chhoot jayega, jise Slope Overload kehte hain. Dono errors ko ek sath standard DM se theek nahi kiya ja sakta!", "start_ms": 599128, "end_ms": 665944}, {"element_id": "q8", "text": "Question 8: How does Adaptive Delta Modulation (ADM) solve the step minus size dilemma of DM?", "start_ms": 667444, "end_ms": 674932}, {"element_id": "a8", "text": "Answer: If successive bits are identical (e.g., 1, 1, 1 or 0, 0, 0), it indicates the input signal is rising or falling rapidly. The step size increases exponentially to catch up, preventing slope overload. If the output bits alternate between 1 and 0, it indicates the input signal is relatively flat. The step size automatically scales down to a minimum value, suppressing granular oscillations. Hinglish Concept: ADM humara kachhue (tracker) ko smart bana deta hai! Agar kachhua dekhta hai ki pahad ki khadi chadhai (slope) aa gayi hai aur use lagatar upar koodna pad raha hai, toh woh apni koodne ki step size ko badha deta hai taaki jaldi upar pahunch sake. Aur jaise hi flat rasta aata hai, kachhua chote minus chote steps lene lagta hai taaki kood minus kood kar shor na paida ho!", "start_ms": 675932, "end_ms": 733556}, {"element_id": "q9", "text": "Question 9: What is the need of DPCM over standard PCM, and how does it achieve bandwidth savings?", "start_ms": 735056, "end_ms": 742352}, {"element_id": "a9", "text": "Answer: EXAMINER EXPECTED ANSWER: In standard PCM, adjacent samples of speech or video signals are highly correlated and contain redundant information. Transmitting these absolute values uses significant, unnecessary bandwidth. DPCM (Differential PCM) uses a prediction filter to predict the next sample's amplitude based on past samples. Instead of transmitting the absolute sample value, the system quantizes and transmits only the **difference (prediction error)** between the actual and predicted values: e(nT s) equals x(nT s) minus \\hat x (nT s) Because this difference is much smaller than the absolute signal amplitude, it requires significantly fewer quantization levels and fewer encoding bits n, reducing the transmission bit rate (R b) and saving channel bandwidth. Hinglish Concept Samjho: Agar hum gaana bhej rahe hain, toh aawaz har microsecond mein achanak se badal nahi jati, dheere minus dheere change hoti hai. Standard PCM mein hum har point ki unchai ka poora binary code bhejte hain, jisse bohot data waste hota hai. DPCM mein hum agle sample ki value ko pehle hi guess (predict) kar lete hain, aur sirf us guess aur actual wave ke beech ka **antar (difference)** transmit karte hain. Chota antar equals chota binary code equals kam bandwidth! Hinglish Concept: Agar hum gaana bhej rahe hain, toh aawaz har microsecond mein achanak se badal nahi jati, dheere minus dheere change hoti hai. Standard PCM mein hum har point ki unchai ka poora binary code bhejte hain, jisse bohot data waste hota hai. DPCM mein hum agle sample ki value ko pehle hi guess (predict) kar lete hain, aur sirf us guess aur actual wave ke beech ka **antar (difference)** transmit karte hain. Chota antar equals chota binary code equals kam bandwidth!", "start_ms": 743352, "end_ms": 868776}, {"element_id": "q10", "text": "Question 10: What is Companding, and why is it crucial for speech signals in telephony?", "start_ms": 870276, "end_ms": 876468}, {"element_id": "a10", "text": "Answer: EXAMINER EXPECTED ANSWER: Speech signals contain loud, high minus amplitude bursts as well as quiet, low minus amplitude whispers. In a uniform quantizer, step size is constant. This means quiet whispers suffer from a very poor Signal minus to minus Noise Ratio (SQNR) compared to loud sounds. Companding (Compressing plus Expanding) resolves this using non minus uniform quantization: At the Transmitter (Compression): Low minus amplitude signals are boosted while high minus amplitude signals are compressed before quantization. This uses two standard logarithmic standards: mu minus law (used in North America over Japan) and A minus law (used in Europe over India). At the Receiver (Expansion): The reverse logarithmic operation is performed to restore the original relative signal dynamics. This ensures quiet whispers are quantized with smaller, precise steps, providing a constant, high SQNR across all audio levels. Hinglish Concept Samjho: Telephony mein humari baaton mein dheemi aawaz (whisper) aur tezz chillana dono shamil hote hain. Agar seedhiyon (step size) ka size uniform rakhenge, toh whisper par shor (noise) bohot bhaari lagega. Iska ilaaj hai Companding (Compress plus Expand). Hum dheemi aawaz ko compressor se boost kar dete hain aur loud aawaz ko daba dete hain taaki dono ko acchi step accuracy mile, aur baad mein receiver par use unwrap (expand) kar lete hain. Iski standard schemes mu minus law aur A minus law hain. Hinglish Concept: Telephony mein humari baaton mein dheemi aawaz (whisper) aur tezz chillana dono shamil hote hain. Agar seedhiyon (step size) ka size uniform rakhenge, toh whisper par shor (noise) bohot bhaari lagega. Iska ilaaj hai Companding (Compress plus Expand). Hum dheemi aawaz ko compressor se boost kar dete hain aur loud aawaz ko daba dete hain taaki dono ko acchi step accuracy mile, aur baad mein receiver par use unwrap (expand) kar lete hain. Iski standard schemes mu minus law aur A minus law hain.", "start_ms": 877468, "end_ms": 1018180}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

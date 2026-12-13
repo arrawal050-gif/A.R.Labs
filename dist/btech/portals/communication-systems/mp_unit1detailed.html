@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Detailed - 8086 Microprocessor Architecture</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.15) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+
+        <!-- HEADER DASHBOARD BANNER -->
+        <header
+            class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1
+                    class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit I: 8086 Microprocessor Architecture & Pins
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Full 16-Bit Architecture details, BIU/EU
+                    Pipelining, Segmentation math, and Pin Configurations.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit1exam.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+                    REVISION</a>
+                <a href="mp_unit1viva.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA
+                    PREP</a>
+                <a href="mp_unit1experiment.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB
+                    BENCH</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav
+            class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-features"
+                class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Features</a>
+            <a href="#sec-8085arch"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">1.5 8085 Arch</a>
+            <a href="#sec-architecture"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Internal
+                Arch</a>
+            <a href="#sec-pipelining"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 BIU/EU
+                Pipelining</a>
+            <a href="#sec-registers"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Registers &
+                Flags</a>
+            <a href="#sec-segmentation"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Memory
+                Segment</a>
+            <a href="#sec-pindiagram"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Pin
+                Config</a>
+            <a href="#sec-minmax"
+                class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">7.0 Min/Max
+                Modes</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE
+                            SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-features"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0
+                                Key Features of 8086</a>
+                            <a href="#sec-8085arch"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.5
+                                8085 Architecture</a>
+                            <a href="#sec-architecture"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0
+                                Internal Architecture</a>
+                            <a href="#sec-pipelining"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0
+                                Pipelining Concept</a>
+                            <a href="#sec-registers"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0
+                                Register File & Flags</a>
+                            <a href="#sec-segmentation"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0
+                                Memory Segmentation</a>
+                            <a href="#sec-pindiagram"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0
+                                40-Pin DIP Details</a>
+                            <a href="#sec-minmax"
+                                class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0
+                                Minimum & Maximum Mode</a>
+                        </nav>
+                    </div>
+                    <div
+                        class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTEI401<br>
+                        Department: CSE/IT/EC-IoT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+
+                <!-- MODULE 1: KEY FEATURES OF 8086 -->
+                <section id="sec-features" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Hardware Features of Intel 8086 Microprocessor
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Released by Intel in 1978, the **8086 Microprocessor** represents a historic milestone in
+                            computer engineering, transitioning computing from basic 8-bit controllers to
+                            high-performance, segmented 16-bit processing pipelines.
+                        </p>
+
+                        <!-- Highlights Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">1.1
+                                    Core Architecture Specifications</span>
+                                <ul class="space-y-1 text-slate-400 list-disc list-inside">
+                                    <li><strong class="text-white">Word Size:</strong> 16-bit processing engine
+                                        (Internal registers, ALU, and external data bus are 16 bits).</li>
+                                    <li><strong class="text-white">Address Bus:</strong> 20-bit physical address lines,
+                                        enabling direct access to \(2^{20} = 1\text{ Megabyte}\) of physical memory.
+                                    </li>
+                                    <li><strong class="text-white">Data Bus:</strong> 16-bit multiplexed data lines
+                                        (\(D_0 - D_{15}\)).</li>
+                                    <li><strong class="text-white">Clock Frequency:</strong> Offered in 5 MHz (8086), 8
+                                        MHz (8086-2), and 10 MHz (8086-1) configurations.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">1.2
+                                    Pipelining & Operational Features</span>
+                                <ul class="space-y-1 text-slate-400 list-disc list-inside">
+                                    <li><strong class="text-white">Instruction Queue:</strong> Built-in 6-Byte pre-fetch
+                                        queue to achieve instruction pipelining.</li>
+                                    <li><strong class="text-white">Pins & Package:</strong> 40-Pin Dual In-line Package
+                                        (DIP) configured to operate in dual system modes (Minimum/Maximum).</li>
+                                    <li><strong class="text-white">I/O Ports:</strong> Can address up to \(2^{16} =
+                                        65,536\) separate 8-bit Input/Output ports.</li>
+                                    <li><strong class="text-white">Fabrication:</strong> Created using High-density
+                                        N-channel Silicon Gate (HMOS) technology.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 1.5: 8085 INTERNAL ARCHITECTURE -->
+                <section id="sec-8085arch" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.5 Internal Architecture of Intel 8085 Microprocessor (Interactive)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8085 Microprocessor Intel ka ek <strong>8-bit microprocessor</strong> hai jo 1976 mein launch hua tha. Yeh accumulator-based architecture par kaam karta hai. Neeche diye gaye <strong>Interactive Architecture Diagram</strong> ke kisi bhi block par click karke aap uska Hinglish explanation aur practical functionality dekh sakte hain!
+                        </p>
+
+                        <!-- Interactive 8085 Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <!-- Left Column: SVG Block Diagram -->
+                            <div class="lg:col-span-6 flex justify-center bg-slate-950/40 p-4 rounded-xl border border-slate-900/60 overflow-hidden">
+                                <div class="w-full max-w-[500px]">
+                                    <svg id="svg8085" viewBox="0 0 540 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Background grid lines for tech look -->
+                                        <defs>
+                                            <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                                                <rect width="20" height="20" fill="none" />
+                                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.3"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="540" height="420" fill="url(#gridPattern)" rx="10"/>
+
+                                        <!-- Internal 8-Bit Data Bus -->
+                                        <rect x="15" y="75" width="510" height="8" rx="4" fill="#3b82f6" opacity="0.4" />
+                                        <text x="270" y="81" fill="#60a5fa" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" class="pointer-events-none font-bold">8-BIT INTERNAL DATA BUS</text>
+
+                                        <!-- Dynamic Blocks Group -->
+                                        <g id="svg8085Blocks"></g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Component Details Panel -->
+                            <div class="lg:col-span-6 space-y-4">
+                                <!-- Details Card -->
+                                <div id="compDetailsCard8085" class="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4 min-h-[220px] transition-all duration-300 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-indigo-500/10 to-emerald-500/10 blur-xl rounded-full pointer-events-none"></div>
+                                    
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <span id="detailCompCategory8085" class="text-xs font-mono-tech text-slate-500 block">CATEGORY --</span>
+                                            <h3 id="detailCompName8085" class="text-xl font-bold text-white tracking-wide">Select a Block</h3>
+                                        </div>
+                                        <span id="detailCompSize8085" class="px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850">
+                                            SIZE: --
+                                        </span>
+                                    </div>
+                                    
+                                    <div id="detailExplanation8085" class="text-slate-300 text-xs leading-relaxed space-y-2 font-mono-tech">
+                                        8085 Architecture diagram ke kisi bhi component (Accumulator, ALU, Registers, Timing Control, etc.) par click karein aur uski functionality ko details mein samjhein.
+                                    </div>
+                                </div>
+
+                                <!-- Filter Buttons -->
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                                    <span class="text-[10px] font-mono-tech text-slate-500 font-bold block uppercase tracking-wider mb-2">Filter Blocks by Functional Group</span>
+                                    <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                                        <button onclick="filter8085Category('ALL')" class="btn-8085-cat active px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all">
+                                            All Blocks
+                                        </button>
+                                        <button onclick="filter8085Category('Processing')" class="btn-8085-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-cyan-800/40 text-cyan-400 transition-all">
+                                            ALU & CPU Core
+                                        </button>
+                                        <button onclick="filter8085Category('Registers')" class="btn-8085-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-indigo-800/40 text-indigo-400 transition-all">
+                                            Registers Array
+                                        </button>
+                                        <button onclick="filter8085Category('Control & Timing')" class="btn-8085-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-purple-800/40 text-purple-400 transition-all">
+                                            Control & Timing
+                                        </button>
+                                        <button onclick="filter8085Category('Interrupt & I/O')" class="btn-8085-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-800/40 text-emerald-400 transition-all">
+                                            I/O & Interrupts
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highlights Table of 8085 Architecture -->
+                        <div class="pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase mb-3 text-cyan-400">8085 Core Architecture Key Points:</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-850/80">
+                                    <strong class="text-white">Word & Bus Sizes:</strong>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
+                                        <li>8-bit Word size (8-bit data register & internal bus).</li>
+                                        <li>16-bit Address bus ($A_0 - A_{15}$), addresses up to $2^{16} = 64\text{ KB}$ Memory.</li>
+                                        <li>Lower Address & Data bus are multiplexed ($AD_0 - AD_7$).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-850/80">
+                                    <strong class="text-white">Control & Operations:</strong>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
+                                        <li>Operates on single $+5\text{V}$ power supply.</li>
+                                        <li>Base frequency is 3 MHz (uses a 6 MHz external crystal).</li>
+                                        <li>Single accumulator-based architecture (no pipelining, sequential execution).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: INTERNAL ARCHITECTURE -->
+                <section id="sec-architecture" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Internal Architecture of 8086
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            To maximize execution speeds, the 8086 CPU is split internally into two independent,
+                            concurrently operating functional units: the **Bus Interface Unit (BIU)** and the
+                            **Execution Unit (EU)**. This separation is the basis for instruction pipelining.
+                        </p>
+
+                        <!-- High-fidelity SVG of 8086 BIU/EU Architecture -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span
+                                class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">8086
+                                CPU Functional Architecture</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="600" height="220" viewBox="0 0 600 220" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- BIU Box -->
+                                    <rect x="20" y="10" width="240" height="200" rx="8" fill="#090d1a" stroke="#06b6d4"
+                                        stroke-width="2" />
+                                    <text x="140" y="30" fill="#06b6d4" font-size="12" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">BUS INTERFACE UNIT (BIU)</text>
+
+                                    <!-- BIU Registers -->
+                                    <rect x="40" y="50" width="90" height="100" rx="4" fill="#1e293b"
+                                        stroke="#334155" />
+                                    <text x="85" y="70" fill="#cbd5e1" font-size="9" font-family="monospace"
+                                        text-anchor="middle">CS / DS</text>
+                                    <text x="85" y="90" fill="#cbd5e1" font-size="9" font-family="monospace"
+                                        text-anchor="middle">SS / ES</text>
+                                    <text x="85" y="110" fill="#cbd5e1" font-size="9" font-family="monospace"
+                                        text-anchor="middle">IP (Offset)</text>
+                                    <text x="85" y="135" fill="#38bdf8" font-size="9" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">SEG REGISTERS</text>
+
+                                    <!-- Instruction Queue -->
+                                    <rect x="160" y="50" width="80" height="100" rx="4" fill="#1e293b"
+                                        stroke="#334155" />
+                                    <text x="200" y="70" fill="#f43f5e" font-size="9" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">QUEUE</text>
+                                    <line x1="160" y1="80" x2="240" y2="80" stroke="#334155" />
+                                    <line x1="160" y1="100" x2="240" y2="100" stroke="#334155" />
+                                    <line x1="160" y1="120" x2="240" y2="120" stroke="#334155" />
+                                    <text x="200" y="140" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">6-Byte FIFO</text>
+
+                                    <!-- Address Adder -->
+                                    <polygon points="110,165 150,165 140,195 120,195" fill="#1e293b" stroke="#06b6d4"
+                                        stroke-width="1.5" />
+                                    <text x="130" y="182" fill="#06b6d4" font-size="8" font-family="monospace"
+                                        text-anchor="middle">ADDER</text>
+                                    <text x="130" y="210" fill="#06b6d4" font-size="8" font-family="monospace"
+                                        text-anchor="middle">20-Bit Physical Addr</text>
+
+                                    <!-- EU Box -->
+                                    <rect x="340" y="10" width="240" height="200" rx="8" fill="#090d1a" stroke="#a855f7"
+                                        stroke-width="2" />
+                                    <text x="460" y="30" fill="#a855f7" font-size="12" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">EXECUTION UNIT (EU)</text>
+
+                                    <!-- EU Registers -->
+                                    <rect x="360" y="50" width="100" height="100" rx="4" fill="#1e293b"
+                                        stroke="#334155" />
+                                    <text x="410" y="70" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">AX / BX / CX / DX</text>
+                                    <text x="410" y="90" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">SP / BP / SI / DI</text>
+                                    <text x="410" y="115" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">FLAGS REG (9-bit)</text>
+                                    <text x="410" y="138" fill="#c084fc" font-size="9" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">ALU REGISTERS</text>
+
+                                    <!-- ALU Block -->
+                                    <polygon points="490,75 550,75 535,115 505,115" fill="#1e293b" stroke="#a855f7"
+                                        stroke-width="1.5" />
+                                    <text x="520" y="98" fill="#a855f7" font-size="10" font-family="monospace"
+                                        font-weight="bold" text-anchor="middle">16-Bit ALU</text>
+
+                                    <!-- Decoders -->
+                                    <rect x="475" y="145" width="90" height="40" rx="4" fill="#1e293b"
+                                        stroke="#334155" />
+                                    <text x="520" y="162" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">CONTROL UNIT</text>
+                                    <text x="520" y="175" fill="#cbd5e1" font-size="8" font-family="monospace"
+                                        text-anchor="middle">& DECODER</text>
+
+                                    <!-- BIU to EU Arrow -->
+                                    <path d="M 240 100 H 340" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,4"
+                                        marker-end="url(#arrow_arch)" />
+                                    <text x="290" y="90" fill="#10b981" font-size="8" font-family="monospace"
+                                        text-anchor="middle">Pre-fetched Bytes</text>
+
+                                    <defs>
+                                        <marker id="arrow_arch" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6"
+                                            markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- BIU Details -->
+                        <div class="space-y-3">
+                            <h3
+                                class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">
+                                2.1 The Bus Interface Unit (BIU)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The **BIU** handles all external bus interactions. It is responsible for fetching
+                                instruction byte codes from memory, reading operand data from I/O ports, and writing
+                                processed results back to memory.
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                **Core components inside the BIU:**
+                            </p>
+                            <ul class="list-disc pl-6 text-xs text-slate-400 space-y-1.5">
+                                <li><strong class="text-white">Segment Registers (CS, DS, SS, ES):</strong> 16-bit
+                                    register files storing the base addresses of the four primary 64KB active memory
+                                    blocks.</li>
+                                <li><strong class="text-white">Instruction Pointer (IP):</strong> A 16-bit register
+                                    holding the offset address of the next instruction to be fetched from the Code
+                                    Segment (CS).</li>
+                                <li><strong class="text-white">Internal Address Adder (20-Bit):</strong> Shifts segment
+                                    base registers left by 4 binary bits (equivalent to multiplying by \(10\text{H}\) or
+                                    \(16\)) and adds the offset to compute the 20-bit physical address.</li>
+                                <li><strong class="text-white">Instruction Queue (6-Byte FIFO):</strong> A
+                                    First-In-First-Out storage block. While the Execution Unit is busy running a current
+                                    instruction, the BIU pre-fetches up to 6 bytes of the subsequent instruction bytes
+                                    from memory, keeping the pipeline full.</li>
+                            </ul>
+                        </div>
+
+                        <!-- EU Details -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3
+                                class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-purple-400">
+                                2.2 The Execution Unit (EU)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The **EU** is responsible for executing instructions. It receives pre-fetched
+                                instruction bytes from the BIU's queue, decodes them, and processes them using its
+                                arithmetic logic unit.
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                **Core components inside the EU:**
+                            </p>
+                            <ul class="list-disc pl-6 text-xs text-slate-400 space-y-1.5">
+                                <li><strong class="text-white">Instruction Decoder:</strong> Decodes the fetched
+                                    instruction opcodes, translating them into control signals.</li>
+                                <li><strong class="text-white">Control Unit:</strong> Coordinates all internal data
+                                    paths and timing sequences within the EU.</li>
+                                <li><strong class="text-white">16-Bit Arithmetic Logic Unit (ALU):</strong> Performs
+                                    8-bit and 16-bit arithmetic (addition, subtraction, multiplication, division) and
+                                    logical (AND, OR, XOR, NOT) operations.</li>
+                                <li><strong class="text-white">General-Purpose Register File:</strong> High-speed
+                                    registers (AX, BX, CX, DX) and pointers (SP, BP, SI, DI) used to store operands and
+                                    offset addresses.</li>
+                                <li><strong class="text-white">16-Bit Flag Register:</strong> Displays status results of
+                                    ALU operations and controls specific processing behaviors.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: PIPELINING CONCEPT -->
+                <section id="sec-pipelining" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Instruction Pipelining: Overlapping Cycles
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            In earlier microprocessors (like the 8085), the processor followed a strict, non-overlapping
+                            sequence: first **Fetch** an instruction, then **Execute** it, then fetch the next, and so
+                            on. This meant the internal execution logic sat idle during fetch cycles, and the bus sat
+                            idle during execution.
+                        </p>
+                        <p>
+                            The 8086 eliminates this inefficiency using **Instruction Pipelining**. Because the BIU and
+                            EU operate independently, the BIU pre-fetches the next instruction bytes from memory while
+                            the EU is busy executing the current instruction.
+                        </p>
+
+                        <!-- Pipelining timing comparison -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span
+                                    class="text-rose-400 font-bold block text-[10px] tracking-wider uppercase">Non-Pipelined
+                                    System (8085 style)</span>
+                                <div class="space-y-1 text-slate-400">
+                                    <div class="p-1 bg-slate-900/60 rounded border border-slate-800">Clock 1: Fetch
+                                        Instr 1</div>
+                                    <div class="p-1 bg-slate-900/60 rounded border border-slate-800 text-rose-300">Clock
+                                        2: Execute Instr 1</div>
+                                    <div class="p-1 bg-slate-900/60 rounded border border-slate-800">Clock 3: Fetch
+                                        Instr 2</div>
+                                    <div class="p-1 bg-slate-900/60 rounded border border-slate-800 text-rose-300">Clock
+                                        4: Execute Instr 2</div>
+                                </div>
+                                <p class="text-[10px] text-slate-500 italic">Total: 4 Clock Cycles for 2 Instructions.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-emerald-400 font-bold block text-[10px] tracking-wider uppercase">8086
+                                    Pipelined System (Parallel Execution)</span>
+                                <div class="space-y-1 text-slate-400">
+                                    <div class="p-1 bg-slate-900/60 rounded border border-slate-800">Clock 1: Fetch
+                                        Instr 1</div>
+                                    <div class="p-1 bg-slate-900/60 rounded border border-emerald-950 text-emerald-300">
+                                        Clock 2: Execute Instr 1 <span class="text-white">|</span> Fetch Instr 2
+                                    </div>
+                                    <div class="p-1 bg-slate-900/60 rounded border border-emerald-950 text-emerald-300">
+                                        Clock 3: Execute Instr 2 <span class="text-white">|</span> Fetch Instr 3
+                                    </div>
+                                </div>
+                                <p class="text-[10px] text-slate-500 italic">Total: Only 3 Clock Cycles for 3
+                                    Instructions!</p>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Flushes warning -->
+                        <div
+                            class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                            <strong>Crucial Exam Note: Pipeline Flushes:</strong> Pipelining works perfectly during
+                            sequential instructions. However, if a branch instruction (like `JMP`, `JZ`, or `CALL`) is
+                            executed, the pre-fetched instructions in the queue become invalid.
+                            <br><br>
+                            The queue must be **flushed (emptied)**, and the BIU must fetch the instruction from the new
+                            target address. This introduces empty clock cycles, known as **branch penalty states**.
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div
+                            class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH
+                                    CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Chef and Waiter
+                                    Analogy 👨‍🍳🤵</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Pipelining ko ek premium restaurant ke kitchen setup se samjho:
+                                <br><br>
+                                • <strong class="text-white">Non-Pipelined System (Pehle wala):</strong> Ek hi Banda
+                                hai. Woh counter par jata hai, order leta hai (Fetch), phir kitchen mein jaakar khana
+                                cook karta hai (Execute). Jab tak khana cook ho raha hai, tab tak naye orders band hain.
+                                Yeh bohot slow process hai.
+                                <br><br>
+                                • <strong class="text-white">Pipelined System (8086 style):</strong> Humare paas do alag
+                                log hain—ek <strong class="text-cyan-300">Waiter (BIU)</strong> aur ek <strong
+                                    class="text-purple-400">Chef (EU)</strong>. Jab tak Chef (EU) kitchen mein order-1
+                                paka raha hai, tab tak Waiter (BIU) bahar se order-2 aur order-3 lekar queue mein pehle
+                                se hi rakh deta hai.
+                                <br><br>
+                                Jaise hi Chef pehla order khatam karega, use bahar jaane ki zaroorat nahi padegi—woh
+                                turant queue se naya order uthakar pakaney lagega! Is parallel division of labor se
+                                process bohot fast ho jata hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: REGISTER FILE & FLAGS -->
+                <section id="sec-registers" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Register File & Status Flags
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            The Execution Unit contains eight 16-bit registers and one 16-bit flag register. These
+                            registers are divided into three functional categories: General Purpose registers, Pointer &
+                            Index registers, and the Status Flag Register.
+                        </p>
+
+                        <!-- General Purpose Registers Table -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">4.1
+                                General Purpose Registers (AX, BX, CX, DX)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                These four registers can be accessed as either single 16-bit registers or as separate
+                                8-bit registers (High byte `H` and Low byte `L`):
+                            </p>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech text-slate-400">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-2.5">REGISTER</th>
+                                            <th class="p-2.5">8-BIT SPLIT</th>
+                                            <th class="p-2.5">PRIMARY FUNCTIONAL ROLE IN ASSEMBLY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/60">
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">AX (Accumulator)</td>
+                                            <td class="p-2.5">AH, AL</td>
+                                            <td class="p-2.5">Used in arithmetic/logical calculations, I/O port
+                                                operations, and multiplication/division results.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">BX (Base)</td>
+                                            <td class="p-2.5">BH, BL</td>
+                                            <td class="p-2.5">Serves as a base register to hold offset addresses
+                                                pointing to memory variables in indirect addressing modes.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">CX (Count)</td>
+                                            <td class="p-2.5">CH, CL</td>
+                                            <td class="p-2.5">Used as a counter in loops (such as the `LOOP`
+                                                instruction) and multi-bit shift/rotate operations (register `CL`).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">DX (Data)</td>
+                                            <td class="p-2.5">DH, DL</td>
+                                            <td class="p-2.5">Holds the source/destination port address during I/O
+                                                instructions (`IN`/`OUT`) and high-order bits during
+                                                multiplication/division.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Pointer and Index Registers -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">4.2
+                                Pointer & Index Registers (SP, BP, SI, DI)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Unlike the general registers, these four registers are strictly 16-bit and are primarily
+                                used to hold offset memory addresses:
+                            </p>
+                            <ul class="list-disc pl-6 text-xs text-slate-400 space-y-1.5">
+                                <li><strong class="text-white">SP (Stack Pointer):</strong> Holds the 16-bit offset of
+                                    the top of the stack. It works in conjunction with the Stack Segment (SS) register
+                                    to manage stack operations (`PUSH`/`POP`).</li>
+                                <li><strong class="text-white">BP (Base Pointer):</strong> Used to access parameters
+                                    passed on the stack. Its default segment is the Stack Segment (SS).</li>
+                                <li><strong class="text-white">SI (Source Index):</strong> Used as a source index
+                                    pointer during string operations. Its default segment is the Data Segment (DS).</li>
+                                <li><strong class="text-white">DI (Destination Index):</strong> Used as a destination
+                                    index pointer during string operations. Its default segment is the Extra Segment
+                                    (ES).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Flag Register details -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">4.3 The
+                                16-Bit Flag Register (9 Active Flags)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The 8086 flag register contains 9 active flags: **6 Status Flags** (which reflect
+                                results of ALU operations) and **3 Control Flags** (which govern CPU operations):
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-xs">
+                                    <span class="text-cyan-400 font-bold block mb-2 uppercase">I. Status Flags (ALU
+                                        results)</span>
+                                    <ul class="space-y-1.5 text-slate-400">
+                                        <li>• <strong class="text-white">CF (Carry Flag):</strong> Set to 1 if there is
+                                            a carry out of the MSB during addition, or a borrow during subtraction.</li>
+                                        <li>• <strong class="text-white">PF (Parity Flag):</strong> Set to 1 if the
+                                            lower 8 bits of the result contain an even number of 1s.</li>
+                                        <li>• <strong class="text-white">AF (Auxiliary Carry Flag):</strong> Set to 1 if
+                                            there is a carry from bit 3 to bit 4 (BCD arithmetic).</li>
+                                        <li>• <strong class="text-white">ZF (Zero Flag):</strong> Set to 1 if the result
+                                            of an arithmetic or logic operation is exactly zero.</li>
+                                        <li>• <strong class="text-white">SF (Sign Flag):</strong> Set to 1 if the result
+                                            is negative (MSB is 1).</li>
+                                        <li>• <strong class="text-white">OF (Overflow Flag):</strong> Set to 1 if the
+                                            signed arithmetic result exceeds the capacity of the destination.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-xs">
+                                    <span class="text-purple-400 font-bold block mb-2 uppercase">II. Control Flags (CPU
+                                        behaviors)</span>
+                                    <ul class="space-y-1.5 text-slate-400">
+                                        <li>• <strong class="text-white">TF (Trap Flag):</strong> Used for single-step
+                                            debugging. When set to 1, the CPU generates an internal interrupt after
+                                            executing each instruction, letting debuggers trace code.</li>
+                                        <li>• <strong class="text-white">IF (Interrupt Enable Flag):</strong> When set
+                                            to 1, the CPU responds to maskable hardware interrupt requests on the INTR
+                                            pin. When cleared to 0, interrupts are ignored.</li>
+                                        <li>• <strong class="text-white">DF (Direction Flag):</strong> Used in string
+                                            operations. When set to 1, string pointers (SI/DI) auto-decrement
+                                            (right-to-left processing). When cleared to 0, they auto-increment
+                                            (left-to-right).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: MEMORY SEGMENTATION -->
+                <section id="sec-segmentation" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Memory Segmentation & Physical Address Math
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Although the 8086 has a 20-bit address bus (enabling direct access to 1 Megabyte of physical
+                            memory), its internal registers are only 16-bit. A 16-bit register can only address up to
+                            \(2^{16} = 64\text{ Kilobytes}\) of memory.
+                        </p>
+                        <p>
+                            To address a full 1MB of space using 16-bit registers, the 8086 uses **Memory
+                            Segmentation**. The 1MB physical memory is divided into several logical segments of up to
+                            64KB each. At any instant, the CPU can actively access four segments: Code, Data, Stack, and
+                            Extra.
+                        </p>
+
+                        <!-- Mathematical segmentation address calculation formulation -->
+                        <div
+                            class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">5.1
+                                Physical Address Formulation:</span>
+                            <p>To access any location in memory, the BIU combines a 16-bit **Segment Base Address**
+                                (stored in a segment register) and a 16-bit **Offset Address** (stored in an index or
+                                pointer register) to calculate the 20-bit **Physical Address**:</p>
+                            <p
+                                class="text-center font-bold text-white text-sm bg-slate-900 p-3 rounded-lg border border-slate-850">
+                                $$\text{Physical Address} = (\text{Segment Address} \times 10\text{H}) + \text{Offset
+                                Address}$$
+                            </p>
+                            <p class="text-slate-450 italic">Note: Multiplying by \(10\text{H}\) in hexadecimal is
+                                equivalent to shifting the 16-bit segment value left by 4 binary bits, appending four
+                                zero bits at the LSB, and adding the 16-bit offset.</p>
+                        </div>
+
+                        <!-- Real-time Segmentation Calculator -->
+                        <div
+                            class="bg-slate-900/40 p-4 rounded-xl border border-slate-800/80 font-mono-tech text-xs space-y-3">
+                            <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">8086
+                                Segment Address Resolver Sandbox</span>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-slate-400 block text-[10px]">SEGMENT BASE (16-Bit Hex)</label>
+                                    <input id="segInput" type="text" value="1020"
+                                        class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-cyan-400"
+                                        oninput="solveAddressMath()">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-slate-400 block text-[10px]">OFFSET ADDRESS (16-Bit Hex)</label>
+                                    <input id="offsetInput" type="text" value="5000"
+                                        class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-cyan-400"
+                                        oninput="solveAddressMath()">
+                                </div>
+                                <div
+                                    class="bg-slate-950 p-3 rounded border border-slate-900 flex flex-col justify-center">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">20-Bit Physical
+                                        Address:</span>
+                                    <span id="pAddrOutput" class="text-cyan-400 font-bold text-sm mt-1">15200H</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Segment register default mappings table -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">5.2
+                                Default Segment Register Mappings</h3>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech text-slate-400">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-2.5">SEGMENT REGISTER</th>
+                                            <th class="p-2.5">DEFAULT OFFSET SOURCE</th>
+                                            <th class="p-2.5">USE IN PROGRAM EXECUTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/60">
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">CS (Code Segment)</td>
+                                            <td class="p-2.5">IP (Instruction Pointer)</td>
+                                            <td class="p-2.5">Points to the active memory segment holding instruction
+                                                byte codes.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">DS (Data Segment)</td>
+                                            <td class="p-2.5">BX, SI, DI, Direct Address</td>
+                                            <td class="p-2.5">Points to the segment storing variables, program arrays,
+                                                and active data.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">SS (Stack Segment)</td>
+                                            <td class="p-2.5">SP (Stack Pointer), BP</td>
+                                            <td class="p-2.5">Points to the stack memory segment used to store return
+                                                addresses and temporary parameters.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2.5 font-bold text-white">ES (Extra Segment)</td>
+                                            <td class="p-2.5">DI (Destination Pointer)</td>
+                                            <td class="p-2.5">An auxiliary data segment, specifically used as the
+                                                destination block during string instructions.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div
+                            class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH
+                                    CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Hotel Rooms and Keys
+                                    Analogy 🏨🔑</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Memory Segmentation ko ek baday multi-floor hotel se samjho jisme total 1,000,000 kamre
+                                (1MB memory locations) hain.
+                                <br><br>
+                                • <strong class="text-white">Dilemma:</strong> Humari registers ki size choti hai, unme
+                                sirf ek 4-digit key (16-bit register value) aa sakti hai. 4-digit key se hum sirf 64,000
+                                kamre (64KB memory limit) hi address kar sakte hain. Poore 1 Million kamre tak kaise
+                                pahunchenge?
+                                <br><br>
+                                • <strong class="text-white">Solution (Segmentation):</strong> Hum hotel ko alag-alag
+                                blocks (Segments) mein divide kar dete hain. Har block ka ek base address hota hai. Jab
+                                humein kisi specific kamre par jana ho, toh pehle hum us block par jate hain (<strong
+                                    class="text-cyan-300">Segment Address</strong>), aur wahan pahunchne ke baad hum
+                                block ke andar kitna aage jana hai, woh count karte hain (<strong
+                                    class="text-purple-400">Offset Address</strong>).
+                                <br><br>
+                                • <strong class="text-white">Segmentation Math:</strong>
+                                Agar humara Segment address `1020H` hai, toh hum use shift-left karke base level
+                                `10200H` par le aate hain (multiplied by 16). Phir usme offset address `5000H` add karte
+                                hain.
+                                <br>
+                                Inka sum humein exact 20-bit target physical address: <strong
+                                    class="text-white">`15200H`</strong> de deta hai! Is math se hum 16-bit registers ka
+                                use karke poore 1MB space ko asani se handle kar lete hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: 40-PIN DIP DETAILS -->
+                <section id="sec-pindiagram" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive Pin Diagram & 40-Pin DIP Details (Hinglish)
+                    </h2>
+
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8086 Microprocessor ek <strong>40-pin Dual Inline Package (DIP)</strong> IC hai. Chip ki
+                            physical size choti rakhne ke liye address lines ko data aur status lines ke saath multiplex
+                            kiya gaya hai. Neeche diye gaye <strong>Interactive Pin Diagram</strong> par click karke aap
+                            har ek pin ka practical function aur unka detail Hinglish explanation dekh sakte hain!
+                        </p>
+
+                        <!-- Control Dashboard for Pin Diagram -->
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <!-- Toggle Button for Min/Max Mode -->
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-mono-tech text-slate-400 text-[10px]">PIN LABELS MODE:</span>
+                                <div class="inline-flex rounded-lg p-0.5 bg-slate-900 border border-slate-800">
+                                    <button id="toggleMinBtn" onclick="setPinMode('MIN')"
+                                        class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold">
+                                        MINIMUM MODE
+                                    </button>
+                                    <button id="toggleMaxBtn" onclick="setPinMode('MAX')"
+                                        class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white">
+                                        MAXIMUM MODE
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div class="relative w-full sm:w-64">
+                                <input type="text" id="pinSearch" oninput="filterPins()"
+                                    placeholder="Search Pin (e.g., RESET, AD0)..."
+                                    class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 pl-8 text-xs font-mono-tech text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                                <div class="absolute left-2.5 top-2.5 text-slate-500">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Interactive Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                            <!-- Left Column: Interactive SVG Chip -->
+                            <div
+                                class="lg:col-span-5 flex justify-center bg-slate-950/40 p-4 rounded-xl border border-slate-900/60 overflow-hidden">
+                                <div class="w-full max-w-[360px]">
+                                    <svg id="svgChip" viewBox="0 0 350 720" width="100%" height="100%"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Background guidelines and circuit art -->
+                                        <path
+                                            d="M 85 40 H 265 M 85 140 H 265 M 85 240 H 265 M 85 340 H 265 M 85 440 H 265 M 85 540 H 265 M 85 640 H 265 M 175 20 V 700"
+                                            stroke="#1e293b" stroke-width="1" opacity="0.2" stroke-dasharray="4,4" />
+
+                                        <!-- Chip Body -->
+                                        <rect x="85" y="20" width="180" height="680" rx="12" fill="#090d1a"
+                                            stroke="#1e293b" stroke-width="3" />
+
+                                        <!-- Top Notch -->
+                                        <path d="M 155 20 A 20 20 0 0 0 195 20 Z" fill="#020617" stroke="#1e293b"
+                                            stroke-width="2" />
+
+                                        <!-- Internal High-Tech branding -->
+                                        <text x="175" y="320" fill="#3b82f6" font-size="14"
+                                            font-family="'JetBrains Mono', monospace" font-weight="bold"
+                                            text-anchor="middle" letter-spacing="1">Intel 8086</text>
+                                        <text x="175" y="340" fill="#64748b" font-size="8"
+                                            font-family="'JetBrains Mono', monospace" text-anchor="middle">16-BIT
+                                            CPU</text>
+                                        <text id="svg-mode-indicator" x="175" y="380" fill="#cbd5e1" font-size="9"
+                                            font-family="'JetBrains Mono', monospace" font-weight="bold"
+                                            text-anchor="middle">MIN MODE ACTIVE</text>
+                                        <circle cx="175" cy="40" r="3" fill="#ef4444" opacity="0.8" />
+
+                                        <!-- Left Side Pins (1 to 20) -->
+                                        <g id="svgLeftPins"></g>
+
+                                        <!-- Right Side Pins (21 to 40) -->
+                                        <g id="svgRightPins"></g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Interactive Details Panel -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <!-- Details Card -->
+                                <div id="pinDetailsCard"
+                                    class="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4 min-h-[220px] transition-all duration-300 relative overflow-hidden">
+                                    <div
+                                        class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 blur-xl rounded-full pointer-events-none">
+                                    </div>
+
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <span id="detailPinNum"
+                                                class="text-xs font-mono-tech text-slate-500 block">PIN NO. --</span>
+                                            <h3 id="detailPinName" class="text-2xl font-bold text-white tracking-wide">
+                                                Select a Pin</h3>
+                                        </div>
+                                        <span id="detailPinCategory"
+                                            class="px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850">
+                                            GENERAL
+                                        </span>
+                                    </div>
+
+                                    <div
+                                        class="grid grid-cols-2 gap-4 text-xs font-mono-tech bg-slate-900/40 p-3 rounded-lg border border-slate-850/60">
+                                        <div>
+                                            <span class="text-slate-500 block text-[9px] uppercase">Min Mode
+                                                Label</span>
+                                            <span id="detailMinLabel"
+                                                class="text-cyan-400 font-bold font-mono-tech text-sm">--</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 block text-[9px] uppercase">Max Mode
+                                                Label</span>
+                                            <span id="detailMaxLabel"
+                                                class="text-purple-400 font-bold font-mono-tech text-sm">--</span>
+                                        </div>
+                                    </div>
+
+                                    <div id="detailExplanation"
+                                        class="text-slate-300 text-xs leading-relaxed space-y-2 font-mono-tech">
+                                        8086 IC ke kisi bhi pin par left visual box mein click karein, ya neeche di gayi
+                                        details table mein filter karke uski technical information Hinglish mein
+                                        padhein.
+                                    </div>
+                                </div>
+
+                                <!-- Functional Categories Legend -->
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                                    <span
+                                        class="text-[10px] font-mono-tech text-slate-500 font-bold block uppercase tracking-wider mb-2">Filter
+                                        Pins By Category</span>
+                                    <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                                        <button onclick="filterByCategory('ALL')"
+                                            class="legend-btn active px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all">
+                                            All Pins
+                                        </button>
+                                        <button onclick="filterByCategory('Address/Data')"
+                                            class="legend-btn px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-cyan-800/40 text-cyan-400 hover:border-cyan-500 transition-all">
+                                            Address/Data Bus
+                                        </button>
+                                        <button onclick="filterByCategory('Control & Status')"
+                                            class="legend-btn px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-purple-800/40 text-purple-400 hover:border-purple-500 transition-all">
+                                            Control & Status
+                                        </button>
+                                        <button onclick="filterByCategory('Interrupts')"
+                                            class="legend-btn px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-800/40 text-emerald-400 hover:border-emerald-500 transition-all">
+                                            Interrupts
+                                        </button>
+                                        <button onclick="filterByCategory('Power, Clock & Control')"
+                                            class="legend-btn px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-amber-800/40 text-amber-400 hover:border-amber-500 transition-all">
+                                            Clock/Sync
+                                        </button>
+                                        <button onclick="filterByCategory('Power & Ground')"
+                                            class="legend-btn px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-rose-800/40 text-rose-400 hover:border-rose-500 transition-all">
+                                            Power/GND
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- All 40 Pins Detailed Reference List (Accordion/Scroll table) -->
+                        <div class="mt-8 pt-4 border-t border-slate-800/80">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-extrabold text-white font-mono-tech uppercase tracking-wide">
+                                    Complete 40-Pin Hinglish Reference Guide
+                                </h3>
+                                <span class="text-[10px] font-mono-tech text-slate-500">Scroll to explore details</span>
+                            </div>
+
+                            <div
+                                class="max-h-[500px] overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech text-slate-400">
+                                    <thead>
+                                        <tr
+                                            class="bg-slate-900 text-slate-200 border-b border-slate-800 sticky top-0 z-20">
+                                            <th class="p-3 w-16 text-center">PIN</th>
+                                            <th class="p-3 w-32">MIN MODE</th>
+                                            <th class="p-3 w-32">MAX MODE</th>
+                                            <th class="p-3 w-40">CATEGORY</th>
+                                            <th class="p-3">HINGLISH EXPLANATION & PRACTICAL USE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pinsTableBody" class="divide-y divide-slate-800/60">
+                                        <!-- Programmatically populated for robustness -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 7: MINIMUM & MAXIMUM MODE OPERATIONS -->
+                <section id="sec-minmax" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Minimum & Maximum Mode System Operations
+                    </h2>
+                    <div
+                        class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            To allow flexible system designs, the 8086 can operate in either of two hardware modes,
+                            selected using the \(MN/\overline{MX}\) configuration pin (Pin 33):
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Min Mode -->
+                            <div
+                                class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-cyan-400 font-bold font-mono-tech text-xs block mb-2 uppercase">I.
+                                        Minimum Mode Operation (\(MN/\overline{MX} = 1\))</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                        Designed for single-processor configurations. The 8086 CPU directly generates
+                                        all essential control bus signals (such as \(\overline{RD}\), \(\overline{WR}\),
+                                        \(M/\overline{IO}\), and \(ALE\)) on its own pins, eliminating the need for
+                                        external bus controller ICs.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-slate-500">Low system cost | Simple
+                                    single-chip setup</span>
+                            </div>
+
+                            <!-- Max Mode -->
+                            <div
+                                class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span
+                                        class="text-purple-400 font-bold font-mono-tech text-xs block mb-2 uppercase">II.
+                                        Maximum Mode Operation (\(MN/\overline{MX} = 0\))</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                        Designed for multi-processor or coprocessor configurations (such as pairing the
+                                        8086 with the 8087 math coprocessor).
+                                        In this mode, pins 24 to 31 are redefined to support multi-processor
+                                        communication. Opcodes are decoded, and the CPU's status output lines
+                                        (\(\overline{S_0}, \overline{S_1}, \overline{S_2}\)) are processed by an
+                                        external **8288 Bus Controller** to generate system control bus signals.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-slate-500">Supports coprocessors | Requires
+                                    8288 IC</span>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div
+                            class="border-l-4 border-purple-500 bg-purple-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH
+                                    CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-purple-300 font-mono-tech font-bold">The Small Shop vs
+                                    Multi-national Corporation 🏬🏢</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Minimum aur Maximum mode ke difference ko business scaling se samjho:
+                                <br><br>
+                                • <strong class="text-white">Minimum Mode (Small Kirana Shop):</strong> Is dukaan ka ek
+                                hi malik (Single CPU) hai. Woh khud hi samaan bechta hai, bill banata hai, aur saare
+                                faisle leta hai (The CPU directly generates control signals like \(\overline{RD}\) and
+                                \(\overline{WR}\)). Choti dukaan ke liye yeh best hai kyunki setup cost zero hai.
+                                <br><br>
+                                • <strong class="text-white">Maximum Mode (MNC Company):</strong> Is badi company mein
+                                ek se zyada directors hain aur alag-alag partners (Coprocessor like 8087) kaam kar rahe
+                                hain. Ab CEO (CPU) khud bill banane nahi bethega.
+                                <br>
+                                CEO sirf status signals (\(\overline{S_0}, \overline{S_1}, \overline{S_2}\)) bhejega,
+                                aur unhe process karke dynamic orders generate karne ke liye humne ek <strong
+                                    class="text-cyan-300">Manager (8288 Bus Controller)</strong> appoint kiya hai. MNC
+                                chalane ke liye 8288 Manager (IC) zaroori hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 MPMC DETAILED WORKSPACE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit1exam.html" class="hover:underline text-amber-400 font-bold">NEXT: EXAM MODULES
+                    &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active address decoding calculator logic & Interactive Pin Config Dashboard -->
+    <script>
+        // 8086 Segment Address Resolver Sandbox
+        function solveAddressMath() {
+            const segEl = document.getElementById('segInput');
+            const offsetEl = document.getElementById('offsetInput');
+            const outputEl = document.getElementById('pAddrOutput');
+
+            let segHex = segEl.value || '1020';
+            let offsetHex = offsetEl.value || '5000';
+
+            // Parse hex strings into integers
+            let segVal = parseInt(segHex, 16) || 0;
+            let offsetVal = parseInt(offsetHex, 16) || 0;
+
+            // Shift segment by 4 bits (multiply by 16) and add offset
+            let physicalAddressInt = (segVal * 16) + offsetVal;
+
+            // Format output as hexadecimal
+            let physicalAddressHex = physicalAddressInt.toString(16).toUpperCase();
+
+            outputEl.textContent = physicalAddressHex + "H";
+        }
+
+        // 8086 Interactive Pins Dashboard Logic
+        let currentMode = 'MIN';
+        let selectedPin = null;
+        let currentCategory = 'ALL';
+
+        const colors = {
+            "Power & Ground": { fill: "#3f1a1a", stroke: "#ef4444", text: "#f43f5e" },
+            "Address/Data Bus": { fill: "#084e58", stroke: "#06b6d4", text: "#22d3ee" },
+            "Control & Status": { fill: "#3b0764", stroke: "#a855f7", text: "#c084fc" },
+            "Interrupts": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "Power, Clock & Control": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" }
+        };
+
+        const pinsData = {
+            1: {
+                name: "GND",
+                category: "Power & Ground",
+                minMode: "GND",
+                maxMode: "GND",
+                hinglish: "<b>Ground (0V) Connection:</b> Bhai, electrical circuit ko complete karne ke liye zero reference voltage point hai. System stability badhane aur electrical noise kam karne ke liye 8086 microprocessor mein do ground pins (Pin 1 aur Pin 20) di gayi hain."
+            },
+            2: {
+                name: "AD14",
+                category: "Address/Data Bus",
+                minMode: "AD14",
+                maxMode: "AD14",
+                hinglish: "<b>Multiplexed Address/Data Line 14:</b> Yeh line multiplexed hai. Machine cycle ke pehle phase (T1) mein yeh address line A14 ka kaam karti hai aur baaki phases (T2, T3, T4) mein data line D14 ka kaam karti hai. Isse pins ki count kam ho jati hai."
+            },
+            3: {
+                name: "AD13",
+                category: "Address/Data Bus",
+                minMode: "AD13",
+                maxMode: "AD13",
+                hinglish: "<b>Multiplexed Address/Data Line 13:</b> T1 cycle mein address A13 transmit karti hai aur T2-T4 cycles mein data D13 ko fetch ya write karne ke liye use hoti hai."
+            },
+            4: {
+                name: "AD12",
+                category: "Address/Data Bus",
+                minMode: "AD12",
+                maxMode: "AD12",
+                hinglish: "<b>Multiplexed Address/Data Line 12:</b> Address bit A12 (T1 phase mein) aur Data bit D12 (T2-T4 phases mein) carry karne wali multiplexed line."
+            },
+            5: {
+                name: "AD11",
+                category: "Address/Data Bus",
+                minMode: "AD11",
+                maxMode: "AD11",
+                hinglish: "<b>Multiplexed Address/Data Line 11:</b> T1 cycle mein address line A11 aur T2-T4 cycles mein bidirectional data line D11 ka function perform karti hai."
+            },
+            6: {
+                name: "AD10",
+                category: "Address/Data Bus",
+                minMode: "AD10",
+                maxMode: "AD10",
+                hinglish: "<b>Multiplexed Address/Data Line 10:</b> T1 clock cycle mein address A10 aur uske baad data transfer ke liye D10 line ban jati hai."
+            },
+            7: {
+                name: "AD9",
+                category: "Address/Data Bus",
+                minMode: "AD9",
+                maxMode: "AD9",
+                hinglish: "<b>Multiplexed Address/Data Line 9:</b> Address line A9 (T1 mein) aur Data line D9 (T2-T4 mein) ka combo line."
+            },
+            8: {
+                name: "AD8",
+                category: "Address/Data Bus",
+                minMode: "AD8",
+                maxMode: "AD8",
+                hinglish: "<b>Multiplexed Address/Data Line 8:</b> Upper half of lower byte address/data bus. T1 mein A8 aur baaki cycle mein D8 carries karti hai."
+            },
+            9: {
+                name: "AD7",
+                category: "Address/Data Bus",
+                minMode: "AD7",
+                maxMode: "AD7",
+                hinglish: "<b>Multiplexed Address/Data Line 7:</b> T1 phase mein lower byte address A7, aur T2-T4 mein data D7 transfer karti hai."
+            },
+            10: {
+                name: "AD6",
+                category: "Address/Data Bus",
+                minMode: "AD6",
+                maxMode: "AD6",
+                hinglish: "<b>Multiplexed Address/Data Line 6:</b> T1 mein address A6 aur T2-T4 cycles mein data D6 carry karti hai."
+            },
+            11: {
+                name: "AD5",
+                category: "Address/Data Bus",
+                minMode: "AD5",
+                maxMode: "AD5",
+                hinglish: "<b>Multiplexed Address/Data Line 5:</b> T1 cycle mein address A5, aur T2-T4 cycles mein data D5 transfer ke kaam aati hai."
+            },
+            12: {
+                name: "AD4",
+                category: "Address/Data Bus",
+                minMode: "AD4",
+                maxMode: "AD4",
+                hinglish: "<b>Multiplexed Address/Data Line 4:</b> Address line A4 aur Data line D4 ka multiplexed combined pin."
+            },
+            13: {
+                name: "AD3",
+                category: "Address/Data Bus",
+                minMode: "AD3",
+                maxMode: "AD3",
+                hinglish: "<b>Multiplexed Address/Data Line 3:</b> T1 clock signal ke time address A3 aur bache hue time data line D3 ki tarah behave karti hai."
+            },
+            14: {
+                name: "AD2",
+                category: "Address/Data Bus",
+                minMode: "AD2",
+                maxMode: "AD2",
+                hinglish: "<b>Multiplexed Address/Data Line 2:</b> Address bit A2 aur Data bit D2 ko transfer karne ke liye use hone wali line."
+            },
+            15: {
+                name: "AD1",
+                category: "Address/Data Bus",
+                minMode: "AD1",
+                maxMode: "AD1",
+                hinglish: "<b>Multiplexed Address/Data Line 1:</b> Machine cycle ke shuruat mein Address line A1 aur baad mein data line D1 banti hai."
+            },
+            16: {
+                name: "AD0",
+                category: "Address/Data Bus",
+                minMode: "AD0",
+                maxMode: "AD0",
+                hinglish: "<b>Multiplexed Address/Data Line 0:</b> Data bus ki sabse lower bit (LSB) D0 aur address bit A0 hai. BHE' ke saath milkar yeh select karti hai ki memory ke high segment, low segment, ya dono bytes ko ek sath access karna hai."
+            },
+            17: {
+                name: "NMI",
+                category: "Interrupts",
+                minMode: "NMI",
+                maxMode: "NMI",
+                hinglish: "<b>Non-Maskable Interrupt (NMI):</b> Yeh ek high-priority hardware interrupt input pin hai jise CPU ignore (mask) nahi kar sakta. Jab is par high trigger aati hai, toh CPU interrupt vector table (IVR) ke Type-2 vector par jata hai. Iska use emergency cases mein (jaise sudden power fail hone par critical data save karne ke liye) kiya jata hai."
+            },
+            18: {
+                name: "INTR",
+                category: "Interrupts",
+                minMode: "INTR",
+                maxMode: "INTR",
+                hinglish: "<b>Interrupt Request (INTR):</b> Maskable interrupt input line. Agar hardware device CPU se service chahti hai, toh is pin ko high karti hai. CPU har instruction cycle ke end mein ise check karta hai. Agar Flag register mein Interrupt Flag (IF) = 1 (enabled) hai, toh CPU is interrupt ko accept karega aur INTA' acknowledge cycle shuru karega."
+            },
+            19: {
+                name: "CLK",
+                category: "Power, Clock & Control",
+                minMode: "CLK",
+                maxMode: "CLK",
+                hinglish: "<b>System Clock Input:</b> Yeh microprocessor ka clock input hai. External clock generator (jaise 8284) is pin par square wave pulse bhejti hai jo processing synchronization aur timings ko generate karti hai. 8086 base version 5MHz frequency par execute hota hai."
+            },
+            20: {
+                name: "GND",
+                category: "Power & Ground",
+                minMode: "GND",
+                maxMode: "GND",
+                hinglish: "<b>Ground (0V) Connection:</b> Dusri Ground pin jo internal current return path ko clean aur stable banati hai."
+            },
+            21: {
+                name: "RESET",
+                category: "Power, Clock & Control",
+                minMode: "RESET",
+                maxMode: "RESET",
+                hinglish: "<b>Reset Input:</b> Microprocessor ko restart karne ki pin. Agar is pin par kam se kam 4 clock cycle tak HIGH (+5V) signal diya jaye, toh CPU reset ho jata hai. Reset hone par CS register FFFFH, IP register 0000H, aur baaki registers/flags 0000H ban jate hain. Matlab reset ke baad CPU coding ki pehli line address FFFF0H (CS*16 + IP) se run karta hai."
+            },
+            22: {
+                name: "READY",
+                category: "Power, Clock & Control",
+                minMode: "READY",
+                maxMode: "READY",
+                hinglish: "<b>Ready Input (Device Speed Sync):</b> Slow memory ya I/O device CPU ko batati hai ki data ready hai ya nahi. Agar device slow hai aur access speed catchup nahi kar paa rahi, toh woh READY ko low kar deti hai. CPU isko dekhkar machine cycle mein extra clock states (Wait States - Tw) ghusa deta hai aur device ke ready hone ka wait karta hai."
+            },
+            23: {
+                name: "TEST'",
+                category: "Power, Clock & Control",
+                minMode: "TEST'",
+                maxMode: "TEST'",
+                hinglish: "<b>Test Input (Coprocessor Sync):</b> Active-low input pin hai jo primarily 8087 Math Coprocessor ke saath link hoti hai. Jab 8086 execution ke dauran `WAIT` instruction chalata hai, toh woh is pin ke LOW hone ka intezaar karta hai. Agar TEST' pin low hai, toh execution aage badhta hai. Agar high hai, toh CPU pause hokar wait karta hai."
+            },
+            24: {
+                name: "QS1 / INTA'",
+                category: "Control & Status",
+                minMode: "INTA'",
+                maxMode: "QS1",
+                hinglish: "<b>Multiplexed Control Pin (INTA' / QS1):</b> Mode ke basis par iska behavior change hota hai:<br>• <b>Minimum Mode (INTA' - Interrupt Acknowledge):</b> Active-low output signal. Jab CPU INTR request accept kar leta hai, toh is pin ko low karke device ko bolta hai ki 'Vector code data bus par dalo'.<br>• <b>Maximum Mode (QS1 - Queue Status 1):</b> QS0 ke saath milkar BIU Queue ki condition batata hai (00=No Ops, 01=First Byte of Opcode, 10=Queue Empty, 11=Subsequent Byte of Opcode)."
+            },
+            25: {
+                name: "QS0 / ALE",
+                category: "Control & Status",
+                minMode: "ALE",
+                maxMode: "QS0",
+                hinglish: "<b>Multiplexed Control Pin (ALE / QS0):</b> Mode status selector:<br>• <b>Minimum Mode (ALE - Address Latch Enable):</b> Active-high pulse output signal. T1 cycle mein yeh pulse batata hai ki AD0-AD15 bus par valid Address binary present hai. Is pulse ka use karke external Latch IC (jaise 74LS373) address ko hold kar leti hai, aur multiplexed line aage data ke liye free ho jati hai.<br>• <b>Maximum Mode (QS0 - Queue Status 0):</b> Queue status decode karne ke liye QS1 ke saath pair up hoti hai."
+            },
+            26: {
+                name: "S0' / DEN'",
+                category: "Control & Status",
+                minMode: "DEN'",
+                maxMode: "S0'",
+                hinglish: "<b>Multiplexed Control Pin (DEN' / S0'):</b> Double functionality:<br>• <b>Minimum Mode (DEN' - Data Enable):</b> Active-low output signal. External transceivers (jaise 74LS245) ko turn-on karta hai taaki local data bus aur system memory/IO bus separate rahein aur high speed logic crash na kare.<br>• <b>Maximum Mode (S0' - Status Bit 0):</b> S1' aur S2' status lines ke saath connect hokar batata hai ki system mein kis tarah ka cycle chal raha hai (Read/Write/Fetch/Halt)."
+            },
+            27: {
+                name: "S1' / DT/R'",
+                category: "Control & Status",
+                minMode: "DT/R'",
+                maxMode: "S1'",
+                hinglish: "<b>Multiplexed Control Pin (DT/R' / S1'):</b> Direction controller:<br>• <b>Minimum Mode (DT/R' - Data Transmit/Receive):</b> Direction manager signal. Jab high (+5V) hota hai, toh transceivers data 'transmit' (write) karte hain. Jab low (0V) hota hai, toh data 'receive' (read) karte hain.<br>• <b>Maximum Mode (S1' - Status Bit 1):</b> S2' aur S0' ke sath cycle status define karne mein use hoti hai."
+            },
+            28: {
+                name: "S2' / M/IO'",
+                category: "Control & Status",
+                minMode: "M/IO'",
+                maxMode: "S2'",
+                hinglish: "<b>Multiplexed Control Pin (M/IO' / S2'):</b> Selects memory vs I/O operation:<br>• <b>Minimum Mode (M/IO' - Memory / Input-Output):</b> Agar yeh line HIGH hai, toh microprocessor system memory access kar raha hai. Agar yeh LOW hai, toh system Input-Output device (Ports) par operation perform kar raha hai.<br>• <b>Maximum Mode (S2' - Status Bit 2):</b> S1' aur S0' ke saath logic state banakar operation cycles batata hai."
+            },
+            29: {
+                name: "WR' / LOCK'",
+                category: "Control & Status",
+                minMode: "WR'",
+                maxMode: "LOCK'",
+                hinglish: "<b>Multiplexed Control Pin (WR' / LOCK'):</b> Security & Write controls:<br>• <b>Minimum Mode (WR' - Write):</b> Active-low output signal. Low hokar memory ya I/O device ko batati hai ki CPU bus par data send kar chuka hai aur ab use specific location par write kar lo.<br>• <b>Maximum Mode (LOCK' - Bus Lock):</b> Active-low output. Jab 8086 koi high-priority task kar raha hota hai jisme interrupt nahi chahiye, toh is line ko low karke system bus lock kar deta hai. Doosre external bus masters tab tak control nahi le sakte jag tak yeh line wapas high nahi ho jati."
+            },
+            30: {
+                name: "HLDA / RQ'/GT1'",
+                category: "Control & Status",
+                minMode: "HLDA",
+                maxMode: "RQ'/GT1'",
+                hinglish: "<b>Multiplexed Hold Acknowledgement / Request-Grant 1:</b><br>• <b>Minimum Mode (HLDA - Hold Acknowledge):</b> Active-high output signal. Jab DMA controller (ya doosra system chip) bus control ke liye request bhejta hai, toh CPU buses se control chor deta hai aur HLDA par high voltage bhejkar bata deta hai ki buses ab free hain.<br>• <b>Maximum Mode (RQ'/GT1' - Request / Grant 1):</b> Bidirectional control line. Dusre coprocessors CPU se bus control mangne ke liye is pin ko pull-low karte hain, aur CPU isi line par pull-low response bhejkar grant verify karta hai."
+            },
+            31: {
+                name: "HOLD / RQ'/GT0'",
+                category: "Control & Status",
+                minMode: "HOLD",
+                maxMode: "RQ'/GT0'",
+                hinglish: "<b>Multiplexed Hold Request / Request-Grant 0:</b><br>• <b>Minimum Mode (HOLD):</b> Input signal. External bus masters (jaise DMA Controller) CPU se address/data bus mangaane ke liye is pin ko high karte hain.<br>• <b>Maximum Mode (RQ'/GT0' - Request / Grant 0):</b> RQ'/GT1' ki tarah hi kaam karta hai, bas iski priority RQ'/GT1' se zyada hoti hai. Pehle is line ki request handle hoti hai."
+            },
+            32: {
+                name: "RD'",
+                category: "Control & Status",
+                minMode: "RD'",
+                maxMode: "RD'",
+                hinglish: "<b>Read Control Signal:</b> Active-low output. Yeh dono modes (Minimum aur Maximum) mein standard input read operational signal hai. Jab CPU is line ko low (0V) karta hai, toh selected memory location ya I/O device ko data lines par data put-on karna hota hai, jise CPU read karega."
+            },
+            33: {
+                name: "MN/MX'",
+                category: "Power, Clock & Control",
+                minMode: "MN/MX'",
+                maxMode: "MN/MX'",
+                hinglish: "<b>Minimum / Maximum Mode Selector:</b> Yeh hardware configuration pin hai jo processor ka operating mode decide karti hai. Agar ise <b>VCC (+5V)</b> se directly join kar diya jaye, toh microprocessor <b>Minimum Mode</b> (Single Processor mode) mein kaam karta hai. Agar ise <b>Ground (0V)</b> se connect kar dein, toh yeh <b>Maximum Mode</b> (Multi-processor/Coprocessor configuration with 8288 Bus Controller) mein run hota hai."
+            },
+            34: {
+                name: "BHE' / S7",
+                category: "Address/Data Bus",
+                minMode: "BHE'",
+                maxMode: "BHE'",
+                hinglish: "<b>Bus High Enable / Status S7:</b> Multiplexed dual function pin:<br>• <b>BHE' (Bus High Enable):</b> T1 phase mein active-low output signal hota hai. Agar yeh LOW hai, toh high-order data lines D8-D15 enable ho jati hain (odd memory bank access ke liye). A0 address bit aur BHE' milkar decide karte hain ki single 8-bit memory byte read/write karna hai ya double 16-bit word.<br>• <b>S7 Status Bit:</b> T2-T4 phases mein yeh status pin S7 banti hai jo hamesha high level par rehti hai."
+            },
+            35: {
+                name: "A16 / S3",
+                category: "Address/Data Bus",
+                minMode: "A16",
+                maxMode: "A16",
+                hinglish: "<b>Multiplexed Address/Status Line 16:</b> Dual-function line:<br>• <b>T1 phase:</b> Output pin 20-bit address ki 16th segment bit (A16) ban jati hai.<br>• <b>T2-T4 phases:</b> S3 Status bit ban jati hai. S4 ke saath decode hokar yeh batati hai ki kaunsa Segment Register use ho raha hai: 00 = ES, 01 = SS, 10 = CS or IP, 11 = DS."
+            },
+            36: {
+                name: "A17 / S4",
+                category: "Address/Data Bus",
+                minMode: "A17",
+                maxMode: "A17",
+                hinglish: "<b>Multiplexed Address/Status Line 17:</b> Dual-function line:<br>• <b>T1 phase:</b> 20-bit physical address ki 17th bit (A17) output karta hai.<br>• <b>T2-T4 phases:</b> S4 status bit banti hai jo active memory segment track karne ke liye S3 ke saath map hoti hai."
+            },
+            37: {
+                name: "A18 / S5",
+                category: "Address/Data Bus",
+                minMode: "A18",
+                maxMode: "A18",
+                hinglish: "<b>Multiplexed Address/Status Line 18:</b> Dual-function line:<br>• <b>T1 phase:</b> Address bit A18 output karti hai.<br>• <b>T2-T4 phases:</b> Status bit S5 banti hai jo flag register ke Interrupt Enable Flag (IF) ka current state show karti hai."
+            },
+            38: {
+                name: "A19 / S6",
+                category: "Address/Data Bus",
+                minMode: "A19",
+                maxMode: "A19",
+                hinglish: "<b>Multiplexed Address/Status Line 19:</b> Dual-function line:<br>• <b>T1 phase:</b> Address bit A19 (highest segment address bit) generate karti hai.<br>• <b>T2-T4 phases:</b> Status bit S6 banti hai jo ki hamesha logic 0 (LOW) rehti hai, iska matlab hai ki 8086 processor hi system bus ka dominant master controller hai."
+            },
+            39: {
+                name: "AD15",
+                category: "Address/Data Bus",
+                minMode: "AD15",
+                maxMode: "AD15",
+                hinglish: "<b>Multiplexed Address/Data Line 15:</b> Most Significant Bit (MSB) line. T1 cycle mein address segment ka A15 bit ban jati hai, aur T2-T4 cycles mein data transfer ka D15 data bit carry karti hai."
+            },
+            40: {
+                name: "VCC",
+                category: "Power & Ground",
+                minMode: "VCC",
+                maxMode: "VCC",
+                hinglish: "<b>Power Supply Input (+5V DC):</b> Processor ke normal operations aur computational circuitry ko electricity dene ke liye positive DC input voltage power connector. Is par stable +5V (+/- 10%) supply lagani hoti hai."
+            }
+        };
+
+        function stylePin(i, isSelected = false, dim = false) {
+            const rect = document.getElementById(`svg-pin-rect-${i}`);
+            if (!rect) return;
+            const pin = pinsData[i];
+            const catColor = colors[pin.category];
+
+            if (isSelected) {
+                rect.setAttribute('fill', '#ffffff');
+                rect.setAttribute('stroke', '#06b6d4');
+                rect.setAttribute('stroke-width', '2.5');
+            } else {
+                rect.setAttribute('fill', catColor.fill);
+                rect.setAttribute('stroke', catColor.stroke);
+                rect.setAttribute('stroke-width', '1.2');
+                if (dim) {
+                    rect.setAttribute('opacity', '0.2');
+                } else {
+                    rect.setAttribute('opacity', '1.0');
+                }
+            }
+
+            const labelText = document.getElementById(`svg-pin-lbl-${i}`);
+            if (labelText) {
+                if (dim) {
+                    labelText.setAttribute('opacity', '0.2');
+                } else {
+                    labelText.setAttribute('opacity', '1.0');
+                }
+            }
+        }
+
+        function updateSvgLabels() {
+            for (let i = 1; i <= 40; i++) {
+                const lblEl = document.getElementById(`svg-pin-lbl-${i}`);
+                if (!lblEl) continue;
+                const pin = pinsData[i];
+                lblEl.textContent = currentMode === 'MIN' ? pin.minMode : pin.maxMode;
+            }
+
+            const indicator = document.getElementById('svg-mode-indicator');
+            if (indicator) {
+                if (currentMode === 'MIN') {
+                    indicator.textContent = 'MIN MODE ACTIVE';
+                    indicator.setAttribute('fill', '#22d3ee');
+                } else {
+                    indicator.textContent = 'MAX MODE ACTIVE';
+                    indicator.setAttribute('fill', '#c084fc');
+                }
+            }
+        }
+
+        function initTable() {
+            const tbody = document.getElementById('pinsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            for (let i = 1; i <= 40; i++) {
+                const pin = pinsData[i];
+                const row = document.createElement('tr');
+                row.setAttribute('id', `table-row-${i}`);
+                row.setAttribute('class', 'hover:bg-slate-900/60 cursor-pointer transition-colors duration-150');
+                row.addEventListener('click', () => selectPin(i));
+
+                row.innerHTML = `
+                    <td class="p-3 text-center font-bold text-white bg-slate-950/20">${i}</td>
+                    <td class="p-3 font-bold text-cyan-400">${pin.minMode}</td>
+                    <td class="p-3 font-bold text-purple-400">${pin.maxMode}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[9px] font-bold" style="background-color: ${colors[pin.category].fill}; border: 1px solid ${colors[pin.category].stroke}; color: ${colors[pin.category].text}">${pin.category}</span></td>
+                    <td class="p-3 text-slate-300 leading-relaxed font-mono-tech">${pin.hinglish}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function selectPin(pinNum) {
+            selectedPin = pinNum;
+            const pin = pinsData[pinNum];
+
+            // Update Details Card
+            document.getElementById('detailPinNum').textContent = `PIN NO. ${pinNum}`;
+            document.getElementById('detailPinName').textContent = currentMode === 'MIN' ? pin.minMode : pin.maxMode;
+
+            const catBadge = document.getElementById('detailPinCategory');
+            catBadge.textContent = pin.category;
+            catBadge.style.backgroundColor = colors[pin.category].fill;
+            catBadge.style.borderColor = colors[pin.category].stroke;
+            catBadge.style.color = colors[pin.category].text;
+
+            document.getElementById('detailMinLabel').textContent = pin.minMode;
+            document.getElementById('detailMaxLabel').textContent = pin.maxMode;
+            document.getElementById('detailExplanation').innerHTML = pin.hinglish;
+
+            // Style pins in SVG
+            const searchVal = document.getElementById('pinSearch').value.toLowerCase();
+            for (let i = 1; i <= 40; i++) {
+                const isSel = (i === pinNum);
+                const matchesSearch = isPinMatchingSearch(i, searchVal);
+                const matchesCategory = (currentCategory === 'ALL' || pinsData[i].category === currentCategory);
+                const shouldDim = !matchesSearch || !matchesCategory;
+
+                stylePin(i, isSel, shouldDim);
+            }
+
+            // Highlight table row
+            for (let i = 1; i <= 40; i++) {
+                const row = document.getElementById(`table-row-${i}`);
+                if (!row) continue;
+                if (i === pinNum) {
+                    row.classList.add('bg-slate-900', 'border-y', 'border-cyan-500/50');
+                    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    row.classList.remove('bg-slate-900', 'border-y', 'border-cyan-500/50');
+                }
+            }
+        }
+
+        function isPinMatchingSearch(i, query) {
+            if (!query) return true;
+            const pin = pinsData[i];
+            return pin.name.toLowerCase().includes(query) ||
+                pin.minMode.toLowerCase().includes(query) ||
+                pin.maxMode.toLowerCase().includes(query) ||
+                pin.category.toLowerCase().includes(query) ||
+                pin.hinglish.toLowerCase().includes(query);
+        }
+
+        function filterPins() {
+            const searchVal = document.getElementById('pinSearch').value.toLowerCase();
+
+            for (let i = 1; i <= 40; i++) {
+                const matchesSearch = isPinMatchingSearch(i, searchVal);
+                const matchesCategory = (currentCategory === 'ALL' || pinsData[i].category === currentCategory);
+                const shouldDim = !matchesSearch || !matchesCategory;
+                const isSel = (i === selectedPin);
+
+                stylePin(i, isSel, shouldDim);
+
+                const row = document.getElementById(`table-row-${i}`);
+                if (row) {
+                    if (shouldDim) {
+                        row.classList.add('hidden');
+                    } else {
+                        row.classList.remove('hidden');
+                    }
+                }
+            }
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+
+            const buttons = document.querySelectorAll('.legend-btn');
+            buttons.forEach(btn => {
+                const btnText = btn.textContent.trim().toLowerCase();
+                if (btnText === category.toLowerCase() ||
+                    (category === 'ALL' && btnText === 'all pins') ||
+                    (category === 'Power, Clock & Control' && btnText === 'clock/sync') ||
+                    (category === 'Power & Ground' && btnText === 'power/gnd')) {
+                    btn.classList.add('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.remove('bg-slate-900', 'border-slate-800');
+                } else {
+                    btn.classList.remove('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.add('bg-slate-900', 'border-slate-800');
+                }
+            });
+
+            filterPins();
+        }
+
+        function setPinMode(mode) {
+            currentMode = mode;
+
+            const minBtn = document.getElementById('toggleMinBtn');
+            const maxBtn = document.getElementById('toggleMaxBtn');
+
+            if (mode === 'MIN') {
+                minBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold";
+                maxBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+            } else {
+                maxBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-purple-500 text-black font-bold";
+                minBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+            }
+
+            updateSvgLabels();
+
+            if (selectedPin) {
+                const pin = pinsData[selectedPin];
+                document.getElementById('detailPinName').textContent = mode === 'MIN' ? pin.minMode : pin.maxMode;
+            }
+        }
+
+        function initInteractivePins() {
+            const leftPinsGroup = document.getElementById('svgLeftPins');
+            if (leftPinsGroup) {
+                leftPinsGroup.innerHTML = '';
+                for (let i = 1; i <= 20; i++) {
+                    const y = 35 + (i - 1) * 33;
+
+                    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    wire.setAttribute('x', '20');
+                    wire.setAttribute('y', (y + 7).toString());
+                    wire.setAttribute('width', '15');
+                    wire.setAttribute('height', '6');
+                    wire.setAttribute('fill', '#94a3b8');
+                    wire.setAttribute('opacity', '0.5');
+                    leftPinsGroup.appendChild(wire);
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('id', `svg-pin-rect-${i}`);
+                    rect.setAttribute('x', '30');
+                    rect.setAttribute('y', y.toString());
+                    rect.setAttribute('width', '55');
+                    rect.setAttribute('height', '20');
+                    rect.setAttribute('rx', '3');
+                    rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                    rect.addEventListener('click', () => selectPin(i));
+                    leftPinsGroup.appendChild(rect);
+
+                    const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    numText.setAttribute('x', '36');
+                    numText.setAttribute('y', (y + 13).toString());
+                    numText.setAttribute('fill', '#cbd5e1');
+                    numText.setAttribute('font-size', '8');
+                    numText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    numText.setAttribute('class', 'pointer-events-none');
+                    numText.textContent = i;
+                    leftPinsGroup.appendChild(numText);
+
+                    const labelText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    labelText.setAttribute('id', `svg-pin-lbl-${i}`);
+                    labelText.setAttribute('x', '95');
+                    labelText.setAttribute('y', (y + 13).toString());
+                    labelText.setAttribute('fill', '#cbd5e1');
+                    labelText.setAttribute('font-size', '8');
+                    labelText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    labelText.setAttribute('class', 'pointer-events-none font-bold');
+                    labelText.textContent = pinsData[i].name;
+                    leftPinsGroup.appendChild(labelText);
+                }
+            }
+
+            const rightPinsGroup = document.getElementById('svgRightPins');
+            if (rightPinsGroup) {
+                rightPinsGroup.innerHTML = '';
+                for (let i = 21; i <= 40; i++) {
+                    const rowIndex = 40 - i;
+                    const y = 35 + rowIndex * 33;
+
+                    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    wire.setAttribute('x', '315');
+                    wire.setAttribute('y', (y + 7).toString());
+                    wire.setAttribute('width', '15');
+                    wire.setAttribute('height', '6');
+                    wire.setAttribute('fill', '#94a3b8');
+                    wire.setAttribute('opacity', '0.5');
+                    rightPinsGroup.appendChild(wire);
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('id', `svg-pin-rect-${i}`);
+                    rect.setAttribute('x', '265');
+                    rect.setAttribute('y', y.toString());
+                    rect.setAttribute('width', '55');
+                    rect.setAttribute('height', '20');
+                    rect.setAttribute('rx', '3');
+                    rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                    rect.addEventListener('click', () => selectPin(i));
+                    rightPinsGroup.appendChild(rect);
+
+                    const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    numText.setAttribute('x', '314');
+                    numText.setAttribute('y', (y + 13).toString());
+                    numText.setAttribute('fill', '#cbd5e1');
+                    numText.setAttribute('font-size', '8');
+                    numText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    numText.setAttribute('text-anchor', 'end');
+                    numText.setAttribute('class', 'pointer-events-none');
+                    numText.textContent = i;
+                    rightPinsGroup.appendChild(numText);
+
+                    const labelText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    labelText.setAttribute('id', `svg-pin-lbl-${i}`);
+                    labelText.setAttribute('x', '255');
+                    labelText.setAttribute('y', (y + 13).toString());
+                    labelText.setAttribute('fill', '#cbd5e1');
+                    labelText.setAttribute('font-size', '8');
+                    labelText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    labelText.setAttribute('text-anchor', 'end');
+                    labelText.setAttribute('class', 'pointer-events-none font-bold');
+                    labelText.textContent = pinsData[i].name;
+                    rightPinsGroup.appendChild(labelText);
+                }
+            }
+
+            for (let i = 1; i <= 40; i++) {
+                stylePin(i, false, false);
+            }
+            initTable();
+            updateSvgLabels();
+        }
+
+        // 8085 Architecture Dashboard Logic
+        let selected8085Component = null;
+        let current8085Category = 'ALL';
+
+        const colors8085 = {
+            "Processing": { fill: "#084e58", stroke: "#06b6d4", text: "#22d3ee" },
+            "Registers": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Control & Timing": { fill: "#3b0764", stroke: "#a855f7", text: "#c084fc" },
+            "Interrupt & I/O": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" }
+        };
+
+        const components8085 = {
+            "accumulator": {
+                name: "Accumulator (A)",
+                size: "8-Bit",
+                category: "Processing",
+                x: 20, y: 95, w: 90, h: 40,
+                hinglish: "<b>Accumulator (A Register) - 8-Bit:</b> Yeh 8085 microprocessor ka main register hai. Jab bhi koi arithmetic ya logical task (jaise ADD ya SUB) perform hota hai, toh ek operand isme hona zaroori hai. System execute karne ke baad final result ko bhi Accumulator mein hi save karta hai. Isliye iska data constant change hota rehta hai."
+            },
+            "temp_reg": {
+                name: "Temporary Register",
+                size: "8-Bit",
+                category: "Processing",
+                x: 120, y: 95, w: 100, h: 40,
+                hinglish: "<b>Temporary Register - 8-Bit:</b> Yeh register ALU ke use ke liye hota hai. Jab do values ko add/subtract karna ho, toh CPU doosre value ko temporarily hold karne ke liye is block ka use karta hai. Programmer is register ko directly access nahi kar sakta; yeh system ka internal register hai."
+            },
+            "alu": {
+                name: "Arithmetic & Logic Unit (ALU)",
+                size: "8-Bit",
+                category: "Processing",
+                x: 230, y: 95, w: 90, h: 40,
+                hinglish: "<b>ALU (Arithmetic & Logic Unit) - 8-Bit:</b> CPU ka actual calculator logic block. Yeh pure processor mein calculation (addition, subtraction) aur logic comparisons (AND, OR, XOR) ke liye responsible hai. Yeh purely 8-bit registers se connect hokar parallel output bhejta hai."
+            },
+            "flags": {
+                name: "Flag Register",
+                size: "8-Bit",
+                category: "Processing",
+                x: 330, y: 95, w: 70, h: 40,
+                hinglish: "<b>Flag Register (5 Active Flags):</b> ALU output ke status ko monitor karta hai. Is register mein 5 active flags hain: Carry (CY), Parity (P), Auxiliary Carry (AC), Zero (Z), aur Sign (S). Agar operation ka result zero aaya, toh Zero Flag dynamic logic se HIGH ho jata hai."
+            },
+            "instruction_reg": {
+                name: "Instruction Register",
+                size: "8-Bit",
+                category: "Processing",
+                x: 20, y: 160, w: 110, h: 40,
+                hinglish: "<b>Instruction Register (IR) - 8-Bit:</b> Jab CPU memory se instruction code (opcode) fetch karta hai, toh use decode karne se pehle is Instruction Register mein save kiya jata hai. Yeh temporarily opcode ko pakad ke rakhta hai jab tak execute na ho."
+            },
+            "instruction_decoder": {
+                name: "Instruction Decoder",
+                size: "Internal Logic",
+                category: "Processing",
+                x: 20, y: 220, w: 110, h: 40,
+                hinglish: "<b>Instruction Decoder:</b> Instruction Register mein jo instruction aayi hai, decoder use translate/decode karta hai taaki timing logic ko exact commands (jaise Load, Store, Add) ka pata chale. Yeh machine cycles ke sequence ko execute karwata hai."
+            },
+            "registers_gp": {
+                name: "General Purpose Registers (B,C,D,E,H,L)",
+                size: "6 x 8-Bit",
+                category: "Registers",
+                x: 290, y: 160, w: 230, h: 100,
+                hinglish: "<b>General Purpose Registers (B, C, D, E, H, L):</b> Data store karne ke liye use hote hain. Yeh 8-bit ke registers hain jinhe standard pairs <b>BC, DE, HL</b> (16-bit) ki tarah utilize kiya jata hai. <b>HL pair</b> memory pointer ki tarah maximum useful hai, jo exact addresses ko target karta hai."
+            },
+            "program_counter": {
+                name: "Program Counter (PC)",
+                size: "16-Bit",
+                category: "Registers",
+                x: 290, y: 270, w: 230, h: 30,
+                hinglish: "<b>Program Counter (PC) - 16-Bit:</b> Programming ka execution pointer. PC hamesha agli fetch hone wali instruction ka 16-bit memory address store karke rakhta hai. Ek instruction fetch hote hi PC automatic double/single logic se increment ho jata hai."
+            },
+            "stack_pointer": {
+                name: "Stack Pointer (SP)",
+                size: "16-Bit",
+                category: "Registers",
+                x: 290, y: 310, w: 230, h: 30,
+                hinglish: "<b>Stack Pointer (SP) - 16-Bit:</b> Stack memory handle karta hai. PUSH aur POP instructions ke sequence mein stack segment ke top address ko memory address bus ke standard logic se monitor karne ke liye is stack pointer ka utilization hota hai."
+            },
+            "timing_control": {
+                name: "Timing & Control Unit",
+                size: "Control Unit",
+                category: "Control & Timing",
+                x: 140, y: 160, w: 140, h: 180,
+                hinglish: "<b>Timing & Control Unit:</b> CPU ka director! Yeh block overall operations ko coordinate karne ke liye clock cycles ke logic dynamic signals (RD', WR', ALE, IO/M') create karta hai. Saari computational flow isi timing block se handle hoti hai."
+            },
+            "serial_io": {
+                name: "Serial I/O Control",
+                size: "Serial Logic",
+                category: "Interrupt & I/O",
+                x: 20, y: 20, w: 110, h: 40,
+                hinglish: "<b>Serial I/O Control:</b> Serial communications ke liye 8085 do specialized lines bhejta hai: <b>SID</b> (Serial Input Data) and <b>SOD</b> (Serial Output Data). SID se serial format data input buffer mein aata hai aur SOD se process data serial line par transmit hota hai."
+            },
+            "interrupt_control": {
+                name: "Interrupt Control Unit",
+                size: "Interrupt Logic",
+                category: "Interrupt & I/O",
+                x: 140, y: 20, w: 140, h: 40,
+                hinglish: "<b>Interrupt Control Unit:</b> 8085 ke paas 5 hardware inputs hain: <b>TRAP</b> (highest non-maskable), <b>RST 7.5, RST 6.5, RST 5.5</b>, and <b>INTR</b> (maskable). External devices jab priority work chahti hain toh in pins ko trigger karti hain aur CPU acknowledgement (INTA') bhejta hai."
+            },
+            "bus_buffer": {
+                name: "Address/Data Buffers",
+                size: "16-Bit Logic",
+                category: "Control & Timing",
+                x: 290, y: 350, w: 230, h: 40,
+                hinglish: "<b>Address & Address/Data Buffer:</b> Memory addresses ko system lines par bhejte hain. Lower byte AD0-AD7 multiplexed data ke sath rehta hai aur upper byte A8-A15 address bhejta hai. ALE signal address latch enable karke dynamic data flow ko coordinate karta hai."
+            }
+        };
+
+        function select8085Component(key) {
+            selected8085Component = key;
+            const comp = components8085[key];
+            
+            document.getElementById('detailCompCategory8085').textContent = `CATEGORY: ${comp.category.toUpperCase()}`;
+            document.getElementById('detailCompName8085').textContent = comp.name;
+            document.getElementById('detailCompSize8085').textContent = `SIZE: ${comp.size}`;
+            document.getElementById('detailExplanation8085').innerHTML = comp.hinglish;
+
+            draw8085Blocks();
+        }
+
+        function filter8085Category(category) {
+            current8085Category = category;
+            
+            const buttons = document.querySelectorAll('.btn-8085-cat');
+            buttons.forEach(btn => {
+                const btnText = btn.textContent.trim().toLowerCase();
+                const targetText = category === 'ALL' ? 'all blocks' : category === 'Processing' ? 'alu & cpu core' : category === 'Registers' ? 'registers array' : category === 'Control & Timing' ? 'control & timing' : 'i/o & interrupts';
+                if (btnText === targetText) {
+                    btn.classList.add('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.remove('bg-slate-900', 'border-slate-800');
+                } else {
+                    btn.classList.remove('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.add('bg-slate-900', 'border-slate-800');
+                }
+            });
+
+            draw8085Blocks();
+        }
+
+        function style8085Rect(rect, key, isSelected, dim) {
+            const comp = components8085[key];
+            const catColors = colors8085[comp.category];
+            
+            if (isSelected) {
+                rect.setAttribute('fill', '#ffffff');
+                rect.setAttribute('stroke', '#06b6d4');
+                rect.setAttribute('stroke-width', '2.5');
+            } else {
+                rect.setAttribute('fill', catColors.fill);
+                rect.setAttribute('stroke', catColors.stroke);
+                rect.setAttribute('stroke-width', '1.2');
+                if (dim) {
+                    rect.setAttribute('opacity', '0.2');
+                } else {
+                    rect.setAttribute('opacity', '1.0');
+                }
+            }
+        }
+
+        function draw8085Blocks() {
+            const group = document.getElementById('svg8085Blocks');
+            if (!group) return;
+            group.innerHTML = '';
+
+            Object.keys(components8085).forEach(key => {
+                const comp = components8085[key];
+                const isSelected = (key === selected8085Component);
+                const isMatchingCategory = (current8085Category === 'ALL' || comp.category === current8085Category);
+                const dim = !isMatchingCategory;
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('id', `rect-8085-${key}`);
+                rect.setAttribute('x', comp.x);
+                rect.setAttribute('y', comp.y);
+                rect.setAttribute('width', comp.w);
+                rect.setAttribute('height', comp.h);
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                rect.addEventListener('click', () => select8085Component(key));
+                group.appendChild(rect);
+
+                style8085Rect(rect, key, isSelected, dim);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', comp.x + comp.w / 2);
+                text.setAttribute('y', comp.y + comp.h / 2 + 3);
+                text.setAttribute('fill', isSelected ? '#000000' : '#cbd5e1');
+                text.setAttribute('font-size', '8');
+                text.setAttribute('font-family', "'JetBrains Mono', monospace");
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('class', 'pointer-events-none font-bold');
+                text.textContent = comp.name;
+                
+                if (dim) {
+                    text.setAttribute('opacity', '0.2');
+                } else {
+                    text.setAttribute('opacity', '1.0');
+                }
+                
+                group.appendChild(text);
+            });
+        }
+
+        // Initialize math calculations, interactive pin config and 8085 arch on launch
+        window.onload = function () {
+            solveAddressMath();
+            initInteractivePins();
+            draw8085Blocks();
+        }
+    </script>
+</body>
+
+</html>

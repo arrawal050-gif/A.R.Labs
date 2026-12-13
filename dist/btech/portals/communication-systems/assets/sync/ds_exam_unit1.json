@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Define Data Structures and explain their classifications. State the mathematical definitions of Big minus O, Big minus Omega, and Big minus Theta notations.",
+    "start_ms": 0,
+    "end_ms": 12336
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: 1. Data Structure Definition & Classifications: A Data Structure is a systematic way of organizing and storing data in computer memory so that operations can be executed efficiently. They are classified as follows: Linear Data Structures: Elements are arranged sequentially. Each element is linked to its predecessor and successor. • Static: Arrays (fixed memory size, contiguous allocation). • Dynamic: Stacks, Queues, Linked Lists (variable memory size, connected via pointers). Non minus Linear Data Structures: Elements are arranged in hierarchies or interconnected networks. • Hierarchical: Trees (represent parent minus child structures). • Networked: Graphs (represent vertices connected by edges). 2. Mathematical Asymptotic Notations: I. Big minus O Notation (O minus Worst Case over Upper Bound): An algorithm's runtime f(n) is O(g(n)) if there exist positive constants c and n 0 such that: 0 less than or equal to f(n) less than or equal to c times g(n) for all \\ n greater than or equal to n 0 II. Big minus Omega Notation (Big Omega minus Best Case over Lower Bound): An algorithm's runtime f(n) is Big Omega(g(n)) if there exist positive constants c and n 0 such that: 0 less than or equal to c times g(n) less than or equal to f(n) for all \\ n greater than or equal to n 0 III. Big minus Theta Notation (Big Theta minus Average Case over Tight Bound): An algorithm's runtime f(n) is Big Theta(g(n)) if there exist positive constants c 1, c 2 and n 0 such that: c 1 times g(n) less than or equal to f(n) less than or equal to c 2 times g(n) for all \\ n greater than or equal to n 0 Hinglish Concept: Linear block ka matlab data line me chalega (jaise stack, queue, arrays). Non minus linear matlab branch banengi (jaise tree, graph). Asymptotic Notations humein program run minus time ki boundaries batati hain. Big minus O humesha worst minus case (maximum time duration) ko prove karta hai, Big minus Omega best minus case (minimum time duration) ko, aur Big minus Theta tight middle minus bound ko.",
+    "start_ms": 13336,
+    "end_ms": 172456
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Derive the physical memory address equations for an element A [ i ] [ j ] in a 2D array of size M times N in both Row minus Major and Column minus Major storage schemes.",
+    "start_ms": 173956,
+    "end_ms": 187420
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Full Step minus by minus Step Derivation Proof: Let a 2D array A have M rows and N columns. The row indices range from L r to U r (total rows M equals U r minus L r plus 1), and column indices range from L c to U c (total columns N equals U c minus L c plus 1). Let BA be the Base Address and W be the size of each element in bytes. 1. Row minus Major Order (RMO) Derivation: In RMO, elements are stored row minus by minus row. To locate A [ i ] [ j ] , the CPU must bypass all elements in the preceding rows and then locate the element within the current row: The number of fully completed preceding rows is (i minus L r). Since each row contains N elements, the total elements in completed rows is: (i minus L r) times N. The number of elements bypassed in the current row before reaching index j is: (j minus L c). Total elements bypassed before reaching A [ i ] [ j ] is: [ (i minus L r) times N plus (j minus L c) ] . Address (A [ i ] [ j ] ) equals BA plus W times [ (i minus L r) times N plus (j minus L c) ] 2. Column minus Major Order (CMO) Derivation: In CMO, elements are stored column minus by minus column. To locate A [ i ] [ j ] , the CPU must bypass all elements in the preceding columns and then locate the element within the current column: The number of fully completed preceding columns is (j minus L c). Since each column contains M elements, the total elements in completed columns is: (j minus L c) times M. The number of elements bypassed in the current column before reaching index i is: (i minus L r). Total elements bypassed before reaching A [ i ] [ j ] is: [ (j minus L c) times M plus (i minus L r) ] . Address (A [ i ] [ j ] ) equals BA plus W times [ (j minus L c) times M plus (i minus L r) ] Hinglish Concept: Derivation me basic logic clear rakhna. RMO me hum horizontal row minus by minus row chalte hain, isliye target row ke pehle kitni rows complete ho gayi (i minus L r) use total columns N se multiply karte hain. CMO me hum vertical column minus by minus column chalte hain, isliye target column ke pehle kitne columns complete ho gaye (j minus L c) use total rows M se multiply karte hain. Baaki index offsets direct add ho jate hain.",
+    "start_ms": 188420,
+    "end_ms": 359540
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: An array A [ minus 2...8 ] [ minus 5...10 ] is stored in memory starting at base address 1000. If each element requires 4 bytes of storage, calculate the physical address of element A [ 3 ] [ 2 ] in both RMO and CMO.",
+    "start_ms": 361040,
+    "end_ms": 379592
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: 1. Step 1: Extract Given Parameters and Dimensions: • Base Address (BA) equals 1000 • Element word size (W) equals 4 bytes • Row index range: [ minus 2...8 ] \\implies L r equals minus 2, U r equals 8. Total rows M equals U r minus L r plus 1 equals 8 minus ( minus 2) plus 1 equals 11. • Col index range: [ minus 5...10 ] \\implies L c equals minus 5, U c equals 10. Total columns N equals U c minus L c plus 1 equals 10 minus ( minus 5) plus 1 equals 16. • Target element: A [ i ] [ j ] where i equals 3, j equals 2. 2. Step 2: Row minus Major Order (RMO) Calculation: Applying the RMO formula: Address (A [ i ] [ j ] ) equals BA plus W times [ (i minus L r) times N plus (j minus L c) ] Substitute values: Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ (3 minus ( minus 2)) times 16 plus (2 minus ( minus 5)) ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 5 times 16 plus 7 ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 80 plus 7 ] equals 1000 plus 4 times [ 87 ] equals 1000 plus 348 Address (A [ 3 ] [ 2 ] )_ RMO equals 1348 3. Step 3: Column minus Major Order (CMO) Calculation: Applying the CMO formula: Address (A [ i ] [ j ] ) equals BA plus W times [ (j minus L c) times M plus (i minus L r) ] Substitute values: Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ (2 minus ( minus 5)) times 11 plus (3 minus ( minus 2)) ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 7 times 11 plus 5 ] Address (A [ 3 ] [ 2 ] ) equals 1000 plus 4 times [ 77 plus 5 ] equals 1000 plus 4 times [ 82 ] equals 1000 plus 328 Address (A [ 3 ] [ 2 ] )_ CMO equals 1328 Hinglish Concept: Yeh numerical university exams ka sabse bada score booster hai! Sabse badi galti M aur N calculate karne mein hoti hai. Jab bounds negative hon, toh Upper minus Lower plus 1 dhyan se calculate karna: 8 minus ( minus 2) plus 1 equals 11 and 10 minus ( minus 5) plus 1 equals 16. Formula mein bracket solve karte waqt BODMAS rule dhyan se apply karna, answer ekdum solid sahi aayega.",
+    "start_ms": 380592,
+    "end_ms": 568200
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Write an algorithm over program in C plus plus to represent and perform the addition of two single minus variable polynomials using arrays.",
+    "start_ms": 569700,
+    "end_ms": 580476
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: #include <iostream> #include <algorithm> using namespace std; over over Define maximum term limit #define MAX DEGREE 100 over over Function to add two polynomials represented as arrays over over Indexes of arrays represent exponents, and values store the coefficients void addPolynomials(int poly1 [ ] , int poly2 [ ] , int result [ ] , int deg1, int deg2) int maxDegree equals max(deg1, deg2); over over Initialize the result polynomial with 0 coefficients for (int i equals 0; i < equals maxDegree; i plus plus ) result [ i ] equals 0; over over Add corresponding terms for (int i equals 0; i < equals maxDegree; i plus plus ) if (i < equals deg1) result [ i ] plus equals poly1 [ i ] ; over over Add coefficient of first polynomial if (i < equals deg2) result [ i ] plus equals poly2 [ i ] ; over over Add coefficient of second polynomial over over Helper function to print polynomial expression void printPolynomial(int poly [ ] , int degree) bool first equals true; for (int i equals degree; i > equals 0; i minus minus ) if (poly [ i ] ! equals 0) if (!first && poly [ i ] > 0) cout << \" plus \"; else if (poly [ i ] < 0) cout << \" minus \"; int absCoeff equals abs(poly [ i ] ); if (i equals equals 0) cout << absCoeff; else if (i equals equals 1) cout << absCoeff << \"x\"; else cout << absCoeff << \"x^\" << i; first equals false; cout << endl; Hinglish Concept: Polynomial addition ko array se implement karte waqt hum array ka index exponent (power) ki tarah treat karte hain, aur us index par store kiya gaya data coefficient hota hai. Addition process bilkul simple hai: hum pehle maximum degree dhoondhte hain, aur fir corresponding indices ke values (coefficients) ko simple indices iteration loop ke through add kar dete hain.",
+    "start_ms": 581476,
+    "end_ms": 715684
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Analyze the time complexity of the following code segment using the Frequency Count method:",
+    "start_ms": 717184,
+    "end_ms": 723904
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: int count equals 0; for (int i equals 0; i < n; i plus plus ) for (int j equals i; j < n; j plus plus ) count plus plus ; Frequency Count Derivation Proof: To find the total number of operations, we trace the execution limits of the inner loop relative to the outer loop variable i: When i equals 0, the inner loop j runs from 0 to n minus 1 \\implies executes exactly n times. When i equals 1, the inner loop j runs from 1 to n minus 1 \\implies executes exactly n minus 1 times. When i equals 2, the inner loop j runs from 2 to n minus 1 \\implies executes exactly n minus 2 times. ... ... When i equals n minus 1, the inner loop j runs from n minus 1 to n minus 1 \\implies executes exactly 1 time. Summing all operations to find total execution counts: Total Steps equals n plus (n minus 1) plus (n minus 2) plus and so on plus 2 plus 1 This is a standard Arithmetic Progression (AP) sum. Applying the summation formula: Total Steps equals \\sum i equals 1 raised to the power of n i equals n(n plus 1) over 2 equals n raised to the power of 2 over 2 plus n over 2 Time Complexity equals O(n raised to the power of 2) Hinglish Concept: Iss loops analysis ko ratne ki zaroorat nahi hai. Dhyan se dekho: inner loop har bar i se start ho rahi hai, yaani pehli baar n steps chalegi, dusri baar n minus 1 steps, teesri baar n minus 2... aur aakhiri mein sirf 1 step. Jab in sabhi steps ko jodte hain, toh sum n(n plus 1) over 2 aata hai. Big minus O notation mein hum hamesha highest power bit ko rakhte hain aur constants ko phek dete hain, isiliye iska answer O(n raised to the power of 2) hai.",
+    "start_ms": 724904,
+    "end_ms": 850736
+  }
+]

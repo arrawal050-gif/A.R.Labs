@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Distinguish between Stable and Unstable sorting algorithms. List examples of each.",
+    "start_ms": 0,
+    "end_ms": 7176
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The stability of a sorting algorithm is determined by its behavior toward elements with duplicate over equal keys: Stable Sorting: Preserves the relative input order of records with equal keys after sorting. If Key(A) equals equals Key(B) and A appeared before B originally, A is guaranteed to remain before B post minus sort. Examples: Bubble Sort, Insertion Sort, Merge Sort. Unstable Sorting: May swap the relative input order of records with equal keys during the swapping process. Examples: Selection Sort, Quick Sort, Heap Sort, Shell Sort. Hinglish Concept: Stability ka matlab hai purana order maintain rakhna. Socho do students hain jinke marks equal hain (say 85), par roll number ke hisab se roll minus 2 pehle aata hai aur roll minus 5 baad me. Agar sort karne ke baad bhi roll minus 2 pehle hi khada rahe, toh woh Stable Sort hai (Jaise Insertion over Merge). Agar unka order swap ho jaye, toh woh Unstable Sort hai (Jaise Quick over Heap over Selection).",
+    "start_ms": 8176,
+    "end_ms": 77560
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Compare Linear Search and Binary Search in terms of preconditions, search space reduction, and time complexities.",
+    "start_ms": 79060,
+    "end_ms": 87748
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: PARAMETER LINEAR SEARCH BINARY SEARCH Precondition None. Can be performed on unsorted arrays or linked lists. **Strictly requires a sorted array** (ascending over descending). Search Strategy Sequential scan from index 0 to N minus 1, checking elements one minus by minus one. Divide & conquer. Divides search space in half at each step. Time Complexity Best: O(1) | Average: O(N) | Worst: O(N) Best: O(1) | Average: O(\\log N) | Worst: O(\\log N) Data Structure Compatibility Compatible with Arrays, Singly over Doubly Linked Lists. Compatible only with random minus access arrays (due to index divisions). Hinglish Concept: Dictionary me word dhoondhne ke do tareeqe hain. Linear Search ka matlab hai pehle page se shuru karke ek minus ek page check karna (bohot slow, O(N) cost). Binary Search ka matlab hai dictionary ko seedhe beech se kholna, check karna ki word kis side aayega, aur har step par bache adhe pages ko skip kar dena (super fast, O(\\log N) cost). Lekin iske liye array ka sorted hona zaroori hai!",
+    "start_ms": 88748,
+    "end_ms": 167396
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Describe the Quick Sort algorithm. Discuss its worst minus case time complexity, the conditions under which it occurs, and how it can be optimized.",
+    "start_ms": 168896,
+    "end_ms": 179864
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: 1. Quick Sort Algorithm: Quick Sort is an in minus place, divide minus and minus conquer sorting algorithm. It selects a \"pivot\" element and partitions the array such that: Elements less than or equal to Pivot are on the Left Partition Elements > Pivot are on the Right Partition It then recursively partitions and sorts the sub minus arrays. 2. Worst minus Case Complexity Analysis: The average time complexity of Quick Sort is O(N \\log N). However, the worst minus case time complexity degrades to **O(N raised to the power of 2)**. • Under what condition it occurs: This worst minus case occurs when the input array is **already sorted** (either in ascending or descending order) and the pivot is chosen as the **first or last element**. This choice results in extremely unbalanced partitions: one partition contains 0 elements, while the other contains N minus 1 elements. The recursion tree depth collapses to N, yielding total operations count: T(N) equals T(N minus 1) plus O(N) \\implies O(N raised to the power of 2) 3. Optimization Strategies: To prevent this degradation and guarantee close to O(N \\log N) performance, we implement pivot optimizations: Randomized Pivot: Choose a pivot index randomly. This breaks any pre minus sorted correlation patterns, making the worst minus case probability statistically negligible. Median minus of minus Three: Compare the first, middle, and last elements of the array, and select their **median** as the pivot. This ensures well minus balanced partitions even for pre minus sorted arrays. Hinglish Concept: Quick Sort divide minus and minus conquer ka upaye hai. Isme hum ek pivot chunte hain, chote kids ko left bench par aur bade kids ko right bench par bhejte hain (partitioning). Lekin agar class pehle se hi height minus wise khadi ho (sorted array) aur hum pehle bacche ko hi monitor (pivot) chun lein, toh partition unbalanced ho jayega, jisse loop depth badh jayegi aur time complexity O(N raised to the power of 2) worst case ban jayegi. Isse bachne ke liye hum random pivot ya **Median minus of minus Three** select karte hain.",
+    "start_ms": 180864,
+    "end_ms": 327792
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Define a Binary Heap. Insert the keys 40, 80, 35, 90, 45, 12, 70 step minus by minus step to construct a Max minus Heap, and demonstrate Heap Sort on it.",
+    "start_ms": 329292,
+    "end_ms": 345084
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Binary Heap: A Binary Heap is a complete binary tree stored inside a contiguous 1D array. A **Max minus Heap** satisfies the heap property at every node: Key ( Parent ) greater than or equal to Keys ( Children ). 1. Step minus by minus Step Max minus Heap Insertion Trace: Insert 40: Array is [ 40 ] . Insert 80: Insert at end [ 40, 80 ] . Since 80 > 40, swap with parent \\implies [ 80, 40 ] . Insert 35: Insert at end [ 80, 40, 35 ] . No violation. Insert 90: Insert at end [ 80, 40, 35, 90 ] . Swap 90 with parent 40 \\implies [ 80, 90, 35, 40 ] . Swap 90 with parent 80 \\implies [ 90, 80, 35, 40 ] . Insert 45: Insert at end [ 90, 80, 35, 40, 45 ] . Since 45 > 80 is false, no violation. Insert 12: Insert at end [ 90, 80, 35, 40, 45, 12 ] . No violation. Insert 70: Insert at end [ 90, 80, 35, 40, 45, 12, 70 ] . Swap 70 with parent 35 \\implies [ 90, 80, 70, 40, 45, 12, 35 ] . 2. Heap Sort Extraction Trace: To sort, we repeatedly swap the root (max) with the last leaf element, reduce the active array boundary, and call heapify on the root: Swap 90 & 35 \\implies [ 35, 80, 70, 40, 45, 12 \\mid \\mathbf 90 ] . Heapify on 35 \\implies [ 80, 45, 70, 40, 35, 12 \\mid \\mathbf 90 ] . Swap 80 & 12 \\implies [ 12, 45, 70, 40, 35 \\mid \\mathbf 80, 90 ] . Heapify on 12 \\implies [ 70, 45, 12, 40, 35 \\mid \\mathbf 80, 90 ] . Swap 70 & 35 \\implies [ 35, 45, 12, 40 \\mid \\mathbf 70, 80, 90 ] . Heapify on 35 \\implies [ 45, 40, 12, 35 \\mid \\mathbf 70, 80, 90 ] . Swap 45 & 35 \\implies [ 35, 40, 12 \\mid \\mathbf 45, 70, 80, 90 ] . Heapify on 35 \\implies [ 40, 35, 12 \\mid \\mathbf 45, 70, 80, 90 ] . Swap 40 & 12 \\implies [ 12, 35 \\mid \\mathbf 40, 45, 70, 80, 90 ] . Heapify \\implies [ 35, 12 \\mid \\mathbf 40, 45, 70, 80, 90 ] . Swap 35 & 12 \\implies [ 12 \\mid \\mathbf 35, 40, 45, 70, 80, 90 ] . Finished. Sorted Array: [ 12, 35, 40, 45, 70, 80, 90 ] Hinglish Concept: Max minus Heap ko ek corporate hierarchy ke tarah samjho jahan Boss (highest value) sabse top par hota hai aur managers humesha executives se bade hote hain. Naya element humesha queue ke aakhiri mein insert hota hai, aur fir use upar badhane (up minus heap) ke liye compare karke swap karte hain jab tak hierarchy maintain na ho jaye. Sort karne ke liye hum top root (Boss) ko aakhiri element se badal dete hain, use array se bahar kar dete hain, aur bache elements ko dubara adjust (heapify) karte hain.",
+    "start_ms": 346084,
+    "end_ms": 610492
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Formulate the recurrence relation for Merge Sort. Solve it using the Master Theorem to prove its time complexity.",
+    "start_ms": 611992,
+    "end_ms": 620248
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: 1. Recurrence Relation Formulation: Merge Sort divides an array of size N into two equal halves of size N over 2, recursively sorts them, and then merges the two sorted halves. • Splitting and recursive calls take: 2 times T(N over 2) • Merging step takes: O(N) linear comparisons. Thus, the recurrence relation is defined as: T(N) equals 2T(N over 2) plus Big Theta(N) 2. Solving via Master Theorem: The standard Master Theorem form is: T(N) equals a T(N over b) plus f(N) Comparing our recurrence T(N) equals 2T(N over 2) plus Big Theta(N), we get: a equals 2, b equals 2, f(N) equals Big Theta(N raised to the power of k) \\implies k equals 1 Now calculate \\log b(a): \\log b(a) equals \\log 2(2) equals 1 Since \\log b(a) equals equals k (Case 2 of the Master Theorem), the time complexity evaluates tightly to: T(N) equals Big Theta(N raised to the power of \\log b a \\log N) equals Big Theta(N raised to the power of 1 \\log N) \\implies Big Theta(N \\log N) Hinglish Concept: Merge Sort ka logic \"divide and conquer\" hai. Har step par task ko do barabar hisso me todne ke karan 2T(N over 2) likha jata hai, aur dono aapas me sorted arrays ko merge karne mein O(N) comparisons lagte hain. Jab hum is standard equation ko Master Theorem ke rules me dhalte hain, toh dono side powers barabar (\\log 2 2 equals 1 and k equals 1) hone ki wajah se direct answer O(N \\log N) milta hai.",
+    "start_ms": 621248,
+    "end_ms": 743504
+  }
+]

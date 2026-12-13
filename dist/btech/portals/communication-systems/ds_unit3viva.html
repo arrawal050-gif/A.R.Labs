@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Data Structures Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III (DS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300 font-bold">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">
+                    Unit III: Stacks, Queues & Recursion Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit3detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all font-bold">DETAILED STUDY</a>
+                <a href="index.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-cyan-950 border-2 border-cyan-500 text-cyan-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-cyan-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to the Unit III oral assessment console. I will evaluate your knowledge on Stacks as an ADT, Array and Linked representations, Stack applications (Recursion, Polish Notation conversions), Recursion activation frames, Tower of Hanoi math, linear and circular Queue limits, Deque layouts, and Priority Queue behaviors. Click to practice."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('stacks')" id="tab-stacks"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Stacks & Polish</button>
+            <button onclick="filterViva('recursion')" id="tab-recursion"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Recursion & Hanoi</button>
+            <button onclick="filterViva('queues')" id="tab-queues"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold">Queues & Types</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div
+                class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-cyan-500 text-cyan-400 font-mono-tech text-xs font-bold"
+                         id="txtScore">
+                        0 / 12
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- Q1 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="stacks">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the Stack Abstract Data Type (ADT) and why is it categorized as a LIFO structure?</h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A **Stack** is a linear data structure that operates strictly on the **LIFO (Last-In-First-Out)** principle. As an **Abstract Data Type (ADT)**, it defines a logical representation of a sequential container characterized by its behaviors and operations, independent of any concrete storage implementation.
+                        </p>
+                        <p>
+                            The core mathematical operations specified by the Stack ADT are:
+                            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+                                <li><code>push(x)</code>: Inserts element \(x\) at the top boundary.</li>
+                                <li><code>pop()</code>: Removes and returns the element at the top boundary.</li>
+                                <li><code>peek()</code> or <code>top()</code>: Returns the element at the top without removing it.</li>
+                                <li><code>isEmpty()</code>: Returns boolean true if stack is empty, else false.</li>
+                            </ul>
+                            It is a LIFO pipeline because elements are added and removed from a single point (the TOP), ensuring the most recently added item is processed first.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Stack ko samajhne ke liye ek ke upar ek rakhi clean plates ki dheri (pile of plates) ka socho. Sabse naya plate sabse upar rakha jata hai (`push`) aur uthate waqt bhi sabse upar wala plate sabse pehle uthaya jata hai (`pop`). Isliye ise **LIFO (Last In First Out)** kehte hain—jo aakhiri mein aaya, woh pehle gaya!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="stacks">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">Define Stack Overflow and Stack Underflow with their exact boundary check conditions.</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            These conditions represent boundary violations during stack mutations:
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 pl-2 text-slate-400">
+                            <li>
+                                <strong class="text-white">Stack Overflow:</strong> Occurs when you attempt to insert (push) a new element, but the stack has already consumed its maximum allocated space. In a static array implementation of size `MAX`:
+                                <br><code class="bg-slate-900 text-rose-400 px-2 py-1 rounded block mt-1 font-mono-tech">if (top == MAX - 1) { // Stack Overflow Condition }</code>
+                            </li>
+                            <li>
+                                <strong class="text-white">Stack Underflow:</strong> Occurs when you attempt to remove (pop) or read (peek) an element from a stack that contains zero active elements. In a 0-indexed array implementation where `top` is initialized to `-1`:
+                                <br><code class="bg-slate-900 text-rose-400 px-2 py-1 rounded block mt-1 font-mono-tech">if (top == -1) { // Stack Underflow Condition }</code>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> **Overflow** tab hota hai jab dabbi (array) full ho chuki ho aur aap zabardasti aur data push kar rahe ho. **Underflow** tab hota hai jab stack bilkul khali ho (`top == -1`) aur aap usme se data nikalne (`pop`) ki koshish kar rahe ho.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="stacks">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Contrast Array Representation and Linked List Representation of a Stack.</h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The comparative parameters are:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-2 text-slate-450">
+                            <li><strong class="text-white">Memory Allocation:</strong> Array allocation is static (compile-time sized), allocating contiguous blocks. Linked list allocation is dynamic (allocated on heap during runtime on-demand).</li>
+                            <li><strong class="text-white">Time Complexity:</strong> Push and Pop operations are \(O(1)\) in both representations.</li>
+                            <li><strong class="text-white">Memory Overhead:</strong> Arrays have zero pointer overhead. Linked lists require additional memory per node to store reference links (4/8 bytes pointer per node).</li>
+                            <li><strong class="text-white">Overflow Limits:</strong> Array representation has a fixed `MAX` size limit. Linked representation has no fixed ceiling and only overflows if the heap runs out of RAM.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Array wala stack compile time pe fix size ka banta hai, isliye agar use na karein toh space waste hoti hai. Linked list wala stack dynamic heap memory se space leta hai, toh memory wastage nahi hoti. Par isme har data ke saath aane-jane ka link address (pointer) rakhna padta hai jo additional space leta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="recursion">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the role of the Activation Stack (Call Stack) during recursive executions?</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            Recursion is mathematically supported by the system's **Call Stack** (Activation Stack). 
+                        </p>
+                        <p>
+                            Whenever a recursive function calls itself, execution of the current scope is suspended, and the operating system pushes an **Activation Record (Stack Frame)** onto the stack. This frame stores:
+                            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+                                <li>Function parameter arguments.</li>
+                                <li>Local variables inside the scope.</li>
+                                <li>The return address (to resume execution in the calling scope).</li>
+                            </ul>
+                            When the recursion hits its base case, stack frames are popped in LIFO order, restoring local variables and passing calculations back up the chain. If base cases are missing, recursion triggers infinite calls, saturating stack space and leading to a runtime **Stack Overflow** crash.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Jab function khud ko call karta hai toh compiler purana state bhoolta nahi hai. Woh har call ke parameters, local variables aur return point ko Stack frame me save kar leta hai. Jab aakhir me termination condition (base case) true hoti hai, toh stack se ek-ek karke states pop (restore) hoti hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="stacks">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is Polish Notation, and why is Postfix preferred by compiler parsing engines?</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            **Polish Notation** (Prefix) and **Reverse Polish Notation** (Postfix) are notations where operators precede or follow operands, respectively.
+                        </p>
+                        <p>
+                            In standard **Infix** notation (\(A + B \times C\)), parentheses are required to force execution sequences, and operators have precedence rules. Compilers convert infix expressions to **Postfix** format (\(A \ B \ C \ \times \ +\)) because:
+                            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+                                <li>It completely eliminates operator precedence checks during parsing.</li>
+                                <li>It operates without parentheses, eliminating nested checks.</li>
+                                <li>It is easily evaluated in a single linear pass using a simple Stack.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Compilers ko brackets aur operator precedence (DMAS rule) check karne me heavy processing karni padti hai. Postfix format (jaise `A B C * +`) me brackets ki jarurat hi nahi padti. Isko scan karte waqt left-to-right bina confusion stack se instant calculate kiya ja sakta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="stacks">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">Trace step-by-step the conversion of infix expression <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">A + B * C - D</code> to postfix.</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>We scan the infix expression from left to right:</p>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-400 pl-2">
+                            <li>Scan `A` (Operand) \(\to\) Output: `A`</li>
+                            <li>Scan `+` (Operator) \(\to\) Push to Stack. Stack: `[ + ]`</li>
+                            <li>Scan `B` (Operand) \(\to\) Output: `A B`</li>
+                            <li>Scan `*` (Operator). Since `*` has higher precedence than `+` (top of stack), push `*`. Stack: `[ +, * ]`</li>
+                            <li>Scan `C` (Operand) \(\to\) Output: `A B C`</li>
+                            <li>Scan `-` (Operator). Since `-` has lower precedence than `*` and equal to `+`, pop `*` and `+` to output, then push `-`. Output: `A B C * +`, Stack: `[ - ]`</li>
+                            <li>Scan `D` (Operand) \(\to\) Output: `A B C * + D`</li>
+                            <li>End of Expression: Pop remaining stack operators to output. Output: `A B C * + D -`</li>
+                        </ol>
+                        <p class="font-bold text-emerald-400">Final Postfix String: A B C * + D -</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Infix se postfix conversion me high power operators (jaise `*`) low power (jaise `+`) ke upar stack me baith sakte hain. Par jab doosra low power operator (`-`) aayega, toh stack me pehle se baitha high power pop hokar output output stream me chala jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="recursion">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the recursive algorithm to solve the Tower of Hanoi, and its time/space complexity.</h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            To move \(N\) disks from source peg \(A\) to destination peg \(C\) using auxiliary peg \(B\):
+                        </p>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-400 pl-2">
+                            <li>Move top \(N-1\) disks recursively from \(A\) to \(B\) using \(C\).</li>
+                            <li>Move the remaining largest disk directly from \(A\) to \(C\).</li>
+                            <li>Move the \(N-1\) disks recursively from \(B\) to \(C\) using \(A\).</li>
+                        </ol>
+                        <p>
+                            - **Time Complexity:** Governed by recurrence relation \(T(N) = 2T(N-1) + 1\), resolving to \(\mathcal{O}(2^N)\) (exponential runtime).
+                            <br>- **Space Complexity:** Determined by maximum recursion call stack depth: \(\mathcal{O}(N)\) auxiliary space.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Rule hai ki badi disk choti ke upar nahi aayegi. Iska algorithm bahut simple hai: pehle top ke `n-1` disks ko source `A` se helper `B` par shift karo, fir direct sabse badi disk ko destination `C` par set kar do, aur aakhir me un `n-1` disks ko helper `B` se destination `C` par transfer kar do. Complexity iski \(2^N - 1\) movements hoti hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="recursion">
+                <div onclick="toggleAnswer(8)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">Differentiate between Tail, Non-Tail, and Tree Recursion. Which is optimal?</h4>
+                    </div>
+                    <span id="arrow-8"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-8"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <ul class="list-disc list-inside space-y-2 pl-2 text-slate-405">
+                            <li><strong class="text-white">Tail Recursion:</strong> The recursive call is the absolute last statement executed. Compiler optimizations like **Tail Call Optimization (TCO)** can reuse the current activation frame instead of creating a new one, reducing stack space to \(\mathcal{O}(1)\).</li>
+                            <li><strong class="text-white">Non-Tail Recursion:</strong> The calling function performs calculations (like multiplication) after the recursive call returns. Stack frames must be held until all nested calls resolve.</li>
+                            <li><strong class="text-white">Tree Recursion:</strong> The function body initiates multiple recursive calls (e.g. Fibonacci sequence `fib(n-1) + fib(n-2)`), causing exponential growth of stack frames.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> **Tail Recursion** sabse efficient hai kyuki recursive call ke baad koi calculation baaki nahi rehti, jisse compiler stack space reuse kar leta hai. **Non-Tail** me pending calculation hone se stack bharta hai, aur **Tree Recursion** me toh call tree branches ban jati hain jo memory ke liye heavy hoti hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="queues">
+                <div onclick="toggleAnswer(9)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the Queue ADT and explain the FIFO pipeline.</h4>
+                    </div>
+                    <span id="arrow-9"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-9"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A **Queue** is a linear data structure that functions on the **FIFO (First-In-First-Out)** principle. Elements are inserted at one boundary, called the **Rear** or tail, and removed from the opposite boundary, called the **Front** or head.
+                        </p>
+                        <p>
+                            Core Queue ADT operations:
+                            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+                                <li><code>enqueue(x)</code>: Inserts element \(x\) at the Rear.</li>
+                                <li><code>dequeue()</code>: Removes and returns the element at the Front.</li>
+                                <li><code>isEmpty()</code>: Checks if queue is empty.</li>
+                                <li><code>isFull()</code>: Checks if queue has hit maximum array capacity.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Queue ek ticket line ki tarah hai. Jo banda pehle line me aaya (First In), use pehle ticket milegi aur woh pehle exit karega (First Out). Naya data humesha tail (`Rear`) se join karega, aur process start (`Front`) se hoga.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="queues">
+                <div onclick="toggleAnswer(10)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the limitation of a Linear Queue in an array. How does a Circular Queue resolve it?</h4>
+                    </div>
+                    <span id="arrow-10"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-10"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            - **Limitation:** In a simple linear queue using a static array, dequeue operations increment the `Front` pointer, meaning empty slots at lower indices are abandoned. Once the `Rear` pointer reaches the end index (`Rear == MAX - 1`), the queue reports it is **Full**, even if many empty slots exist at the front, leading to memory waste.
+                        </p>
+                        <p>
+                            - **Solution:** A **Circular Queue** treats the array buffer as a circular circle where the last index wraps around to the first. Pointers advance using **Modulo Arithmetic**:
+                            <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 mt-1 font-mono-tech">
+Rear = (Rear + 1) % MAX;  // Enqueue wrap-around pointer mutation
+Front = (Front + 1) % MAX; // Dequeue wrap-around pointer mutation</pre>
+                            This allows reuse of vacated memory spaces.
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Linear Queue me element delete karne par `Front` aage badh jata hai, aur peeche khali hui space waste ho jati hai kyuki `Rear` piche wapas nahi aa sakta. Circular Queue isko gol loop me badal deta hai. Modulo arithmetic `%` ki help se pointer end se seedhe wapas first index par jump kar jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="queues">
+                <div onclick="toggleAnswer(11)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q11</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Deque? Distinguish between Input-Restricted and Output-Restricted Deques.</h4>
+                    </div>
+                    <span id="arrow-11"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-11"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A **Double-Ended Queue (Deque)** is a generalization of a queue where insertion and deletion operations can happen at both Front and Rear boundaries.
+                        </p>
+                        <p>
+                            Depending on operational restrictions, it is classified as:
+                            <ul class="list-disc list-inside space-y-2 pl-2 text-slate-400">
+                                <li><strong class="text-white">Input-Restricted Deque:</strong> Insertions are restricted to only one end (Rear), but deletions can occur at both Front and Rear.</li>
+                                <li><strong class="text-white">Output-Restricted Deque:</strong> Deletions are restricted to only one end (Front), but insertions can occur at both Front and Rear.</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Deque (Double Ended Queue) me dono side se entry aur exit open hoti hai.
+                        <br>• **Input-Restricted:** Naya data sirf ek hi side se ghusega, par exit dono gate se ho sakta hai.
+                        <br>• **Output-Restricted:** Exit sirf front se hoga, par data insert dono side se ho sakta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(11, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="queues">
+                <div onclick="toggleAnswer(12)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q12</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Priority Queue, and how does it bypass the standard FIFO pipeline?</h4>
+                    </div>
+                    <span id="arrow-12"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-12"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>
+                            A **Priority Queue** is a collection of elements where each element has an assigned **priority value**. The retrieval pattern overrides standard FIFO order:
+                        </p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400 pl-2">
+                            <li>Elements with higher priority are dequeued before elements with lower priority.</li>
+                            <li>If elements share the same priority, they are processed in standard FIFO order.</li>
+                        </ul>
+                        <p class="mt-2 text-slate-400">
+                            It is usually implemented using **Binary Heaps** (Min-Heap or Max-Heap) to maintain optimal lookup and deletion times of \(\mathcal{O}(\log N)\).
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Yeh aisi queue hai jahan line me lagne ka time nahi balki priority matter karti hai. Jis patient ki priority sabse high hogi (jaise ICU emergency), use line break karke pehle bulaya jayega, bhale hi woh pehle aaya ho ya baad me.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(12, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 DATA STRUCTURES VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit3detailed.html" class="hover:underline text-rose-400 font-bold">NEXT: DETAILED STUDY &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#06b6d4'; // Active cyan state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            const tabs = ['all', 'stacks', 'recursion', 'queues'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 font-bold";
+                }
+            });
+
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 12; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 12";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 9) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-cyan-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the Stack Abstract Data Type (ADT) and why is it categorized as a LIFO structure?", "start_ms": 0, "end_ms": 7752}, {"element_id": "a1", "text": "Answer: A **Stack** is a linear data structure that operates strictly on the **LIFO (Last minus In minus First minus Out)** principle. As an **Abstract Data Type (ADT)**, it defines a logical representation of a sequential container characterized by its behaviors and operations, independent of any concrete storage implementation. The core mathematical operations specified by the Stack ADT are: push(x): Inserts element x at the top boundary. pop(): Removes and returns the element at the top boundary. peek() or top(): Returns the element at the top without removing it. isEmpty(): Returns boolean true if stack is empty, else false. It is a LIFO pipeline because elements are added and removed from a single point (the TOP), ensuring the most recently added item is processed first. Hinglish Concept: Stack ko samajhne ke liye ek ke upar ek rakhi clean plates ki dheri (pile of plates) ka socho. Sabse naya plate sabse upar rakha jata hai (`push`) aur uthate waqt bhi sabse upar wala plate sabse pehle uthaya jata hai (`pop`). Isliye ise **LIFO (Last In First Out)** kehte hain—jo aakhiri mein aaya, woh pehle gaya!", "start_ms": 8752, "end_ms": 85360}, {"element_id": "q2", "text": "Question 2: Define Stack Overflow and Stack Underflow with their exact boundary check conditions.", "start_ms": 86860, "end_ms": 93244}, {"element_id": "a2", "text": "Answer: These conditions represent boundary violations during stack mutations: Stack Overflow: Occurs when you attempt to insert (push) a new element, but the stack has already consumed its maximum allocated space. In a static array implementation of size `MAX`: if (top equals equals MAX minus 1) over over Stack Overflow Condition Stack Underflow: Occurs when you attempt to remove (pop) or read (peek) an element from a stack that contains zero active elements. In a 0 minus indexed array implementation where `top` is initialized to ` minus 1`: if (top equals equals minus 1) over over Stack Underflow Condition Hinglish Concept: **Overflow** tab hota hai jab dabbi (array) full ho chuki ho aur aap zabardasti aur data push kar rahe ho. **Underflow** tab hota hai jab stack bilkul khali ho (`top equals equals minus 1`) aur aap usme se data nikalne (`pop`) ki koshish kar rahe ho.", "start_ms": 94244, "end_ms": 156932}, {"element_id": "q3", "text": "Question 3: Contrast Array Representation and Linked List Representation of a Stack.", "start_ms": 158432, "end_ms": 164624}, {"element_id": "a3", "text": "Answer: The comparative parameters are: Memory Allocation: Array allocation is static (compile minus time sized), allocating contiguous blocks. Linked list allocation is dynamic (allocated on heap during runtime on minus demand). Time Complexity: Push and Pop operations are O(1) in both representations. Memory Overhead: Arrays have zero pointer overhead. Linked lists require additional memory per node to store reference links (4 over 8 bytes pointer per node). Overflow Limits: Array representation has a fixed `MAX` size limit. Linked representation has no fixed ceiling and only overflows if the heap runs out of RAM. Hinglish Concept: Array wala stack compile time pe fix size ka banta hai, isliye agar use na karein toh space waste hoti hai. Linked list wala stack dynamic heap memory se space leta hai, toh memory wastage nahi hoti. Par isme har data ke saath aane minus jane ka link address (pointer) rakhna padta hai jo additional space leta hai.", "start_ms": 165624, "end_ms": 233496}, {"element_id": "q4", "text": "Question 4: What is the role of the Activation Stack (Call Stack) during recursive executions?", "start_ms": 234996, "end_ms": 241644}, {"element_id": "a4", "text": "Answer: Recursion is mathematically supported by the system's **Call Stack** (Activation Stack). Whenever a recursive function calls itself, execution of the current scope is suspended, and the operating system pushes an **Activation Record (Stack Frame)** onto the stack. This frame stores: Function parameter arguments. Local variables inside the scope. The return address (to resume execution in the calling scope). When the recursion hits its base case, stack frames are popped in LIFO order, restoring local variables and passing calculations back up the chain. If base cases are missing, recursion triggers infinite calls, saturating stack space and leading to a runtime **Stack Overflow** crash. Hinglish Concept: Jab function khud ko call karta hai toh compiler purana state bhoolta nahi hai. Woh har call ke parameters, local variables aur return point ko Stack frame me save kar leta hai. Jab aakhir me termination condition (base case) true hoti hai, toh stack se ek minus ek karke states pop (restore) hoti hain.", "start_ms": 242644, "end_ms": 312652}, {"element_id": "q5", "text": "Question 5: What is Polish Notation, and why is Postfix preferred by compiler parsing engines?", "start_ms": 314152, "end_ms": 321352}, {"element_id": "a5", "text": "Answer: **Polish Notation** (Prefix) and **Reverse Polish Notation** (Postfix) are notations where operators precede or follow operands, respectively. In standard **Infix** notation (A plus B times C), parentheses are required to force execution sequences, and operators have precedence rules. Compilers convert infix expressions to **Postfix** format (A \\ B \\ C \\ times \\ plus ) because: It completely eliminates operator precedence checks during parsing. It operates without parentheses, eliminating nested checks. It is easily evaluated in a single linear pass using a simple Stack. Hinglish Concept: Compilers ko brackets aur operator precedence (DMAS rule) check karne me heavy processing karni padti hai. Postfix format (jaise `A B C * plus `) me brackets ki jarurat hi nahi padti. Isko scan karte waqt left minus to minus right bina confusion stack se instant calculate kiya ja sakta hai.", "start_ms": 322352, "end_ms": 388352}, {"element_id": "q6", "text": "Question 6: Trace step minus by minus step the conversion of infix expression A plus B * C minus D to postfix.", "start_ms": 389852, "end_ms": 399044}, {"element_id": "a6", "text": "Answer: We scan the infix expression from left to right: Scan `A` (Operand) \\to Output: `A` Scan ` plus ` (Operator) \\to Push to Stack. Stack: ` [ plus ] ` Scan `B` (Operand) \\to Output: `A B` Scan `*` (Operator). Since `*` has higher precedence than ` plus ` (top of stack), push `*`. Stack: ` [ plus , * ] ` Scan `C` (Operand) \\to Output: `A B C` Scan ` minus ` (Operator). Since ` minus ` has lower precedence than `*` and equal to ` plus `, pop `*` and ` plus ` to output, then push ` minus `. Output: `A B C * plus `, Stack: ` [ minus ] ` Scan `D` (Operand) \\to Output: `A B C * plus D` End of Expression: Pop remaining stack operators to output. Output: `A B C * plus D minus ` Final Postfix String: A B C * plus D minus Hinglish Concept: Infix se postfix conversion me high power operators (jaise `*`) low power (jaise ` plus `) ke upar stack me baith sakte hain. Par jab doosra low power operator (` minus `) aayega, toh stack me pehle se baitha high power pop hokar output output stream me chala jata hai.", "start_ms": 400044, "end_ms": 484068}, {"element_id": "q7", "text": "Question 7: Explain the recursive algorithm to solve the Tower of Hanoi, and its time over space complexity.", "start_ms": 485568, "end_ms": 493056}, {"element_id": "a7", "text": "Answer: To move N disks from source peg A to destination peg C using auxiliary peg B: Move top N minus 1 disks recursively from A to B using C. Move the remaining largest disk directly from A to C. Move the N minus 1 disks recursively from B to C using A. minus **Time Complexity:** Governed by recurrence relation T(N) equals 2T(N minus 1) plus 1, resolving to Big O(2 raised to the power of N) (exponential runtime). minus **Space Complexity:** Determined by maximum recursion call stack depth: Big O(N) auxiliary space. Hinglish Concept: Rule hai ki badi disk choti ke upar nahi aayegi. Iska algorithm bahut simple hai: pehle top ke `n minus 1` disks ko source `A` se helper `B` par shift karo, fir direct sabse badi disk ko destination `C` par set kar do, aur aakhir me un `n minus 1` disks ko helper `B` se destination `C` par transfer kar do. Complexity iski 2 raised to the power of N minus 1 movements hoti hai.", "start_ms": 494056, "end_ms": 563152}, {"element_id": "q8", "text": "Question 8: Differentiate between Tail, Non minus Tail, and Tree Recursion. Which is optimal?", "start_ms": 564652, "end_ms": 571900}, {"element_id": "a8", "text": "Answer: Tail Recursion: The recursive call is the absolute last statement executed. Compiler optimizations like **Tail Call Optimization (TCO)** can reuse the current activation frame instead of creating a new one, reducing stack space to Big O(1). Non minus Tail Recursion: The calling function performs calculations (like multiplication) after the recursive call returns. Stack frames must be held until all nested calls resolve. Tree Recursion: The function body initiates multiple recursive calls (e.g. Fibonacci sequence `fib(n minus 1) plus fib(n minus 2)`), causing exponential growth of stack frames. Hinglish Concept: **Tail Recursion** sabse efficient hai kyuki recursive call ke baad koi calculation baaki nahi rehti, jisse compiler stack space reuse kar leta hai. **Non minus Tail** me pending calculation hone se stack bharta hai, aur **Tree Recursion** me toh call tree branches ban jati hain jo memory ke liye heavy hoti hai.", "start_ms": 572900, "end_ms": 636932}, {"element_id": "q9", "text": "Question 9: What is the Queue ADT and explain the FIFO pipeline.", "start_ms": 638432, "end_ms": 643520}, {"element_id": "a9", "text": "Answer: A **Queue** is a linear data structure that functions on the **FIFO (First minus In minus First minus Out)** principle. Elements are inserted at one boundary, called the **Rear** or tail, and removed from the opposite boundary, called the **Front** or head. Core Queue ADT operations: enqueue(x): Inserts element x at the Rear. dequeue(): Removes and returns the element at the Front. isEmpty(): Checks if queue is empty. isFull(): Checks if queue has hit maximum array capacity. Hinglish Concept: Queue ek ticket line ki tarah hai. Jo banda pehle line me aaya (First In), use pehle ticket milegi aur woh pehle exit karega (First Out). Naya data humesha tail (`Rear`) se join karega, aur process start (`Front`) se hoga.", "start_ms": 644520, "end_ms": 695496}, {"element_id": "q10", "text": "Question 10: Explain the limitation of a Linear Queue in an array. How does a Circular Queue resolve it?", "start_ms": 696996, "end_ms": 704052}, {"element_id": "a10", "text": "Answer: minus **Limitation:** In a simple linear queue using a static array, dequeue operations increment the `Front` pointer, meaning empty slots at lower indices are abandoned. Once the `Rear` pointer reaches the end index (`Rear equals equals MAX minus 1`), the queue reports it is **Full**, even if many empty slots exist at the front, leading to memory waste. minus **Solution:** A **Circular Queue** treats the array buffer as a circular circle where the last index wraps around to the first. Pointers advance using **Modulo Arithmetic**: Rear equals (Rear plus 1) % MAX; over over Enqueue wrap minus around pointer mutation Front equals (Front plus 1) % MAX; over over Dequeue wrap minus around pointer mutation This allows reuse of vacated memory spaces. Hinglish Concept: Linear Queue me element delete karne par `Front` aage badh jata hai, aur peeche khali hui space waste ho jati hai kyuki `Rear` piche wapas nahi aa sakta. Circular Queue isko gol loop me badal deta hai. Modulo arithmetic `%` ki help se pointer end se seedhe wapas first index par jump kar jata hai.", "start_ms": 705052, "end_ms": 779068}, {"element_id": "q11", "text": "Question 11: What is a Deque? Distinguish between Input minus Restricted and Output minus Restricted Deques.", "start_ms": 780568, "end_ms": 788344}, {"element_id": "a11", "text": "Answer: A **Double minus Ended Queue (Deque)** is a generalization of a queue where insertion and deletion operations can happen at both Front and Rear boundaries. Depending on operational restrictions, it is classified as: Input minus Restricted Deque: Insertions are restricted to only one end (Rear), but deletions can occur at both Front and Rear. Output minus Restricted Deque: Deletions are restricted to only one end (Front), but insertions can occur at both Front and Rear. Hinglish Concept: Deque (Double Ended Queue) me dono side se entry aur exit open hoti hai. • **Input minus Restricted:** Naya data sirf ek hi side se ghusega, par exit dono gate se ho sakta hai. • **Output minus Restricted:** Exit sirf front se hoga, par data insert dono side se ho sakta hai.", "start_ms": 789344, "end_ms": 845312}, {"element_id": "q12", "text": "Question 12: What is a Priority Queue, and how does it bypass the standard FIFO pipeline?", "start_ms": 846812, "end_ms": 853196}, {"element_id": "a12", "text": "Answer: A **Priority Queue** is a collection of elements where each element has an assigned **priority value**. The retrieval pattern overrides standard FIFO order: Elements with higher priority are dequeued before elements with lower priority. If elements share the same priority, they are processed in standard FIFO order. It is usually implemented using **Binary Heaps** (Min minus Heap or Max minus Heap) to maintain optimal lookup and deletion times of Big O(\\log N). Hinglish Concept: Yeh aisi queue hai jahan line me lagne ka time nahi balki priority matter karti hai. Jis patient ki priority sabse high hogi (jaise ICU emergency), use line break karke pehle bulaya jayega, bhale hi woh pehle aaya ho ya baad me.", "start_ms": 854196, "end_ms": 902052}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

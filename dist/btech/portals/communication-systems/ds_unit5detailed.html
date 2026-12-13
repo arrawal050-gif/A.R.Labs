@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Detailed - Searching & Sorting Algorithms</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit V: Searching & Sorting Algorithms
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Syllabus: Search methods, Sorting concepts, stability properties, Heap/Shell/Radix variations, and performance analysis.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">UNIT 5 READY</span>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-concepts" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Sort Concepts</a>
+            <a href="#sec-quadratic" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 O(N²) Sorts</a>
+            <a href="#sec-divide" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 O(N log N) Sorts</a>
+            <a href="#sec-heaps-advanced" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Heap & Advanced</a>
+            <a href="#sec-performance" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Performance Matrix</a>
+            <a href="#sec-visualizer" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Live Visualizer</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-concepts" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 General Sorting Concepts</a>
+                            <a href="#sec-quadratic" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Quadratic Sorts [O(N²)]</a>
+                            <a href="#sec-divide" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Divide & Conquer [O(N log N)]</a>
+                            <a href="#sec-heaps-advanced" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Heap, Shell & Radix Sorts</a>
+                            <a href="#sec-performance" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Comparative Matrix</a>
+                            <a href="#sec-visualizer" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Interactive Visualizer</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTCS306M<br>
+                        Department: CSE/IT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: GENERAL SORTING CONCEPTS -->
+                <section id="sec-concepts" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Fundamental Sorting Concepts & Classifications
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            **Sorting** is the algorithmic process of rearranging a collection of items (such as elements in an array or a list) into a specific logical order (ascending or descending). System sorting is categorized based on two major operational boundaries:
+                        </p>
+
+                        <!-- Basic Classifications Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">1.1 Internal vs. External Sorting</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    • <strong class="text-white">Internal Sorting:</strong> Occurs when the entire dataset is small enough to fit completely within the computer's high-speed main memory (RAM) during execution (e.g., Bubble, Quick, Merge Sort on small arrays).
+                                    <br><br>
+                                    • <strong class="text-white">External Sorting:</strong> Required when the dataset is too massive to fit into RAM, forcing the program to store data in slower auxiliary external storage (like Hard Drives) and load small chunks of data sequentially into memory (e.g., External Merge Sort).
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">1.2 Stable vs. Unstable Sorting</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    • <strong class="text-white">Stable Sorting:</strong> Preserves the relative spatial order of duplicate/equal keys after the array is sorted. If \(Key(A) == Key(B)\) and \(A\) appears before \(B\) originally, \(A\) will remain before \(B\) post-sort.
+                                    <br><br>
+                                    • <strong class="text-white">Unstable Sorting:</strong> May swap the relative spatial positions of duplicate keys arbitrarily during the rearrangement process.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Vector SVG of Stability Concept -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Stable vs. Unstable Sorting Behavior</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="150" viewBox="0 0 550 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Original Array -->
+                                    <text x="20" y="20" fill="#cbd5e1" font-size="9" font-family="monospace">ORIGINAL ARRAY INPUT:</text>
+                                    <g fill="#090d1a" stroke="#334155" stroke-width="1.5">
+                                        <rect x="20" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="65" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="110" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="155" y="30" width="40" height="25" rx="3"/>
+                                    </g>
+                                    <text x="40" y="46" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">8</text>
+                                    <text x="85" y="46" fill="#10b981" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5a</text>
+                                    <text x="130" y="46" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">2</text>
+                                    <text x="175" y="46" fill="#06b6d4" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5b</text>
+
+                                    <!-- Stable Sort output -->
+                                    <text x="320" y="20" fill="#10b981" font-size="9" font-family="monospace">STABLE SORT OUTPUT (Order Preserved):</text>
+                                    <g fill="#090d1a" stroke="#10b981" stroke-width="1.5">
+                                        <rect x="320" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="365" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="410" y="30" width="40" height="25" rx="3"/>
+                                        <rect x="455" y="30" width="40" height="25" rx="3"/>
+                                    </g>
+                                    <text x="340" y="46" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">2</text>
+                                    <text x="385" y="46" fill="#10b981" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5a</text>
+                                    <text x="430" y="46" fill="#06b6d4" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5b</text>
+                                    <text x="475" y="46" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">8</text>
+
+                                    <!-- Unstable Sort output -->
+                                    <text x="320" y="90" fill="#f43f5e" font-size="9" font-family="monospace">UNSTABLE SORT OUTPUT (Order Swapped):</text>
+                                    <g fill="#090d1a" stroke="#f43f5e" stroke-width="1.5">
+                                        <rect x="320" y="100" width="40" height="25" rx="3"/>
+                                        <rect x="365" y="100" width="40" height="25" rx="3"/>
+                                        <rect x="410" y="100" width="40" height="25" rx="3"/>
+                                        <rect x="455" y="100" width="40" height="25" rx="3"/>
+                                    </g>
+                                    <text x="340" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">2</text>
+                                    <text x="385" y="116" fill="#06b6d4" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5b</text>
+                                    <text x="430" y="116" fill="#10b981" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5a</text>
+                                    <text x="475" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">8</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: QUADRATIC SORTS O(N^2) -->
+                <section id="sec-quadratic" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Quadratic Comparison Sorts [ \(O(N^2)\) Performance ]
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed font-bold">
+                            Quadratic sorting algorithms are elementary comparison-based techniques that utilize nested loops. They have simple logic and execute in-place with \(O(1)\) auxiliary space, but scale poorly on large inputs.
+                        </p>
+
+                        <!-- Bubble Sort Detail -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-cyan-950 text-cyan-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-cyan-800/40">2.1 BUBBLE SORT (Sinking Sort)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. This process is repeated until no swaps are needed. During each pass of length \(N-i\), the largest unsorted element "bubbles up" to its correct sorted index at the end of the array.
+                                <br><br>
+                                **Optimization:** A standard bubble sort runs in \(O(N^2)\) even if the array is already sorted. By adding an adaptive boolean flag `swapped` that monitors if any swap occurred during a pass, the algorithm can terminate early, improving the best-case time complexity to **\(O(N)\)**.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+void bubbleSort(int arr[], int n) {
+    bool swapped;
+    for (int i = 0; i < n - 1; i++) {
+        swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+                swapped = true; // Swap occurred
+            }
+        }
+        // If no two elements were swapped in the inner loop, array is sorted
+        if (!swapped) break;
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Bubble -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Bubble sort me hum padosi (adjacent) elements ko compare karte hain. Agar left wala element bada hai, toh use right wale se swap (adla-badli) kar dete hain. Har round ke baad sabse bada number array ke aakhir me set ho jata hai. Agar pure round me ek bhi swap nahi hua, toh code beech me hi ruk jata hai kyuki array pehle se sorted hai!
+                            </div>
+                        </div>
+
+                        <!-- Selection Sort Detail -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-purple-950 text-purple-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-purple-800/40">2.2 SELECTION SORT (Search & Swap)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It divides the array into a sorted prefix and an unsorted suffix. In every iteration, the algorithm scans the unsorted region to find the minimum element and swaps it with the first element of the unsorted region. This moves the boundary of the sorted region one element to the right.
+                                <br><br>
+                                **Performance Note:** Selection sort is non-adaptive: it always performs \(\frac{N(N-1)}{2}\) comparisons, resulting in a strict **\(O(N^2)\)** time complexity across all cases (best, average, and worst). However, it minimizes write operations, performing at most \(O(N)\) swaps.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i; // Assume current element is minimum
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j; // Update index of minimum element
+            }
+        }
+        // Swap the found minimum element with the first unsorted element
+        if (min_idx != i) {
+            swap(arr[min_idx], arr[i]);
+        }
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Selection -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Selection sort me hum pehli position se shuru karte hain aur baki pure array me se sabse chota number (minimum) dhoodhte hain. Jaise hi sabse chota number milta hai, hum use pehli position wale se swap kar dete hain. Fir hum second position par aate hain aur baki bache array me se chota number dhoond kar swap karte hain. Ye hamesha \(O(N^2)\) comparisons leta hai.
+                            </div>
+                        </div>
+
+                        <!-- Insertion Sort Detail -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-rose-950 text-rose-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-rose-800/40">2.3 INSERTION SORT (Card Player's Sort)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It builds the sorted array one element at a time. It iterates through the input elements, taking the current element (key) and inserting it into its correct relative position among the already-sorted elements by shifting all larger elements one position to the right.
+                                <br><br>
+                                **Performance Note:** Insertion sort is highly efficient for small datasets or arrays that are already partially sorted. In the best-case (sorted input), it requires only \(N-1\) comparisons, running in **\(O(N)\)** time.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i]; // Element to insert
+        int j = i - 1;
+        
+        // Shift elements of arr[0..i-1] that are greater than key
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key; // Place key at correct sorted spot
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Insertion -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Insertion sort cards khelne jaisa hai. Hum array ke elements ko ek-ek karke uthate hain (jise key kehte hain) aur use left side ke sorted hisse me compare karte hain. Jab tak hume bada element milta jata hai, hum use right side khisakte hain, aur sahi jagah milte hi key ko waha insert kar dete hain. Sorted array ke liye ye super fast (\(O(N)\)) chalta hai!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: DIVIDE & CONQUER SORTS O(N log N) -->
+                <section id="sec-divide" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Divide & Conquer Sorts [ \(O(N \log N)\) Efficiency ]
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed font-bold">
+                            Divide-and-Conquer algorithms recursively break a problem down into two or more sub-problems of the same type, solve them, and combine their results. This yields a highly efficient average complexity of \(O(N \log N)\).
+                        </p>
+
+                        <!-- Merge Sort Detailed -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-cyan-950 text-cyan-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-cyan-800/40">3.1 MERGE SORT (Stable Divide & Conquer)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It recursively splits the array into two equal halves using the midpoint \(mid = left + (right - left)/2\) until subarrays containing only a single element remain. It then merges these sorted subarrays back together in sorted order using an auxiliary temporary array.
+                                <br><br>
+                                **Complexity Bounds:** Since the division is always equal, the recurrence relation is \(T(N) = 2T(N/2) + O(N)\). According to Master's Theorem, this results in a guaranteed **\(O(N \log N)\)** time complexity in all cases (best, average, and worst). It is stable, but requires **\(O(N)\)** auxiliary memory space.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+// Merges two sorted subarrays arr[l..m] and arr[m+1..r]
+void merge(int arr[], int l, int m, int r) {
+    int n1 = m - l + 1;
+    int n2 = r - m;
+    
+    // Create temporary auxiliary arrays
+    int* L = new int[n1];
+    int* R = new int[n2];
+    
+    for (int i = 0; i < n1; i++) L[i] = arr[l + i];
+    for (int j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+    
+    // Merge the temp arrays back into arr[l..r]
+    int i = 0, j = 0, k = l;
+    while (i < n1 && j < n2) {
+        if (L[i] <= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+    
+    // Copy remaining elements of L[] and R[]
+    while (i < n1) { arr[k] = L[i]; i++; k++; }
+    while (j < n2) { arr[k] = R[j]; j++; k++; }
+    
+    delete[] L;
+    delete[] R;
+}
+
+void mergeSort(int arr[], int l, int r) {
+    if (l >= r) return;
+    int m = l + (r - l) / 2; // Midpoint to divide
+    mergeSort(arr, l, m);    // Sort first half
+    mergeSort(arr, m + 1, r); // Sort second half
+    merge(arr, l, m, r);     // Merge sorted halves
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Merge -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Merge sort "Divide & Conquer" par chalta hai. Hum bade array ko tab tak aadha-aadha tortey hain jab tak single numbers na bachein (Divide). Kyuki ek number khud me sorted hota hai, isliye hum un single numbers ko wapas ascending order me jodte (merge) hue chale jaate hain (Conquer). Isme extra memory lagti hai par time complexity hamesha \(O(N \log N)\) rehti hai.
+                            </div>
+                        </div>
+
+                        <!-- Vector SVG of Merge Sort Recursion Tree -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Merge Sort Divide & Conquer Splitting Tree</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="150" viewBox="0 0 550 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Level 0 (Root) -->
+                                    <rect x="220" y="10" width="110" height="25" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="1.5"/>
+                                    <text x="275" y="26" fill="#06b6d4" font-size="10" font-family="monospace" text-anchor="middle">[38, 27, 43, 3]</text>
+
+                                    <!-- Split lines level 0 -> 1 -->
+                                    <line x1="240" y1="35" x2="160" y2="55" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="310" y1="35" x2="390" y2="55" stroke="#334155" stroke-width="1.5"/>
+
+                                    <!-- Level 1 -->
+                                    <rect x="110" y="55" width="80" height="25" rx="4" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="150" y="71" fill="#8b5cf6" font-size="10" font-family="monospace" text-anchor="middle">[38, 27]</text>
+                                    
+                                    <rect x="360" y="55" width="80" height="25" rx="4" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="400" y="71" fill="#8b5cf6" font-size="10" font-family="monospace" text-anchor="middle">[43, 3]</text>
+
+                                    <!-- Split lines level 1 -> 2 -->
+                                    <line x1="130" y1="80" x2="80" y2="100" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="170" y1="80" x2="220" y2="100" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="380" y1="80" x2="330" y2="100" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="420" y1="80" x2="470" y2="100" stroke="#334155" stroke-width="1.5"/>
+
+                                    <!-- Level 2 (Base cases) -->
+                                    <rect x="50" y="100" width="40" height="25" rx="4" fill="#090d1a" stroke="#334155" stroke-width="1.5"/>
+                                    <text x="70" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">[38]</text>
+
+                                    <rect x="190" y="100" width="40" height="25" rx="4" fill="#090d1a" stroke="#334155" stroke-width="1.5"/>
+                                    <text x="210" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">[27]</text>
+
+                                    <rect x="300" y="100" width="40" height="25" rx="4" fill="#090d1a" stroke="#334155" stroke-width="1.5"/>
+                                    <text x="320" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">[43]</text>
+
+                                    <rect x="440" y="100" width="40" height="25" rx="4" fill="#090d1a" stroke="#334155" stroke-width="1.5"/>
+                                    <text x="460" y="116" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">[3]</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Quick Sort Detailed -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-purple-950 text-purple-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-purple-800/40">3.2 QUICK SORT (In-place Partitioning)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It selects an element as a **pivot** (often the last element). It then partitions the array around the pivot: placing all elements smaller than the pivot to its left, and all larger elements to its right. Finally, it recursively applies this logic to the left and right subarrays.
+                                <br><br>
+                                **Complexity Bounds:**
+                                <br>
+                                • **Average Case:** When partitioning splits the array reasonably evenly, recurrence is \(T(N) = 2T(N/2) + O(N)\), resulting in **\(O(N \log N)\)**.
+                                <br>
+                                • **Worst Case:** If the array is already sorted (ascending or descending) and we choose the boundary element as the pivot, the partition split is extremely skewed (\(0 : N-1\)). Recurrence becomes \(T(N) = T(N-1) + O(N)\), collapsing performance to **\(O(N^2)\)**.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+// Partition subroutine using Lomuto scheme
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high]; // Select last element as pivot
+    int i = low - 1;       // Index of smaller element
+    
+    for (int j = low; j < high; j++) {
+        // If current element is smaller than or equal to pivot
+        if (arr[j] <= pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+    // Swap the pivot element with the element at i+1
+    swap(arr[i + 1], arr[high]);
+    return i + 1; // Return partition index
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high); // Partitioning index
+        
+        quickSort(arr, low, pi - 1);  // Recursively sort left subarray
+        quickSort(arr, pi + 1, high); // Recursively sort right subarray
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Quick -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Quick sort "partitioning" par chalta hai. Hum ek node ko monitor (pivot) chunte hain. Lomuto scheme me hum aakhri number ko pivot banate hain. Pure array ko scan karke pivot se chote numbers ko left side aur bade numbers ko right side dhakel (partition) dete hain, jisse pivot apni exact sorted jagah par pahuch jata hai. Yahi process dono side recursive apply karte hain. Agar input pehle se hi sorted ho aur last element ko pivot banayein, toh ye worst-case \(O(N^2)\) ban jata hai!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: HEAPS & ADVANCED SORTS -->
+                <section id="sec-heaps-advanced" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Heap Sort, Shell Sort & Radix Sort
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed font-bold">
+                            Advanced sorting algorithms optimize performance under specific constraints. Heap Sort provides a guaranteed in-place \(O(N \log N)\) bounds; Shell Sort optimizes insertion sort using diminishing gaps; and Radix Sort bypasses element comparisons entirely for linear-time sorting.
+                        </p>
+
+                        <!-- Heap Sort Detailed -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-cyan-950 text-cyan-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-cyan-800/40">4.1 HEAP SORT (Complete Binary Tree Indexing)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It uses a Binary Heap data structure (a complete binary tree stored inside a standard array). In a Max-Heap, every parent node is greater than or equal to its children, meaning the largest element is hamesha at the root (index 0).
+                                <br><br>
+                                **Parent-Child Index Relations (0-indexed array):**
+                                <br>
+                                • Left child of node at index \(i\): \(\text{Left} = 2i + 1\)
+                                <br>
+                                • Right child of node at index \(i\): \(\text{Right} = 2i + 2\)
+                                <br>
+                                • Parent of node at index \(i\): \(\text{Parent} = \lfloor (i-1)/2 \rfloor\)
+                                <br><br>
+                                **The Algorithm:**
+                                <br>
+                                1. **Build Max-Heap:** Build a max-heap in-place from the input array. We call `heapify()` on all non-leaf nodes starting from index \(\lfloor N/2 \rfloor - 1\) down to 0.
+                                <br>
+                                2. **Sort Sweep:** Swap the root element (index 0) with the last element of the heap. Reduce the heap size by 1, and run `heapify(0)` to restore the heap property. Repeat until the heap is empty.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+// Helper to restore Max-Heap property for a subtree rooted at index i
+void heapify(int arr[], int n, int i) {
+    int largest = i;       // Initialize largest as root
+    int left = 2 * i + 1;  // Left child index
+    int right = 2 * i + 2; // Right child index
+    
+    // If left child is larger than root
+    if (left < n && arr[left] > arr[largest]) {
+        largest = left;
+    }
+    
+    // If right child is larger than largest so far
+    if (right < n && arr[right] > arr[largest]) {
+        largest = right;
+    }
+    
+    // If largest is not root, swap and recursively heapify the affected subtree
+    if (largest != i) {
+        swap(arr[i], arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(int arr[], int n) {
+    // Step 1: Build max-heap (rearrange array)
+    for (int i = n / 2 - 1; i >= 0; i--) {
+        heapify(arr, n, i);
+    }
+    
+    // Step 2: Extract elements from heap one by one
+    for (int i = n - 1; i > 0; i--) {
+        swap(arr[0], arr[i]); // Move current root to end
+        heapify(arr, i, 0);   // call max heapify on the reduced heap
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Heap -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Heap sort me hum normal array ko ek "Max-Heap" (complete binary tree) me convert karte hain jisme parent node hamesha bacho se bada hota hai. Isliye index 0 par hamesha array ka maximum element baithta hai. Hum root element (max) ko utha kar array ke aakhir wale elements se swap karte jate hain aur bache hue hisse ko wapas tree ki tarah adjust (`heapify`) karte hain. Ye bina extra space liye guaranteed \(O(N \log N)\) me chal jata hai!
+                            </div>
+                        </div>
+
+                        <!-- Vector SVG Heap tree -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Binary Max-Heap Array & Tree Representation</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="130" viewBox="0 0 550 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Array representation -->
+                                    <g fill="#090d1a" stroke="#334155" stroke-width="1.5">
+                                        <rect x="20" y="15" width="40" height="25" rx="3"/>
+                                        <rect x="60" y="15" width="40" height="25" rx="3"/>
+                                        <rect x="100" y="15" width="40" height="25" rx="3"/>
+                                        <rect x="140" y="15" width="40" height="25" rx="3"/>
+                                        <rect x="180" y="15" width="40" height="25" rx="3"/>
+                                    </g>
+                                    <text x="40" y="31" fill="#10b981" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">90</text>
+                                    <text x="40" y="52" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 0</text>
+                                    <text x="80" y="31" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">70</text>
+                                    <text x="80" y="52" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 1</text>
+                                    <text x="120" y="31" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">50</text>
+                                    <text x="120" y="52" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 2</text>
+                                    <text x="160" y="31" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">40</text>
+                                    <text x="160" y="52" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 3</text>
+                                    <text x="200" y="31" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">30</text>
+                                    <text x="200" y="52" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 4</text>
+
+                                    <!-- Mapping lines -->
+                                    <path d="M 230 27 C 280 27 300 50 340 50" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_heap)"/>
+
+                                    <!-- Max-Heap Tree representation -->
+                                    <!-- Root 90 -->
+                                    <circle cx="420" cy="30" r="12" fill="#090d1a" stroke="#10b981" stroke-width="2"/>
+                                    <text x="420" y="33" fill="#10b981" font-weight="bold" font-size="9" font-family="monospace" text-anchor="middle">90</text>
+                                    <text x="420" y="14" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 0</text>
+
+                                    <line x1="412" y1="39" x2="383" y2="61" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="428" y1="39" x2="457" y2="61" stroke="#334155" stroke-width="1.5"/>
+
+                                    <!-- Left 70 -->
+                                    <circle cx="375" cy="70" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <text x="375" y="73" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">70</text>
+                                    <text x="355" y="73" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 1</text>
+
+                                    <!-- Right 50 -->
+                                    <circle cx="465" cy="70" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <text x="465" y="73" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">50</text>
+                                    <text x="485" y="73" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">idx 2</text>
+
+                                    <line x1="368" y1="78" x2="347" y2="102" stroke="#334155" stroke-width="1.5"/>
+                                    <line x1="382" y1="78" x2="403" y2="102" stroke="#334155" stroke-width="1.5"/>
+
+                                    <!-- Left-Left 40 -->
+                                    <circle cx="340" cy="110" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <text x="340" y="113" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">40</text>
+
+                                    <!-- Left-Right 30 -->
+                                    <circle cx="410" cy="110" r="10" fill="#090d1a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <text x="410" y="113" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">30</text>
+
+                                    <defs>
+                                        <marker id="arrow_heap" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Shell Sort Detailed -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-purple-950 text-purple-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-purple-800/40">4.2 SHELL SORT (Diminishing Increment Sort)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It is an optimization of insertion sort that allows the exchange of far-apart elements. The algorithm uses a gap sequence (commonly Shell's original sequence \(gap = \lfloor N/2^k \rfloor\)). Elements at distance \(gap\) are compared and sorted using a specialized insertion sort. The gap is progressively reduced until \(gap = 1\), which executes as standard insertion sort on an array that is already heavily sorted, reducing the shift distance to virtually zero.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+void shellSort(int arr[], int n) {
+    // Start with a big gap, then reduce the gap
+    for (int gap = n / 2; gap > 0; gap /= 2) {
+        // Do a gapped insertion sort for this gap size.
+        for (int i = gap; i < n; i++) {
+            int temp = arr[i];
+            int j;
+            // Shift earlier gap-sorted elements up until the correct location for arr[i] is found
+            for (j = i; j >= gap && arr[j - gap] > temp; j -= gap) {
+                arr[j] = arr[j - gap];
+            }
+            arr[j] = temp; // Put temp in its correct position
+        }
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Shell -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Shell sort insertion sort ka ek smart version hai. Standard insertion sort me hum adjacent (padosi) card ko hi khisakate hain jisse shifting bohot zyada ho jati hai. Shell sort me hum bade intervals (jaise array ke aadhay index `gap` par) elements ko compare karke chote swap karte hain, aur dheere-dheere gap ko kam karte-karte 1 par le aate hain. Aakhir me array itna sorted ho chuka hota hai ki aakhri insertion sort pass bina kisi shifting ke fatfat khatam ho jata hai!
+                            </div>
+                        </div>
+
+                        <!-- Radix Sort Detailed -->
+                        <div class="space-y-4 pt-4 border-t border-slate-850">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-rose-950 text-rose-400 text-xs font-mono-tech font-bold px-2.5 py-1 rounded border border-rose-800/40">4.3 RADIX SORT (Non-Comparison Bucket Sort)</span>
+                            </div>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                **Mechanism:** It sorts integers or strings without performing any direct element-to-element comparison, bypassing the theoretical \(\Omega(N \log N)\) barrier of comparison-based sorting. It sorts input values digit-by-digit, starting from the Least Significant Digit (LSD) to the Most Significant Digit (MSD). To maintain order, it uses a **stable** sorting routine (typically **Counting Sort**) to organize the numbers into ten digit buckets (0-9).
+                                <br><br>
+                                **Complexity Bounds:** If integers have maximum \(d\) digits and we sort numbers of base \(k\) (radix), the time complexity is **\(O(d \cdot (N + k))\)**, which is linear \(O(N)\) when \(d\) and \(k\) are constant.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+// Helper to perform stable counting sort based on the digit represented by exp (10^k)
+void countingSortForRadix(int arr[], int n, int exp) {
+    int* output = new int[n]; // Output sorted array
+    int count[10] = {0};      // 10 digits (0-9) buckets
+    
+    // Store count of occurrences of each digit
+    for (int i = 0; i < n; i++) {
+        count[(arr[i] / exp) % 10]++;
+    }
+    
+    // Update count[i] so it contains actual position of this digit in output[]
+    for (int i = 1; i < 10; i++) {
+        count[i] += count[i - 1];
+    }
+    
+    // Build the output array (traverse backwards for stability!)
+    for (int i = n - 1; i >= 0; i--) {
+        int digit = (arr[i] / exp) % 10;
+        output[count[digit] - 1] = arr[i];
+        count[digit]--;
+    }
+    
+    // Copy the sorted output array back to arr[]
+    for (int i = 0; i < n; i++) {
+        arr[i] = output[i];
+    }
+    delete[] output;
+}
+
+void radixSort(int arr[], int n) {
+    // Find the maximum number to know number of digits
+    int maxVal = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > maxVal) maxVal = arr[i];
+    }
+    
+    // Do counting sort for every digit. exp is 10^i where i is current digit number
+    for (int exp = 1; maxVal / exp > 0; exp *= 10) {
+        countingSortForRadix(arr, n, exp);
+    }
+}
+</pre>
+                            </div>
+                            <!-- Hinglish Card Radix -->
+                            <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-4 border border-slate-800/80 text-xs leading-relaxed font-mono-tech">
+                                <strong>Hinglish Concept Samjho:</strong> Radix sort numbers ko aapas me compare nahi karta. Ye numbers ko unki digits (units, tens, hundreds place) ke aadhar par sort karta hai. Sabse pehle hum numbers ko unki unit place (aakhri digit) par stable sorting (Counting Sort) laga kar 0 se 9 ke buckets me dalte hain. Fir tens digit par, aur fir hundreds digit par repeat karte hain. Jab sabhi places sort ho jati hain, toh pura array linear time me automatic sort ho jata hai!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: PERFORMANCE COMPARATIVE MATRIX -->
+                <section id="sec-performance" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Performance Analysis & Comparative Matrix
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            This consolidated table provides the exact mathematical bounds (Best, Average, and Worst-case time complexities), auxiliary space complexities, and stability properties required for university examinations.
+                        </p>
+
+                        <!-- Master Comparative Matrix Table -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                            <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-3">ALGORITHM</th>
+                                        <th class="p-3 text-cyan-400">BEST TIME</th>
+                                        <th class="p-3 text-cyan-400">AVERAGE TIME</th>
+                                        <th class="p-3 text-cyan-400">WORST TIME</th>
+                                        <th class="p-3 text-purple-400">SPACE</th>
+                                        <th class="p-3 text-rose-400">STABLE?</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-850 text-slate-400">
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Bubble Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N)\) <span class="text-[9px] block text-slate-500">(Optimized)</span></td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3 text-purple-300">\(O(1)\)</td>
+                                        <td class="p-3 text-emerald-400">YES</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Selection Sort</td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3 text-purple-300">\(O(1)\)</td>
+                                        <td class="p-3 text-rose-400">NO</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Insertion Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N)\) <span class="text-[9px] block text-slate-500">(Sorted input)</span></td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3">\(O(N^2)\)</td>
+                                        <td class="p-3 text-purple-300">\(O(1)\)</td>
+                                        <td class="p-3 text-emerald-400">YES</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Merge Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-purple-300">\(O(N)\)</td>
+                                        <td class="p-3 text-emerald-400">YES</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Quick Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3">\(O(N^2)\) <span class="text-[9px] block text-slate-500">(Worst pivot choice)</span></td>
+                                        <td class="p-3 text-purple-300">\(O(\log N)\)</td>
+                                        <td class="p-3 text-rose-400">NO</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Heap Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\)</td>
+                                        <td class="p-3 text-purple-300">\(O(1)\)</td>
+                                        <td class="p-3 text-rose-400">NO</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Shell Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(N \log N)\) <span class="text-[9px] block text-slate-500">(Sorted input)</span></td>
+                                        <td class="p-3">\(O(N^{1.25})\)</td>
+                                        <td class="p-3">\(O(N^2)\) <span class="text-[9px] block text-slate-500">(Shell's sequence)</span></td>
+                                        <td class="p-3 text-purple-300">\(O(1)\)</td>
+                                        <td class="p-3 text-rose-400">NO</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-white">Radix Sort</td>
+                                        <td class="p-3 text-emerald-400">\(O(d \cdot (N + k))\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(d \cdot (N + k))\)</td>
+                                        <td class="p-3 text-emerald-400">\(O(d \cdot (N + k))\)</td>
+                                        <td class="p-3 text-purple-300">\(O(N + k)\)</td>
+                                        <td class="p-3 text-emerald-400">YES</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Technical Discussion Paragraphs -->
+                        <div class="space-y-4 text-slate-400 text-xs leading-relaxed border-t border-slate-850 pt-4 font-mono-tech">
+                            <p>
+                                <strong class="text-white uppercase block mb-1">Stability and Memory Trade-offs:</strong>
+                                Algorithmic stability is crucial in databases where secondary sorts are performed on elements with equal primary keys. 
+                                **Merge Sort** is preferred for stability but suffers from an \(O(N)\) space penalty due to its merge buffer. 
+                                In contrast, **Heap Sort** uses constant \(O(1)\) auxiliary memory by leveraging a complete binary tree mapping within the array, but it is unstable and has a higher overhead in cache locality.
+                            </p>
+                            <p>
+                                <strong class="text-white uppercase block mb-1">Why Quick Sort is fast in practice:</strong>
+                                Despite its \(O(N^2)\) worst-case time complexity, Quick Sort is typically faster than Merge or Heap Sort in practice. 
+                                This is because its inner loop performs in-place partitions that exhibit high cache locality (elements are stored adjacent in memory), leading to minimal page faults. 
+                                Selecting a random or median-of-three pivot prevents worst-case triggers on pre-sorted arrays.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: INTERACTIVE SORTING ALGORITHM VISUALIZER SANDBOX -->
+                <section id="sec-visualizer" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive Sorting Algorithm Visualizer
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech">
+                            Configure your array, select a sorting algorithm from the dropdown, and watch the elements swap and re-color in real-time. Tune the execution speed to analyze comparison steps and operations dynamically.
+                        </p>
+
+                        <!-- Visualizer Controller Bar -->
+                        <div class="flex flex-wrap gap-4 items-center mb-6 font-mono-tech text-xs">
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">SORT ALGORITHM</label>
+                                <select id="selectAlgo" class="bg-slate-950 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 font-bold">
+                                    <option value="bubble" selected>Bubble Sort</option>
+                                    <option value="selection">Selection Sort</option>
+                                    <option value="insertion">Insertion Sort</option>
+                                    <option value="quick">Quick Sort (Lomuto)</option>
+                                    <option value="merge">Merge Sort</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[9px] text-slate-500">
+                                    <span>SPEED</span>
+                                    <span class="text-cyan-400" id="lblSpeed">Medium</span>
+                                </div>
+                                <input id="sliderSpeed" type="range" min="10" max="500" value="250" class="w-28 appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+
+                            <div class="flex gap-2 pt-4">
+                                <button onclick="triggerSortVisualizer()" id="btnStart" class="px-4 py-1.5 bg-cyan-500 text-black font-bold rounded-lg transition-all hover:bg-cyan-600">START SORT</button>
+                                <button onclick="resetVisualizerArray()" id="btnReset" class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-slate-400 hover:text-white rounded-lg transition-all">GENERATE NEW</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Screen split display grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            <!-- Left: Emulated Bar chart screen (7 cols) -->
+                            <div class="lg:col-span-7 bg-[#040914] p-6 rounded-3xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                                <div class="absolute inset-0 scanlines pointer-events-none opacity-20 z-10"></div>
+                                
+                                <div class="flex justify-between items-center text-[9px] font-mono-tech text-slate-500 border-b border-slate-900 pb-3 mb-4">
+                                    <span>ARRAY BAR CHARTS</span>
+                                    <span id="txtComparisonCount" class="text-cyan-400 font-bold">COMPARISONS: 0</span>
+                                </div>
+
+                                <!-- Bar Charts Container -->
+                                <div id="barContainer" class="flex-grow flex items-end justify-between h-48 gap-1.5 px-4 z-20">
+                                    <!-- Populated dynamically by JS -->
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-slate-900 flex justify-between items-center text-[10px] font-mono-tech text-slate-500 z-20">
+                                    <span>ARRAY SIZE: 12 ELEMENTS</span>
+                                    <span>STATUS: <span id="txtVisStatus" class="font-bold text-cyan-400">READY</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Right: Highlights Code Panel (5 cols) -->
+                            <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850 flex flex-col justify-between font-mono-tech text-xs text-slate-300">
+                                <div class="space-y-4">
+                                    <span class="text-[9px] text-slate-500 block uppercase font-bold">C++ Algorithm Steps</span>
+                                    <div class="bg-[#030712] p-4 rounded-xl border border-slate-900 text-[10px] text-emerald-400 leading-relaxed overflow-x-auto min-h-[220px]">
+                                        <pre id="txtCodeBox">Select an algorithm and click START SORT to observe code execution.</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500 font-bold">
+            <span>UNIT 5 DATA STRUCTURES MASTER SUITE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-emerald-400">ALL DIRECTORY UPDATES COMPLETE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic visualizer engine script -->
+    <script>
+        // Array visualizer states
+        let array = [];
+        let arraySize = 12;
+        let compCount = 0;
+        let sortingActive = false;
+        let speedMs = 250;
+
+        const container = document.getElementById('barContainer');
+        const selectAlgo = document.getElementById('selectAlgo');
+        const sliderSpeed = document.getElementById('sliderSpeed');
+        const lblSpeed = document.getElementById('lblSpeed');
+        const txtComp = document.getElementById('txtComparisonCount');
+        const txtStatus = document.getElementById('txtVisStatus');
+        const txtCode = document.getElementById('txtCodeBox');
+
+        // Speed slider sync
+        sliderSpeed.addEventListener('input', (e) => {
+            speedMs = 510 - parseInt(e.target.value); // Invert scale for speed delays
+            if (speedMs < 100) lblSpeed.textContent = "Fast";
+            else if (speedMs < 300) lblSpeed.textContent = "Medium";
+            else lblSpeed.textContent = "Slow";
+        });
+
+        // Dynamic C++ Code Trace display
+        function updateCodeTrace() {
+            const algo = selectAlgo.value;
+            if (algo === 'bubble') {
+                txtCode.textContent = `// Bubble Sort active trace:
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] > arr[j+1])
+                swap(&arr[j], &arr[j+1]);
+        }
+    }
+}`;
+            } else if (algo === 'selection') {
+                txtCode.textContent = `// Selection Sort active trace:
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        int min_idx = i;
+        for (int j = i+1; j < n; j++)
+            if (arr[j] < arr[min_idx])
+                min_idx = j;
+        swap(&arr[min_idx], &arr[i]);
+    }
+}`;
+            } else if (algo === 'insertion') {
+                txtCode.textContent = `// Insertion Sort active trace:
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}`;
+            } else if (algo === 'quick') {
+                txtCode.textContent = `// Quick Sort active trace:
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = (low - 1);
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}`;
+            } else if (algo === 'merge') {
+                txtCode.textContent = `// Merge Sort active trace:
+void mergeSort(int arr[], int l, int r) {
+    if (l < r) {
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}`;
+            }
+        }
+
+        // Selection change sync
+        selectAlgo.addEventListener('change', updateCodeTrace);
+
+        // Initialize / Reset array
+        function resetVisualizerArray() {
+            if (sortingActive) return; // ignore during sort
+            array = [];
+            compCount = 0;
+            txtComp.textContent = "COMPARISONS: 0";
+            txtStatus.textContent = "READY";
+            txtStatus.className = "font-bold text-cyan-400";
+            updateCodeTrace();
+
+            for (let i = 0; i < arraySize; i++) {
+                // random heights between 15% and 95%
+                array.push(Math.floor(Math.random() * 80) + 15);
+            }
+            renderBars();
+        }
+
+        function renderBars(activeIndices = [], pivotIdx = -1, sortedIndices = []) {
+            container.innerHTML = '';
+            array.forEach((val, idx) => {
+                let barColor = "bg-cyan-500/20 border-cyan-500/40"; // standard unsorted state
+                
+                if (sortedIndices.includes(idx)) {
+                    barColor = "bg-emerald-500/40 border-emerald-500"; // sorted complete state
+                } else if (idx === pivotIdx) {
+                    barColor = "bg-purple-500/50 border-purple-500 shadow-[0_0_10px_#8b5cf6]"; // pivot marker
+                } else if (activeIndices.includes(idx)) {
+                    barColor = "bg-rose-500/50 border-rose-500 shadow-[0_0_10px_#f43f5e]"; // active swap focus
+                }
+
+                container.innerHTML += `
+                    <div class="flex-grow flex flex-col items-center">
+                        <span class="text-[8px] text-slate-500 font-mono-tech mb-1">${val}</span>
+                        <div class="w-full border rounded-t-sm transition-all duration-150 ${barColor}" 
+                             style="height: ${val * 1.6}px;"></div>
+                    </div>
+                `;
+            });
+        }
+
+        // Delay helper for asynchronous visual steps
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Trigger chosen algorithm
+        async function triggerSortVisualizer() {
+            if (sortingActive) return;
+            sortingActive = true;
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnReset').disabled = true;
+            txtStatus.textContent = "SORTING...";
+            txtStatus.className = "font-bold text-purple-400 animate-pulse";
+
+            const algo = selectAlgo.value;
+            if (algo === 'bubble') {
+                await runBubbleSort();
+            } else if (algo === 'selection') {
+                await runSelectionSort();
+            } else if (algo === 'insertion') {
+                await runInsertionSort();
+            } else if (algo === 'quick') {
+                await runQuickSort();
+            } else if (algo === 'merge') {
+                await runMergeSort();
+            }
+
+            // Complete successfully
+            sortingActive = false;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnReset').disabled = false;
+        }
+
+        // --- BUBBLE SORT CORE ALGORITHM VISUAL TRACER ---
+        async function runBubbleSort() {
+            txtCode.textContent = `// Bubble Sort active trace:
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] > arr[j+1])
+                swap(&arr[j], &arr[j+1]);
+        }
+    }
+}`;
+
+            let n = array.length;
+            let sortedIndices = [];
+
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    // Highlight active indices
+                    renderBars([j, j + 1], -1, sortedIndices);
+                    compCount++;
+                    txtComp.textContent = "COMPARISONS: " + compCount;
+                    await sleep(speedMs);
+
+                    if (array[j] > array[j + 1]) {
+                        // Swap
+                        let temp = array[j];
+                        array[j] = array[j + 1];
+                        array[j + 1] = temp;
+
+                        renderBars([j, j + 1], -1, sortedIndices);
+                        await sleep(speedMs);
+                    }
+                }
+                // Last elements are sorted
+                sortedIndices.unshift(n - i - 1);
+            }
+            sortedIndices.unshift(0); // final element
+            renderBars([], -1, sortedIndices);
+            txtStatus.textContent = "SORT COMPLETED ✓";
+            txtStatus.className = "font-bold text-emerald-400";
+        }
+
+        // --- SELECTION SORT CORE ALGORITHM VISUAL TRACER ---
+        async function runSelectionSort() {
+            txtCode.textContent = `// Selection Sort active trace:
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        int min_idx = i;
+        for (int j = i+1; j < n; j++)
+            if (arr[j] < arr[min_idx])
+                min_idx = j;
+        swap(&arr[min_idx], &arr[i]);
+    }
+}`;
+
+            let n = array.length;
+            let sortedIndices = [];
+
+            for (let i = 0; i < n - 1; i++) {
+                let minIdx = i;
+                for (let j = i + 1; j < n; j++) {
+                    // Highlight active comparator & current min
+                    renderBars([j], minIdx, sortedIndices);
+                    compCount++;
+                    txtComp.textContent = "COMPARISONS: " + compCount;
+                    await sleep(speedMs);
+
+                    if (array[j] < array[minIdx]) {
+                        minIdx = j;
+                    }
+                }
+                // Swap min with start
+                if (minIdx !== i) {
+                    let temp = array[i];
+                    array[i] = array[minIdx];
+                    array[minIdx] = temp;
+                }
+                sortedIndices.push(i);
+                renderBars([], -1, sortedIndices);
+                await sleep(speedMs);
+            }
+            sortedIndices.push(n - 1);
+            renderBars([], -1, sortedIndices);
+            txtStatus.textContent = "SORT COMPLETED ✓";
+            txtStatus.className = "font-bold text-emerald-400";
+        }
+
+        // --- INSERTION SORT CORE ALGORITHM VISUAL TRACER ---
+        async function runInsertionSort() {
+            txtCode.textContent = `// Insertion Sort active trace:
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}`;
+
+            let n = array.length;
+            let sortedIndices = [0];
+
+            for (let i = 1; i < n; i++) {
+                let key = array[i];
+                let j = i - 1;
+
+                // Mark current element as pivot
+                renderBars([i], i, sortedIndices);
+                await sleep(speedMs);
+
+                while (j >= 0 && array[j] > key) {
+                    compCount++;
+                    txtComp.textContent = "COMPARISONS: " + compCount;
+                    
+                    // Highlight comparison shifts
+                    renderBars([j, j + 1], i, sortedIndices);
+                    await sleep(speedMs);
+
+                    array[j + 1] = array[j];
+                    j--;
+                }
+                // If loop didn't run, still counted as 1 comparison
+                if (j >= 0) {
+                    compCount++;
+                    txtComp.textContent = "COMPARISONS: " + compCount;
+                }
+
+                array[j + 1] = key;
+                sortedIndices.push(i);
+                renderBars([], -1, sortedIndices);
+                await sleep(speedMs);
+            }
+            renderBars([], -1, Array.from({length: n}, (_, i) => i));
+            txtStatus.textContent = "SORT COMPLETED ✓";
+            txtStatus.className = "font-bold text-emerald-400";
+        }
+
+        // --- QUICK SORT CORE ALGORITHM VISUAL TRACER ---
+        async function runQuickSort() {
+            txtCode.textContent = `// Quick Sort active trace:
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = (low - 1);
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}`;
+
+            let n = array.length;
+            let sortedIndices = [];
+            await quickSortHelper(0, n - 1, sortedIndices);
+            renderBars([], -1, Array.from({length: n}, (_, i) => i));
+            txtStatus.textContent = "SORT COMPLETED ✓";
+            txtStatus.className = "font-bold text-emerald-400";
+        }
+
+        async function quickSortHelper(low, high, sortedIndices) {
+            if (low < high) {
+                let pi = await partitionHelper(low, high, sortedIndices);
+                await quickSortHelper(low, pi - 1, sortedIndices);
+                await quickSortHelper(pi + 1, high, sortedIndices);
+            } else if (low === high) {
+                sortedIndices.push(low);
+                renderBars([], -1, sortedIndices);
+            }
+        }
+
+        async function partitionHelper(low, high, sortedIndices) {
+            let pivot = array[high];
+            let i = low - 1;
+
+            // Highlight pivot in purple
+            renderBars([], high, sortedIndices);
+            await sleep(speedMs);
+
+            for (let j = low; j < high; j++) {
+                compCount++;
+                txtComp.textContent = "COMPARISONS: " + compCount;
+
+                // Highlight active comparison
+                renderBars([j, high], high, sortedIndices);
+                await sleep(speedMs);
+
+                if (array[j] <= pivot) {
+                    i++;
+                    let temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+
+                    renderBars([i, j], high, sortedIndices);
+                    await sleep(speedMs);
+                }
+            }
+
+            // Swap pivot to correct place
+            let temp = array[i + 1];
+            array[i + 1] = array[high];
+            array[high] = temp;
+
+            sortedIndices.push(i + 1);
+            renderBars([i + 1, high], i + 1, sortedIndices);
+            await sleep(speedMs);
+
+            return i + 1;
+        }
+
+        // --- MERGE SORT CORE ALGORITHM VISUAL TRACER ---
+        async function runMergeSort() {
+            txtCode.textContent = `// Merge Sort active trace:
+void mergeSort(int arr[], int l, int r) {
+    if (l < r) {
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}`;
+
+            let n = array.length;
+            let sortedIndices = [];
+            await mergeSortHelper(0, n - 1, sortedIndices);
+            renderBars([], -1, Array.from({length: n}, (_, i) => i));
+            txtStatus.textContent = "SORT COMPLETED ✓";
+            txtStatus.className = "font-bold text-emerald-400";
+        }
+
+        async function mergeSortHelper(l, r, sortedIndices) {
+            if (l < r) {
+                let m = Math.floor(l + (r - l) / 2);
+                await mergeSortHelper(l, m, sortedIndices);
+                await mergeSortHelper(m + 1, r, sortedIndices);
+                await mergeHelper(l, m, r, sortedIndices);
+            }
+        }
+
+        async function mergeHelper(l, m, r, sortedIndices) {
+            let n1 = m - l + 1;
+            let n2 = r - m;
+
+            let L = [];
+            let R = [];
+
+            for (let i = 0; i < n1; i++) L.push(array[l + i]);
+            for (let j = 0; j < n2; j++) R.push(array[m + 1 + j]);
+
+            let i = 0, j = 0, k = l;
+
+            while (i < n1 && j < n2) {
+                compCount++;
+                txtComp.textContent = "COMPARISONS: " + compCount;
+
+                // Highlight compared indices
+                renderBars([l + i, m + 1 + j], -1, sortedIndices);
+                await sleep(speedMs);
+
+                if (L[i] <= R[j]) {
+                    array[k] = L[i];
+                    i++;
+                } else {
+                    array[k] = R[j];
+                    j++;
+                }
+                
+                // Show updated array segment
+                renderBars([k], -1, sortedIndices);
+                await sleep(speedMs);
+                k++;
+            }
+
+            while (i < n1) {
+                array[k] = L[i];
+                i++;
+                renderBars([k], -1, sortedIndices);
+                await sleep(speedMs);
+                k++;
+            }
+
+            while (j < n2) {
+                array[k] = R[j];
+                j++;
+                renderBars([k], -1, sortedIndices);
+                await sleep(speedMs);
+                k++;
+            }
+
+            // If the entire array range was sorted, add to sortedIndices
+            if (l === 0 && r === array.length - 1) {
+                for (let idx = 0; idx < array.length; idx++) {
+                    sortedIndices.push(idx);
+                }
+            }
+        }
+
+        // Initial setup
+        window.addEventListener('DOMContentLoaded', () => {
+            resetVisualizerArray();
+        });
+    </script>
+</body>
+</html>

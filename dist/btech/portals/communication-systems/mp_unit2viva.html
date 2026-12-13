@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 MPMC Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit II: 8086 Instruction Set Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit2detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="mp_unit2exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="mp_experiments.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">LAB WORKSTATION</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit II Oral Evaluation. I will be testing your deep technical command of the 8086 instruction groups, the difference between pointer loading and data loading, assembler directives, stack mathematics, and loop boundaries. Check off questions on the sidebar as we go to compute your viva grade metric!"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all" class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('modes')" id="tab-modes" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Addressing Modes</button>
+            <button onclick="filterViva('instructions')" id="tab-instructions" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Instruction Set</button>
+            <button onclick="filterViva('directives')" id="tab-directives" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Directives & Code</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-emerald-500 text-emerald-400 font-mono-tech text-xs font-bold" id="txtScore">
+                        0 / 10
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+            
+            <!-- Q1: MOV AX, 1234H vs MOV AX, [1234H] -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="modes">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(1)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the exact difference between the execution of <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV AX, 1234H</code> and <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV AX, [1234H]</code>?</h4>
+                    </div>
+                    <span id="arrow-1" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-1" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The differences reside in the addressing modes used and how the operand data is accessed:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">MOV AX, 1234H (Immediate Addressing Mode):</strong> The 16-bit constant value \(1234\text{H}\) is a part of the instruction itself (immediate data). The CPU loads this constant value directly into register AX. No memory reference is required.</li>
+                            <li><strong class="text-white">MOV AX, [1234H] (Direct Addressing Mode):</strong> The constant \(1234\text{H}\) represents a **memory offset address** (effective address) within the current Data Segment (DS). The BIU calculates the 20-bit physical address:
+                                $$\text{Physical Address} = (\text{DS} \times 10\text{H}) + 1234\text{H}$$
+                                It then performs a memory read operation to fetch the 16-bit data stored at that physical location and loads it into AX.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 
+                        • <strong class="text-white">MOV AX, 1234H:</strong> Aapne directly register ke haath mein <strong class="text-white">samaan (\(1234\text{H}\))</strong> de diya. Koi memory dhoondhne jaane ki tension nahi hai.
+                        <br>
+                        • <strong class="text-white">MOV AX, [1234H]:</strong> Is brackets `[...]` ka matlab hai ki \(1234\text{H}\) samaan nahi hai, yeh ek <strong class="text-white">ghar ka address (offset)</strong> hai. CPU pehle is address par memory (RAM) dhoondhne jayega, wahan cupboard ke andar se actual data nikalega, aur phir use AX register mein laakar rakhega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: MOV vs LEA -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="modes">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(2)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the operation of <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV BX, OFFSET Var</code> differ from <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">LEA BX, Var</code>?</h4>
+                    </div>
+                    <span id="arrow-2" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-2" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>While both instructions ultimately load the 16-bit offset address of the variable `Var` into the destination register BX, they do so through different pipeline processes:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">MOV BX, OFFSET Var:</strong> The operator `OFFSET` is evaluated entirely by the **assembler during compilation**. It calculates the offset as a constant immediate value and hardcodes it into the instruction. At runtime, this acts as a simple immediate data transfer, making it incredibly fast.</li>
+                            <li><strong class="text-white">LEA BX, Var (Load Effective Address):</strong> The effective address computation is performed dynamically by the **CPU at runtime**. LEA is extremely useful when the offset address is not a static constant but is calculated relative to pointer registers, such as `LEA BX, [SI+2000H]` or `LEA BX, [SI+DI+02H]`.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Dono instructions se BX mein variable ka 16-bit offset address hi aata hai. Lekin <strong class="text-white">OFFSET</strong> ka calculation compiler pehle se karke constant value bana deta hai, jo ki fast hai. <strong class="text-white">LEA</strong> real-time mein CPU se address calculation karwata hai, jo tab zaroori ho jata hai jab address arrays ya multi-registers (`[BX+SI+displacement]`) ke combinations par depend kare.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Why is memory-to-memory illegal -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(3)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why does the 8086 processor prohibit direct memory-to-memory data transfers (e.g., <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOV [1000H], [2000H]</code>)?</h4>
+                    </div>
+                    <span id="arrow-3" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-3" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>This limitation is a fundamental constraint of the **von Neumann bus architecture** and the design of the instruction pipeline:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li>To perform a memory-to-memory move in a single instruction, the CPU would need to execute **two memory references within a single machine cycle**: first to read the source data, and second to write it to the destination.</li>
+                            <li>However, the 8086 only has a single address bus and a single data bus. It cannot generate two separate physical addresses (for reading and writing) simultaneously.</li>
+                            <li>To perform this transfer, you must route the data through a temporary internal register:
+                                <pre class="bg-slate-900 p-2 rounded text-cyan-300 mt-1 font-mono-tech text-[10px]">
+MOV AX, [2000H] ; Read source memory to internal register AX
+MOV [1000H], AX ; Write AX data to target destination memory</pre>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8086 processor ke paas <strong class="text-white">ek hi data/address bus (gali)</strong> hai. Gali ek hi hone ke karan, processor ek hi cycle mein do alag gharon ke pata par chitthi bhejna aur mangwana ek sath nahi kar sakta. Pehle use post-office (register) mein samaan lana padega (`MOV AX, [src]`), fir wahan se target destination par bhejna padega (`MOV [dst], AX`).
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: Loop Instruction logic -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(4)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">LOOP</code> instruction work in the 8086? Does it modify status flags?</h4>
+                    </div>
+                    <span id="arrow-4" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-4" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The `LOOP` instruction is a conditional branch command designed specifically to manage iterative program loops. It works as follows:</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400">
+                            <li>1. First, it **decrements the CX (Count) register** by 1: \(CX \leftarrow CX - 1\)</li>
+                            <li>2. Next, it checks the value of CX. If **\(CX \ne 0\)**, the CPU jumps to the target label.</li>
+                            <li>3. If **\(CX = 0\)**, the loop terminates, and execution continues sequentially.</li>
+                            <li><strong class="text-white">Flag Modification:</strong> Crucially, the `LOOP` instruction **does not affect any of the status flags** (such as the Zero Flag, ZF), even though it performs a decrement operation. This is a deliberate design choice that prevents loop counters from interfering with flag conditions inside the loop.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Loop instruction purely <strong class="text-white">CX (Count Register)</strong> ke upar depend karti hai. Har baar jab loop chalti hai, yeh automatically bina kisi explicit sub instruction ke count register ko 1 se kam kar deti hai (\(CX = CX - 1\)). Jab tak CX zero nahi ho jata, tab tak loop lagatar chalti rahegi. Aur dhyan rakhna, yeh subtraction status flags par koi asar nahi dalta!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: PUSH & POP SP behavior -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(5)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the memory address and pointer behavior of SP during <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">PUSH</code> and <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">POP</code>.</h4>
+                    </div>
+                    <span id="arrow-5" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-5" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 stack memory segment grows **downward** in memory, from high addresses to low addresses. Therefore, the Stack Pointer (SP) moves as follows:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">During PUSH (e.g., `PUSH AX`):</strong>
+                                <p class="pl-4">The CPU decrements SP by 2 to reserve space for the 16-bit word. It then writes the high byte (AH) to memory address \(SS:SP+1\) and the low byte (AL) to \(SS:SP\):</p>
+                                <p class="text-center font-bold text-slate-100">$$SP \leftarrow SP - 2$$</p>
+                                <p class="text-center font-bold text-slate-100">$$RAM[SS:SP] \leftarrow AX$$</p>
+                            </li>
+                            <li><strong class="text-white">During POP (e.g., `POP BX`):</strong>
+                                <p class="pl-4">The CPU reads the 16-bit word from the current top of the stack into register BX, and then increments SP by 2 to free up the memory space:</p>
+                                <p class="text-center font-bold text-slate-100">$$BX \leftarrow RAM[SS:SP]$$</p>
+                                <p class="text-center font-bold text-slate-100">$$SP \leftarrow SP + 2$$</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8086 ki stack memory ulta (downward) chalti hai. Jab aap kisi cheez ko stack par save (<strong class="text-white">PUSH</strong>) karte ho, toh SP ki offset address kam hoti hai (\(SP - 2\)). Aur jab aap data stack se nikalte ho (<strong class="text-white">POP</strong>), toh address increment hoti hai (\(SP + 2\)). Yeh inverse math exams me clear rakhna!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: SUB vs CMP -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(6)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the operation of <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">SUB AX, BX</code> differ from <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">CMP AX, BX</code>?</h4>
+                    </div>
+                    <span id="arrow-6" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-6" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Both instructions perform the mathematical subtraction of the source (BX) from the destination (AX), but they differ in how they handle the result:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">SUB AX, BX:</strong> Performs the subtraction, updates the status flags (ZF, SF, CF, OF, PF) based on the result, and **saves the resulting difference** directly back into the destination register AX.</li>
+                            <li><strong class="text-white">CMP AX, BX (Compare):</strong> Performs the same subtraction and updates the status flags identically, but **discards the resulting difference**, leaving the original value in register AX completely unchanged. It is used to evaluate relationships (greater than, less than, equal to) before conditional jumps without altering data.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Dono instructions subtraction karti hain aur flags ko update karti hain. Lekin <strong class="text-white">SUB</strong> result ko AX mein overwrite kar deti hai, jisse purana data ud jata hai. <strong class="text-white">CMP</strong> sirf dushmani (comparison) nikalne ke liye subtract karti hai, flags update karti hai, par result ko phek deti hai taaki AX ka original data safe rahe.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: What is an Assembler Directive -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="directives">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(7)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is an Assembler Directive? Name at least three directives used in the 8086.</h4>
+                    </div>
+                    <span id="arrow-7" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-7" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>**Assembler Directives** (also called pseudo-opcodes) are instructions intended strictly for the assembler during compilation. They do not translate into machine language or executable CPU instructions. Instead, they guide the assembler on how to organize memory, allocate variables, and structure segments.</p>
+                        <p>Three common assembler directives are:</p>
+                        <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-400">
+                            <li><strong class="text-white">DB (Define Byte):</strong> Reserves 1 byte of memory for an 8-bit variable (e.g., `NUM DB 05H`).</li>
+                            <li><strong class="text-white">DW (Define Word):</strong> Reserves 2 bytes of memory for a 16-bit variable (e.g., `ARRAY DW 1234H`).</li>
+                            <li><strong class="text-white">ORG (Origin):</strong> Directs the assembler to place subsequent code starting at a specific memory offset (e.g., `ORG 0100H`).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Assembler Directives humare CPU ke liye nahi, balki humare software compiler (assembler) ke liye guidelines hoti hain. Yeh compiler ko batati hain ki memory kahan se shuru karni hai (`ORG`), ya kitne bytes ki variables declare karni hain (`DB/DW`). Compile hone ke baad inka physical footprint machine code mein gayab ho jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: MUL Instruction execution pair -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(8)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the 16-bit multiplication instruction <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MUL CX</code> work? Where is the result stored?</h4>
+                    </div>
+                    <span id="arrow-8" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-8" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>In 8086 multiplication, the destination operand is always **implied** to reside inside the accumulator. For a 16-bit unsigned multiplication (`MUL CX`):</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400">
+                            <li>1. The CPU automatically multiplies the value in **AX** (implied 16-bit multiplicand) by the value in **CX** (source operand).</li>
+                            <li>2. The product of two 16-bit numbers can be up to **32 bits** in length.</li>
+                            <li>3. To store this 32-bit result without overflow, the CPU splits it across two 16-bit registers:
+                                <br>• The **16 high-order bits** are stored in **DX**.
+                                <br>• The **16 low-order bits** are stored in **AX**.
+                                <div class="text-center font-bold text-slate-100 my-1">$$DX:AX = AX \times CX$$</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8086 mein multiplier single operand leta hai (jaise `MUL CX`). Iska matlab ye hai ki dushri value automatically humare accumulator <strong class="text-white">AX</strong> mein honi chahiye. Jab do 16-bit numbers ka multiply hota hai, toh result 32-bit lamba ho sakta hai. Isliye 32-bit ke bade data ko store karne ke liye CPU ek register pair <strong class="text-white">DX:AX</strong> use karta hai, jisme high value DX aur bachi low value AX mein jati hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: String instructions and DF -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="instructions">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(9)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the role of the Direction Flag (DF), SI, and DI registers during string operations like <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">MOVSB</code>?</h4>
+                    </div>
+                    <span id="arrow-9" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-9" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>String operations (like `MOVSB` - Move String Byte) use index registers **SI (Source Index)** and **DI (Destination Index)** as pointers to process blocks of memory:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li>The source byte is read from memory location \([DS:SI]\) and written to destination \([ES:DI]\).</li>
+                            <li><strong class="text-white">The Role of DF (Direction Flag):</strong> After each byte transfer, the CPU automatically updates SI and DI to point to the next location. The direction of this update is governed by DF:
+                                <br>• If **\(DF = 0\) (Cleared using `CLD`)**: The pointers auto-increment (forward scan: \(SI \leftarrow SI + 1, DI \leftarrow DI + 1\)).
+                                <br>• If **\(DF = 1\) (Set using `STD`)**: The pointers auto-decrement (reverse scan: \(SI \leftarrow SI - 1, DI \leftarrow DI - 1\)).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> String operations (array data) ke liye SI (source) aur DI (destination) index registers hain. Ek se byte read hokar dusre me write hota hai. <strong class="text-white">Direction Flag (DF)</strong> yeh batata hai ki array ko sidha chalaana hai ya ulta. Agar <strong class="text-white">DF = 0 (forward)</strong> hai toh address pointers automatic badhte hain (\(+\)), aur agar <strong class="text-white">DF = 1 (backward)</strong> hai toh address automatic ghat-te hain (\(-\)).
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: Near vs Far Jump -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="directives">
+                <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none" onclick="toggleAnswer(10)">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between a Near Jump and a Far Jump in the 8086? Which registers are updated?</h4>
+                    </div>
+                    <span id="arrow-10" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-10" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The difference depends on whether the jump destination is within the same code segment or inside a different segment:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Near Jump (Intrasegment Jump):</strong> The jump destination is within the current **Code Segment (CS)**. Only a 16-bit offset displacement is needed. 
+                                <br>• **Registers updated:** Only the **Instruction Pointer (IP)** is modified. CS remains unchanged.
+                            </li>
+                            <li><strong class="text-white">Far Jump (Intersegment Jump):</strong> The jump destination is outside the current code segment. 
+                                <br>• **Registers updated:** Both the **Code Segment (CS)** register (loaded with the target segment base) and the **Instruction Pointer (IP)** (loaded with the target offset) are updated to point to the new location.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 
+                        • <strong class="text-white">Near Jump:</strong> Socho aap apne hi apartment building ke floor badal rahe ho (Same CS). Isme aapko sirf stair count (<strong class="text-white">IP</strong>) change karna padega.
+                        <br>
+                        • <strong class="text-white">Far Jump:</strong> Socho aap poora apartment hi badal kar dusri building ja rahe ho (New Segment). Isme building base address (<strong class="text-white">CS</strong>) aur flat number (<strong class="text-white">IP</strong>) dono ko update karna padega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 MPMC VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_experiments.html" class="hover:underline text-purple-400 font-bold">NEXT: VIRTUAL LAB BENCH &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and accordion controller script -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if(answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Emerald green active color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active styling states on buttons
+            const tabs = ['all', 'modes', 'instructions', 'directives'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Iterate and hide card nodes that do not match the criteria
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Checklist Performance Grading System
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 10; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 10";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500";
+            } else if (correctCount < 8) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the exact difference between the execution of MOV AX, 1234H and MOV AX, [ 1234H ] ?", "start_ms": 0, "end_ms": 8976}, {"element_id": "a1", "text": "Answer: The differences reside in the addressing modes used and how the operand data is accessed: MOV AX, 1234H (Immediate Addressing Mode): The 16 minus bit constant value 1234 H is a part of the instruction itself (immediate data). The CPU loads this constant value directly into register AX. No memory reference is required. MOV AX, [ 1234H ] (Direct Addressing Mode): The constant 1234 H represents a **memory offset address** (effective address) within the current Data Segment (DS). The BIU calculates the 20 minus bit physical address: Physical Address equals ( DS times 10 H ) plus 1234 H It then performs a memory read operation to fetch the 16 minus bit data stored at that physical location and loads it into AX. Hinglish Concept: • MOV AX, 1234H: Aapne directly register ke haath mein samaan (1234 H ) de diya. Koi memory dhoondhne jaane ki tension nahi hai. • MOV AX, [ 1234H ] : Is brackets ` [ ... ] ` ka matlab hai ki 1234 H samaan nahi hai, yeh ek ghar ka address (offset) hai. CPU pehle is address par memory (RAM) dhoondhne jayega, wahan cupboard ke andar se actual data nikalega, aur phir use AX register mein laakar rakhega.", "start_ms": 9976, "end_ms": 95848}, {"element_id": "q2", "text": "Question 2: How does the operation of MOV BX, OFFSET Var differ from LEA BX, Var?", "start_ms": 97348, "end_ms": 103876}, {"element_id": "a2", "text": "Answer: While both instructions ultimately load the 16 minus bit offset address of the variable `Var` into the destination register BX, they do so through different pipeline processes: MOV BX, OFFSET Var: The operator `OFFSET` is evaluated entirely by the **assembler during compilation**. It calculates the offset as a constant immediate value and hardcodes it into the instruction. At runtime, this acts as a simple immediate data transfer, making it incredibly fast. LEA BX, Var (Load Effective Address): The effective address computation is performed dynamically by the **CPU at runtime**. LEA is extremely useful when the offset address is not a static constant but is calculated relative to pointer registers, such as `LEA BX, [ SI plus 2000H ] ` or `LEA BX, [ SI plus DI plus 02H ] `. Hinglish Concept: Dono instructions se BX mein variable ka 16 minus bit offset address hi aata hai. Lekin OFFSET ka calculation compiler pehle se karke constant value bana deta hai, jo ki fast hai. LEA real minus time mein CPU se address calculation karwata hai, jo tab zaroori ho jata hai jab address arrays ya multi minus registers (` [ BX plus SI plus displacement ] `) ke combinations par depend kare.", "start_ms": 104876, "end_ms": 187940}, {"element_id": "q3", "text": "Question 3: Why does the 8086 processor prohibit direct memory minus to minus memory data transfers (e.g., MOV [ 1000H ] , [ 2000H ] )?", "start_ms": 189440, "end_ms": 201416}, {"element_id": "a3", "text": "Answer: This limitation is a fundamental constraint of the **von Neumann bus architecture** and the design of the instruction pipeline: To perform a memory minus to minus memory move in a single instruction, the CPU would need to execute **two memory references within a single machine cycle**: first to read the source data, and second to write it to the destination. However, the 8086 only has a single address bus and a single data bus. It cannot generate two separate physical addresses (for reading and writing) simultaneously. To perform this transfer, you must route the data through a temporary internal register: MOV AX, [ 2000H ] ; Read source memory to internal register AX MOV [ 1000H ] , AX ; Write AX data to target destination memory Hinglish Concept: 8086 processor ke paas ek hi data over address bus (gali) hai. Gali ek hi hone ke karan, processor ek hi cycle mein do alag gharon ke pata par chitthi bhejna aur mangwana ek sath nahi kar sakta. Pehle use post minus office (register) mein samaan lana padega (`MOV AX, [ src ] `), fir wahan se target destination par bhejna padega (`MOV [ dst ] , AX`).", "start_ms": 202416, "end_ms": 278832}, {"element_id": "q4", "text": "Question 4: How does the LOOP instruction work in the 8086? Does it modify status flags?", "start_ms": 280332, "end_ms": 286884}, {"element_id": "a4", "text": "Answer: The `LOOP` instruction is a conditional branch command designed specifically to manage iterative program loops. It works as follows: 1. First, it **decrements the CX (Count) register** by 1: CX less than or equal to ftarrow CX minus 1 2. Next, it checks the value of CX. If **CX \\ne 0**, the CPU jumps to the target label. 3. If **CX equals 0**, the loop terminates, and execution continues sequentially. Flag Modification: Crucially, the `LOOP` instruction **does not affect any of the status flags** (such as the Zero Flag, ZF), even though it performs a decrement operation. This is a deliberate design choice that prevents loop counters from interfering with flag conditions inside the loop. Hinglish Concept: Loop instruction purely CX (Count Register) ke upar depend karti hai. Har baar jab loop chalti hai, yeh automatically bina kisi explicit sub instruction ke count register ko 1 se kam kar deti hai (CX equals CX minus 1). Jab tak CX zero nahi ho jata, tab tak loop lagatar chalti rahegi. Aur dhyan rakhna, yeh subtraction status flags par koi asar nahi dalta!", "start_ms": 287884, "end_ms": 367420}, {"element_id": "q5", "text": "Question 5: Explain the memory address and pointer behavior of SP during PUSH and POP.", "start_ms": 368920, "end_ms": 375136}, {"element_id": "a5", "text": "Answer: The 8086 stack memory segment grows **downward** in memory, from high addresses to low addresses. Therefore, the Stack Pointer (SP) moves as follows: During PUSH (e.g., `PUSH AX`): The CPU decrements SP by 2 to reserve space for the 16 minus bit word. It then writes the high byte (AH) to memory address SS:SP plus 1 and the low byte (AL) to SS:SP: SP less than or equal to ftarrow SP minus 2 RAM [ SS:SP ] less than or equal to ftarrow AX During POP (e.g., `POP BX`): The CPU reads the 16 minus bit word from the current top of the stack into register BX, and then increments SP by 2 to free up the memory space: BX less than or equal to ftarrow RAM [ SS:SP ] SP less than or equal to ftarrow SP plus 2 Hinglish Concept: 8086 ki stack memory ulta (downward) chalti hai. Jab aap kisi cheez ko stack par save (PUSH) karte ho, toh SP ki offset address kam hoti hai (SP minus 2). Aur jab aap data stack se nikalte ho (POP), toh address increment hoti hai (SP plus 2). Yeh inverse math exams me clear rakhna!", "start_ms": 376136, "end_ms": 456944}, {"element_id": "q6", "text": "Question 6: How does the operation of SUB AX, BX differ from CMP AX, BX?", "start_ms": 458444, "end_ms": 464564}, {"element_id": "a6", "text": "Answer: Both instructions perform the mathematical subtraction of the source (BX) from the destination (AX), but they differ in how they handle the result: SUB AX, BX: Performs the subtraction, updates the status flags (ZF, SF, CF, OF, PF) based on the result, and **saves the resulting difference** directly back into the destination register AX. CMP AX, BX (Compare): Performs the same subtraction and updates the status flags identically, but **discards the resulting difference**, leaving the original value in register AX completely unchanged. It is used to evaluate relationships (greater than, less than, equal to) before conditional jumps without altering data. Hinglish Concept: Dono instructions subtraction karti hain aur flags ko update karti hain. Lekin SUB result ko AX mein overwrite kar deti hai, jisse purana data ud jata hai. CMP sirf dushmani (comparison) nikalne ke liye subtract karti hai, flags update karti hai, par result ko phek deti hai taaki AX ka original data safe rahe.", "start_ms": 465564, "end_ms": 537060}, {"element_id": "q7", "text": "Question 7: What is an Assembler Directive? Name at least three directives used in the 8086.", "start_ms": 538560, "end_ms": 545232}, {"element_id": "a7", "text": "Answer: **Assembler Directives** (also called pseudo minus opcodes) are instructions intended strictly for the assembler during compilation. They do not translate into machine language or executable CPU instructions. Instead, they guide the assembler on how to organize memory, allocate variables, and structure segments. Three common assembler directives are: DB (Define Byte): Reserves 1 byte of memory for an 8 minus bit variable (e.g., `NUM DB 05H`). DW (Define Word): Reserves 2 bytes of memory for a 16 minus bit variable (e.g., `ARRAY DW 1234H`). ORG (Origin): Directs the assembler to place subsequent code starting at a specific memory offset (e.g., `ORG 0100H`). Hinglish Concept: Assembler Directives humare CPU ke liye nahi, balki humare software compiler (assembler) ke liye guidelines hoti hain. Yeh compiler ko batati hain ki memory kahan se shuru karni hai (`ORG`), ya kitne bytes ki variables declare karni hain (`DB over DW`). Compile hone ke baad inka physical footprint machine code mein gayab ho jata hai.", "start_ms": 546232, "end_ms": 623056}, {"element_id": "q8", "text": "Question 8: How does the 16 minus bit multiplication instruction MUL CX work? Where is the result stored?", "start_ms": 624556, "end_ms": 632140}, {"element_id": "a8", "text": "Answer: In 8086 multiplication, the destination operand is always **implied** to reside inside the accumulator. For a 16 minus bit unsigned multiplication (`MUL CX`): 1. The CPU automatically multiplies the value in **AX** (implied 16 minus bit multiplicand) by the value in **CX** (source operand). 2. The product of two 16 minus bit numbers can be up to **32 bits** in length. 3. To store this 32 minus bit result without overflow, the CPU splits it across two 16 minus bit registers: • The **16 high minus order bits** are stored in **DX**. • The **16 low minus order bits** are stored in **AX**. DX:AX equals AX times CX Hinglish Concept: 8086 mein multiplier single operand leta hai (jaise `MUL CX`). Iska matlab ye hai ki dushri value automatically humare accumulator AX mein honi chahiye. Jab do 16 minus bit numbers ka multiply hota hai, toh result 32 minus bit lamba ho sakta hai. Isliye 32 minus bit ke bade data ko store karne ke liye CPU ek register pair DX:AX use karta hai, jisme high value DX aur bachi low value AX mein jati hai.", "start_ms": 633140, "end_ms": 713396}, {"element_id": "q9", "text": "Question 9: What is the role of the Direction Flag (DF), SI, and DI registers during string operations like MOVSB?", "start_ms": 714896, "end_ms": 723800}, {"element_id": "a9", "text": "Answer: String operations (like `MOVSB` minus Move String Byte) use index registers **SI (Source Index)** and **DI (Destination Index)** as pointers to process blocks of memory: The source byte is read from memory location [ DS:SI ] and written to destination [ ES:DI ] . The Role of DF (Direction Flag): After each byte transfer, the CPU automatically updates SI and DI to point to the next location. The direction of this update is governed by DF: • If **DF equals 0 (Cleared using `CLD`)**: The pointers auto minus increment (forward scan: SI less than or equal to ftarrow SI plus 1, DI less than or equal to ftarrow DI plus 1). • If **DF equals 1 (Set using `STD`)**: The pointers auto minus decrement (reverse scan: SI less than or equal to ftarrow SI minus 1, DI less than or equal to ftarrow DI minus 1). Hinglish Concept: String operations (array data) ke liye SI (source) aur DI (destination) index registers hain. Ek se byte read hokar dusre me write hota hai. Direction Flag (DF) yeh batata hai ki array ko sidha chalaana hai ya ulta. Agar DF equals 0 (forward) hai toh address pointers automatic badhte hain ( plus ), aur agar DF equals 1 (backward) hai toh address automatic ghat minus te hain ( minus ).", "start_ms": 724800, "end_ms": 817032}, {"element_id": "q10", "text": "Question 10: What is the difference between a Near Jump and a Far Jump in the 8086? Which registers are updated?", "start_ms": 818532, "end_ms": 826500}, {"element_id": "a10", "text": "Answer: The difference depends on whether the jump destination is within the same code segment or inside a different segment: Near Jump (Intrasegment Jump): The jump destination is within the current **Code Segment (CS)**. Only a 16 minus bit offset displacement is needed. • **Registers updated:** Only the **Instruction Pointer (IP)** is modified. CS remains unchanged. Far Jump (Intersegment Jump): The jump destination is outside the current code segment. • **Registers updated:** Both the **Code Segment (CS)** register (loaded with the target segment base) and the **Instruction Pointer (IP)** (loaded with the target offset) are updated to point to the new location. Hinglish Concept: • Near Jump: Socho aap apne hi apartment building ke floor badal rahe ho (Same CS). Isme aapko sirf stair count (IP) change karna padega. • Far Jump: Socho aap poora apartment hi badal kar dusri building ja rahe ho (New Segment). Isme building base address (CS) aur flat number (IP) dono ko update karna padega.", "start_ms": 827500, "end_ms": 897964}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

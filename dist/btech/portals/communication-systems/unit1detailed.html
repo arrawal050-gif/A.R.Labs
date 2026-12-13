@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Detailed - Amplitude Modulation Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Custom styled range sliders */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #020617;
+            border-radius: 9999px;
+            height: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #06b6d4;
+            border-radius: 9999px;
+            height: 16px;
+            width: 16px;
+            box-shadow: 0 0 8px #06b6d4;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit I: Amplitude Modulation & Suppressed Carriers
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">In-depth mathematical proofs, interactive waveform simulation, and circuit architectures.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit1exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="unit1viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="unit1experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-physics" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Physics</a>
+            <a href="#sec-generation" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Single-Tone</a>
+            <a href="#sec-interactive" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Live Scope</a>
+            <a href="#sec-power" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Power</a>
+            <a href="#sec-dsbsc" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 DSB-SC</a>
+            <a href="#sec-ssbsc" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 SSB & VSB</a>
+            <a href="#sec-detector" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">7.0 Detectors</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER / SELECTOR -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-physics" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 The Physics of Waves</a>
+                            <a href="#sec-generation" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Single-Tone Derivation</a>
+                            <a href="#sec-interactive" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Waveform Scope</a>
+                            <a href="#sec-power" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Power & Efficiency</a>
+                            <a href="#sec-dsbsc" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Suppressed DSB-SC</a>
+                            <a href="#sec-ssbsc" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 SSB & VSB Filters</a>
+                            <a href="#sec-detector" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0 Demodulation Limits</a>
+                        </nav>
+                    </div>
+
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Developer Note: This document has been mathematically compiled to reflect the complete university syllabus guidelines for course EC-503.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: THE PHYSICS OF RADIATION -->
+                <section id="sec-physics" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 The Physics of Wave Radiation & Need for Modulation
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            To understand why we modulate, we must first look at the physics of electromagnetic radiation. A baseband signal (like human voice or music) resides in the audio frequency band ($20\text{ Hz}$ to $20\text{ kHz}$). Directly radiating these low-frequency audio waves into space presents three fundamental physical bottlenecks:
+                        </p>
+
+                        <!-- Math Proof box -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">1.1 Antenna Length Dimension Proof:</span>
+                            <p>For efficient electromagnetic wave propagation, the physical height of an antenna ($L$) must be at least a quarter wavelength ($\lambda/4$) of the signal being transmitted:</p>
+                            <p class="text-center text-slate-200">$$\lambda = \frac{c}{f} \implies L \approx \frac{\lambda}{4} = \frac{c}{4f}$$</p>
+                            <p>Where $c = 3 \times 10^8\text{ m/s}$ is the speed of light in vacuum. Let's analyze two cases:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-slate-400">
+                                <li>Direct transmission of a typical audio peak at \(f = 3\text{ kHz}\):
+                                    <div class="text-center font-bold text-slate-100 my-1">$$L = \frac{3 \times 10^8}{4 \times 3 \times 10^3} = 25,000\text{ meters} = 25\text{ km}$$</div>
+                                </li>
+                                <li>Carrier-modulated transmission shifted up to \(f = 1\text{ MHz}\):
+                                    <div class="text-center font-bold text-cyan-300 my-1">$$L = \frac{3 \times 10^8}{4 \times 1 \times 10^6} = 75\text{ meters}$$</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive antenna height calculator -->
+                        <div class="bg-slate-900/40 p-4 rounded-xl border border-slate-800/80 font-mono-tech text-xs space-y-3">
+                            <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">Live Antenna Dimension Telemetry Solver</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-slate-400 block text-[10px]">INCOMING SIGNAL FREQUENCY (f)</label>
+                                    <div class="flex gap-2">
+                                        <input id="calcFreq" type="number" value="3.5" step="0.1" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-cyan-400">
+                                        <select id="calcUnit" class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-slate-300 focus:outline-none">
+                                            <option value="1e3">kHz</option>
+                                            <option value="1e6" selected>MHz</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded border border-slate-900 flex flex-col justify-center">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">Calculated Antenna Height (L):</span>
+                                    <span id="calcResult" class="text-cyan-400 font-bold text-sm mt-1">21.43 meters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- High fidelity SVG block diagram -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">General Modulation System Model</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="80" viewBox="0 0 550 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Blocks -->
+                                    <rect x="10" y="20" width="110" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                    <rect x="210" y="15" width="120" height="50" rx="8" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                                    <rect x="420" y="20" width="110" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                                    <!-- Connectors -->
+                                    <path d="M120 40 H210" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+                                    <path d="M330 40 H420" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrow)"/>
+                                    <!-- Labels -->
+                                    <text x="65" y="44" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">MESSAGE m(t)</text>
+                                    <text x="270" y="40" fill="#06b6d4" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">MODULATOR</text>
+                                    <text x="270" y="55" fill="#64748b" font-size="9" font-family="monospace" text-anchor="middle">c(t) = Ac cos(Wc t)</text>
+                                    <text x="475" y="44" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">AM WAVE s(t)</text>
+                                    <!-- Definitions -->
+                                    <defs>
+                                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Analogies -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Paper Plane Analogy ✈️🪨</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Imagine karo aapko ek halka <strong class="text-white">kagaz ka tukda (low frequency audio signal)</strong> apne dost ke pass phekna hai jo teen galiyon ke baad rehta hai. Agar aap kagaz ko aise hi hawa mein phekenge, toh woh kuch hi doori par gir jayega kyunki uske paas weight (energy/frequency) nahi hai. 
+                                <br><br>
+                                Lekin agar aap us kagaz ke tukde ko ek <strong class="text-white">bhari patthar (high frequency carrier signal)</strong> par achhe se lapet kar (modulate karke) pure zor se phekenge, toh woh asani se uske ghar tak pahunch jayega. Patthar (carrier) ka kaam sirf signal ko asani se carry karke le jana hai. Destination par pahunch kar hum patthar phek dete hain aur kagaz unwrap kar lete hain (Demodulation)!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: SINGLE-TONE AM MATHEMATICAL DERIVATION -->
+                <section id="sec-generation" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Standard Single-Tone AM Signal Formulation
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            In standard Amplitude Modulation (DSB-C), the instantaneous amplitude of a high-frequency sinusoidal carrier wave is varied linearly in accordance with the instantaneous value of the modulating message signal.
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">2.1 Mathematical Derivation Matrix:</span>
+                            <p>1. Let the message (modulating) signal and unmodulated carrier wave be:</p>
+                            <p class="text-center text-slate-200">$$m(t) = A_m \cos(2\pi f_m t)$$</p>
+                            <p class="text-center text-slate-200">$$c(t) = A_c \cos(2\pi f_c t)$$</p>
+                            <p>2. The instantaneous amplitude of the modulated carrier wave \(A(t)\) varies as:</p>
+                            <p class="text-center text-slate-200">$$A(t) = A_c + m(t) = A_c + A_m \cos(2\pi f_m t)$$</p>
+                            <p>3. Thus, the total instantaneous modulated waveform \(s(t)\) is written as:</p>
+                            <p class="text-center text-slate-200">$$s(t) = A(t) \cos(2\pi f_c t) = [A_c + A_m \cos(2\pi f_m t)] \cos(2\pi f_c t)$$</p>
+                            <p>4. Factor out the carrier peak value \(A_c\):</p>
+                            <p class="text-center text-slate-200">$$s(t) = A_c \left[ 1 + \frac{A_m}{A_c} \cos(2\pi f_m t) \right] \cos(2\pi f_c t)$$</p>
+                            <p>5. Substitute the definition of **Modulation Index** (\(m = A_m/A_c\)):</p>
+                            <p class="text-center text-slate-100 font-bold text-xs bg-slate-900 p-2.5 rounded border border-slate-850">$$s(t) = A_c [1 + m \cos(2\pi f_m t)] \cos(2\pi f_c t)$$</p>
+                            <p>6. Expanding this equation using the trigonometric identity \(\cos(A)\cos(B) = \frac{1}{2}[\cos(A+B) + \cos(A-B)]\) reveals the individual spectral components:</p>
+                            <p class="text-center text-cyan-400 font-bold text-xs bg-slate-900 p-2.5 rounded border border-slate-850">
+                                $$s(t) = A_c \cos(2\pi f_c t) + \frac{m A_c}{2} \cos[2\pi(f_c + f_m)t] + \frac{m A_c}{2} \cos[2\pi(f_c - f_m)t]$$
+                            </p>
+                        </div>
+
+                        <p>This mathematical expansion proves that a single-tone AM wave consists of exactly three distinct frequency components:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-xs">
+                            <li><strong class="text-white">Carrier Frequency (\(f_c\))</strong> component at amplitude \(A_c\) carrying zero message content.</li>
+                            <li><strong class="text-white">Upper Sideband (USB)</strong> component at \(f_c + f_m\) carrying translated message components.</li>
+                            <li><strong class="text-white">Lower Sideband (LSB)</strong> component at \(f_c - f_m\) carrying the mirrored message component.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: DUAL-DOMAIN INTEGRATED OSCILLOSCOPE SCOPE -->
+                <section id="sec-interactive" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Dual-Domain Telemetry Scope & Waveform Explorer
+                    </h2>
+                    <div class="glass-panel rounded-3xl border border-slate-800 overflow-hidden flex flex-col">
+                        <!-- Scope Header -->
+                        <div class="bg-slate-950/80 border-b border-slate-800/80 px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-white font-mono-tech flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                                    AM FIELD TELEMETRY & SPECTRUM ANALYZER
+                                </h3>
+                                <p class="text-[10px] text-slate-500 font-mono-tech mt-0.5">Vary sliders to instantly trace time-domain envelopes and frequency spectrum spikes.</p>
+                            </div>
+                            
+                            <!-- State readout -->
+                            <div class="px-3 py-1 bg-slate-900 border border-slate-800 rounded font-mono-tech text-[10px] text-cyan-400">
+                                STATE: <span id="lblModState" class="font-bold">UNDER-MODULATING</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Canvases split panel -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 bg-slate-950 relative">
+                            <!-- scanlines shadow overlay -->
+                            <div class="absolute inset-0 scanlines pointer-events-none opacity-25 z-10"></div>
+
+                            <!-- Time domain scope (L: 7) -->
+                            <div class="lg:col-span-8 p-4 border-b lg:border-b-0 lg:border-r border-slate-900">
+                                <span class="text-[10px] font-mono-tech text-slate-400 block mb-2 text-center uppercase tracking-wider font-bold">TIME DOMAIN: CARRIER ENVELOPE</span>
+                                <div class="bg-slate-950/90 border border-slate-900 rounded-xl p-2 h-60">
+                                    <canvas id="scopeTime" class="w-full h-full block bg-[#040914]"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Frequency domain spectrum (R: 5) -->
+                            <div class="lg:col-span-4 p-4">
+                                <span class="text-[10px] font-mono-tech text-slate-400 block mb-2 text-center uppercase tracking-wider font-bold">FREQUENCY DOMAIN: SPECTRUM IMPULSES</span>
+                                <div class="bg-slate-950/90 border border-slate-900 rounded-xl p-2 h-60">
+                                    <canvas id="scopeFreq" class="w-full h-full block bg-[#040914]"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tuning Sliders parameters Grid -->
+                        <div class="p-6 bg-slate-900/40 border-t border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-6 font-mono-tech text-xs">
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px]">
+                                    <span class="text-slate-400">CARRIER AMP (Ac)</span>
+                                    <span class="text-cyan-400 font-bold" id="valAc">4.0 V</span>
+                                </div>
+                                <input id="sliderAc" type="range" min="2.0" max="5.0" value="4.0" step="0.1" class="w-full appearance-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px]">
+                                    <span class="text-slate-400">MESSAGE AMP (Am)</span>
+                                    <span class="text-cyan-400 font-bold" id="valAm">2.4 V</span>
+                                </div>
+                                <input id="sliderAm" type="range" min="0" max="6.0" value="2.4" step="0.1" class="w-full appearance-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px]">
+                                    <span class="text-slate-400">CARRIER FREQ (Fc)</span>
+                                    <span class="text-cyan-400 font-bold" id="valFc">120 kHz</span>
+                                </div>
+                                <input id="sliderFc" type="range" min="50" max="200" value="120" step="5" class="w-full appearance-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px]">
+                                    <span class="text-slate-400">MESSAGE FREQ (Fm)</span>
+                                    <span class="text-cyan-400 font-bold" id="valFm">4.0 kHz</span>
+                                </div>
+                                <input id="sliderFm" type="range" min="1.0" max="10.0" value="4.0" step="0.5" class="w-full appearance-none">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: POWER DISTRIBUTION AND TRANSMISSION EFFICIENCY -->
+                <section id="sec-power" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Power Distribution & Transmission Efficiency
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            An AM transmitter is a high-power system. Analyzing how electrical power is distributed between the carrier and sideband frequencies reveals a critical design drawback of standard AM (DSB-C) systems.
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">4.1 Mathematical Power Derivation:</span>
+                            <p>Let \(R\) be the antenna input resistance. The total average power \(P_t\) of an AM wave is the sum of the powers of its three individual spectral components:</p>
+                            <p class="text-center">$$P_t = P_c + P_{\text{USB}} + P_{\text{LSB}}$$</p>
+                            <p>1. The average carrier power \(P_c\) is:</p>
+                            <p class="text-center">$$P_c = \frac{V_{\text{carrier, rms}}^2}{R} = \frac{(A_c / \sqrt{2})^2}{R} = \frac{A_c^2}{2R}$$</p>
+                            <p>2. The average power of each sideband (since each sideband component has a peak amplitude of \(\frac{m A_c}{2}\)) is:</p>
+                            <p class="text-center">$$P_{\text{USB}} = P_{\text{LSB}} = \frac{[\frac{m A_c}{2} / \sqrt{2}]^2}{R} = \frac{m^2 A_c^2}{8R} = \frac{m^2}{4} P_c$$</p>
+                            <p>3. Sum the components to find the total power equation:</p>
+                            <p class="text-center font-bold text-slate-100">$$P_t = P_c + \frac{m^2}{4} P_c + \frac{m^2}{4} P_c = P_c \left( 1 + \frac{m^2}{2} \right)$$</p>
+                            <p>4. The **Transmission Efficiency** (\(\eta\)) is the ratio of useful message power (contained strictly in the sidebands) to total transmitted power:</p>
+                            <p class="text-center font-bold text-cyan-400">$$\eta = \frac{P_{\text{sidebands}}}{P_t} = \frac{P_{\text{USB}} + P_{\text{LSB}}}{P_t} = \frac{\frac{m^2}{2} P_c}{P_c \left( 1 + \frac{m^2}{2} \right)} = \frac{m^2}{2 + m^2}$$</p>
+                        </div>
+
+                        <!-- Real-time Power calculator display -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs">
+                                <span class="text-purple-400 font-bold block uppercase text-[10px] tracking-wider">Live Power Ledger Profile</span>
+                                <div class="space-y-2 text-slate-400">
+                                    <div class="flex justify-between">
+                                        <span>Modulation Index (m):</span>
+                                        <span id="pnlM" class="text-white font-bold">0.60</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Normalized Carrier Power (Pc):</span>
+                                        <span class="text-white">100.0 W</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Combined Sideband Power (Psb):</span>
+                                        <span id="pnlPsb" class="text-cyan-400 font-bold">18.0 W</span>
+                                    </div>
+                                    <div class="flex justify-between border-t border-slate-800 pt-2 text-white font-bold">
+                                        <span>Total Transmitted Power (Pt):</span>
+                                        <span id="pnlPt">118.0 W</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between font-mono-tech text-xs">
+                                <div>
+                                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">AM TRANSMISSION EFFICIENCY (\(\eta\))</span>
+                                    <p class="text-slate-400 mt-2 leading-relaxed">
+                                        Even under 100% critical modulation (\(m = 1\)), the maximum theoretical transmission efficiency is:
+                                    </p>
+                                    <p class="text-center text-sm font-bold text-emerald-400 my-2">$$\eta_{\max} = \frac{1^2}{2 + 1^2} = \frac{1}{3} \approx 33.33\%$$</p>
+                                </div>
+                                <div class="p-3 rounded bg-emerald-950/20 border border-emerald-900/30">
+                                    <span class="text-emerald-300 block font-bold text-[10px]">CURRENT SYSTEM EFFICIENCY:</span>
+                                    <span id="pnlEff" class="text-white font-bold text-lg mt-1 block">15.2%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Container & Wristwatch Analogy 📦⌚</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Standard AM bhejte waqt efficiency itni kharab kyun hoti hai? Is analogy se samjho: 
+                                <br><br>
+                                Socho aap apne dost ko ek <strong class="text-white">keemti wristwatch (message signal)</strong> courier kar rahe ho. Wristwatch ka wajan sirf 100 grams hai, lekin use phekne aur damage se bachaane ke liye aap use ek bhari <strong class="text-white">lohe ke dabba (carrier signal)</strong> mein bandh dete ho jiska wajan 10 kg hai! 
+                                <br><br>
+                                Jab shipping agency dabba toleghi, toh transportation cost pura 10.1 kg ka lagega, jabki asar mein kaam ki cheez sirf 100 grams ki hai. Standard AM mein bhi yahi hota hai—hum carrier ke bade dabba ko air mein transmit karne mein fuzool power waste kar rahe hote hain jabki useful informational data sirf choti sidebands mein rehta hai. 
+                                <br><br>
+                                Is 66.6% ki power wastage se bachne ke liye hi humne <strong class="text-cyan-400">Suppressed Carrier Systems (DSB-SC & SSB-SC)</strong> invent kiya!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: SUPPRESSED CARRIER SYSTEM (DSB-SC) -->
+                <section id="sec-dsbsc" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Double Sideband Suppressed Carrier (DSB-SC) Modulation
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            By physically suppressing the redundant carrier component, the power efficiency of DSB-SC rises to a perfect 100%. The mathematical representation is simply the product of the message and carrier waveforms:
+                            $$s(t) = c(t) \cdot m(t) = A_c A_m \cos(2\pi f_m t) \cos(2\pi f_c t)$$
+                        </p>
+
+                        <!-- Block Diagram: Balanced Modulator -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Generation stage: Balanced Modulator Method</span>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-2">
+                                Uses two standard AM modulators configured in a balanced parallel loop. Subtracting the output waveforms cancels the carrier components, leaving only the sideband terms:
+                            </p>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="130" viewBox="0 0 550 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Blocks -->
+                                    <rect x="150" y="10" width="120" height="35" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="150" y="80" width="120" height="35" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <circle cx="370" cy="65" r="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                                    <!-- Signal Paths -->
+                                    <path d="M 50 27 H 150" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 100 27 V 97 H 150" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 270 27 H 320 V 55 H 354" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 270 97 H 320 V 75 H 354" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 386 65 H 480" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrow)"/>
+                                    <!-- Labels -->
+                                    <text x="45" y="22" fill="#64748b" font-size="9" font-family="monospace">MESSAGE m(t)</text>
+                                    <text x="210" y="32" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">AM Modulator 1</text>
+                                    <text x="210" y="102" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">AM Modulator 2</text>
+                                    <text x="370" y="69" fill="#06b6d4" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">-</text>
+                                    <text x="450" y="55" fill="#06b6d4" font-size="9" font-family="monospace">DSB-SC OUT</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Ring Modulator Details -->
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-bold text-white font-mono-tech uppercase">The Ring Modulator (Diode Switching Modulator)</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The **Ring Modulator** is the most popular hardware circuit for generating DSB-SC. It uses four matched diodes configured in an enclosed loop (ring) tied between two center-tapped transformers. 
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                When the carrier signal \(c(t)\) is positive, the outer diodes conduct while the inner ones are cut off, passing the message signal with a positive polarity. When the carrier swaps phase polarity (negative), the outer diodes turn off while the inner pair conducts, reversing the polarity of the message signal at the output. This acts as a high-speed multiplication switch: \(s(t) = m(t) \cdot \text{sgn}(c(t))\).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: SINGLE SIDEBAND (SSB) AND VESTIGIAL (VSB) FILTERS -->
+                <section id="sec-ssbsc" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 SSB-SC & Vestigial Sideband (VSB) Techniques
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Both sidebands (USB & LSB) contain identical, redundant message parameters. By suppressing one sideband entirely alongside the carrier, **SSB-SC** modulation halves the occupied frequency bandwidth, requiring exactly:
+                            $$BW_{\text{SSB}} = f_m \text{ Hz} \quad (\text{instead of } 2f_m \text{ in standard AM})$$
+                        </p>
+
+                        <!-- SSB Phase Shift Modulator Block diagram -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">SSB Generation Stage: Phase-Shift Method</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="150" viewBox="0 0 550 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Blocks -->
+                                    <rect x="130" y="10" width="80" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="130" y="110" width="80" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="260" y="10" width="80" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="260" y="110" width="80" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <circle cx="440" cy="65" r="16" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                                    
+                                    <!-- Paths -->
+                                    <path d="M 30 25 H 130" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 80 25 V 125 H 130" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 210 25 H 260" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 210 125 H 260" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    
+                                    <path d="M 340 25 H 390 V 55 H 424" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 340 125 H 390 V 75 H 424" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 456 65 H 510" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrow)"/>
+
+                                    <!-- Labels -->
+                                    <text x="25" y="20" fill="#64748b" font-size="8" font-family="monospace">MESSAGE m(t)</text>
+                                    <text x="170" y="27" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Direct</text>
+                                    <text x="170" y="127" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">-90° Shift</text>
+                                    <text x="300" y="27" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Mult 1</text>
+                                    <text x="300" y="127" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Mult 2</text>
+                                    <text x="440" y="69" fill="#06b6d4" font-size="14" font-family="monospace" text-anchor="middle">+</text>
+                                    <text x="480" y="55" fill="#06b6d4" font-size="8" font-family="monospace">SSB OUT</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- VSB TV Transmission Spectrum block -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase">The Need for Vestigial Sideband (VSB) in TV Signals</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Video signals contain extremely high bandwidth requirements (up to 5.5 MHz in analog television) and extend very close to 0 Hz (representing static background brightness). 
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Filtering out one entire sideband starting exactly at 0 Hz is physically impossible with real-world filters, which have sloped transition bands rather than a brick-wall response. 
+                                **Vestigial Sideband (VSB)** is a practical compromise: we transmit one full sideband (e.g., USB) and a small, sloped "vestige" (trace) of the other sideband (e.g., LSB). This slope compensates perfectly for the filter's transition band, saving bandwidth while ensuring simple, cost-effective receiver designs.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 7: DETECTORS & ENVELOPE FILTER CONSTANTS -->
+                <section id="sec-detector" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Demodulation & Envelope Detector Distortion Limits
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Demodulation is the process of recovering the original low-frequency message signal from the modulated wave. The **Envelope Detector** (diode detector) is the most popular demodulator for DSB-C because of its simplicity and low cost.
+                        </p>
+
+                        <!-- Envelope Detector SVG Circuit schematic -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Envelope Detector Circuit Model</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="120" viewBox="0 0 550 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Diode -->
+                                    <path d="M 120 60 H 160 L 160 40 L 190 60 L 160 80 L 160 60" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                                    <line x1="190" y1="40" x2="190" y2="80" stroke="#06b6d4" stroke-width="2"/>
+                                    <!-- Capacitor parallel -->
+                                    <line x1="280" y1="40" x2="280" y2="52" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="260" y1="52" x2="300" y2="52" stroke="#cbd5e1" stroke-width="2.5"/>
+                                    <line x1="260" y1="58" x2="300" y2="58" stroke="#cbd5e1" stroke-width="2.5"/>
+                                    <line x1="280" y1="58" x2="280" y2="80" stroke="#64748b" stroke-width="1.5"/>
+                                    <!-- Resistor parallel -->
+                                    <path d="M 380 40 V 46 L 375 49 L 385 53 L 375 57 L 385 61 L 375 65 L 385 69 L 375 73 L 380 76 V 80" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                                    <!-- Lines -->
+                                    <line x1="40" y1="60" x2="120" y2="60" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="190" y1="60" x2="280" y2="60" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="280" y1="60" x2="380" y2="60" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="380" y1="60" x2="480" y2="60" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="40" y1="100" x2="480" y2="100" stroke="#64748b" stroke-width="1.5"/>
+                                    <!-- Labels -->
+                                    <text x="80" y="50" fill="#64748b" font-size="9" font-family="monospace">INPUT s(t)</text>
+                                    <text x="175" y="32" fill="#06b6d4" font-size="9" font-family="monospace" font-weight="bold">DIODE</text>
+                                    <text x="295" y="48" fill="#cbd5e1" font-size="9" font-family="monospace">C</text>
+                                    <text x="395" y="55" fill="#cbd5e1" font-size="9" font-family="monospace">R</text>
+                                    <text x="450" y="50" fill="#06b6d4" font-size="9" font-family="monospace">RECOVERED</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Derivation of RC Time constant boundaries -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-rose-400 font-bold block uppercase text-[10px] tracking-wider">7.1 RC Constant Derivation & Diagonal Clipping Limits:</span>
+                            <p>To reconstruct a clean envelope, the capacitor must discharge at a rate that tracks the maximum downward slope of the message envelope. Let the modulated signal envelope be \(E(t) = A_c [1 + m \cos(\omega_m t)]\).</p>
+                            <p>1. The rate of decay of the capacitor voltage is governed by: \(V_c(t) = V_0 e^{-t/RC}\).</p>
+                            <p>2. At any instant, the slope of the discharging capacitor must be greater than or equal to the maximum downward slope of the message envelope:</p>
+                            <p class="text-center">$$\frac{d V_c(t)}{dt} \ge \frac{d E(t)}{dt}$$</p>
+                            <p>3. Solving this differential relationship over a full message period yields the standard design constraint for avoiding diagonal clipping:</p>
+                            <p class="text-center text-rose-400 font-bold">$$RC \le \frac{\sqrt{1 - m^2}}{m \omega_m} = \frac{\sqrt{1 - m^2}}{2\pi f_m m}$$</p>
+                            <p class="text-slate-500 italic">If \(RC\) is chosen too small, the capacitor discharges too quickly between carrier peaks, causing heavy ripple distortion. Thus, the system must balance:</p>
+                            <p class="text-center font-bold">$$\frac{1}{f_c} \ll RC \ll \frac{1}{f_m}$$</p>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-rose-500 bg-rose-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-rose-300 font-mono-tech font-bold">The Slow Slider capacitor 🏂📉</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Capacitor ko message envelope ki dhaal (slope) par slide karte hue niche utarna hai. 
+                                <br><br>
+                                • <strong class="text-white">Diagonal Clipping (RC is too large):</strong> Socho agar dhaal ekdum seedhi aur steep niche ja rahi hai, par aapne capacitor par bohot heavy brakes lagaye hain (<strong class="text-rose-400">bada RC time constant</strong>). Capacitor bohot dheere-dheere slide hoga, jabki wave tezi se niche nikal chuki hogi. Is slow response ki wajah se humein aawaz mein bhari katav (clipping) sunai dega.
+                                <br><br>
+                                • <strong class="text-white">Ripple Distortion (RC is too small):</strong> Is baar breaks ekdum gaddhe hain (chota RC). Capacitor har wave cycle ke chote-chote gaddhon mein baar-baar tezi se koodega, jisse recovered signal mein bohot shor (ripples) aa jayega. Hum dono ke beech ek perfectly **Optimized RC** chunte hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- FOOTER CORPORATE DATA PANEL -->
+        <footer class="mt-12 border-t border-slate-800/60 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <div>
+                © 2026 RF Core Systems - Unit 1 Workspace compiled.
+            </div>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">HOME HUB</a>
+                <span>|</span>
+                <a href="unit1exam.html" class="hover:underline text-amber-400">EXAM REVISION</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Live simulation and visualization telemetry script -->
+    <script>
+        // Physical parameters state
+        let am = 2.4;
+        let ac = 4.0;
+        let fc = 120;
+        let fm = 4.0;
+        let phaseOffset = 0;
+
+        // UI selectors
+        const sliderAc = document.getElementById('sliderAc');
+        const sliderAm = document.getElementById('sliderAm');
+        const sliderFc = document.getElementById('sliderFc');
+        const sliderFm = document.getElementById('sliderFm');
+
+        const valAc = document.getElementById('valAc');
+        const valAm = document.getElementById('valAm');
+        const valFc = document.getElementById('valFc');
+        const valFm = document.getElementById('valFm');
+
+        const calcFreq = document.getElementById('calcFreq');
+        const calcUnit = document.getElementById('calcUnit');
+        const calcResult = document.getElementById('calcResult');
+
+        const pnlM = document.getElementById('pnlM');
+        const pnlPsb = document.getElementById('pnlPsb');
+        const pnlPt = document.getElementById('pnlPt');
+        const pnlEff = document.getElementById('pnlEff');
+
+        const lblModState = document.getElementById('lblModState');
+
+        // Canvases
+        const canvasTime = document.getElementById('scopeTime');
+        const ctxTime = canvasTime.getContext('2d');
+        const canvasFreq = document.getElementById('scopeFreq');
+        const ctxFreq = canvasFreq.getContext('2d');
+
+        // Parameter change listeners
+        sliderAc.addEventListener('input', (e) => {
+            ac = parseFloat(e.target.value);
+            valAc.textContent = ac.toFixed(1) + " V";
+            updateCalculations();
+        });
+
+        sliderAm.addEventListener('input', (e) => {
+            am = parseFloat(e.target.value);
+            valAm.textContent = am.toFixed(1) + " V";
+            updateCalculations();
+        });
+
+        sliderFc.addEventListener('input', (e) => {
+            fc = parseInt(e.target.value);
+            valFc.textContent = fc + " kHz";
+            updateCalculations();
+        });
+
+        sliderFm.addEventListener('input', (e) => {
+            fm = parseFloat(e.target.value);
+            valFm.textContent = fm.toFixed(1) + " kHz";
+            updateCalculations();
+        });
+
+        // Wavelength/Antenna Height calculator
+        function updateAntennaCalc() {
+            let freq = parseFloat(calcFreq.value) || 3.5;
+            let mult = parseFloat(calcUnit.value);
+            let fHz = freq * mult;
+            let speedOfLight = 3e8;
+            let antennaH = speedOfLight / (4 * fHz);
+            
+            if (antennaH >= 1000) {
+                calcResult.textContent = (antennaH / 1000).toFixed(2) + " km";
+            } else {
+                calcResult.textContent = antennaH.toFixed(2) + " meters";
+            }
+        }
+        calcFreq.addEventListener('input', updateAntennaCalc);
+        calcUnit.addEventListener('change', updateAntennaCalc);
+
+        // Power & State telemetry calculations
+        function updateCalculations() {
+            let m = am / ac;
+            pnlM.textContent = m.toFixed(2);
+
+            // Normalize Pc to 100 Watts base for comparison convenience
+            let pc = 100.0;
+            let psb = pc * (m * m / 2);
+            let pt = pc + psb;
+            let efficiency = (psb / pt) * 100;
+
+            pnlPsb.textContent = psb.toFixed(1) + " W";
+            pnlPt.textContent = pt.toFixed(1) + " W";
+            pnlEff.textContent = efficiency.toFixed(1) + "%";
+
+            // Modulating limit statuses updates
+            if (m < 0.05) {
+                lblModState.textContent = "UNMODULATED CARRIER";
+                lblModState.className = "px-3 py-1 bg-slate-900 border border-slate-800 rounded font-mono-tech text-[10px] text-slate-400";
+            } else if (m < 0.98) {
+                lblModState.textContent = "UNDER-MODULATING";
+                lblModState.className = "px-3 py-1 bg-emerald-950 border border-emerald-900 rounded font-mono-tech text-[10px] text-emerald-400";
+            } else if (m <= 1.02) {
+                lblModState.textContent = "CRITICALLY MODULATED";
+                lblModState.className = "px-3 py-1 bg-cyan-950 border border-cyan-900 rounded font-mono-tech text-[10px] text-cyan-400";
+            } else {
+                lblModState.textContent = "OVERMODULATION DETECTED";
+                lblModState.className = "px-3 py-1 bg-rose-950 border border-rose-900 rounded font-mono-tech text-[10px] text-rose-400 animate-pulse";
+            }
+        }
+
+        // Real-time Wave & Spectrum plotter loop
+        function drawVisuals() {
+            // Match resizing coordinates
+            if (canvasTime.width !== canvasTime.clientWidth || canvasTime.height !== canvasTime.clientHeight) {
+                canvasTime.width = canvasTime.clientWidth;
+                canvasTime.height = canvasTime.clientHeight;
+            }
+            if (canvasFreq.width !== canvasFreq.clientWidth || canvasFreq.height !== canvasFreq.clientHeight) {
+                canvasFreq.width = canvasFreq.clientWidth;
+                canvasFreq.height = canvasFreq.clientHeight;
+            }
+
+            let m = am / ac;
+            let midY = canvasTime.height / 2;
+            let w = canvasTime.width;
+            let h = canvasTime.height;
+
+            // --- TIME DOMAIN PLOT ---
+            ctxTime.clearRect(0, 0, w, h);
+            
+            // Draw grid lines
+            ctxTime.strokeStyle = '#051b14';
+            ctxTime.lineWidth = 0.5;
+            for (let x = 0; x < w; x += 30) {
+                ctxTime.beginPath(); ctxTime.moveTo(x, 0); ctxTime.lineTo(x, h); ctxTime.stroke();
+            }
+            for (let y = 0; y < h; y += 30) {
+                ctxTime.beginPath(); ctxTime.moveTo(0, y); ctxTime.lineTo(w, y); ctxTime.stroke();
+            }
+
+            // Draw central line
+            ctxTime.strokeStyle = '#0f3a2c';
+            ctxTime.lineWidth = 1;
+            ctxTime.beginPath();
+            ctxTime.moveTo(0, midY); ctxTime.lineTo(w, midY);
+            ctxTime.stroke();
+
+            // Trace carrier and envelope lines
+            ctxTime.lineWidth = 2;
+            ctxTime.beginPath();
+            ctxTime.strokeStyle = '#06b6d4';
+            ctxTime.shadowColor = '#06b6d4';
+            ctxTime.shadowBlur = 4;
+
+            for (let x = 0; x < w; x++) {
+                let t = (x / w) * 6 * Math.PI;
+                let envelope = ac * (1 + m * Math.sin(fm * 0.4 * t + phaseOffset));
+                let carrierVal = Math.sin(fc * 0.15 * t);
+                let y = midY - envelope * carrierVal * 8; // scale pixel height
+
+                if (x === 0) ctxTime.moveTo(x, y);
+                else ctxTime.lineTo(x, y);
+            }
+            ctxTime.stroke();
+
+            // Trace message envelope bounds (dotted line)
+            ctxTime.lineWidth = 1;
+            ctxTime.strokeStyle = '#10b981';
+            ctxTime.setLineDash([4, 4]);
+            ctxTime.shadowBlur = 0;
+            ctxTime.beginPath();
+
+            for (let x = 0; x < w; x++) {
+                let t = (x / w) * 6 * Math.PI;
+                let envelope = ac * (1 + m * Math.sin(fm * 0.4 * t + phaseOffset));
+                let y = midY - envelope * 8;
+                if (x === 0) ctxTime.moveTo(x, y);
+                else ctxTime.lineTo(x, y);
+            }
+            ctxTime.stroke();
+            ctxTime.setLineDash([]); // reset
+
+            // --- FREQUENCY DOMAIN SPECTRUM PLOT ---
+            let fw = canvasFreq.width;
+            let fh = canvasFreq.height;
+            ctxFreq.clearRect(0, 0, fw, fh);
+
+            // Draw grid
+            ctxFreq.strokeStyle = '#051b14';
+            ctxFreq.lineWidth = 0.5;
+            for (let x = 0; x < fw; x += 30) {
+                ctxFreq.beginPath(); ctxFreq.moveTo(x, 0); ctxFreq.lineTo(x, fh); ctxFreq.stroke();
+            }
+            for (let y = 0; y < fh; y += 30) {
+                ctxFreq.beginPath(); ctxFreq.moveTo(0, y); ctxFreq.lineTo(fw, y); ctxFreq.stroke();
+            }
+
+            let baselineY = fh - 30;
+            ctxFreq.strokeStyle = '#0f3a2c';
+            ctxFreq.lineWidth = 1.5;
+            ctxFreq.beginPath();
+            ctxFreq.moveTo(10, baselineY); ctxFreq.lineTo(fw - 10, baselineY);
+            ctxFreq.stroke();
+
+            // Plot Carrier, USB, LSB impulses
+            let cX = fw / 2;
+            let sidebandSpacing = Math.min(fw * 0.25, fm * 8);
+
+            const drawImpulse = (xPos, impulseHeight, colorName, nameText, valText) => {
+                ctxFreq.strokeStyle = colorName;
+                ctxFreq.lineWidth = 3;
+                ctxFreq.beginPath();
+                ctxFreq.moveTo(xPos, baselineY);
+                ctxFreq.lineTo(xPos, baselineY - impulseHeight);
+                ctxFreq.stroke();
+
+                // Draw arrow tip
+                ctxFreq.fillStyle = colorName;
+                ctxFreq.beginPath();
+                ctxFreq.moveTo(xPos - 5, baselineY - impulseHeight);
+                ctxFreq.lineTo(xPos + 5, baselineY - impulseHeight);
+                ctxFreq.lineTo(xPos, baselineY - impulseHeight - 6);
+                ctxFreq.fill();
+
+                // Label Text
+                ctxFreq.fillStyle = '#94a3b8';
+                ctxFreq.font = '8px monospace';
+                ctxFreq.textAlign = 'center';
+                ctxFreq.fillText(nameText, xPos, baselineY + 12);
+                ctxFreq.fillStyle = colorName;
+                ctxFreq.fillText(valText, xPos, baselineY - impulseHeight - 12);
+            };
+
+            // Carrier peak at center
+            let hC = ac * 15;
+            drawImpulse(cX, hC, '#06b6d4', `fc`, `${ac.toFixed(1)}V`);
+
+            // Sidebands (if modulated)
+            if (am > 0.05) {
+                let hSb = (m * ac / 2) * 15;
+                let valSbText = (m * ac / 2).toFixed(2) + "V";
+                drawImpulse(cX - sidebandSpacing, hSb, '#3b82f6', `fc-fm`, valSbText);
+                drawImpulse(cX + sidebandSpacing, hSb, '#10b981', `fc+fm`, valSbText);
+            }
+
+            phaseOffset -= 0.04;
+            requestAnimationFrame(drawVisuals);
+        }
+
+        // Initialize solvers on launch
+        updateCalculations();
+        updateAntennaCalc();
+        drawVisuals();
+    </script>
+</body>
+</html>

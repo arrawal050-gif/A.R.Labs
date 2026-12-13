@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the difference between MOV A, #25H and MOV A, 25H?",
+    "start_ms": 0,
+    "end_ms": 7896
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The difference lies in the addressing mode used to locate the source operand: MOV A, #25H (Immediate Addressing Mode): The `#` symbol indicates that 25 H is a constant immediate data value. The CPU directly loads this value into the Accumulator. No memory access is required. MOV A, 25H (Direct Addressing Mode): The absence of the `#` symbol indicates that 25 H is a direct memory address in the internal RAM. The CPU reads the byte value stored at RAM address 25 H and loads it into the Accumulator. Hinglish Concept: • # (Immediate): `#` ka matlab hai \"Direct Samaan\". Aapne seedhe 25 H uthakar pocket (Accumulator) mein daal diya. • No # (Direct RAM address): Bina `#` ke, 25 H ek cupboard ka box number (address) hai. Aapko pehle us room ke dabba number 25 H par jana padega, usme jo data rakha hai use nikal kar Accumulator mein lana padega.",
+    "start_ms": 8896,
+    "end_ms": 75712
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Which registers can be used for indirect addressing with the @ symbol? Why can't we use R2 to R7?",
+    "start_ms": 77212,
+    "end_ms": 84484
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: In the 8051, only registers R0 and R1 can be used as pointer registers for indirect addressing of the internal RAM using the `@` symbol (e.g., `MOV A, @R0` or `MOV @R1, #05H`). For external data memory, the 16 minus bit **DPTR** is used (e.g., `MOVX A, @DPTR`). Why R2 minus R7 cannot be used: This is a physical constraint of the instruction set design. The 8051 opcode allocates only 1 bit in its binary instruction format to select the pointer register during indirect operations (0 select maps to R0, 1 select maps to R1). There are no additional bits in the control unit path to decode R2 through R7 as pointer registers. Hinglish Concept: 8051 mein pointer register ka kaam sirf R0 aur R1 hi kar sakte hain (using `@R0` or `@R1`). Baki ke registers (R 2 minus R 7) sirf direct data store kar sakte hain, pointer ki tarah address hold nahi kar sakte. Aisa isliye hai kyunki hardware level par instruction frame mein select switch sirf 1 bit ka hai (0 equals R0, 1 equals R1), baaki registers ko decode karne ki wiring hi nahi hai!",
+    "start_ms": 85484,
+    "end_ms": 167636
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What is Indexed Addressing Mode, and why is the MOVC instruction used instead of MOV?",
+    "start_ms": 169136,
+    "end_ms": 176216
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Indexed Addressing Mode: The effective address is calculated as the sum of a base pointer register and an offset register (e.g., `A plus DPTR` or `A plus PC`). Why `MOVC` is used: The 8051 uses a Harvard architecture with separate physical memory spaces for program code (ROM) and user data (RAM). The standard MOV instruction can only access internal data RAM. To read constants, lookup tables, or display profiles stored in the **Program ROM**, the CPU must assert the \\overline PSEN (Program Store Enable) strobe. This is triggered exclusively by the `MOVC` (Move Code) instruction: A less than or equal to ftarrow ROM [ A plus DPTR ] Hinglish Concept: 8051 Harvard architecture use karta hai, jisme program (ROM) aur data (RAM) ke raste alag hain. Normal `MOV` sirf RAM se baat kar sakta hai. Agar aapko program ROM mein rakhi lookup table ya constant data (jaise LCD character codes) padhna hai, toh aapko `MOVC` (Move Code) use karna padega. Yeh base DPTR aur offset ACC ko add karke direct ROM se data khinch leta hai.",
+    "start_ms": 177216,
+    "end_ms": 255408
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Compare SJMP, AJMP, and LJMP in terms of instruction size and addressing range.",
+    "start_ms": 256908,
+    "end_ms": 265260
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The 8051 offers three jump instructions to optimize code size in memory minus constrained designs: 1. SJMP (Short Jump minus 2 Bytes): Uses an 8 minus bit signed relative displacement. • **Range:** minus 128 to plus 127 bytes relative to the next instruction address. 2. AJMP (Absolute Jump minus 2 Bytes): Uses an 11 minus bit absolute address. The 11 address bits are packed directly into the 2 minus byte instruction (3 bits in opcode, 8 bits in the second byte). • **Range:** The jump must be within the same **2KB page** of code memory. 3. LJMP (Long Jump minus 3 Bytes): Uses a full 16 minus bit absolute destination address. • **Range:** Allows branching anywhere within the entire **64KB** program code space. Hinglish Concept: 8051 mein jumps teen types ke hote hain: • SJMP (Short): Ek chota jump jo sirf aaspas ke gharon ( minus 128 to plus 127 bytes) me kood sakta hai (2 bytes size). • AJMP (Absolute): Yeh chota ghoomaav hai jo sirf apne hi block (2KB page boundary) ke andar jump kar sakta hai (2 bytes size). • LJMP (Long): Yeh sabse bada jump hai jo bina kisi limit ke pure 64KB ROM mein kahin bhi chala jata hai (3 bytes size).",
+    "start_ms": 266260,
+    "end_ms": 358276
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: How is the Overflow (OV) flag calculated during signed addition? Give its XOR logical expression.",
+    "start_ms": 359776,
+    "end_ms": 367744
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: During signed arithmetic operations, the MSB (bit 7) represents the sign (0 for positive, 1 for negative). If the result of an addition exceeds the signed limit ( minus 128 to plus 127), the sign bit flips incorrectly, producing a signed overflow error. The hardware detects this error and sets the **OV (Overflow) flag** (bit 2 in PSW) by performing an exclusive minus OR (XOR) of the carry generated from bit 6 and bit 7: OV equals CY 7 \\oplus CY 6 Where CY 7 is the carry from bit 7 (stored in the Carry flag), and CY 6 is the carry generated from bit 6. Hinglish Concept: Signed addition mein agar result plus 127 se upar nikal jaye, toh sign bit galti se flip ho jayegi aur system negative numbers dikhane lagega (Signed Error). Is error ko pakadne ke liye CPU ki digital circuit carry bits ka XOR operation karti hai: OV equals CY 7 \\oplus CY 6. Agar dono carries different hain, toh OV flag set (1) ho jata hai, jiska matlab hai result out of range hai.",
+    "start_ms": 368744,
+    "end_ms": 448184
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How is the B Register utilized during MUL and DIV operations? Where are results stored?",
+    "start_ms": 449684,
+    "end_ms": 457100
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: The **B Register** (SFR address `F0H`) is an auxiliary register used specifically during multiplication and division operations: During Multiplication (`MUL AB`): The 8 minus bit unsigned value in ACC is multiplied by the 8 minus bit value in B. The 16 minus bit result is split: **B holds the higher byte (MSB)**, and **ACC holds the lower byte (LSB)**. During Division (`DIV AB`): The 8 minus bit value in ACC is divided by the 8 minus bit value in B. The resulting **Quotient is stored in ACC**, and the **Remainder is stored in the B Register**. (If B contains 0, the Overflow flag is set). Hinglish Concept: Register B ka main role multiplication aur division mein hi hota hai: • MUL AB: ACC aur B ke multiplication ka 16 minus bit product split hota hai—bada aadha (high byte) B register mein aur chota aadha (low byte) ACC mein jata hai. • DIV AB: ACC ko B se divide karne par, ACC (Quotient) holds the answer, and B (Remainder) holds the leftover.",
+    "start_ms": 458100,
+    "end_ms": 529452
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is the difference between RL A and RLC A?",
+    "start_ms": 530952,
+    "end_ms": 535944
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: Both instructions rotate the bits of the Accumulator to the left, but they differ in how they handle the Carry (CY) flag: RL A (Rotate Left): Rotates the 8 bits of ACC left by 1 bit. The MSB (bit 7) wraps around directly to become the LSB (bit 0): ACC 0 less than or equal to ftarrow ACC 7 The Carry flag is completely unaffected by this operation. RLC A (Rotate Left through Carry): Rotates a total of 9 bits (the 8 bits of ACC plus the 1 minus bit Carry flag). The MSB (bit 7) moves into the Carry flag, and the old Carry flag value moves into Bit 0: CY less than or equal to ftarrow ACC 7 and ACC 0 less than or equal to ftarrow old CY Hinglish Concept: • RL A: Yeh ek closed loop hai jisme sirf Accumulator ke 8 minus bits aapas mein ghoomte hain. Bit 7 jump karke direct Bit 0 par aa jati hai, Carry flag se koi lena minus dena nahi hota. • RLC A: Is loop mein Carry Flag (CY) ko bhi ek node bana diya jata hai (total 9 minus bits circular shift). Bit 7 pehle Carry flag mein jati hai, aur Carry flag ka purana data Bit 0 mein enter karta hai.",
+    "start_ms": 536944,
+    "end_ms": 619144
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: Explain the concept of bit minus addressing. What is the physical bit address of Port 1 Pin 5 (P1.5)?",
+    "start_ms": 620644,
+    "end_ms": 629380
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: The 8051 contains a specialized Boolean Processor. It supports direct bit manipulation (using commands like `SETB`, `CLR`, `CPL`) inside two distinct memory regions: Bit minus Addressable RAM (20H minus 2FH): 16 bytes representing 128 individual bit minus addresses from `00H` to `7FH`. Bit minus Addressable SFRs: Registers whose hex byte addresses end in 0 or 8 (P0, P1, P2, P3, TCON, SCON, PSW, IE, IP, ACC, B). Calculating Bit Address for P1.5: The byte address of Port 1 is **`90H`**. Since Port 1 is bit minus addressable, the individual bits start at bit minus address `90H` (for P1.0) and end at `97H` (for P1.7): Bit Address of P1.5 equals Base Address (90 H ) plus Pin Index (5) equals 95 H Thus, writing `SETB P1.5` compiles directly to the instruction `SETB 95H`. Hinglish Concept: 8051 ke paas direct single minus bit control wires hote hain. Jab humein kisi LED ko bina poore Port ko disturb kiye sirf ek pin par toggle karna ho, toh hum bit addressing use karte hain. Jaise Port 1 ka byte address `90H` hai, toh P1.5 ka direct physical address `95H` (`90H plus 5`) ho jayega. Compiler is `SETB P1.5` ko machine code me `SETB 95H` likhta hai.",
+    "start_ms": 630380,
+    "end_ms": 734564
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: How many hardware interrupts does the 8051 support? State their vector addresses.",
+    "start_ms": 736064,
+    "end_ms": 743096
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: Excluding System Reset (which starts execution at vector `0000H`), the 8051 supports **5 active hardware interrupts**. Each interrupt is mapped to a specific starting memory address, known as its **Vector Address**: Interrupt Source Vector Address 1. External Interrupt 0 (INT0) 0003H 2. Timer 0 Overflow (TF0) 000BH 3. External Interrupt 1 (INT1) 0013H 4. Timer 1 Overflow (TF1) 001BH 5. Serial Port Transmit over Receive (RI over TI) 0023H Hinglish Concept: 8051 mein total 5 interrupts hote hain jo main program ko rok kar directly unke assigned addresses (Vector addresses) par jump karwa dete hain taaki unki service routine run ho sake. Inn vector addresses ko ratna asan hai: sabhi addresses ke beech ka gap exact 8 bytes ka hota hai (jaise `0003H`, use 8 badhao `000BH`, fir 8 badhao `0013H`, aur aage).",
+    "start_ms": 744096,
+    "end_ms": 821376
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: How do you calculate the exact software time delay generated by a nested loop in the 8051?",
+    "start_ms": 822876,
+    "end_ms": 829788
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: To calculate the exact software delay, we multiply the total number of **Machine Cycles (MC)** executed in the loop by the single machine cycle duration period (T_ mc ): Delay equals Total MC times T_ mc 1. Calculate T_ mc : In a standard 12T 8051 chip running with crystal frequency XTAL: omega_ mc equals XTAL over 12 \\implies T_ mc equals \\frac 1 omega_ mc equals 12 over XTAL For an 11.0592 MHz crystal: T_ mc equals 1.085\\ mu s . 2. Count Machine Cycles (MC): Analyze loop instructions: `MOV` takes 1 MC, and `DJNZ` takes 2 MC. Multiply the counts by loop iterations to find total machine cycles: MC_ total equals Cycles ( Outer loop setup ) plus R 1 times [ Cycles ( Inner loop setup ) plus R 0 times Cycles ( DJNZ ) plus Cycles ( DJNZ ) ] Hinglish Concept: Loop delay nikalna bohot simple hai. Sabse pehle, ek single machine cycle ka time nikalo: standard 8051 mein 12 over XTAL (e.g., 1.085 mu s for 11.0592 MHz ). Phir, instructions ke standard execution cycles jod lo (jaise `DJNZ` hamesha 2 cycles leta hai). Total cycles ko single machine step duration se multiply karne par exact delay time mil jata hai!",
+    "start_ms": 830788,
+    "end_ms": 932788
+  }
+]

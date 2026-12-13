@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Explain the structure of an 8051 Assembly language instruction and the roles of standard directives.",
+    "start_ms": 0,
+    "end_ms": 8040
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: 1. Structure of an Assembly Instruction: Each line of an 8051 assembly program follows a structured four minus field syntax: [ LABEL: ] MNEMONIC [ OPERAND(S) ] [ ; COMMENT ] Label (Optional): A user minus defined name representing a memory address (e.g., `START:`). It must end with a colon. Mnemonic (Opcode): The executable instruction command that tells the CPU what operation to perform (e.g., `MOV`, `ADD`, `DJNZ`). Operands: The data or registers being manipulated. It can have zero, one, or two arguments (e.g., `A, #25H` where A is the destination and #25H is the source). Comment (Optional): Explains the code logic. Must begin with a semicolon (`;`). 2. Core Assembler Directives: Assembler directives (pseudo minus opcodes) are instructions to the compiler over assembler during compilation, rather than commands executed by the CPU directly: • ORG (Origin): Tells the assembler where to locate subsequent code starting at a specific memory address. Example: ORG 0000H (starts main program at code address 0000H). • DB (Define Byte): Reserves 1 byte (8 bits) of memory for a variable or constant. Example: DATA VAL DB 45H. • EQU (Equate): Used to define a constant name for a value (like `#define` in C). Example: COUNT EQU 05H. • END: Required at the absolute end of the source file to terminate the assembly process. Hinglish Concept: 8051 assembly code ki har line 4 parts me likhi jati hai: `Label` (pata tag), `Mnemonic` (kaam ka command), `Operands` (registers over data jise badalna hai), aur `Comment` (samjhne ke liye). Directives jaise `ORG`, `DB`, `EQU` actual CPU commands nahi hote—ye compile karte waqt compiler ko instruction dene ke kaam aate hain.",
+    "start_ms": 9040,
+    "end_ms": 140896
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Differentiate between LCALL (Long Call) and ACALL (Absolute Call) instructions in the 8051.",
+    "start_ms": 142396,
+    "end_ms": 150868
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Both instructions are used to call a subroutine. However, they differ in size, address range, and execution: PARAMETER LCALL (LONG CALL) ACALL (ABSOLUTE CALL) Instruction Size **3 Bytes** (1 byte opcode, 2 bytes target address) **2 Bytes** (1 byte opcode combined with 3 address bits, 1 byte address) Addressing Range Allows calling a subroutine anywhere within the full **64KB** program memory range. Allows calling a subroutine within a **2KB** page range. Target Address A full 16 minus bit address is loaded into the Program Counter (PC). An 11 minus bit target address replaces the lower 11 bits of the PC. The upper 5 bits of PC remain unchanged. Hinglish Concept: Subroutines ko call karne ke liye hum use karte hain. LCALL lamba call hai—yeh 3 minus byte ka hota hai aur pure 64KB memory range me kahin bhi jump kar sakta hai. ACALL sasta (chota) call hai—yeh 2 minus byte ka hota hai aur sirf 2KB ke chote boundary blocks ke andar hi subroutines ko call kar sakta hai, jisse memory space bachti hai.",
+    "start_ms": 151868,
+    "end_ms": 228356
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Explain the various addressing modes available in the 8051 microcontroller with examples of each.",
+    "start_ms": 229856,
+    "end_ms": 238304
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Addressing modes define how the CPU determines the operand's location (whether it resides in a register, directly inside the instruction as immediate data, or is calculated dynamically from memory). The 8051 uses five primary addressing modes: 1. Immediate Addressing Mode: The operand is a constant value preceded by the `#` symbol, declared inside the instruction itself. Example: MOV A, #25H (loads immediate value 25H into the Accumulator). 2. Register Addressing Mode: The operand is stored directly inside one of the active registers (A, B, or R0 minus R7). Example: MOV A, R1 (copies contents of register R1 into the Accumulator). 3. Direct Addressing Mode: The 8 minus bit RAM memory address is specified directly inside the instruction. Example: MOV A, 30H (copies data from RAM memory location 30H into the Accumulator). 4. Register Indirect Addressing Mode: A register acts as a pointer holding the operand's memory address. Uses `@` symbol with registers R0 or R1 only. Example: MOV A, @R0 (copies data from the memory location pointed to by R0 into the Accumulator). 5. Indexed Addressing Mode: Used strictly to read constant lookup tables stored in Program ROM. The address is calculated as the sum of a base pointer (DPTR or PC) and an offset index stored in ACC. Uses the `MOVC` instruction. Example: MOVC A, @A plus DPTR (reads code byte from ROM address: ACC plus DPTR). Hinglish Concept: Data access karne ke tareeqe ko addressing mode kehte hain. Agar value direct de di ho toh Immediate (has `#`), agar register to register transfer ho toh Register, agar memory address direct likha ho toh Direct, agar register pointer hold kar raha ho toh Indirect (has `@`), aur agar ROM se constant dhoondhna ho toh Indexed (has `MOVC`).",
+    "start_ms": 239304,
+    "end_ms": 372432
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q4(C) OR: Write an 8051 assembly program to generate a square wave of 2 kHz frequency on Port pin P1.5. Show step minus by minus step mathematical calculations for the delay (assume crystal frequency equals 11.0592 MHz).",
+    "start_ms": 373932,
+    "end_ms": 396228
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Full Step minus by minus Step Mathematical Derivation: 1. Calculate the Time Period (T) of the 2 kHz Wave: T equals 1 over f equals \\frac 1 2 kHz equals 0.5 ms equals 500\\ mu s 2. Calculate the required High over Low Half minus Cycle Delay (T d): A square wave is symmetric, so the delay required for the high over low state is half the total period: T d equals T over 2 equals \\frac 500\\ mu s 2 equals 250\\ mu s 3. Determine the Machine Cycle Period (T_ mc ) of the 8051: Using crystal frequency XTAL equals 11.0592 MHz : f_ mc equals XTAL over 12 equals \\frac 11.0592 MHz 12 equals 921.6 kHz T_ mc equals \\frac 1 f_ mc equals \\frac 1 921.6 kHz equals 1.085\\ mu s 4. Calculate the required Timer Counts (N): N equals \\frac Target Delay T d T_ mc equals \\frac 250\\ mu s 1.085\\ mu s is approximately 230 counts 5. Determine the Hex values to load into Timer Registers (using Timer 0, Mode 1): Since Timer 0 Mode 1 is a 16 minus bit up minus counter, the register values must be: 65536 minus N: Load Value equals 65536 minus 230 equals 65306 equals FF1AH TH0 equals FFH and TL0 equals 1AH Fully Commented Assembly Program: ORG 0000H ; Reset Vector LJMP MAIN ; Jump to Main Program ORG 0030H ; Avoid Interrupt Vector Table MAIN: MOV TMOD, #01H ; Configure Timer 0 in Mode 1 (16 minus bit) LOOP: CPL P1.5 ; Complement Port pin P1.5 (toggle high over low) ACALL DELAY ; Call sub minus routine to wait 250 microseconds SJMP LOOP ; Infinite Loop DELAY: MOV TH0, #0FFH ; Load higher 8 minus bit timer values MOV TL0, #01AH ; Load lower 8 minus bit timer values SETB TR0 ; Start Timer 0 WAIT: JNB TF0, WAIT ; Wait here until Timer 0 overflows (TF0 equals 1) CLR TR0 ; Stop Timer 0 CLR TF0 ; Clear Overflow Flag RET ; Return from subroutine END ; End of compiler program Hinglish Concept: Wave generate karne ke liye pin ko lagatar Toggle (`CPL`) karna hota hai. 2 kHz ka half minus cycle delay nikalne ke liye calculation dhyan se dikhana: 1 over 2 kHz equals 0.5 ms , jiska half minus cycle 250 mu s hoga. Crystal frequency ko 12 se divide karke 1.085 mu s cycle time milta hai. 250 mu s over 1.085 mu s is approximately 230 counts. Isko 65536 se minus karke hex load values (`TH0 equals FFH, TL0 equals 1AH`) register mein daal denge!",
+    "start_ms": 397228,
+    "end_ms": 634420
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain how the 8051 handles signed number arithmetic. How does the Overflow (OV) flag indicate errors in signed addition?",
+    "start_ms": 635920,
+    "end_ms": 645856
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: 1. Signed Numbers Representation: The 8051 represents signed numbers using **8 minus bit 2's complement**. The most significant bit (MSB, bit 7) is reserved as the sign bit: **0 represents positive, and 1 represents negative**. The dynamic range is: minus 128 to plus 127 ( Hexadecimal: 80 H \\to 7 FH ) 2. Role of the Overflow (OV) Flag: During signed arithmetic operations, if the result exceeds the capacity limit ( minus 128 or plus 127), an **Overflow** has occurred, leading to an incorrect sign change. The CPU's hardware logic automatically sets the **OV flag (bit 2 in PSW)** to 1 if there is a signed error. Mathematical Hardware Logic of OV Flag: The ALU computes the status of the OV flag using the XOR logic of carries generated from bit 6 and bit 7: OV equals CY 7 \\oplus CY 6 Where CY 7 is the carry from bit 7 (stored in the Carry flag), and CY 6 is the carry from bit 6. Example: Add plus 96 (`60H`) and plus 70 (`46H`). 0110 0000 ( plus 96) minus > No carry from bit 6 (CY6 equals 0) plus 0100 0110 ( plus 70) minus minus minus minus minus minus minus minus minus minus minus 1010 0110 ( minus 90 in 2's complement minus WRONG SIGN!) minus > Carry out of bit 7 is 0 (CY7 equals 0) Since CY7 equals 0 and CY6 equals 1: OV equals 0 XOR 1 equals 1. The OV flag is set to 1, indicating that the result exceeds plus 127. Hinglish Concept: Signed numbers mein bit 7 sign bit hoti hai (0 equals positive, 1 equals negative). Agar do positive numbers ko add karne par result plus 127 se zyada aa jaye, toh sign bit galti se 1 ho jayegi aur answer negative dikhane lagega (Signed Error). Is error ko hardware level par pakadne ke liye CPU OV (Overflow) flag ko set kar deta hai. Iska mathematical logic carry bits XOR (CY 7 \\oplus CY 6) se decide hota hai.",
+    "start_ms": 646856,
+    "end_ms": 805424
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Compare a microprocessor with a microcontroller. Why is the 8051 classified as a single minus chip computer?",
+    "start_ms": 0,
+    "end_ms": 9480
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: A **Microprocessor** (like the 8086) is a standalone CPU on a single chip. It contains only processing circuitry (ALU, general registers, and control units) and requires external peripheral ICs (like RAM, ROM, I over O ports, and timers) to function as a complete system. A **Microcontroller** (like the 8051) is a complete, self minus contained **single minus chip computer**. It integrates all the essential elements of a computer system onto a single silicon die: Central Processing Unit (8 minus Bit CPU): Handles instruction decoding and execution. On minus chip Program Memory (ROM): 4 Kilobytes of internal ROM over Flash to store program code. On minus chip Data Memory (RAM): 128 Bytes of internal RAM for active program variables. Two 16 minus Bit Timers over Counters: For timing operations and external event counting. Four 8 minus bit I over O Ports: Providing 32 programmable input over output lines. Serial Port (UART): Transceiver pins (TXD over RXD) for full minus duplex asynchronous communication. Hinglish Concept: Microprocessor (8086) sirf ek standalone dimaag (CPU) hai jise chalane ke liye baaki body parts (external RAM, ROM, I over O chips) Motherboard par alag se jodne padte hain. Microcontroller (8051) ek complete package hai—ek hi chip par dimaag (CPU), choti memory (RAM over ROM), clocks (Timers), aur haath minus pair (I over O Ports) sab pehle se set hain. Isiliye ise **Computer minus on minus a minus chip** kaha jata hai!",
+    "start_ms": 10480,
+    "end_ms": 123808
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Explain the significance of the following 8051 control pins: ALE, \\overline PSEN , and \\overline EA .",
+    "start_ms": 125308,
+    "end_ms": 136612
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: These three control pins manage external memory interfacing (ROM over RAM) in the 8051's physical architecture: 1. ALE (Address Latch Enable minus Pin 30): An active minus high output pin. The 8051 multiplexes the lower 8 bits of the address bus with the 8 data lines on Port 0 (AD 0 minus AD 7). During the first half of a machine cycle, the CPU asserts ALE equals 1, triggering external latches (like 74LS373) to lock the address bits. During the second half of the cycle, the pins are freed up to transfer data. ALE pulses are output at a constant rate of 1 over 6th of the oscillator frequency. 2. \\overline PSEN (Program Store Enable minus Pin 29): An active minus low output control signal. It acts as the read strobe for **External Program Memory (ROM)**. When the 8051 fetches instruction codes from external ROM, \\overline PSEN goes low (0 V ) to enable the output of the external ROM chip. It remains inactive (high) during internal ROM executions. 3. \\overline EA (External Access minus Pin 31): An active minus low input control pin. It determines whether the microcontroller should fetch its initial program code from internal or external ROM: If \\overline EA equals 1 (5 V ), the CPU executes instructions starting from the **internal 4KB ROM** (addresses 0000H to 0FFFH) and then automatically switches to external ROM if the address exceeds 0FFFH. If \\overline EA equals 0 (0 V ), the CPU ignores the internal ROM completely and fetches all instruction codes from external ROM (addresses 0000H to FFFFH). Hinglish Concept: External memory lagane par ye teen pins kaam aate hain. ALE lower address bits ko Port 0 par latch (lock) karne mein help karta hai. \\overline PSEN chip select read switch hai jo external program memory (ROM) se instruction fetch karta hai. \\overline EA hardware input pin hai jo decide karta hai ki program internal ROM se chalega (\\overline EA equals 1) ya external ROM se (\\overline EA equals 0).",
+    "start_ms": 137612,
+    "end_ms": 295076
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Draw and explain the detailed block diagram of the 8051 microcontroller architecture.",
+    "start_ms": 296576,
+    "end_ms": 304016
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Expected Exam Structure & Explanation: To secure maximum marks in 6 minus mark architectural questions, draw a clean block diagram (similar to the one in `mp unit3detailed.html`) and systematically explain each functional block: 1. 8 minus Bit CPU (ALU, Accumulator ACC, and B Register): The 8051 contains an 8 minus bit Arithmetic Logic Unit (ALU) that performs arithmetic operations (addition, subtraction, multiplication, and division) and logical operations (AND, OR, XOR, and bitwise rotations). The Accumulator (ACC) is the primary register for calculations, while the B Register is an auxiliary register used alongside ACC strictly during multiply (`MUL`) and divide (`DIV`) operations. 2. On minus Chip Program (ROM) and Data (RAM) Memory: Uses a Harvard architecture with separate memory spaces: **Program ROM (4KB):** Used to store the compiled application program code. **Data RAM (128 Bytes):** Used to store volatile program variables during execution. 3. Timers over Counters (Timer 0 & Timer 1): Includes two independent 16 minus bit timers over counters (T0 and T1). They can operate in different modes to generate precise time delays, count external pulses, or generate serial baud rates. 4. Four 8 minus Bit I over O Ports (P0, P1, P2, P3): Provides 32 programmable bidirectional I over O lines. Each port latch is mapped directly to a Special Function Register (SFR) address in memory, and Port 3 pins have alternate hardware functions (Interrupts, serial communication, and control strobes). Hinglish Concept: Exam sheet mein block diagram banate waqt central **8 minus Bit Internal Bus** line ko dark aur horizontal draw karna. Usse blocks (CPU, 4KB ROM, 128B RAM, 4 Ports, 2 Timers, Interrupt, Oscillator) ko connect karte hue arrow keys dikhana. Har ek block ko points likh kar upar ki tarah briefly explain karna.",
+    "start_ms": 305016,
+    "end_ms": 449616
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q3(C) OR: Explain the memory organization of the 8051 microcontroller in detail. Describe the partition of its lower 128 bytes of RAM.",
+    "start_ms": 451116,
+    "end_ms": 463932
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The 8051 features separate, physically independent memory spaces for Program Code (ROM) and User Data (RAM) (Harvard Architecture). The internal data memory space is 256 bytes in size (addresses 00H to FFH) and is partitioned into two major regions: PART 1: LOWER 128 BYTES USER RAM (Addresses 00H to 7FH): This volatile memory is further divided into three distinct functional areas: Register Banks (00H minus 1FH): Total of 32 bytes divided into 4 Register Banks (Bank 0, Bank 1, Bank 2, Bank 3). Each bank contains eight 8 minus bit registers named R 0 minus R 7. At any instant, only one bank is active (selected via the RS1 over RS0 flags in the PSW register), and Bank 0 is the active default on reset. Bit minus Addressable RAM (20H minus 2FH): Total of 16 bytes (128 individual bits, addressable from bit index 00H to 7FH). These bits are extremely useful for storing boolean flags or monitoring digital pin states without wasting entire bytes of memory. General minus Purpose Scratchpad (30H minus 7FH): Total of 80 bytes used for storing variables or managing stack operations during execution. PART 2: UPPER 128 BYTES SPECIAL FUNCTION REGISTERS (Addresses 80H to FFH): This region contains the **Special Function Registers (SFRs)** used to control and monitor on minus chip hardware blocks (such as port registers P0 minus P3, Accumulator ACC, B Register, Timer control registers TCON over TMOD, and Serial Port control registers SCON over SBUF). Hinglish Concept: 8051 ki internal memory diagram exam sheet mein zaroor banana. `00H` se `7FH` tak Lower RAM draw karna, aur `80H` se `FFH` tak Upper SFR space. Lower RAM mein teen block partitions dikhana: 32 bytes ki Register Banks (R 0 minus R 7), 16 bytes ki Bit minus Addressable RAM, aur bache hue 80 bytes ka **Scratchpad**. Ise clean points likh kar partition boundaries ke sath explain karna.",
+    "start_ms": 464932,
+    "end_ms": 614956
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Draw and explain the bit minus wise structure of the 8051 Program Status Word (PSW) register.",
+    "start_ms": 616456,
+    "end_ms": 625384
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The **Program Status Word (PSW)** (address `D0H`) is an 8 minus bit flag register that holds key status flags and control bits. Its bit structure is as follows: CY(D7) AC(D6) F0(D5) RS1(D4) RS0(D3) OV(D2) minus minus (D1) P(D0) CY (Carry Flag minus bit D7): Set to 1 if there is a carry out of bit 7 during arithmetic operations. Also used as the boolean accumulator during bitwise operations. AC (Auxiliary Carry minus bit D6): Set to 1 if there is a carry out of bit 3 to bit 4 during BCD additions. F0 (Flag 0 minus bit D5): A general minus purpose user minus defined flag for application logic. RS1 & RS0 (Register Bank Select minus bits D4, D3): These control bits select the active register bank from the 4 available banks in lower RAM: minus 00: Bank 0 (address 00H minus 07H) minus 01: Bank 1 (address 08H minus 0FH) minus 10: Bank 2 (address 10H minus 17H) minus 11: Bank 3 (address 18H minus 1FH) OV (Overflow Flag minus bit D2): Set to 1 during signed arithmetic operations if the result exceeds the capacity of the accumulator. P (Parity Flag minus bit D0): Maintained automatically by the hardware. It is set to 1 if the accumulator (ACC) contains an **odd number of 1s**, ensuring even parity. Hinglish Concept: PSW register ki 8 minus bits ko dhyan se draw karna. Sabse pehle carries hain (CY, AC), phir user flag (F0), beech mein bank control switches hain (RS1, RS0), phir overflow flag (OV), ek null bit, aur aakhiri mein parity indicator (P). In bits ke physical roles aur bank select table ko paper mein cleanly represent karna.",
+    "start_ms": 626384,
+    "end_ms": 761840
+  }
+]

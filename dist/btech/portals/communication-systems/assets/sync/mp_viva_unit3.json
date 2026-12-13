@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the fundamental difference between a Microprocessor (MPU) and a Microcontroller (MCU)?",
+    "start_ms": 0,
+    "end_ms": 8424
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The difference lies in their hardware integration and application scope: Microprocessor (e.g., 8086): A standalone CPU on a single silicon chip containing only processing units (ALU, registers, control unit). It lacks on minus chip memory or peripherals, requiring external chips (RAM, ROM, I over O ports, timers) connected over system buses. This offers high flexibility and is ideal for general minus purpose high minus performance computers. Microcontroller (e.g., 8051): A complete, self minus contained \"computer on a chip.\" It integrates the CPU, RAM, ROM, I over O ports, timers, and serial communication blocks onto a single IC. This is highly compact, cost minus effective, and optimized for dedicated, single minus purpose embedded applications. Hinglish Concept: • Microprocessor (Khali Flat): Yeh ek bada, khali flat hai jise use karne ke liye aapko bed (RAM), fridge (ROM), aur furniture (Ports) bahar se lakar set karna padega. • Microcontroller (Furnished Hotel Room): Yeh ek cozy hotel room hai jahan bed, TV, cupboard sab pehle se ek hi chote room ke andar integrated hai. Sasta padta hai aur control purposes ke liye best hai!",
+    "start_ms": 9424,
+    "end_ms": 96904
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the significance of the \\overline EA over VPP pin in the 8051? How does it affect program memory execution?",
+    "start_ms": 98404,
+    "end_ms": 108364
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The \\overline EA (External Access) pin (Pin 31) is an active minus low hardware input that tells the 8051 whether to fetch program instructions from internal or external ROM: When \\overline EA equals 1 (Tied to Vcc over 5V): The microcontroller starts executing code from its **internal 4KB ROM** (address space `0000H` to `0FFFH`). If the program counter (PC) exceeds `0FFFH`, execution automatically switches to external program memory (address space `1000H` to `FFFFH`). When \\overline EA equals 0 (Tied to GND over 0V): The CPU completely ignores the internal 4KB ROM, fetching all instruction codes strictly from **external program memory** (address space `0000H` to `FFFFH`). Hinglish Concept: \\overline EA pin ek hardware switch hai. Agar use High (5V) rakha, toh CPU apne ghar ki books (internal 4KB ROM) padhega. Agar space kam padhi (offset > `0FFFH`), tabhi padosi (external memory) ke paas jayega. Lekin agar use Low (0V) par gund (ground) kar diya, toh CPU ghar ki book band karke shuruat se hi padosi ki library (external ROM) se instruction bytes read karega.",
+    "start_ms": 109364,
+    "end_ms": 201404
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What is the function of the ALE pin, and what is its frequency relationship with the crystal oscillator?",
+    "start_ms": 202904,
+    "end_ms": 210224
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: The **ALE (Address Latch Enable)** pin (Pin 30) is an active minus high output signal used to demultiplex the address and data lines on Port 0 (AD 0 minus AD 7): During memory access cycles, the 8051 outputs the lower 8 bits of the address on Port 0 and asserts **ALE equals 1**. This pulse tells an external latch IC (like 74LS373) to lock the address bits. The lines then switch to act as a bidirectional data bus (D 0 minus D 7) while the address remains stable at the latch outputs. Frequency Relationship: ALE is output at a constant frequency of **1 over 6th of the crystal oscillator frequency** (XTAL): f_ ALE equals \\frac f_ OSC 6 For an 11.0592 MHz crystal, the ALE frequency is exactly: 11.0592 over 6 equals 1.8432 MHz . Hinglish Concept: 8051 ke Port 0 pins multiplexed hain—yaani wahi pins address bhi bhejte hain aur data bhi. Inhe separate karne ke liye ALE output pin use hota hai. Jab ALE high hota hai, toh address lines bahar lock ho jati hain. ALE ki speed crystal frequency ki aadhi machine minus cycle speed (f_ OSC over 6) par continuous pulses marti rehti hai.",
+    "start_ms": 211224,
+    "end_ms": 302544
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What is the purpose of the \\overline PSEN pin, and when does it remain inactive?",
+    "start_ms": 304044,
+    "end_ms": 311028
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The \\overline PSEN (Program Store Enable) pin (Pin 29) is an active minus low output control signal that serves as the read strobe for **External Program Memory (ROM)**: During an instruction fetch from external ROM, the 8051 asserts \\overline PSEN equals 0, activating the output enable pin (\\overline OE ) of the external ROM chip to read instruction bytes. When it remains Inactive (High over 5V): 1. During program execution from the **internal 4KB ROM** (addresses `0000H` to `0FFFH`). 2. During any access to **external data memory** (RAM) using the `MOVX` instruction, where the \\overline RD or \\overline WR pins (on Port 3) are used instead. Hinglish Concept: \\overline PSEN external ROM (kitab) padhne ka hardware button hai. Jab bhi CPU ko external ROM se code fetch karna hota hai, tab yeh pin low (0 V ) ho kar external chip select ko trigger karta hai. Lekin jab CPU apni ghar ki book (internal ROM) padh raha ho ya external user variables data (RAM) ko access kar raha ho, tab \\overline PSEN chup minus chap high (5 V ) rehkar inactive rehta hai.",
+    "start_ms": 312028,
+    "end_ms": 400612
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: How does the Stack Pointer (SP) behavior in the 8051 differ from the 8086? What is its default value on reset?",
+    "start_ms": 402112,
+    "end_ms": 411736
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The 8051 and 8086 manage their stacks in completely opposite ways: Stack Direction: The 8086 stack grows downward (decrements during `PUSH`). The **8051 stack grows upward** (increments during `PUSH` operations). • During a PUSH: SP increments by 1, and the byte is written: SP less than or equal to ftarrow SP plus 1. • During a POP: The byte is read, and SP decrements by 1: SP less than or equal to ftarrow SP minus 1. Default Value on Reset: After a system reset, the 8051 SP register is initialized to **`07H`**. This points to the top of Register Bank 0. Consequently, the first stack push write operation actually starts at address **`08H`** (Register Bank 1). Programmers often relocate SP (e.g., `MOV SP, #30H`) to prevent the stack from overwriting important register banks. Hinglish Concept: 8086 ka stack niche ki taraf badhta hai (SP minus 2), lekin 8051 ka stack seedha humari plate minus rack (upward growth) ki tarah upar chadhta hai. PUSH karne par SP pehle 1 se badhta hai (SP plus 1) fir data write hota hai. Reset hone par SP default `07H` par khada hota hai, isiliye pehla PUSH seedhe address `08H` par jata hai jo ki Register Bank 1 hai.",
+    "start_ms": 412736,
+    "end_ms": 506456
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How is the 8051 Program Status Word (PSW) register structured? How do RS1 and RS0 select register banks?",
+    "start_ms": 507956,
+    "end_ms": 518684
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: The **PSW** (address `D0H`) is an 8 minus bit flag register containing status and control flags: CY (Carry), AC (Aux Carry), F0 (User Flag), RS1 & RS0 (Bank Select), OV (Overflow), and P (Parity): The control flags **RS1 (bit 4)** and **RS0 (bit 3)** determine which register bank (0 to 3) is actively mapped to RAM addresses `00H` to `1FH`: RS1 RS0 Selected Register Bank RAM Address Range 00Bank 0 (Default)00H minus 07H 01Bank 108H minus 0FH 10Bank 210H minus 17H 11Bank 318H minus 1FH Hinglish Concept: PSW register status flags ke sath bank selector switch ka kaam bhi karta hai. Isme RS1 and RS0 do bits hain. Yeh bits decide karti hain ki registers R 0 minus R 7 access karte waqt memory ke kis bank se transaction hoga. Default dono zero (`00`) hote hain, isiliye Bank 0 active rehta hai.",
+    "start_ms": 519684,
+    "end_ms": 597228
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: How is the lower 128 Bytes of internal data RAM structured and partitioned?",
+    "start_ms": 598728,
+    "end_ms": 605832
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: The lower 128 bytes of on minus chip RAM (addresses `00H` to `7FH`) are divided into three distinct operational regions: Register Banks (00H minus 1FH): 32 bytes divided into 4 Register Banks (Bank 0 to 3). Each bank contains eight 8 minus bit registers, R 0 to R 7. Bit minus Addressable RAM (20H minus 2FH): 16 bytes of RAM containing 128 individual bit minus addressable storage locations, addressable from bit index `00H` to `7FH`. Scratchpad over General Purpose RAM (30H minus 7FH): 80 bytes used for dynamic program variables, temporary parameters, and stack allocations. Hinglish Concept: Lower 128 bytes ke teen kamre hain: 1. Bank rooms (`00H minus 1FH`) jahan 4 register banks rehte hain, 2. Bit minus addressable room (`20H minus 2FH`) jahan hum pure byte ke bajaye har ek bit ko separate target (`SETB` over `CLR`) kar sakte hain, aur 3. Open ground (`30H minus 7FH`) jise scratchpad ya stack data preserve karne ke liye open chhoda gaya hai.",
+    "start_ms": 606832,
+    "end_ms": 690256
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: What is the purpose of the B Register in the 8051? At what address is it mapped?",
+    "start_ms": 691756,
+    "end_ms": 698020
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: The **B Register** (mapped at SFR address **`F0H`**) is an 8 minus bit, bit minus addressable register used alongside the Accumulator (ACC) during multiplication and division operations: During Multiplication (`MUL AB`): The CPU multiplies the 8 minus bit value in ACC by the 8 minus bit value in register B. The resulting 16 minus bit product is split: **ACC holds the lower 8 bits**, and **B holds the higher 8 bits**. During Division (`DIV AB`): The CPU divides the 8 minus bit value in ACC by the value in register B. The **ACC holds the Quotient**, and **B holds the Remainder**. During general code execution, B can also be used as a simple general minus purpose temporary register. Hinglish Concept: B register ka automatic specialized role sirf multiplication aur division instructions ke waqt trigger hota hai. `MUL AB` karne par 16 minus bit result ka high byte register B mein aur low byte ACC mein chala jata hai. Aur `DIV AB` karne par, bhagphal (quotient) ACC mein aur bacha sheshphal (remainder) register B mein automatic store ho jata hai. Iska physical SFR address `F0H` hai.",
+    "start_ms": 699020,
+    "end_ms": 778676
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is Bit minus Addressable RAM space, and which instructions are used to manipulate it?",
+    "start_ms": 780176,
+    "end_ms": 786776
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: The 8051 contains 16 bytes of **Bit minus Addressable RAM** mapping addresses `20H` to `2FH` in the lower data memory. It provides **128 individual bits** (numbered `00H` to `7FH`) that can be tested, set, or cleared directly without affecting the rest of the bytes. Special bit minus manipulation instructions are used to control this space directly: SETB bit: Sets the target bit to logic 1 (e.g., `SETB 20H.2` or bit minus address `02H`). CLR bit: Clears the target bit to logic 0 (e.g., `CLR P1.0` or bit minus address `90H`). CPL bit: Inverts (complements) the target bit state. JB over JNB bit, rel: Jumps to target label if bit is set (1) over not set (0). Hinglish Concept: Agar humein kisi variable mein sirf ON (1) ya OFF (0) save karna hai, toh standard processors mein humein pura 8 minus bit over 16 minus bit register waste karna padta hai. 8051 mein is waste se bachane ke liye **Bit minus Addressable space** di gayi hai. Hum single instructions jaise `SETB` (1 set) ya `CLR` (0 set) ka use karke pure byte ko chhede bina kisi bhi ek single bit ko control kar sakte hain.",
+    "start_ms": 787776,
+    "end_ms": 873696
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: How is the 8051 Machine Cycle duration related to its Crystal frequency? Calculate the cycle time for an 11.0592 MHz crystal.",
+    "start_ms": 875196,
+    "end_ms": 886956
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: In the standard 8051, a single **Machine Cycle** consists of exactly **12 oscillator clock periods** (divided into 6 states, S 1 minus S 6, with each state containing two clock phases, P 1 and P 2): f_ mc equals \\frac f_ OSC 12 and T_ mc equals \\frac 12 f_ OSC Calculation for f_ OSC equals 11.0592 MHz crystal: f_ mc equals \\frac 11.0592 MHz 12 equals 921.6 kHz T_ mc equals \\frac 1 921.6 kHz is approximately 1.085\\ mu s This means most single minus cycle instructions (like `MOV`, `ADD`, `SETB`) execute in exactly 1.085\\ mu s , while two minus cycle instructions (like `LCALL`, `DEC DPTR`) execute in 2.17\\ mu s . Hinglish Concept: 8051 ke andari clock management system crystal oscillator ke har 12 cycles ko mila kar ek standard step (Machine Cycle) banati hai. Isiliye hum crystal frequency ko hamesha 12 se divide karte hain. Agar crystal 11.0592 MHz ka hai, toh ek machine step ka time 1.085 mu s banta hai. Timers isi speed par tick karte hain!",
+    "start_ms": 887956,
+    "end_ms": 989524
+  }
+]

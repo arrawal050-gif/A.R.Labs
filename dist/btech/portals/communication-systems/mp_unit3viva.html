@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 MPMC Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit III: 8051 Microcontroller Oral Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit3detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="mp_unit3exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="mp_experiments.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">LAB WORKSTATION</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: Dr. K. Verma</h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit III Oral Evaluation. Today, we will examine the hardware architectures of the 8051 microcontroller. I will be looking for precise answers on registers, memory organization, pinouts, and timing equations. Use the filters to target specific sections, and check off your answers to monitor your virtual score."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all" class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('architecture')" id="tab-architecture" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Architecture Blocks</button>
+            <button onclick="filterViva('memory')" id="tab-memory" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Memory & SFRs</button>
+            <button onclick="filterViva('pins')" id="tab-pins" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Pins & Clocks</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-950 border-2 border-emerald-500 text-emerald-400 font-mono-tech text-xs font-bold" id="txtScore">
+                        0 / 10
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+            
+            <!-- Q1: MPU vs MCU Core Difference -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="architecture">
+                <div onclick="toggleAnswer(1)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the fundamental difference between a Microprocessor (MPU) and a Microcontroller (MCU)?</h4>
+                    </div>
+                    <span id="arrow-1" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-1" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The difference lies in their hardware integration and application scope:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Microprocessor (e.g., 8086):</strong> A standalone CPU on a single silicon chip containing only processing units (ALU, registers, control unit). It lacks on-chip memory or peripherals, requiring external chips (RAM, ROM, I/O ports, timers) connected over system buses. This offers high flexibility and is ideal for general-purpose high-performance computers.</li>
+                            <li><strong class="text-white">Microcontroller (e.g., 8051):</strong> A complete, self-contained "computer on a chip." It integrates the CPU, RAM, ROM, I/O ports, timers, and serial communication blocks onto a single IC. This is highly compact, cost-effective, and optimized for dedicated, single-purpose embedded applications.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 
+                        • <strong class="text-white">Microprocessor (Khali Flat):</strong> Yeh ek bada, khali flat hai jise use karne ke liye aapko bed (RAM), fridge (ROM), aur furniture (Ports) bahar se lakar set karna padega. 
+                        <br>
+                        • <strong class="text-white">Microcontroller (Furnished Hotel Room):</strong> Yeh ek cozy hotel room hai jahan bed, TV, cupboard sab pehle se ek hi chote room ke andar integrated hai. Sasta padta hai aur control purposes ke liye best hai!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: The EA Pin (External Access) -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(2)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the significance of the \(\overline{EA}\)/VPP pin in the 8051? How does it affect program memory execution?</h4>
+                    </div>
+                    <span id="arrow-2" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-2" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The \(\overline{EA}\) (External Access) pin (Pin 31) is an active-low hardware input that tells the 8051 whether to fetch program instructions from internal or external ROM:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">When \(\overline{EA} = 1\) (Tied to Vcc / 5V):</strong> The microcontroller starts executing code from its **internal 4KB ROM** (address space `0000H` to `0FFFH`). If the program counter (PC) exceeds `0FFFH`, execution automatically switches to external program memory (address space `1000H` to `FFFFH`).</li>
+                            <li><strong class="text-white">When \(\overline{EA} = 0\) (Tied to GND / 0V):</strong> The CPU completely ignores the internal 4KB ROM, fetching all instruction codes strictly from **external program memory** (address space `0000H` to `FFFFH`).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> \(\overline{EA}\) pin ek hardware switch hai. Agar use <strong class="text-white">High (5V)</strong> rakha, toh CPU apne ghar ki books (internal 4KB ROM) padhega. Agar space kam padhi (offset > `0FFFH`), tabhi padosi (external memory) ke paas jayega. Lekin agar use <strong class="text-white">Low (0V)</strong> par gund (ground) kar diya, toh CPU ghar ki book band karke shuruat se hi padosi ki library (external ROM) se instruction bytes read karega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: ALE (Address Latch Enable) Pin -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(3)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the function of the ALE pin, and what is its frequency relationship with the crystal oscillator?</h4>
+                    </div>
+                    <span id="arrow-3" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-3" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The **ALE (Address Latch Enable)** pin (Pin 30) is an active-high output signal used to demultiplex the address and data lines on Port 0 (\(AD_0 - AD_7\)):</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400">
+                            <li>During memory access cycles, the 8051 outputs the lower 8 bits of the address on Port 0 and asserts **\(ALE = 1\)**. This pulse tells an external latch IC (like 74LS373) to lock the address bits.</li>
+                            <li>The lines then switch to act as a bidirectional data bus (\(D_0 - D_7\)) while the address remains stable at the latch outputs.</li>
+                            <li><strong class="text-white">Frequency Relationship:</strong> ALE is output at a constant frequency of **1/6th of the crystal oscillator frequency** (XTAL):
+                                $$f_{\text{ALE}} = \frac{f_{\text{OSC}}}{6}$$
+                                For an \(11.0592\text{ MHz}\) crystal, the ALE frequency is exactly: \(\frac{11.0592}{6} = 1.8432\text{ MHz}\).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 ke Port 0 pins multiplexed hain—yaani wahi pins address bhi bhejte hain aur data bhi. Inhe separate karne ke liye <strong class="text-white">ALE</strong> output pin use hota hai. Jab ALE high hota hai, toh address lines bahar lock ho jati hain. ALE ki speed crystal frequency ki aadhi machine-cycle speed (\(f_{\text{OSC}}/6\)) par continuous pulses marti rehti hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: PSEN Pin (Program Store Enable) -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(4)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the purpose of the \(\overline{PSEN}\) pin, and when does it remain inactive?</h4>
+                    </div>
+                    <span id="arrow-4" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-4" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The \(\overline{PSEN}\) (Program Store Enable) pin (Pin 29) is an active-low output control signal that serves as the read strobe for **External Program Memory (ROM)**:</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-slate-400">
+                            <li>During an instruction fetch from external ROM, the 8051 asserts \(\overline{PSEN} = 0\), activating the output enable pin (\(\overline{OE}\)) of the external ROM chip to read instruction bytes.</li>
+                            <li><strong class="text-white">When it remains Inactive (High / 5V):</strong>
+                                <br>1. During program execution from the **internal 4KB ROM** (addresses `0000H` to `0FFFH`).
+                                <br>2. During any access to **external data memory** (RAM) using the `MOVX` instruction, where the \(\overline{RD}\) or \(\overline{WR}\) pins (on Port 3) are used instead.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> \(\overline{PSEN}\) external ROM (kitab) padhne ka hardware button hai. Jab bhi CPU ko external ROM se code fetch karna hota hai, tab yeh pin low (\(0\text{V}\)) ho kar external chip select ko trigger karta hai. Lekin jab CPU apni ghar ki book (internal ROM) padh raha ho ya external user variables data (RAM) ko access kar raha ho, tab \(\overline{PSEN}\) chup-chap high (\(5\text{V}\)) rehkar inactive rehta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: 8051 Stack Pointer vs 8086 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="architecture">
+                <div onclick="toggleAnswer(5)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the Stack Pointer (SP) behavior in the 8051 differ from the 8086? What is its default value on reset?</h4>
+                    </div>
+                    <span id="arrow-5" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-5" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 and 8086 manage their stacks in completely opposite ways:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Stack Direction:</strong> The 8086 stack grows downward (decrements during `PUSH`). The **8051 stack grows upward** (increments during `PUSH` operations).
+                                <br>• During a PUSH: SP increments by 1, and the byte is written: \(SP \leftarrow SP + 1\).
+                                <br>• During a POP: The byte is read, and SP decrements by 1: \(SP \leftarrow SP - 1\).
+                            </li>
+                            <li><strong class="text-white">Default Value on Reset:</strong> After a system reset, the 8051 SP register is initialized to **`07H`**. This points to the top of Register Bank 0. Consequently, the first stack push write operation actually starts at address **`08H`** (Register Bank 1). Programmers often relocate SP (e.g., `MOV SP, #30H`) to prevent the stack from overwriting important register banks.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8086 ka stack niche ki taraf badhta hai (\(SP - 2\)), lekin 8051 ka stack seedha humari <strong class="text-white">plate-rack (upward growth)</strong> ki tarah upar chadhta hai. PUSH karne par SP pehle 1 se badhta hai (\(SP + 1\)) fir data write hota hai. Reset hone par SP default <strong class="text-white">`07H`</strong> par khada hota hai, isiliye pehla PUSH seedhe address `08H` par jata hai jo ki Register Bank 1 hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: Program Status Word (PSW) & Bank Selection -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="memory">
+                <div onclick="toggleAnswer(6)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the 8051 Program Status Word (PSW) register structured? How do RS1 and RS0 select register banks?</h4>
+                    </div>
+                    <span id="arrow-6" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-6" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The **PSW** (address `D0H`) is an 8-bit flag register containing status and control flags: CY (Carry), AC (Aux Carry), F0 (User Flag), RS1 & RS0 (Bank Select), OV (Overflow), and P (Parity):</p>
+                        <p>The control flags **RS1 (bit 4)** and **RS0 (bit 3)** determine which register bank (0 to 3) is actively mapped to RAM addresses `00H` to `1FH`:</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-850 max-w-sm">
+                            <table class="w-full text-center border-collapse text-[10px] font-mono-tech text-slate-400">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-2">RS1</th>
+                                        <th class="p-2">RS0</th>
+                                        <th class="p-2">Selected Register Bank</th>
+                                        <th class="p-2">RAM Address Range</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60">
+                                    <tr><td>0</td><td>0</td><td class="text-white font-bold">Bank 0 (Default)</td><td>00H - 07H</td></tr>
+                                    <tr><td>0</td><td>1</td><td class="text-white font-bold">Bank 1</td><td>08H - 0FH</td></tr>
+                                    <tr><td>1</td><td>0</td><td class="text-white font-bold">Bank 2</td><td>10H - 17H</td></tr>
+                                    <tr><td>1</td><td>1</td><td class="text-white font-bold">Bank 3</td><td>18H - 1FH</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> PSW register status flags ke sath bank selector switch ka kaam bhi karta hai. Isme <strong class="text-white">RS1</strong> and <strong class="text-white">RS0</strong> do bits hain. Yeh bits decide karti hain ki registers \(R_0 - R_7\) access karte waqt memory ke kis bank se transaction hoga. Default dono zero (`00`) hote hain, isiliye Bank 0 active rehta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: Internal RAM structure -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="memory">
+                <div onclick="toggleAnswer(7)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the lower 128 Bytes of internal data RAM structured and partitioned?</h4>
+                    </div>
+                    <span id="arrow-7" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-7" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The lower 128 bytes of on-chip RAM (addresses `00H` to `7FH`) are divided into three distinct operational regions:</p>
+                        <ol class="list-decimal list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Register Banks (00H - 1FH):</strong> 32 bytes divided into 4 Register Banks (Bank 0 to 3). Each bank contains eight 8-bit registers, \(R_0\) to \(R_7\).</li>
+                            <li><strong class="text-white">Bit-Addressable RAM (20H - 2FH):</strong> 16 bytes of RAM containing 128 individual bit-addressable storage locations, addressable from bit index `00H` to `7FH`.</li>
+                            <li><strong class="text-white">Scratchpad / General Purpose RAM (30H - 7FH):</strong> 80 bytes used for dynamic program variables, temporary parameters, and stack allocations.</li>
+                        </ol>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Lower 128 bytes ke teen kamre hain: <strong class="text-white">1. Bank rooms (`00H - 1FH`)</strong> jahan 4 register banks rehte hain, <strong class="text-white">2. Bit-addressable room (`20H - 2FH`)</strong> jahan hum pure byte ke bajaye har ek bit ko separate target (`SETB` / `CLR`) kar sakte hain, aur <strong class="text-white">3. Open ground (`30H - 7FH`)</strong> jise scratchpad ya stack data preserve karne ke liye open chhoda gaya hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: Role of B Register -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="memory">
+                <div onclick="toggleAnswer(8)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the purpose of the B Register in the 8051? At what address is it mapped?</h4>
+                    </div>
+                    <span id="arrow-8" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-8" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The **B Register** (mapped at SFR address **`F0H`**) is an 8-bit, bit-addressable register used alongside the Accumulator (ACC) during multiplication and division operations:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">During Multiplication (`MUL AB`):</strong> The CPU multiplies the 8-bit value in ACC by the 8-bit value in register B. The resulting 16-bit product is split: **ACC holds the lower 8 bits**, and **B holds the higher 8 bits**.</li>
+                            <li><strong class="text-white">During Division (`DIV AB`):</strong> The CPU divides the 8-bit value in ACC by the value in register B. The **ACC holds the Quotient**, and **B holds the Remainder**.</li>
+                            <li>During general code execution, B can also be used as a simple general-purpose temporary register.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> B register ka automatic specialized role sirf multiplication aur division instructions ke waqt trigger hota hai. `MUL AB` karne par 16-bit result ka high byte register B mein aur low byte ACC mein chala jata hai. Aur `DIV AB` karne par, bhagphal (quotient) ACC mein aur bacha sheshphal (remainder) register B mein automatic store ho jata hai. Iska physical SFR address `F0H` hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: Bit-Addressable RAM Concept -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="memory">
+                <div onclick="toggleAnswer(9)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is Bit-Addressable RAM space, and which instructions are used to manipulate it?</h4>
+                    </div>
+                    <span id="arrow-9" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-9" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 contains 16 bytes of **Bit-Addressable RAM** mapping addresses `20H` to `2FH` in the lower data memory. It provides **128 individual bits** (numbered `00H` to `7FH`) that can be tested, set, or cleared directly without affecting the rest of the bytes.</p>
+                        <p>Special bit-manipulation instructions are used to control this space directly:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400 font-mono-tech">
+                            <li><strong class="text-white">SETB bit:</strong> Sets the target bit to logic 1 (e.g., `SETB 20H.2` or bit-address `02H`).</li>
+                            <li><strong class="text-white">CLR bit:</strong> Clears the target bit to logic 0 (e.g., `CLR P1.0` or bit-address `90H`).</li>
+                            <li><strong class="text-white">CPL bit:</strong> Inverts (complements) the target bit state.</li>
+                            <li><strong class="text-white">JB / JNB bit, rel:</strong> Jumps to target label if bit is set (1) / not set (0).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar humein kisi variable mein sirf ON (1) ya OFF (0) save karna hai, toh standard processors mein humein pura 8-bit/16-bit register waste karna padta hai. 8051 mein is waste se bachane ke liye **Bit-Addressable space** di gayi hai. Hum single instructions jaise `SETB` (1 set) ya `CLR` (0 set) ka use karke pure byte ko chhede bina kisi bhi ek single bit ko control kar sakte hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: Machine Cycle Clock Division -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(10)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the 8051 Machine Cycle duration related to its Crystal frequency? Calculate the cycle time for an 11.0592 MHz crystal.</h4>
+                    </div>
+                    <span id="arrow-10" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-10" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>In the standard 8051, a single **Machine Cycle** consists of exactly **12 oscillator clock periods** (divided into 6 states, \(S_1 - S_6\), with each state containing two clock phases, \(P_1\) and \(P_2\)):</p>
+                        <p class="text-center font-bold">$$f_{\text{mc}} = \frac{f_{\text{OSC}}}{12} \quad \text{and} \quad T_{\text{mc}} = \frac{12}{f_{\text{OSC}}}$$</p>
+                        <p><strong>Calculation for \(f_{\text{OSC}} = 11.0592\text{ MHz}\) crystal:</strong></p>
+                        <p class="text-center font-bold text-cyan-400">$$f_{\text{mc}} = \frac{11.0592\text{ MHz}}{12} = 921.6\text{ kHz}$$</p>
+                        <p class="text-center font-bold text-cyan-400">$$T_{\text{mc}} = \frac{1}{921.6\text{ kHz}} \approx 1.085\ \mu\text{s}$$</p>
+                        <p>This means most single-cycle instructions (like `MOV`, `ADD`, `SETB`) execute in exactly \(1.085\ \mu\text{s}\), while two-cycle instructions (like `LCALL`, `DEC DPTR`) execute in \(2.17\ \mu\text{s}\).</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 ke andari clock management system crystal oscillator ke har 12 cycles ko mila kar <strong class="text-white">ek standard step (Machine Cycle)</strong> banati hai. Isiliye hum crystal frequency ko hamesha 12 se divide karte hain. Agar crystal \(11.0592\text{ MHz}\) ka hai, toh ek machine step ka time <strong class="text-white">\(1.085 \mu\text{s}\)</strong> banta hai. Timers isi speed par tick karte hain!
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)" class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-emerald-500 focus:ring-0">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 MPMC VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_experiments.html" class="hover:underline text-rose-400 font-bold font-mono-tech">LAUNCH LAB STATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if(answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Active emerald state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active state styling on tabs
+            const tabs = ['all', 'architecture', 'memory', 'pins'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 10; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 10";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 8) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the fundamental difference between a Microprocessor (MPU) and a Microcontroller (MCU)?", "start_ms": 0, "end_ms": 8424}, {"element_id": "a1", "text": "Answer: The difference lies in their hardware integration and application scope: Microprocessor (e.g., 8086): A standalone CPU on a single silicon chip containing only processing units (ALU, registers, control unit). It lacks on minus chip memory or peripherals, requiring external chips (RAM, ROM, I over O ports, timers) connected over system buses. This offers high flexibility and is ideal for general minus purpose high minus performance computers. Microcontroller (e.g., 8051): A complete, self minus contained \"computer on a chip.\" It integrates the CPU, RAM, ROM, I over O ports, timers, and serial communication blocks onto a single IC. This is highly compact, cost minus effective, and optimized for dedicated, single minus purpose embedded applications. Hinglish Concept: • Microprocessor (Khali Flat): Yeh ek bada, khali flat hai jise use karne ke liye aapko bed (RAM), fridge (ROM), aur furniture (Ports) bahar se lakar set karna padega. • Microcontroller (Furnished Hotel Room): Yeh ek cozy hotel room hai jahan bed, TV, cupboard sab pehle se ek hi chote room ke andar integrated hai. Sasta padta hai aur control purposes ke liye best hai!", "start_ms": 9424, "end_ms": 96904}, {"element_id": "q2", "text": "Question 2: What is the significance of the \\overline EA over VPP pin in the 8051? How does it affect program memory execution?", "start_ms": 98404, "end_ms": 108364}, {"element_id": "a2", "text": "Answer: The \\overline EA (External Access) pin (Pin 31) is an active minus low hardware input that tells the 8051 whether to fetch program instructions from internal or external ROM: When \\overline EA equals 1 (Tied to Vcc over 5V): The microcontroller starts executing code from its **internal 4KB ROM** (address space `0000H` to `0FFFH`). If the program counter (PC) exceeds `0FFFH`, execution automatically switches to external program memory (address space `1000H` to `FFFFH`). When \\overline EA equals 0 (Tied to GND over 0V): The CPU completely ignores the internal 4KB ROM, fetching all instruction codes strictly from **external program memory** (address space `0000H` to `FFFFH`). Hinglish Concept: \\overline EA pin ek hardware switch hai. Agar use High (5V) rakha, toh CPU apne ghar ki books (internal 4KB ROM) padhega. Agar space kam padhi (offset > `0FFFH`), tabhi padosi (external memory) ke paas jayega. Lekin agar use Low (0V) par gund (ground) kar diya, toh CPU ghar ki book band karke shuruat se hi padosi ki library (external ROM) se instruction bytes read karega.", "start_ms": 109364, "end_ms": 201404}, {"element_id": "q3", "text": "Question 3: What is the function of the ALE pin, and what is its frequency relationship with the crystal oscillator?", "start_ms": 202904, "end_ms": 210224}, {"element_id": "a3", "text": "Answer: The **ALE (Address Latch Enable)** pin (Pin 30) is an active minus high output signal used to demultiplex the address and data lines on Port 0 (AD 0 minus AD 7): During memory access cycles, the 8051 outputs the lower 8 bits of the address on Port 0 and asserts **ALE equals 1**. This pulse tells an external latch IC (like 74LS373) to lock the address bits. The lines then switch to act as a bidirectional data bus (D 0 minus D 7) while the address remains stable at the latch outputs. Frequency Relationship: ALE is output at a constant frequency of **1 over 6th of the crystal oscillator frequency** (XTAL): f_ ALE equals \\frac f_ OSC 6 For an 11.0592 MHz crystal, the ALE frequency is exactly: 11.0592 over 6 equals 1.8432 MHz . Hinglish Concept: 8051 ke Port 0 pins multiplexed hain—yaani wahi pins address bhi bhejte hain aur data bhi. Inhe separate karne ke liye ALE output pin use hota hai. Jab ALE high hota hai, toh address lines bahar lock ho jati hain. ALE ki speed crystal frequency ki aadhi machine minus cycle speed (f_ OSC over 6) par continuous pulses marti rehti hai.", "start_ms": 211224, "end_ms": 302544}, {"element_id": "q4", "text": "Question 4: What is the purpose of the \\overline PSEN pin, and when does it remain inactive?", "start_ms": 304044, "end_ms": 311028}, {"element_id": "a4", "text": "Answer: The \\overline PSEN (Program Store Enable) pin (Pin 29) is an active minus low output control signal that serves as the read strobe for **External Program Memory (ROM)**: During an instruction fetch from external ROM, the 8051 asserts \\overline PSEN equals 0, activating the output enable pin (\\overline OE ) of the external ROM chip to read instruction bytes. When it remains Inactive (High over 5V): 1. During program execution from the **internal 4KB ROM** (addresses `0000H` to `0FFFH`). 2. During any access to **external data memory** (RAM) using the `MOVX` instruction, where the \\overline RD or \\overline WR pins (on Port 3) are used instead. Hinglish Concept: \\overline PSEN external ROM (kitab) padhne ka hardware button hai. Jab bhi CPU ko external ROM se code fetch karna hota hai, tab yeh pin low (0 V ) ho kar external chip select ko trigger karta hai. Lekin jab CPU apni ghar ki book (internal ROM) padh raha ho ya external user variables data (RAM) ko access kar raha ho, tab \\overline PSEN chup minus chap high (5 V ) rehkar inactive rehta hai.", "start_ms": 312028, "end_ms": 400612}, {"element_id": "q5", "text": "Question 5: How does the Stack Pointer (SP) behavior in the 8051 differ from the 8086? What is its default value on reset?", "start_ms": 402112, "end_ms": 411736}, {"element_id": "a5", "text": "Answer: The 8051 and 8086 manage their stacks in completely opposite ways: Stack Direction: The 8086 stack grows downward (decrements during `PUSH`). The **8051 stack grows upward** (increments during `PUSH` operations). • During a PUSH: SP increments by 1, and the byte is written: SP less than or equal to ftarrow SP plus 1. • During a POP: The byte is read, and SP decrements by 1: SP less than or equal to ftarrow SP minus 1. Default Value on Reset: After a system reset, the 8051 SP register is initialized to **`07H`**. This points to the top of Register Bank 0. Consequently, the first stack push write operation actually starts at address **`08H`** (Register Bank 1). Programmers often relocate SP (e.g., `MOV SP, #30H`) to prevent the stack from overwriting important register banks. Hinglish Concept: 8086 ka stack niche ki taraf badhta hai (SP minus 2), lekin 8051 ka stack seedha humari plate minus rack (upward growth) ki tarah upar chadhta hai. PUSH karne par SP pehle 1 se badhta hai (SP plus 1) fir data write hota hai. Reset hone par SP default `07H` par khada hota hai, isiliye pehla PUSH seedhe address `08H` par jata hai jo ki Register Bank 1 hai.", "start_ms": 412736, "end_ms": 506456}, {"element_id": "q6", "text": "Question 6: How is the 8051 Program Status Word (PSW) register structured? How do RS1 and RS0 select register banks?", "start_ms": 507956, "end_ms": 518684}, {"element_id": "a6", "text": "Answer: The **PSW** (address `D0H`) is an 8 minus bit flag register containing status and control flags: CY (Carry), AC (Aux Carry), F0 (User Flag), RS1 & RS0 (Bank Select), OV (Overflow), and P (Parity): The control flags **RS1 (bit 4)** and **RS0 (bit 3)** determine which register bank (0 to 3) is actively mapped to RAM addresses `00H` to `1FH`: RS1 RS0 Selected Register Bank RAM Address Range 00Bank 0 (Default)00H minus 07H 01Bank 108H minus 0FH 10Bank 210H minus 17H 11Bank 318H minus 1FH Hinglish Concept: PSW register status flags ke sath bank selector switch ka kaam bhi karta hai. Isme RS1 and RS0 do bits hain. Yeh bits decide karti hain ki registers R 0 minus R 7 access karte waqt memory ke kis bank se transaction hoga. Default dono zero (`00`) hote hain, isiliye Bank 0 active rehta hai.", "start_ms": 519684, "end_ms": 597228}, {"element_id": "q7", "text": "Question 7: How is the lower 128 Bytes of internal data RAM structured and partitioned?", "start_ms": 598728, "end_ms": 605832}, {"element_id": "a7", "text": "Answer: The lower 128 bytes of on minus chip RAM (addresses `00H` to `7FH`) are divided into three distinct operational regions: Register Banks (00H minus 1FH): 32 bytes divided into 4 Register Banks (Bank 0 to 3). Each bank contains eight 8 minus bit registers, R 0 to R 7. Bit minus Addressable RAM (20H minus 2FH): 16 bytes of RAM containing 128 individual bit minus addressable storage locations, addressable from bit index `00H` to `7FH`. Scratchpad over General Purpose RAM (30H minus 7FH): 80 bytes used for dynamic program variables, temporary parameters, and stack allocations. Hinglish Concept: Lower 128 bytes ke teen kamre hain: 1. Bank rooms (`00H minus 1FH`) jahan 4 register banks rehte hain, 2. Bit minus addressable room (`20H minus 2FH`) jahan hum pure byte ke bajaye har ek bit ko separate target (`SETB` over `CLR`) kar sakte hain, aur 3. Open ground (`30H minus 7FH`) jise scratchpad ya stack data preserve karne ke liye open chhoda gaya hai.", "start_ms": 606832, "end_ms": 690256}, {"element_id": "q8", "text": "Question 8: What is the purpose of the B Register in the 8051? At what address is it mapped?", "start_ms": 691756, "end_ms": 698020}, {"element_id": "a8", "text": "Answer: The **B Register** (mapped at SFR address **`F0H`**) is an 8 minus bit, bit minus addressable register used alongside the Accumulator (ACC) during multiplication and division operations: During Multiplication (`MUL AB`): The CPU multiplies the 8 minus bit value in ACC by the 8 minus bit value in register B. The resulting 16 minus bit product is split: **ACC holds the lower 8 bits**, and **B holds the higher 8 bits**. During Division (`DIV AB`): The CPU divides the 8 minus bit value in ACC by the value in register B. The **ACC holds the Quotient**, and **B holds the Remainder**. During general code execution, B can also be used as a simple general minus purpose temporary register. Hinglish Concept: B register ka automatic specialized role sirf multiplication aur division instructions ke waqt trigger hota hai. `MUL AB` karne par 16 minus bit result ka high byte register B mein aur low byte ACC mein chala jata hai. Aur `DIV AB` karne par, bhagphal (quotient) ACC mein aur bacha sheshphal (remainder) register B mein automatic store ho jata hai. Iska physical SFR address `F0H` hai.", "start_ms": 699020, "end_ms": 778676}, {"element_id": "q9", "text": "Question 9: What is Bit minus Addressable RAM space, and which instructions are used to manipulate it?", "start_ms": 780176, "end_ms": 786776}, {"element_id": "a9", "text": "Answer: The 8051 contains 16 bytes of **Bit minus Addressable RAM** mapping addresses `20H` to `2FH` in the lower data memory. It provides **128 individual bits** (numbered `00H` to `7FH`) that can be tested, set, or cleared directly without affecting the rest of the bytes. Special bit minus manipulation instructions are used to control this space directly: SETB bit: Sets the target bit to logic 1 (e.g., `SETB 20H.2` or bit minus address `02H`). CLR bit: Clears the target bit to logic 0 (e.g., `CLR P1.0` or bit minus address `90H`). CPL bit: Inverts (complements) the target bit state. JB over JNB bit, rel: Jumps to target label if bit is set (1) over not set (0). Hinglish Concept: Agar humein kisi variable mein sirf ON (1) ya OFF (0) save karna hai, toh standard processors mein humein pura 8 minus bit over 16 minus bit register waste karna padta hai. 8051 mein is waste se bachane ke liye **Bit minus Addressable space** di gayi hai. Hum single instructions jaise `SETB` (1 set) ya `CLR` (0 set) ka use karke pure byte ko chhede bina kisi bhi ek single bit ko control kar sakte hain.", "start_ms": 787776, "end_ms": 873696}, {"element_id": "q10", "text": "Question 10: How is the 8051 Machine Cycle duration related to its Crystal frequency? Calculate the cycle time for an 11.0592 MHz crystal.", "start_ms": 875196, "end_ms": 886956}, {"element_id": "a10", "text": "Answer: In the standard 8051, a single **Machine Cycle** consists of exactly **12 oscillator clock periods** (divided into 6 states, S 1 minus S 6, with each state containing two clock phases, P 1 and P 2): f_ mc equals \\frac f_ OSC 12 and T_ mc equals \\frac 12 f_ OSC Calculation for f_ OSC equals 11.0592 MHz crystal: f_ mc equals \\frac 11.0592 MHz 12 equals 921.6 kHz T_ mc equals \\frac 1 921.6 kHz is approximately 1.085\\ mu s This means most single minus cycle instructions (like `MOV`, `ADD`, `SETB`) execute in exactly 1.085\\ mu s , while two minus cycle instructions (like `LCALL`, `DEC DPTR`) execute in 2.17\\ mu s . Hinglish Concept: 8051 ke andari clock management system crystal oscillator ke har 12 cycles ko mila kar ek standard step (Machine Cycle) banati hai. Isiliye hum crystal frequency ko hamesha 12 se divide karte hain. Agar crystal 11.0592 MHz ka hai, toh ek machine step ka time 1.085 mu s banta hai. Timers isi speed par tick karte hain!", "start_ms": 887956, "end_ms": 989524}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

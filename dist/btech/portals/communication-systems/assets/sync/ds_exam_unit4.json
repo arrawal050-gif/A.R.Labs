@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Classify the types of Binary Trees. Explain the Left minus Child Right minus Sibling (LCRS) algorithm to convert a General Tree to a Binary Tree.",
+    "start_ms": 0,
+    "end_ms": 12072
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: 1. Binary Tree Classifications: Full Binary Tree: Every node other than leaves has exactly 0 or 2 children. No node contains a single child. Complete Binary Tree: All levels are completely filled except possibly the last, which must be filled progressively from left to right. Perfect Binary Tree: All internal nodes have exactly two children, and all leaf nodes reside on the exact same depth level. Total nodes N at height h satisfies: N equals 2 raised to the power of h plus 1 minus 1. 2. Left minus Child Right minus Sibling (LCRS) Conversion Rules: To represent a general tree dynamically as a binary tree, we map node pointers using two strict rules: • Left Pointer: Points directly to the **first over eldest child** of the current node in the general tree. • Right Pointer: Points directly to the **immediate sibling** (next node on the same level) of the current node. This structure maps multi minus way branches into standard, highly efficient binary nodes. Hinglish Concept: General Tree me ek parent ke dheron bacche ho sakte hain, jise memory me store karna complex hai. Isiliye hum LCRS (Left minus Child Right minus Sibling) rule lagate hain. Parent ke left pointer par sirf uske sabse bade bacche (Left Child) ka haath dete hain. Baaki bacchon ko ek minus dusre ka haath pakda dete hain (Right Sibling). Isse poora complex tree ek systematic binary layout me adjust ho jata hai!",
+    "start_ms": 13072,
+    "end_ms": 112096
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Explain the three cases of deleting a node from a Binary Search Tree (BST).",
+    "start_ms": 113596,
+    "end_ms": 120148
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Deleting a node from a BST requires restructuring pointers to preserve the BST property: Left Subtree < Root < Right Subtree . The operation is divided into three distinct cases based on the target node's children: Case 1: Node is a Leaf (0 Children): Simply delete the node and set the corresponding parent's child pointer (left or right) to NULL. Complexity: O(1) after finding the node. Case 2: Node has exactly One Child: Bypass the node. Connect the target node's single child directly to its parent node, then free the memory of the target node. Complexity: O(1) pointer adjustment. Case 3: Node has Two Children: You cannot delete the node directly. Instead: Find the **Inorder Successor** (the smallest value in its right subtree) or the **Inorder Predecessor** (the largest value in its left subtree). Copy the successor's data value into the target node. Recursively delete the successor node (which is guaranteed to fall under Case 1 or Case 2, making its removal straightforward). Hinglish Concept: BST se node hatane ke 3 rules hain: • Case 1 (Leaf): Us khali patte ko direct kat do. • Case 2 (1 Child): Us node ko bypass karke uske akele bacche ko direct dada (parent) se connect kar do. • Case 3 (2 Children): Yeh sabse important hai! Aap direct delete nahi kar sakte. Aapko uske right side ke sabse chote padosi (Inorder Successor) ko uthakar uski jagah bithana padega, aur fir us padosi ke purane empty node ko delete karna hoga.",
+    "start_ms": 121148,
+    "end_ms": 225884
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What are AVL Trees? Explain the four types of rotations (LL, RR, LR, RL) used to rebalance an AVL Tree with examples.",
+    "start_ms": 227384,
+    "end_ms": 238760
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: An **AVL Tree** is a self minus balancing Binary Search Tree where the heights of the left and right subtrees of any node differ by at most 1. This difference is called the **Balance Factor (BF)**: BF equals Height ( Left Subtree ) minus Height ( Right Subtree ) in \\ minus 1, 0, 1\\ If an insertion or deletion causes |BF| greater than or equal to 2, the tree is unbalanced. We restore balance using one of four rotations: 1. LL Rotation (Single Right Rotation): Triggered when a node is inserted into the left subtree of the left child. We perform a single right rotation around the parent node to restore balance. Example: Tree 30 \\to 20 \\to 10 is balanced by rotating 20 to the root, making 10 its left child and 30 its right child. 2. RR Rotation (Single Left Rotation): Triggered when a node is inserted into the right subtree of the right child. We perform a single left rotation around the parent node. Example: Tree 10 \\to 20 \\to 30 is balanced by rotating 20 to the root, making 10 its left child and 30 its right child. 3. LR Rotation (Left minus Right Double Rotation): Triggered when a node is inserted into the right subtree of the left child (forming a zigzag shape). We perform a left rotation on the child node first, converting it to an LL case, and then a right rotation on the parent node. 4. RL Rotation (Right minus Left Double Rotation): Triggered when a node is inserted into the left subtree of the right child. We perform a right rotation on the child node first, converting it to an RR case, and then a left rotation on the parent node. Hinglish Concept: Standard BST me agar sorted data (10, 20, 30) insert kar dein, toh tree skewed (ek sidhi dandi jaisa) ho jata hai, jisse search speed slow ho jati hai. AVL Tree isko automatic balance karta hai. Agar kisi node ka balance factor plus 2 ya minus 2 ho jaye, toh hum rotations lagate hain. Agar tilted line ek taraf ho (LL ya RR), toh hum **Single Rotation** lagate hain. Agar zigzag tilted ho (LR ya RL), toh pehle use straight karte hain fir rotate karte hain (**Double Rotation**).",
+    "start_ms": 239760,
+    "end_ms": 389904
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Define Minimum Cost Spanning Tree (MST). Differentiate between Prim's and Kruskal's algorithms.",
+    "start_ms": 391404,
+    "end_ms": 399540
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: A **Spanning Tree** of a connected, undirected graph is a subgraph that connects all vertices of the graph with the minimum number of edges, without forming any cycles. For a graph with V vertices, the spanning tree must have exactly **V minus 1 edges**. The **Minimum Cost Spanning Tree (MST)** is the spanning tree where the sum of the weights of the edges is minimized. PARAMETER PRIM'S ALGORITHM KRUSKAL'S ALGORITHM Core Strategy **Vertex minus Based**: Starts from a single root vertex and grows the tree by adding adjacent nodes. **Edge minus Based**: Sorts all edges in the graph in ascending order and adds them one by one. Cycle Prevention Naturally avoids cycles by selecting only edges that connect visited vertices to unvisited ones. Explicitly checks for cycles using disjoint set structures (Union minus Find) before adding each edge. Graph Suitability Highly efficient for **dense graphs** (many edges). Highly efficient for **sparse graphs** (fewer edges). Time Complexity O(V raised to the power of 2) with adjacency matrix, or O(E \\log V) with Fibonacci heap. O(E \\log E) or O(E \\log V) due to sorting step. Hinglish Concept: Spanning tree ka matlab hai saare shehron (vertices) ko connect karna bina kisi loop over circle ke. • Prim's (Vertex minus based): Yeh Indore (starting node) se shuru karega aur usse connect hone wale sabse saste road ko pakad kar aage badhega (connected components grow karega). • Kruskal's (Edge minus based): Yeh pure desh ke roads ko saste se mehnge rates me sort kar dega aur bina connected component soche, sabse sasti roads uthana shuru karega. Bas cycle check lagata jayega taaki loop na bane!",
+    "start_ms": 400540,
+    "end_ms": 513916
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Write C plus plus functions to implement the three recursive traversals (Preorder, Inorder, and Postorder) of a Binary Tree.",
+    "start_ms": 515416,
+    "end_ms": 524968
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: C plus plus Recursive Implementations: struct Node int data; Node* left; Node* right; Node(int val) : data(val), left(nullptr), right(nullptr) ; over over 1. Inorder Traversal (Left minus > Root minus > Right) void inorder(Node* root) if (root equals equals nullptr) return; inorder(root minus >left); over over Visit Left Subtree std::cout << root minus >data << \" \"; over over Visit Root Node inorder(root minus >right); over over Visit Right Subtree over over 2. Preorder Traversal (Root minus > Left minus > Right) void preorder(Node* root) if (root equals equals nullptr) return; std::cout << root minus >data << \" \"; over over Visit Root Node preorder(root minus >left); over over Visit Left Subtree preorder(root minus >right); over over Visit Right Subtree over over 3. Postorder Traversal (Left minus > Right minus > Root) void postorder(Node* root) if (root equals equals nullptr) return; postorder(root minus >left); over over Visit Left Subtree postorder(root minus >right); over over Visit Right Subtree std::cout << root minus >data << \" \"; over over Visit Root Node Hinglish Concept: Traversals ka recursive code bohot simple aur chota hota hai. Bas print statement ki position badalni hoti hai: • Preorder: Print statement dono recursive calls ke pehle hota hai (Root minus Left minus Right). • Inorder: Print statement dono calls ke beech me hota hai (Left minus Root minus Right). BST me isse hamesha sorted elements milte hain! • Postorder: Print statement dono calls ke baad me hota hai (Left minus Right minus Root).",
+    "start_ms": 525968,
+    "end_ms": 639344
+  }
+]

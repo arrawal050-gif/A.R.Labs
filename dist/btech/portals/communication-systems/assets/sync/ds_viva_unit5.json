@@ -1,0 +1,146 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the difference between Internal and External sorting? When is external sorting required?",
+    "start_ms": 0,
+    "end_ms": 7032
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Internal Sorting: Occurs entirely within the computer's primary random minus access memory (RAM). This is chosen when the dataset size is small enough to fit into memory, allowing extremely fast random minus access reads and writes. (Examples: Quick Sort, Bubble Sort, Insertion Sort). External Sorting: Required when the dataset size is too massive to fit into RAM, forcing the data to reside in slower secondary storage (like SSDs over HDDs). The algorithm loads small pieces of data into memory, sorts them, writes them back to disk as temporary files, and recursively merges them (Example: External Merge Sort). Hinglish Concept: Internal sorting tab hota hai jab data ka size chota ho aur hum poore data ko ek sath RAM me load karke jaldi minus jaldi sort kar sakein. Lekin agar data bohot bada ho (jaise GBs ya TBs me), to hum use ek sath RAM me nahi rakh sakte. Aise me hum chunk minus by minus chunk data memory me lane aur disk par save karne ke liye External Sorting (jaise External Merge Sort) ka use karte hain.",
+    "start_ms": 8032,
+    "end_ms": 81616
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the difference between Stable and Unstable sorting algorithms? Give examples.",
+    "start_ms": 83116,
+    "end_ms": 90052
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Stable Sort: Maintains the relative spatial order of duplicate over equal records after the array is sorted. If key value of item A equals B, and A appears before B initially, A will remain before B in the sorted array (Examples: Merge Sort, Insertion Sort, Bubble Sort). Unstable Sort: Does not guarantee relative spatial preservation of equal keys. The elements might get swapped arbitrarily during partition over selection cycles (Examples: Quick Sort, Heap Sort, Selection Sort, Shell Sort). Hinglish Concept: Agar array me do duplicate numbers hain (jaise do `5`), aur stable sort lagaya, to jo `5` pehle tha wo sorted output me bhi pehle hi rahega. Agar unka aapsi relative order badal jata hai, to wo unstable sorting hai. Selection, Quick, aur Heap sort unstable hote hain jabki Bubble, Insertion, aur Merge sort stable hote hain.",
+    "start_ms": 91052,
+    "end_ms": 149852
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Why is Bubble Sort called a \"sinking sort\"? How can we optimize it to run in O(N) time?",
+    "start_ms": 151352,
+    "end_ms": 158144
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: It is called sinking sort because smaller elements gradually \"sink\" to the beginning of the array, while larger elements \"bubble up\" to the end of the array, pass minus by minus pass. Optimization: A standard bubble sort runs in O(N raised to the power of 2) comparisons regardless of the input array pattern. By introducing a boolean flag (e.g. `swapped`), we can track if any swap happened during an inner loop pass. If `swapped equals equals false`, it implies the array is already sorted, so we break early. For a pre minus sorted array, this optimized version needs only N minus 1 comparisons, executing in O(N) best minus case time. Hinglish Concept: Bubble sort me hum padosi numbers ko check karke aage minus piche swap karte hain. Sabse bada value har round ke baad glass ke bubble ki tarah upar (aakhir me) chala jata hai. Agar hum ek check lagayein ki pure pass me ek bhi swap nahi hua (matlab array already sorted hai), to hum loop se bahar nikal sakte hain. Is optimization se sorted array me time limit ghat kar sirf O(N) reh jati hai.",
+    "start_ms": 159144,
+    "end_ms": 232680
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Why does Selection Sort always execute in O(N raised to the power of 2) time across all cases? What is its unique advantage?",
+    "start_ms": 234180,
+    "end_ms": 243924
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Selection sort is strictly non minus adaptive. In each of the N minus 1 outer iterations, the algorithm must scan the entire remaining unsorted sub minus array to find the minimum element. The number of comparison operations is mathematically fixed to: Comparisons equals N(N minus 1) over 2 equals O(N raised to the power of 2) Thus, Selection Sort runs in O(N raised to the power of 2) time for best, average, and worst cases. Advantage: The unique advantage is that it performs at most O(N) swaps (specifically, maximum N minus 1 swaps). It minimizes write cycles, which is highly beneficial in flash memory or hardware systems where writing data is significantly more expensive than reading. Hinglish Concept: Selection sort bohot linear chalta hai. Use isse matlab nahi ki data pehle se sorted hai ya nahi, wo har element ke liye pure bachay hue array ko scan karke sabse chota elements dhoondhega hi. Isliye best case me bhi ye O(N raised to the power of 2) comparisons leta hai. Par iska bada fayda ye hai ki poore process me elements ki swapping maximum N minus 1 baar hi hoti hai, jo ki flash memories me memory wear minus out bachata hai.",
+    "start_ms": 244924,
+    "end_ms": 327244
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: How does Insertion Sort work? Why is it highly efficient for nearly sorted datasets?",
+    "start_ms": 328744,
+    "end_ms": 335296
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: Insertion sort works by dividing the array conceptually into a sorted prefix and an unsorted suffix. It picks elements sequentially from the unsorted region and inserts them into their correct sorted position inside the prefix region by shifting larger elements one position to the right (like arranging playing cards). Nearly Sorted Datasets: For an already sorted or nearly sorted array, the inner loop shifting condition fails almost immediately. This results in an O(N) time complexity with only N minus 1 comparisons in the best case. The algorithm has negligible administrative overhead, making it faster than Quick over Merge Sort for very small arrays (e.g. N < 15). Hinglish Concept: Insertion sort cards set karne jaisa hai. Hum ek card ko uthate hain (key) aur use left side ke sorted area me check karke insert karte hain. Agar numbers pehle se hi thode organized (nearly sorted) hain, to cards ko piche slide karne ki mehnat (shifting loops) bohot kam ho jati hai. Isliye ye small and partially sorted sets ke liye super fast chal jata hai.",
+    "start_ms": 336296,
+    "end_ms": 407552
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: Explain the partitioning step in Quick Sort. When does its time complexity collapse to O(N raised to the power of 2)?",
+    "start_ms": 409052,
+    "end_ms": 417668
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Partitioning: It selects a pivot element (e.g. the last element in Lomuto's scheme) and rearranges the array so that all elements smaller than or equal to the pivot are placed to its left, and all larger elements are placed to its right, positioning the pivot at its exact sorted index. Worst minus case Collapse: If the input array is already sorted (ascending over descending) and we always pick a boundary element (like the last element) as the pivot, the partition splits are extremely skewed (size 0 and N minus 1). The recurrence collapses to: T(N) equals T(N minus 1) plus O(N) equals O(N raised to the power of 2) Hinglish Concept: Quick sort me partition ka matlab hai ki pivot ke left me choti values aur right me badi values set kar dena. Agar array pehle se hi fully sorted ho aur hum aakhri element ko pivot chunein, to hume divide karne par ek side 0 aur dusri side N minus 1 elements milenge. Har step par yahi unbalanced partition banne se code recursively slow ho jata hai aur complexity O(N raised to the power of 2) ban jati hai.",
+    "start_ms": 418668,
+    "end_ms": 492492
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is the recurrence relation for Merge Sort? Why does it require O(N) space?",
+    "start_ms": 493992,
+    "end_ms": 500376
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: Recurrence Relation: In all execution cases (best, average, worst), Merge Sort recursively splits the array into two equal halves. This results in the strict recurrence relation: T(N) equals 2T(N over 2) plus O(N) According to Master's Theorem, this evaluates to a guaranteed O(N \\log N) time complexity. Space Penalty: Merging two sorted subarrays in minus place without using extra memory takes O(N raised to the power of 2) shift operations, which ruins the time bound. To achieve linear O(N) merge operations, we must copy the elements into an auxiliary temporary array and select them back in order. Hence, it requires O(N) helper space. Hinglish Concept: Merge sort hamesha array ko beech se do barabar hisso me todta hai, isliye iska formula hamesha T(N) equals 2T(N over 2) plus O(N) banta hai aur time fix O(N \\log N) rehta hai. Par issue ye hai ki split elements ko wapas order me jodne (merge karne) ke liye ek temporary array ki zaroorat padti hai, jis wajah se ye algorithm memory me O(N) space consume karta hai.",
+    "start_ms": 501376,
+    "end_ms": 584440
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: Why is Quick Sort practically faster than Merge Sort and Heap Sort in production?",
+    "start_ms": 585940,
+    "end_ms": 592084
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: Locality of Reference: Quick sort performs partitioning in minus place and reads contiguous memory blocks. This leverages modern CPU cache hierarchies, keeping cache misses to a minimum. No Allocation Overhead: Unlike Merge sort, which allocates and frees auxiliary arrays continuously during recursion, Quick sort uses zero extra helper arrays. Fewer Tree Pointer Jumps: Heap sort references indexes like 2i plus 1 and 2i plus 2 which forces the CPU to jump non minus contiguously in memory, leading to continuous cache misses. Worst minus Case Avoidance: By implementing randomized pivots or Median minus of minus Three techniques, the probability of encountering the O(N raised to the power of 2) worst case in production is statistically negligible. Hinglish Concept: Quick sort in minus place swap karta hai aur sequential data access use karta hai, jisse CPU cache memory fatfat data read karti hai (good locality). Merge sort me memory memory allocation cycles bar minus bar chalte hain, aur Heap sort me indexes randomly skip hote hain (jaise tree links) jis se speed slow ho jati hai. Randomized pivot se Quick Sort ka worst case bypass ho jata hai, isliye systems me isse sabse fast mana jata hai.",
+    "start_ms": 593084,
+    "end_ms": 678476
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is a Binary Heap? Detail parent minus child index relations in a 0 minus indexed array.",
+    "start_ms": 679976,
+    "end_ms": 687920
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: A **Binary Heap** is a complete binary tree (all levels are completely filled except possibly the lowest, which is filled from left to right) stored inside a single linear array without pointers. In a **Max minus Heap**, every parent node's value is greater than or equal to its children. In a **Min minus Heap**, parent node values are less than or equal to children. 0 minus indexed Array Mapping: Left Child of index i equals 2i plus 1 Right Child of index i equals 2i plus 2 Parent of index i equals \\lfloor (i minus 1) over 2 \\rfloor Hinglish Concept: Binary Heap ek complete binary tree hai jisme bina pointers ke directly array me data store kiya jata hai. Max minus heap me topmost value hamesha sabse badi hoti hai. Array me parent aur child ke addresses fix hote hain: parent i ke children hamesha 2i plus 1 aur 2i plus 2 par honge, aur child i ka parent hamesha math floor logic `(i minus 1) over 2` par milega.",
+    "start_ms": 688920,
+    "end_ms": 754872
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: Explain the role of the `heapify()` routine. What is the time complexity of Heap Sort?",
+    "start_ms": 756372,
+    "end_ms": 762636
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: heapify(): A recursive down minus heap routine that maintains the max minus heap property. Given an array, its size, and a target root index i, it compares the root with its left and right children. If a child is larger, it swaps the root with that child and recursively heapifies the affected subtree to sink the smaller parent value down. Heap Sort Process & Complexity: Build Max minus Heap from the input array in minus place: takes O(N) time. Repeatedly swap root (index 0, largest) with the last unsorted element, shrink heap size, and call `heapify(0)` to restore balance. This takes N steps of O(\\log N) each. Thus, Heap Sort guarantees a time complexity of O(N \\log N) in best, average, and worst cases, and requires O(1) auxiliary space. Hinglish Concept: `heapify()` function Max minus Heap property ko maintain karta hai. Agar root element baccho se chota hai, to use largest child ke sath swap karke neeche dhakel deta hai. Heap sort me pehle hum array ko Max minus Heap banate hain ( O(N) ), fir top elements ko nikal kar end me swap karte jate hain aur bache elements par `heapify` lagate hain. Iski performance constant space O(1) ke sath absolute guaranteed O(N \\log N) rehti hai.",
+    "start_ms": 763636,
+    "end_ms": 853252
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: How does Shell Sort optimize Insertion Sort? What is a gap sequence?",
+    "start_ms": 854752,
+    "end_ms": 860368
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: Standard Insertion Sort is slow because it only compares and shifts adjacent elements (gap equals 1), causing a high volume of copy operations if a small value is at the far right. Shell Sort generalizes this by comparing elements separated by a gap. Gap Sequence: The gap starts large (e.g. gap equals N over 2) and decreases (e.g. N over 4, N over 8, and so on , 1). Elements at distance gap are compared and sorted using an insertion minus sort subroutine. By sorting distant elements first, small values move to their correct side quickly. When the final pass with gap equals 1 runs as a standard insertion sort, the array is nearly sorted, reducing element shifts to near zero. Hinglish Concept: Insertion sort me adjacent element swap hone ke karan data khisakane me bohot cycles waste hote hain. Shell sort isme ek `gap` concept lata hai. Pehle hum door minus door ke elements ko check karke swap karte hain aur fir gap ko chota karte jate hain. Last pass me jab gap 1 (standard insertion sort) hota hai, tab tak array almost sorted ho chuka hota hai aur shifts na ke barabar karne padte hain.",
+    "start_ms": 861368,
+    "end_ms": 938456
+  },
+  {
+    "element_id": "q12",
+    "text": "Question 12: How does Radix Sort sort numbers without direct comparisons? Why does it require a stable sort subroutine?",
+    "start_ms": 939956,
+    "end_ms": 947612
+  },
+  {
+    "element_id": "a12",
+    "text": "Answer: Radix sort is a non minus comparison sorting algorithm that avoids the Big Omega(N \\log N) lower bound. It sorts numbers digit minus by minus digit, starting from the Least Significant Digit (LSD) to the Most Significant Digit (MSD). Stable Sort Requirement: At each digit position (e.g. units, tens, hundreds), we distribute elements into 10 buckets (0 minus 9) using a subroutine (typically Counting Sort). This subroutine must be stable. If it is unstable, the sorting order established in previous digit passes will be scrambled and overwritten during the current digit pass, rendering the entire sort incorrect. Time Complexity: O(d times (N plus k)) where d is the number of digits and k is the digit base (radix). Hinglish Concept: Radix sort data ko aapas me compare nahi karta. Ye numbers ko unit place (last digit), fir tens place, fir hundreds place par discrete stable sorting (Counting Sort) laga kar sort karta hai. Counting sort ka stable hona isliye zaroori hai kyuki agar wo unstable hua, to tens place sort karte waqt units place ki pehle se ki hui sorting bigad jayegi. Iska time complexity linear O(d times (N plus k)) hota hai.",
+    "start_ms": 948612,
+    "end_ms": 1032804
+  }
+]

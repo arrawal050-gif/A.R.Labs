@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Experiment - AM Lab Bench</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Glowing Terminal Jacks */
+        .jack-terminal {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+        .jack-terminal:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px currentColor;
+        }
+        .jack-terminal.selected-jack {
+            animation: pulse-border 1.2s infinite alternate;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 4px currentColor; transform: scale(1.05); }
+            100% { box-shadow: 0 0 20px currentColor; transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <!-- Active Patch Cords SVG Rendering Layer -->
+    <svg id="patchCordLayer" class="absolute inset-0 w-full h-full pointer-events-none z-50"></svg>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-purple-400 mb-1">
+                    <a href="index.html" class="hover:text-purple-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIRTUAL EXPERIMENT BENCH</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-500">
+                    Experiment 1: Amplitude Modulation & Demodulation
+                </h1>
+                <p class="text-[11px] font-mono-tech text-slate-400 mt-1">SVVV Indore • Department of EEE • Code: BTECIOT501</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit1detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit1exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="unit1viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+            </div>
+        </header>
+
+        <!-- LAB OBJECTIVES & INFO RIBBON -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="lg:col-span-2 glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div class="space-y-2 text-xs">
+                    <span class="font-mono-tech text-purple-400 uppercase font-bold text-[10px] tracking-wider block">EXPERIMENT PROFILE</span>
+                    <h3 class="text-base font-bold text-slate-100">DSB-C, DSB-SC & SSB-SC Characterization</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        <strong>Aim:</strong> To study the generation & demodulation of Double Sideband with Carrier (DSB-C), Double Sideband Suppressed Carrier (DSB-SC), and Single Sideband (SSB-SC) signals, and to calculate the Modulation Index \(m\) using both peak measurements and the CRO trapezoidal method.
+                    </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-850 grid grid-cols-3 text-[10px] text-slate-500 font-mono-tech">
+                    <span>STATUS: ONLINE</span>
+                    <span class="text-center">BENCH: ST2101</span>
+                    <span class="text-right">SVVV LAB-3</span>
+                </div>
+            </div>
+
+            <!-- DYNAMIC CONNECTION CONTROLLER -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <span class="font-mono-tech text-amber-400 uppercase font-bold text-[10px] tracking-wider block">ACTIVE CONNECTOR STATUS</span>
+                    <h4 class="text-xs font-bold text-slate-200 mt-2">Wiring Instructions:</h4>
+                    <p class="text-slate-400 text-xs mt-1 leading-relaxed">
+                        1. Click any <span class="text-cyan-400 font-bold">TP Jack</span> on the Scitech kit.<br>
+                        2. Click a <span class="text-purple-400 font-bold">CH Jack</span> on the CRO to connect a glowing wire.<br>
+                        3. Switch CRO modes to view waves.
+                    </p>
+                </div>
+                <div class="mt-4 flex gap-2 font-mono-tech text-[10px]">
+                    <button id="btnResetWiring" class="w-full bg-slate-950 hover:bg-slate-900 border border-slate-800 text-red-400 hover:text-red-300 py-1.5 font-bold rounded-lg transition-colors">
+                        RESET PATCH CORDS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN LAB BENCH AREA (KIT & CRO) -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-8 mb-10 items-stretch">
+            
+            <!-- VIRTUAL SCITECH AM MODULE ST2101 (XL: 7) -->
+            <div class="xl:col-span-7 glass-panel p-6 rounded-3xl border border-slate-800 flex flex-col justify-between relative overflow-hidden bg-slate-950/20 shadow-2xl">
+                <!-- Branding Header -->
+                <div class="flex justify-between items-center border-b border-slate-800/80 pb-4 mb-6">
+                    <div class="font-mono-tech text-xs">
+                        <span class="text-cyan-400 font-extrabold tracking-widest text-sm">SCITECH</span>
+                        <span class="text-slate-500 ml-1">ST2101 AM/DSB/SSB KIT</span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono-tech text-[10px]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-400">POWER: ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                    <!-- SECTION A: AUDIO SIGNAL GENERATOR -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-mono-tech text-cyan-400 font-bold text-[10px] uppercase block tracking-wider mb-2">A. Audio Signal Generator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-4">
+                                Configures the baseband message signal \(m(t)\) fed to the modulating circuits.
+                            </p>
+                            
+                            <!-- Generator sliders -->
+                            <div class="space-y-4">
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-400">MESSAGE AMP (Am)</span>
+                                        <span class="text-cyan-400 font-bold" id="lblAm">2.5 V</span>
+                                    </div>
+                                    <input id="sliderAm" type="range" min="0" max="5" value="2.5" step="0.1" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-400">MESSAGE FREQ (Fm)</span>
+                                        <span class="text-cyan-400 font-bold" id="lblFm">2.0 kHz</span>
+                                    </div>
+                                    <input id="sliderFm" type="range" min="1" max="10" value="2" step="0.5" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TP1 message jack -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase">TP1: MESSAGE OUT</span>
+                            <div id="jack-tp1" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-cyan-500 text-cyan-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">1</div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION B: CARRIER GENERATOR & MODULATOR SELECTOR -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[220px]">
+                        <div>
+                            <span class="font-mono-tech text-amber-500 font-bold text-[10px] uppercase block tracking-wider mb-2">B. Carrier Wave Generator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-4">
+                                Configures the high-frequency carrier wave parameters \(c(t)\).
+                            </p>
+                            
+                            <!-- Carrier controls -->
+                            <div class="space-y-4">
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-400">CARRIER AMP (Ac)</span>
+                                        <span class="text-amber-500 font-bold" id="lblAc">4.0 V</span>
+                                    </div>
+                                    <input id="sliderAc" type="range" min="2" max="5" value="4.0" step="0.1" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-400">CARRIER FREQ (Fc)</span>
+                                        <span class="text-amber-500 font-bold" id="lblFc">100 kHz</span>
+                                    </div>
+                                    <input id="sliderFc" type="range" min="50" max="150" value="100" step="5" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TP2 carrier jack -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase">TP2: CARRIER OUT</span>
+                            <div id="jack-tp2" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-amber-500 text-amber-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION C: MODULATION PROCESSOR & FILTER STAGE -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <!-- Modulator output stage -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[180px]">
+                        <div>
+                            <span class="font-mono-tech text-purple-400 font-bold text-[10px] uppercase block tracking-wider mb-2">C. Modulator Stage</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-3">
+                                Combines audio and carrier signals according to selected modulation technique.
+                            </p>
+                            
+                            <!-- Mode selection switches -->
+                            <div class="grid grid-cols-3 gap-1 bg-slate-950 p-1.5 rounded-xl text-[10px] font-mono-tech uppercase font-bold text-slate-400 mt-2">
+                                <button id="btnDsb" onclick="setModScheme('dsb')" class="py-1.5 rounded-lg text-center transition-all bg-purple-500 text-black shadow-lg">DSB-C</button>
+                                <button id="btnDsbsc" onclick="setModScheme('dsbsc')" class="py-1.5 rounded-lg text-center transition-all hover:bg-slate-900">DSB-SC</button>
+                                <button id="btnSsb" onclick="setModScheme('ssb')" class="py-1.5 rounded-lg text-center transition-all hover:bg-slate-900">SSB-SC</button>
+                            </div>
+                        </div>
+
+                        <!-- TP3 modulated output -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase">TP3: MODULATOR OUT</span>
+                            <div id="jack-tp3" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-purple-500 text-purple-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">3</div>
+                        </div>
+                    </div>
+
+                    <!-- Envelope detector / demodulator filter stage -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[180px]">
+                        <div>
+                            <span class="font-mono-tech text-rose-400 font-bold text-[10px] uppercase block tracking-wider mb-2">D. Demodulator Filter Stage</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-3">
+                                Rectifies and filters the modulated wave to recover the message signal.
+                            </p>
+                            
+                            <!-- RC Filter tuning slider -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono-tech text-[10px]">
+                                    <span class="text-slate-400">RC CONSTANT (\(\tau\))</span>
+                                    <span class="text-rose-400 font-bold" id="lblRC">Optimized</span>
+                                </div>
+                                <input id="sliderRC" type="range" min="1" max="3" value="2" step="1" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- TP4 demodulated output -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase">TP4: DEMODULATOR OUT</span>
+                            <div id="jack-tp4" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-rose-500 text-rose-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OSCILLOSCOPE (CRO) HARDWARE INTERFACE (XL: 5) -->
+            <div class="xl:col-span-5 bg-[#1e293b] p-6 rounded-3xl border-4 border-slate-500 shadow-2xl flex flex-col justify-between min-h-[500px]">
+                <div>
+                    <!-- Scope header -->
+                    <div class="flex justify-between items-center border-b border-slate-700/60 pb-3 mb-4">
+                        <span class="text-[10px] font-mono-tech font-bold text-slate-300 uppercase tracking-widest">OSCILLOSCOPE TRC-201</span>
+                        <div class="flex items-center gap-1.5 font-mono-tech text-[9px] text-slate-400">
+                            <span id="croIndicator" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>TRIGGER: AUTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Scope CRT View Screen -->
+                    <div class="bg-[#022c22] border-4 border-slate-950 rounded-xl p-2 relative overflow-hidden mb-6 flex items-center justify-center h-64 shadow-[inner_0_4px_8px_rgba(0,0,0,0.8)]">
+                        <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                        <canvas id="croCanvas" class="w-full h-full block bg-[#042f1a]"></canvas>
+                    </div>
+
+                    <!-- Dynamic CRT Telemetry Readings -->
+                    <div class="grid grid-cols-2 gap-4 bg-slate-950/80 p-3 rounded-xl border border-slate-800/50 font-mono-tech text-[10px] text-slate-400 mb-6">
+                        <div>
+                            <span class="text-slate-500 block">CH1 INPUT FEED:</span>
+                            <span id="lblCh1Wiring" class="text-cyan-400 font-bold uppercase">DISCONNECTED</span>
+                        </div>
+                        <div class="border-l border-slate-800 pl-4">
+                            <span class="text-slate-500 block">CH2 INPUT FEED:</span>
+                            <span id="lblCh2Wiring" class="text-cyan-400 font-bold uppercase">DISCONNECTED</span>
+                        </div>
+                    </div>
+
+                    <!-- Scope Control Knobs and Switches -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Horizontal timebases -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/40 space-y-3 text-xs font-mono-tech">
+                            <label class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">HORIZONTAL SETS</label>
+                            
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px] text-slate-300">
+                                    <span>TIME/DIV</span>
+                                    <span class="text-cyan-400" id="lblTimeDiv">1.0 ms</span>
+                                </div>
+                                <input id="knobTime" type="range" min="5" max="25" value="10" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Vertical channels and dual modes -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/40 space-y-3 text-xs font-mono-tech">
+                            <label class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">CHANNEL CONFIG</label>
+                            
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-[10px] text-slate-300">
+                                    <span>VOLTS/DIV</span>
+                                    <span class="text-cyan-400" id="lblVoltsDiv">1.0 V</span>
+                                </div>
+                                <input id="knobVolts" type="range" min="10" max="50" value="25" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode Selectors Grid -->
+                    <div class="grid grid-cols-4 gap-1 bg-slate-950 p-1.5 rounded-xl text-[9px] font-mono-tech uppercase font-bold text-slate-400 mt-4">
+                        <button id="modeCh1" onclick="setCroMode('ch1')" class="py-1 rounded bg-purple-500 text-black shadow-lg text-center transition-all">CH1</button>
+                        <button id="modeCh2" onclick="setCroMode('ch2')" class="py-1 rounded text-center transition-all hover:bg-slate-900">CH2</button>
+                        <button id="modeDual" onclick="setCroMode('dual')" class="py-1 rounded text-center transition-all hover:bg-slate-900">Dual</button>
+                        <button id="modeXy" onclick="setCroMode('xy')" class="py-1 rounded text-center transition-all hover:bg-slate-900">X-Y (Trap)</button>
+                    </div>
+                </div>
+
+                <!-- Input connection jacks on CRO -->
+                <div class="border-t border-slate-700/60 pt-6 mt-6 flex justify-between items-center text-xs font-mono-tech">
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] text-slate-400 font-bold">CH1 INPUT:</span>
+                        <div id="jack-ch1" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-blue-500 text-blue-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">C1</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] text-slate-400 font-bold">CH2 INPUT:</span>
+                        <div id="jack-ch2" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-emerald-500 text-emerald-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">C2</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAB CALCULATOR & EXPERIMENTAL RESULTS PANEL -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+            <!-- Part 1: Real-time calculation helper -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <span class="font-mono-tech text-cyan-400 font-bold text-[10px] uppercase block tracking-wider mb-2">Modulation Index Calculator (Vmax & Vmin)</span>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                        When DSB-C (Standard AM) mode is selected and connected to the CRO, you can measure the maximum peak amplitude (\(V_{max}\)) and the minimum peak amplitude (\(V_{min}\)) of the envelope to calculate the modulation index:
+                    </p>
+                    
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs space-y-2 text-slate-400">
+                        <div class="flex justify-between">
+                            <span>Peak Envelope Max (Vmax):</span>
+                            <span id="txtVmax" class="text-cyan-400 font-bold">6.50 V</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Peak Envelope Min (Vmin):</span>
+                            <span id="txtVmin" class="text-emerald-400 font-bold">1.50 V</span>
+                        </div>
+                        <div class="flex justify-between border-t border-slate-800 pt-2 text-white">
+                            <span>Modulation Index (m):</span>
+                            <span id="txtM" class="text-amber-400 font-bold">0.63</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-cyan-950/20 rounded-xl border border-cyan-900/30 text-[11px] text-cyan-300 font-mono-tech leading-relaxed">
+                    <strong>Trap-Method Rule:</strong> Switch the CRO to <strong class="text-white">X-Y mode</strong> to observe the modulation trapezoid! The larger vertical height corresponds to \(V_{max}\) and the smaller to \(V_{min}\).
+                </div>
+            </div>
+
+            <!-- Part 2: Dynamic Lab Sheet generation form -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <span class="font-mono-tech text-purple-400 font-bold text-[10px] uppercase block tracking-wider mb-2">Automated Lab Report Generation</span>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                        Fill in your student credentials below. Submit to compile and print the completed Experiment 1 Lab Sheet containing your active readings and calculations!
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 font-mono-tech text-xs">
+                        <div class="space-y-1">
+                            <label class="text-slate-500 block">STUDENT NAME:</label>
+                            <input id="studentName" type="text" placeholder="John Doe" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-purple-500 text-white">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-slate-500 block">ROLL NUMBER:</label>
+                            <input id="studentRoll" type="text" placeholder="0801EC211045" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-purple-500 text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-2">
+                    <button onclick="compileLabReport()" class="w-full bg-purple-500 hover:bg-purple-600 text-black font-mono-tech font-bold text-xs py-2.5 rounded-lg transition-all transform hover:scale-[1.02]">
+                        GENERATE PRINTABLE LAB SHEET
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- printable lab report modal (hidden by default) -->
+        <div id="reportModal" class="fixed inset-0 bg-black/90 z-[9999] hidden overflow-y-auto p-4 flex items-center justify-center">
+            <div class="bg-white text-black p-8 max-w-3xl w-full rounded-2xl shadow-2xl relative font-sans">
+                <button onclick="closeReportModal()" class="absolute top-4 right-4 bg-slate-200 hover:bg-slate-300 text-black px-3 py-1.5 rounded-lg font-bold text-xs">
+                    CLOSE PREVIEW
+                </button>
+                <div class="border-b-2 border-slate-800 pb-4 mb-6 text-center">
+                    <h2 class="text-xl font-extrabold uppercase">Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore</h2>
+                    <p class="text-sm font-semibold text-slate-600 uppercase">Department of Electrical and Electronics Engineering</p>
+                    <p class="text-xs text-slate-500 font-mono mt-1">Course Code: BTECIOT501 • Communication Systems Laboratory</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-xs font-semibold bg-slate-100 p-4 rounded-lg mb-6 border border-slate-300">
+                    <div>NAME: <span id="reportName" class="font-normal text-slate-800">--</span></div>
+                    <div>ROLL NUMBER: <span id="reportRoll" class="font-normal text-slate-800">--</span></div>
+                    <div>EXPERIMENT NO: <span class="font-normal text-slate-800">1</span></div>
+                    <div>DATE COMPLETED: <span id="reportDate" class="font-normal text-slate-800">--</span></div>
+                </div>
+
+                <div class="space-y-4 text-xs text-slate-800 leading-relaxed">
+                    <p><strong>AIM:</strong> To Understand Amplitude Modulation and Demodulation techniques (DSB-C, DSB-SC, and SSB-SC).</p>
+                    <p><strong>APPARATUS USED:</strong> Virtual AM Modulation & Demodulation Kit ST2101, Patch Cords, Virtual Cathode Ray Oscilloscope (CRO).</p>
+                    
+                    <h3 class="font-bold border-b border-slate-300 pb-1 mt-4">1.0 ACTIVE EXPERIMENTAL READINGS:</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>Message Wave Amplitude (\(A_m\)): <span id="rAm" class="font-bold">--</span></div>
+                        <div>Message Wave Frequency (\(f_m\)): <span id="rFm" class="font-bold">--</span></div>
+                        <div>Carrier Wave Amplitude (\(A_c\)): <span id="rAc" class="font-bold">--</span></div>
+                        <div>Carrier Wave Frequency (\(f_c\)): <span id="rFc" class="font-bold">--</span></div>
+                    </div>
+
+                    <h3 class="font-bold border-b border-slate-300 pb-1 mt-4">2.0 MODULATION INDEX CALCULATIONS:</h3>
+                    <div class="p-3 bg-slate-50 rounded border border-slate-200 space-y-1 font-mono">
+                        <div>Peak Envelope Max (Vmax): <span id="rVmax" class="font-bold">--</span></div>
+                        <div>Peak Envelope Min (Vmin): <span id="rVmin" class="font-bold">--</span></div>
+                        <div>Calculated Modulation Index (m): <span id="rM" class="font-bold text-purple-700">--</span></div>
+                        <div>Modulation Efficiency (\(\eta\)): <span id="rEff" class="font-bold text-emerald-700">--</span></div>
+                    </div>
+
+                    <h3 class="font-bold border-b border-slate-300 pb-1 mt-4">3.0 VIRTUAL LABORATORY VERIFICATION STATUS:</h3>
+                    <p>The student has successfully simulated standard single-tone amplitude modulation, suppressed-carrier double sideband modulation (DSB-SC), and single sideband filtration (SSB-SC) on the virtual ST2101 kit. The RC filter was adjusted to observe diagonal clipping, demonstrating the critical relation \(\frac{1}{f_c} \ll RC \ll \frac{1}{f_m}\).</p>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-slate-300 flex justify-between text-xs text-slate-500 font-semibold">
+                    <span>Signature of Faculty Member</span>
+                    <span>Evaluation Grade: __________</span>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-2">
+                    <button onclick="window.print()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2 rounded-lg">
+                        PRINT LAB REPORT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 EXPERIMENTAL PLATFORM</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit1detailed.html" class="hover:underline text-cyan-400">DETAILED THEORIES &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Live simulation logics -->
+    <script>
+        // System parameter configs
+        let am = 2.5;
+        let fm = 2.0; // kHz
+        let ac = 4.0;
+        let fc = 100; // kHz
+        let rc = 2; // 1: small (ripple), 2: optimized, 3: large (diagonal clipping)
+        let scheme = 'dsb';
+
+        // Wiring state tracks
+        let selectedJackId = null; // Stored source jack during wiring
+        let activeConnections = {
+            'ch1': null, // ID of jack wired to CH1
+            'ch2': null  // ID of jack wired to CH2
+        };
+
+        // CRO configurations
+        let croMode = 'ch1';
+        let voltsScale = 25; // mapped divisor scale
+        let timeScale = 10;  // mapped divisor scale
+
+        // Interactive UI Selectors
+        const sliderAm = document.getElementById('sliderAm');
+        const sliderFm = document.getElementById('sliderFm');
+        const sliderAc = document.getElementById('sliderAc');
+        const sliderFc = document.getElementById('sliderFc');
+        const sliderRC = document.getElementById('sliderRC');
+
+        const lblAm = document.getElementById('lblAm');
+        const lblFm = document.getElementById('lblFm');
+        const lblAc = document.getElementById('lblAc');
+        const lblFc = document.getElementById('lblFc');
+        const lblRC = document.getElementById('lblRC');
+
+        const croVmax = document.getElementById('txtVmax');
+        const croVmin = document.getElementById('txtVmin');
+        const croM = document.getElementById('txtM');
+
+        const canvas = document.getElementById('croCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const patchCordLayer = document.getElementById('patchCordLayer');
+
+        // Parameter Sync Listeners
+        sliderAm.addEventListener('input', (e) => {
+            am = parseFloat(e.target.value);
+            lblAm.textContent = am.toFixed(1) + " V";
+            calculateOutputs();
+        });
+
+        sliderFm.addEventListener('input', (e) => {
+            fm = parseFloat(e.target.value);
+            lblFm.textContent = fm.toFixed(1) + " kHz";
+            calculateOutputs();
+        });
+
+        sliderAc.addEventListener('input', (e) => {
+            ac = parseFloat(e.target.value);
+            lblAc.textContent = ac.toFixed(1) + " V";
+            calculateOutputs();
+        });
+
+        sliderFc.addEventListener('input', (e) => {
+            fc = parseInt(e.target.value);
+            lblFc.textContent = fc + " kHz";
+            calculateOutputs();
+        });
+
+        sliderRC.addEventListener('input', (e) => {
+            rc = parseInt(e.target.value);
+            if (rc === 1) lblRC.textContent = "Too Small (Ripples)";
+            else if (rc === 2) lblRC.textContent = "Optimized";
+            else if (rc === 3) lblRC.textContent = "Too Large (Diag Clipping)";
+            calculateOutputs();
+        });
+
+        // Toggle Modulator scheme switches
+        function setModScheme(type) {
+            scheme = type;
+            ['dsb', 'dsbsc', 'ssb'].forEach(m => {
+                const btn = document.getElementById(`btn${m.toUpperCase()}`);
+                if (m === type) {
+                    btn.className = "py-1.5 rounded-lg text-center transition-all bg-purple-500 text-black shadow-lg";
+                } else {
+                    btn.className = "py-1.5 rounded-lg text-center transition-all hover:bg-slate-900";
+                }
+            });
+            calculateOutputs();
+        }
+
+        // Toggle CRO channel modes
+        function setCroMode(mode) {
+            croMode = mode;
+            ['ch1', 'ch2', 'dual', 'xy'].forEach(m => {
+                const btn = document.getElementById(`mode${m.charAt(0).toUpperCase() + m.slice(1)}`);
+                if (m === mode) {
+                    btn.className = "py-1 rounded bg-purple-500 text-black shadow-lg text-center transition-all";
+                } else {
+                    btn.className = "py-1 rounded text-center transition-all hover:bg-slate-900";
+                }
+            });
+        }
+
+        // Modulation index calculator math
+        function calculateOutputs() {
+            let mValue = am / ac;
+            let vmaxVal = ac * (1 + mValue);
+            let vminVal = Math.max(0, ac * (1 - mValue));
+
+            croVmax.textContent = vmaxVal.toFixed(2) + " V";
+            croVmin.textContent = vminVal.toFixed(2) + " V";
+            croM.textContent = mValue.toFixed(2);
+        }
+
+        // CRO parameter scales controls
+        document.getElementById('knobTime').addEventListener('input', (e) => {
+            timeScale = parseInt(e.target.value);
+            document.getElementById('lblTimeDiv').textContent = (timeScale / 10).toFixed(1) + " ms";
+        });
+
+        document.getElementById('knobVolts').addEventListener('input', (e) => {
+            voltsScale = parseInt(e.target.value);
+            document.getElementById('lblVoltsDiv').textContent = (voltsScale / 25).toFixed(1) + " V";
+        });
+
+        // WIRING / PATCH CORD INTERACTION ENGINE
+        const jacks = ['tp1', 'tp2', 'tp3', 'tp4', 'ch1', 'ch2'];
+        jacks.forEach(jackId => {
+            document.getElementById(`jack-${jackId}`).addEventListener('click', (e) => {
+                handleJackSelection(jackId);
+            });
+        });
+
+        document.getElementById('btnResetWiring').addEventListener('click', () => {
+            activeConnections = { 'ch1': null, 'ch2': null };
+            selectedJackId = null;
+            jacks.forEach(j => {
+                const element = document.getElementById(`jack-${j}`);
+                element.classList.remove('selected-jack');
+                element.style.borderColor = ''; // restore Tailwind border
+            });
+            document.getElementById('lblCh1Wiring').textContent = "DISCONNECTED";
+            document.getElementById('lblCh2Wiring').textContent = "DISCONNECTED";
+            drawPatchCords();
+        });
+
+        function handleJackSelection(jackId) {
+            const el = document.getElementById(`jack-${jackId}`);
+            
+            // If clicking on CH1 or CH2 first: ignore, must click transmitter output (TP) first
+            if ((jackId === 'ch1' || jackId === 'ch2') && selectedJackId === null) {
+                return; 
+            }
+
+            if (jackId.startsWith('tp')) {
+                // If clicked a source jack, save it as selected
+                if (selectedJackId !== null) {
+                    document.getElementById(`jack-${selectedJackId}`).classList.remove('selected-jack');
+                }
+                selectedJackId = jackId;
+                el.classList.add('selected-jack');
+            } else if (jackId.startsWith('ch') && selectedJackId !== null) {
+                // Clicking target CRO jack completes patch wire connection
+                activeConnections[jackId] = selectedJackId;
+                document.getElementById(`jack-${selectedJackId}`).classList.remove('selected-jack');
+                
+                // Print connection values
+                const outputNames = { 'tp1': 'TP1: Message', 'tp2': 'TP2: Carrier', 'tp3': 'TP3: Modulated', 'tp4': 'TP4: Demod' };
+                document.getElementById(`lbl${jackId.toUpperCase()}Wiring`).textContent = outputNames[selectedJackId];
+                
+                selectedJackId = null;
+                drawPatchCords();
+            }
+        }
+
+        // Calculate and draw bezier curves representing patch cords dynamically on relative coordinate overlay
+        function drawPatchCords() {
+            patchCordLayer.innerHTML = '';
+            
+            Object.keys(activeConnections).forEach(croJack => {
+                const sourceJack = activeConnections[croJack];
+                if (sourceJack) {
+                    const srcEl = document.getElementById(`jack-${sourceJack}`);
+                    const destEl = document.getElementById(`jack-${croJack}`);
+
+                    if (srcEl && destEl) {
+                        const srcRect = srcEl.getBoundingClientRect();
+                        const destRect = destEl.getBoundingClientRect();
+                        const scrollX = window.scrollX;
+                        const scrollY = window.scrollY;
+
+                        // Calculate centers
+                        const x1 = srcRect.left + srcRect.width / 2 + scrollX;
+                        const y1 = srcRect.top + srcRect.height / 2 + scrollY;
+                        const x2 = destRect.left + destRect.width / 2 + scrollX;
+                        const y2 = destRect.top + destRect.height / 2 + scrollY;
+
+                        // Drawing glow bezier curves in SVG
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        const midX = (x1 + x2) / 2;
+                        const midY = Math.max(y1, y2) + 120; // sag loop factor
+
+                        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + 40} ${midY} ${x2 - 40} ${midY} ${x2} ${y2}`);
+                        
+                        // Set unique wiring colors
+                        const colors = { 'ch1': '#3b82f6', 'ch2': '#10b981' };
+                        path.setAttribute('stroke', colors[croJack]);
+                        path.setAttribute('stroke-width', '4');
+                        path.setAttribute('fill', 'none');
+                        path.setAttribute('filter', 'drop-shadow(0px 0px 8px ' + colors[croJack] + ')');
+                        path.setAttribute('opacity', '0.85');
+
+                        patchCordLayer.appendChild(path);
+                    }
+                }
+            });
+        }
+
+        // Redraw wires if window resizing triggers coordinate changes
+        window.addEventListener('resize', drawPatchCords);
+        window.addEventListener('scroll', drawPatchCords);
+
+        // CRO WAVEFORM GRAPH GENERATOR
+        let tOffset = 0;
+        function renderOscilloscopeScreen() {
+            if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+                canvas.width = canvas.clientWidth;
+                canvas.height = canvas.clientHeight;
+                drawPatchCords(); // refresh coordinates when screen shifts
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let midY = canvas.height / 2;
+            let width = canvas.width;
+            let height = canvas.height;
+
+            // Trace grid subdivisions
+            ctx.strokeStyle = '#064e3b';
+            ctx.lineWidth = 0.5;
+            for (let x = 0; x < width; x += 25) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = 0; y < height; y += 25) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // Central grid coordinates
+            ctx.strokeStyle = '#0f5132';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, midY); ctx.lineTo(width, midY);
+            ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height);
+            ctx.stroke();
+
+            // Setup mathematical signal generators
+            const sampleSignals = (jackId, t) => {
+                if (!jackId) return 0;
+
+                // Message signal equation: Am * sin(2*pi*Fm * t)
+                let messageWave = am * Math.sin(fm * 1.5 * t);
+                // Carrier signal equation: Ac * sin(2*pi*Fc * t)
+                let carrierWave = ac * Math.sin(fc * 0.15 * t);
+
+                if (jackId === 'tp1') {
+                    return messageWave;
+                } else if (jackId === 'tp2') {
+                    return carrierWave;
+                } else if (jackId === 'tp3') {
+                    if (scheme === 'dsb') {
+                        // Standard AM DSB-C: Ac * (1 + m * cos(Wm*t)) * cos(Wc*t)
+                        let envelope = 1 + (am / ac) * Math.sin(fm * 1.5 * t);
+                        return ac * envelope * Math.sin(fc * 0.15 * t);
+                    } else if (scheme === 'dsbsc') {
+                        // Suppressed Carrier DSB-SC: Am * cos(Wm*t) * Ac * cos(Wc*t)
+                        return messageWave * carrierWave * 0.3;
+                    } else if (scheme === 'ssb') {
+                        // Single Sideband: shifted frequency wave (reduced components)
+                        return ac * 0.7 * Math.sin((fc * 0.15 + fm * 1.5) * t);
+                    }
+                } else if (jackId === 'tp4') {
+                    // Envelope Detector filtering
+                    if (scheme === 'dsb') {
+                        if (rc === 1) {
+                            // Too small: ripples/spikes on wave profile
+                            let ripples = 0.25 * Math.sin(fc * 0.15 * t);
+                            return messageWave + ripples;
+                        } else if (rc === 3) {
+                            // Too large: diagonal clipping / slow exponential decay profile
+                            let clippedWave = messageWave;
+                            let slope = Math.cos(fm * 1.5 * t);
+                            if (slope < -0.2) {
+                                // Clamp the discharge rate to mimic large capacitor decay
+                                clippedWave = am * (-0.2 + (slope - -0.2) * 0.15);
+                            }
+                            return clippedWave;
+                        } else {
+                            // Optimized: clean restored message wave
+                            return messageWave;
+                        }
+                    } else {
+                        // DSB-SC & SSB-SC fail completely with envelope detection! Shows noise/distortions
+                        return (Math.random() - 0.5) * 1.2;
+                    }
+                }
+                return 0;
+            };
+
+            // Draw waveforms depending on active display modes
+            ctx.lineWidth = 2.5;
+            ctx.shadowBlur = 4;
+
+            let ampDivFactor = voltsScale / 25; // mapped vertical zoom
+            let sweepDivFactor = (timeScale / 10) * 0.12; // mapped horizontal sweep speed
+
+            if (croMode === 'xy') {
+                // RENDER TRAPEZOIDAL MODULATION PATTERN
+                // X channel must be wired to TP1 (Message) and Y channel must be wired to TP3 (Modulated)
+                let ch1Jack = activeConnections['ch1'];
+                let ch2Jack = activeConnections['ch2'];
+
+                if (ch1Jack === 'tp1' && ch2Jack === 'tp3' && scheme === 'dsb') {
+                    ctx.strokeStyle = '#10b981';
+                    ctx.shadowColor = '#10b981';
+                    ctx.beginPath();
+                    
+                    let centerX = width / 2;
+                    let mVal = am / ac;
+                    
+                    // Draw continuous coordinate mapping for Trapezoid (Parametric AM sweep)
+                    for (let angle = 0; angle < 2 * Math.PI; angle += 0.01) {
+                        let xSig = am * Math.sin(angle); // Message drives X
+                        let envelope = 1 + mVal * Math.sin(angle);
+                        let ySig = ac * envelope * Math.sin(angle * 12); // Modulated drives Y
+
+                        let screenX = centerX + xSig * 25;
+                        let screenY = midY - ySig * 15;
+
+                        if (angle === 0) ctx.moveTo(screenX, screenY);
+                        else ctx.lineTo(screenX, screenY);
+                    }
+                    ctx.stroke();
+                } else {
+                    // Draw instructional text when XY mode inputs are missing/incorrect
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '11px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText("XY TRAPEZOID ERROR: Connect TP1 to C1", width / 2, midY - 15);
+                    ctx.fillText("& TP3 to C2 with standard DSB mode", width / 2, midY + 15);
+                }
+            } else {
+                // STANDARD CH1 / CH2 / DUAL MODES
+                const drawTrace = (jackId, strokeColor) => {
+                    ctx.strokeStyle = strokeColor;
+                    ctx.shadowColor = strokeColor;
+                    ctx.beginPath();
+                    
+                    for (let x = 0; x < width; x++) {
+                        let t = x * sweepDivFactor + tOffset;
+                        let rawSignal = sampleSignals(jackId, t);
+                        let targetScreenY = midY - (rawSignal * 15) / ampDivFactor;
+
+                        if (x === 0) ctx.moveTo(x, targetScreenY);
+                        else ctx.lineTo(x, targetScreenY);
+                    }
+                    ctx.stroke();
+                };
+
+                if (croMode === 'ch1' || croMode === 'dual') {
+                    if (activeConnections['ch1']) drawTrace(activeConnections['ch1'], '#3b82f6');
+                }
+                if (croMode === 'ch2' || croMode === 'dual') {
+                    if (activeConnections['ch2']) drawTrace(activeConnections['ch2'], '#10b981');
+                }
+            }
+
+            ctx.shadowBlur = 0; // reset effects
+            tOffset += 0.04;
+            requestAnimationFrame(renderOscilloscopeScreen);
+        }
+
+        // AUTOMATED LAB SHEET COMPILER SYSTEM
+        function compileLabReport() {
+            const name = document.getElementById('studentName').value || 'John Doe';
+            const roll = document.getElementById('studentRoll').value || '0801EC211045';
+
+            // Sync metrics inside Printable container
+            document.getElementById('reportName').textContent = name;
+            document.getElementById('reportRoll').textContent = roll;
+            document.getElementById('reportDate').textContent = new Date().toLocaleDateString();
+
+            document.getElementById('rAm').textContent = am.toFixed(1) + " V";
+            document.getElementById('rFm').textContent = fm.toFixed(1) + " kHz";
+            document.getElementById('rAc').textContent = ac.toFixed(1) + " V";
+            document.getElementById('rFc').textContent = fc.toFixed(0) + " kHz";
+
+            // Calculation fields
+            let mValue = am / ac;
+            let vmaxVal = ac * (1 + mValue);
+            let vminVal = Math.max(0, ac * (1 - mValue));
+            let efficiency = (mValue * mValue) / (2 + mValue * mValue) * 100;
+
+            document.getElementById('rVmax').textContent = vmaxVal.toFixed(2) + " V";
+            document.getElementById('rVmin').textContent = vminVal.toFixed(2) + " V";
+            document.getElementById('rM').textContent = mValue.toFixed(2);
+            document.getElementById('rEff').textContent = efficiency.toFixed(1) + " %";
+
+            // Display modal sheet overlay
+            document.getElementById('reportModal').classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.add('hidden');
+        }
+
+        // Initialize parameters on window load
+        window.onload = function() {
+            calculateOutputs();
+            
+            // Wire components automatically on launch for premium visual user-experience
+            activeConnections['ch1'] = 'tp1'; // Message out -> CH1
+            activeConnections['ch2'] = 'tp3'; // Modulator out -> CH2
+            document.getElementById('lblCH1Wiring').textContent = "TP1: Message";
+            document.getElementById('lblCH2Wiring').textContent = "TP3: Modulated";
+            
+            setCroMode('dual'); // Standard launch layout
+            
+            renderOscilloscopeScreen();
+        };
+    </script>
+</body>
+</html>

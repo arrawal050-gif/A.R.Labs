@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the fundamental difference in parameter variation between ASK, FSK, and PSK?",
+    "start_ms": 0,
+    "end_ms": 7584
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: In digital carrier modulation, a high minus frequency sinusoidal carrier's parameter is varied in accordance with a unipolar over polar binary data stream. The differences are: ASK (Amplitude Shift Keying): The amplitude of the carrier is switched between two levels (e.g., A c and 0 in OOK) while frequency and phase remain constant. FSK (Frequency Shift Keying): The frequency of the carrier is shifted between two distinct values (f 1 and f 2) while amplitude and phase remain constant. PSK (Phase Shift Keying): The phase of the carrier is switched between two states (e.g., 0 and pi in BPSK) while amplitude and frequency remain constant. Hinglish Concept Samjho: High minus frequency wave ko as a transport vehicle samjho. ASK mein hum wave ki height (amplitude) ko control karte hain (Torch light ON over OFF). FSK mein hum wave ke cycles ki speed over pitch (frequency) ko control karte hain (Do alag seeti ki pitch). Aur PSK mein hum wave ke ghoomne ki disha over direction (phase) badal dete hain. Hinglish Concept: High minus frequency wave ko as a transport vehicle samjho. ASK mein hum wave ki height (amplitude) ko control karte hain (Torch light ON over OFF). FSK mein hum wave ke cycles ki speed over pitch (frequency) ko control karte hain (Do alag seeti ki pitch). Aur PSK mein hum wave ke ghoomne ki disha over direction (phase) badal dete hain.",
+    "start_ms": 8584,
+    "end_ms": 111496
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the minimum frequency separation required for Coherent BFSK to be orthogonal, and why is it important?",
+    "start_ms": 112996,
+    "end_ms": 121804
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: For Coherent BFSK, the minimum frequency separation required between mark frequency f 1 and space frequency f 2 to ensure mathematical orthogonality over bit interval T b is: f 1 minus f 2 equals 1 over 2 T b equals 0.5 R b This is crucial because mathematical orthogonality prevents the carrier spectrum of the mark from overlapping or interfering with the space channel during demodulation, eliminating cross minus channel crosstalk and maintaining minimum error probability. Hinglish Concept Samjho: BFSK mein hum do frequencies use karte hain. Coherent (perfectly synchronized) detection mein, agar unke beech ki doori 0.5 R b (half bit rate) se kam hui, toh unki spectral wave shapes aapas mein takra jayengi. Receiver yeh decide nahi kar payega ki kon si frequency aayi thi, jisse interference badh jayega. Hinglish Concept: BFSK mein hum do frequencies use karte hain. Coherent (perfectly synchronized) detection mein, agar unke beech ki doori 0.5 R b (half bit rate) se kam hui, toh unki spectral wave shapes aapas mein takra jayengi. Receiver yeh decide nahi kar payega ki kon si frequency aayi thi, jisse interference badh jayega.",
+    "start_ms": 122804,
+    "end_ms": 211796
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Why is BPSK called an \"antipodal\" signaling scheme, and what is its constellation distance?",
+    "start_ms": 213296,
+    "end_ms": 221192
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: BPSK is called an antipodal scheme because its two constellation signals are represented as exact mirrors of each other (180 minus degree out of phase): s 1(t) equals \\sqrt E b phi 1(t) and s 2(t) equals minus \\sqrt E b phi 1(t) This places the BPSK constellation points at plus \\sqrt E b and minus \\sqrt E b on a 1D coordinate line. The resulting **Euclidean Distance** (d) is maximized: d equals \\sqrt (\\sqrt E b minus ( minus \\sqrt E b )) raised to the power of 2 equals 2\\sqrt E b This maximum separation distance under fixed bit energy E b makes BPSK highly immune to channel noise compared to other binary modulation schemes. Hinglish Concept Samjho: Antipodal matlab ekdum aamne minus saamne, mirror opposite. BPSK mein constellation points line ke opposite ends par hote hain—ek positive side par ( plus \\sqrt E b ) aur ek negative side par ( minus \\sqrt E b ). Inke beech ka distance 2\\sqrt E b hota hai. Doori jitni zyada hogi, noise unhe aapas mein mix nahi kar payegi. Hinglish Concept: Antipodal matlab ekdum aamne minus saamne, mirror opposite. BPSK mein constellation points line ke opposite ends par hote hain—ek positive side par ( plus \\sqrt E b ) aur ek negative side par ( minus \\sqrt E b ). Inke beech ka distance 2\\sqrt E b hota hai. Doori jitni zyada hogi, noise unhe aapas mein mix nahi kar payegi.",
+    "start_ms": 222192,
+    "end_ms": 339984
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: How does QPSK achieve double the bandwidth efficiency of BPSK over a channel?",
+    "start_ms": 341484,
+    "end_ms": 348036
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: QPSK groups incoming binary data into pairs of two bits, called **di minus bits** (00, 01, 10, 11), to form a single symbol. Consequently, the symbol duration T s is twice the bit duration T b (T s equals 2T b): The transmission bandwidth (BW) is inversely proportional to symbol duration: BW_ BPSK equals 2 R b while BW_ QPSK equals R b Therefore, QPSK transmits the same bit rate in half the frequency bandwidth required by BPSK, doubling its spectral efficiency. Hinglish Concept Samjho: BPSK ek baar mein sirf ek akela passenger (1 bit: 0 ya 1) bhejta hai. QPSK double minus decker system ki tarah hai—yeh do bits ka joda (di minus bit pairs: jaise 00, 01, 10, 11) ek sath group karke ek symbol banata hai. Symbol duration double ho jane se frequency speed compress ho jati hai aur bandwidth aadhi bachti hai! Same bandwidth mein double data transfer ho jata hai. Hinglish Concept: BPSK ek baar mein sirf ek akela passenger (1 bit: 0 ya 1) bhejta hai. QPSK double minus decker system ki tarah hai—yeh do bits ka joda (di minus bit pairs: jaise 00, 01, 10, 11) ek sath group karke ek symbol banata hai. Symbol duration double ho jane se frequency speed compress ho jati hai aur bandwidth aadhi bachti hai! Same bandwidth mein double data transfer ho jata hai.",
+    "start_ms": 349036,
+    "end_ms": 455332
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is the primary hardware advantage of DPSK over coherent PSK schemes?",
+    "start_ms": 456832,
+    "end_ms": 463384
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: DPSK is a non minus coherent scheme where data is encoded as phase changes relative to the phase of the previously transmitted symbol. The primary advantages are: No Carrier Recovery: The receiver does not require a local oscillator synchronized in frequency and phase to decode the signal, bypassing complex Phase minus Locked Loop (PLL) carrier recovery networks. Differential Detection: The receiver demodulates the signal by comparing the phase of the current pulse directly with the delayed previous pulse, significantly reducing receiver cost and complexity. Hinglish Concept Samjho: Coherent detection mein receiver ke paas exact local frequency and phase generator hona chahiye, jo bohot mehnga aur complex hota hai. DPSK mein hum aane wali bit ka phase pichli bit (memory) ke phase se compare karke decode kar lete hain. local carrier generator ki tension khatam ho jati hai, jisse receiver bohot sasta aur simple ho jata hai. Hinglish Concept: Coherent detection mein receiver ke paas exact local frequency and phase generator hona chahiye, jo bohot mehnga aur complex hota hai. DPSK mein hum aane wali bit ka phase pichli bit (memory) ke phase se compare karke decode kar lete hain. local carrier generator ki tension khatam ho jati hai, jisse receiver bohot sasta aur simple ho jata hai.",
+    "start_ms": 464384,
+    "end_ms": 557672
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: What is the \"Continuous Phase\" property of Minimum Shift Keying (MSK)? Why is it preferred over BFSK?",
+    "start_ms": 559172,
+    "end_ms": 567572
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: In standard BFSK, switching between mark and space frequencies causes sudden phase discontinuities at bit transitions, generating high minus frequency side lobes and spectral leakage. Minimum Shift Keying (MSK) is a continuous minus phase scheme with frequency spacing of exactly 0.5 R b. It controls frequency shifts to align perfectly with the zero minus crossings of the carrier's phase. This continuous phase transition eliminates phase transients, greatly reducing out minus of minus band spectral leakage and side lobes. Hinglish Concept Samjho: Standard FSK mein jab wave apni frequency badalti hai, toh bit transition par phase ke waves achanak toot jate hain (Phase jump), jisse high frequency noise failti hai. MSK mein hum frequency separation ko minimum (0.5 R b) rakhte hain aur phase transitions ko continuous rakhte hain. Wave smoothly badalti hai, jisse side lobes dab jate hain aur bandwidth waste nahi hoti. Hinglish Concept: Standard FSK mein jab wave apni frequency badalti hai, toh bit transition par phase ke waves achanak toot jate hain (Phase jump), jisse high frequency noise failti hai. MSK mein hum frequency separation ko minimum (0.5 R b) rakhte hain aur phase transitions ko continuous rakhte hain. Wave smoothly badalti hai, jisse side lobes dab jate hain aur bandwidth waste nahi hoti.",
+    "start_ms": 568572,
+    "end_ms": 668580
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: Why does coherent BPSK have a 3 dB power advantage over coherent BFSK? Show mathematical error probability limits.",
+    "start_ms": 670080,
+    "end_ms": 680208
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: The bit error probability equations for both coherent schemes under AWGN are: P_ e, BPSK equals 1 over 2 erfc less than or equal to ft( \\sqrt E b over N 0 \\right) while P_ e, BFSK equals 1 over 2 erfc less than or equal to ft( \\sqrt E b over 2 N 0 \\right) Comparing the arguments inside the complementary error function, BFSK requires twice the energy minus to minus noise ratio (E b over N 0) to achieve the same error probability as BPSK. This translates to exactly a **3 dB power advantage** in favor of BPSK: 10 \\log 10(2) is approximately 3.01 dB This is because BPSK uses antipodal signaling with maximum Euclidean distance (d equals 2\\sqrt E b ), while BFSK uses orthogonal signaling where the constellation vectors are perpendicular, resulting in a smaller Euclidean distance (d equals \\sqrt 2 E b ). Hinglish Concept Samjho: BPSK ke vectors opposite direction mein hote hain (Euclidean distance 2\\sqrt E b ), par BFSK ke vectors orthogonal (perpendicular) hote hain (distance \\sqrt 2E b ). Inki aapsi doori kam hone ki wajah se, BFSK ko same noise level par BPSK barabar accuracy paane ke liye double power lagani padti hai (3 dB extra power factor). Hinglish Concept: BPSK ke vectors opposite direction mein hote hain (Euclidean distance 2\\sqrt E b ), par BFSK ke vectors orthogonal (perpendicular) hote hain (distance \\sqrt 2E b ). Inki aapsi doori kam hone ki wajah se, BFSK ko same noise level par BPSK barabar accuracy paane ke liye double power lagani padti hai (3 dB extra power factor).",
+    "start_ms": 681208,
+    "end_ms": 813160
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: What is a Matched Filter, and what is the mathematical condition for its impulse response?",
+    "start_ms": 814660,
+    "end_ms": 821788
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: A **Matched Filter** is a specialized linear filter designed to maximize the output Signal minus to minus Noise Ratio (SNR) at a specific sampling instant T, in the presence of Additive White Gaussian Noise (AWGN). The mathematical impulse response h(t) of a matched filter is the time minus reversed and delayed version of the input signal s(t): h(t) equals s(T minus t) Where T is the symbol duration. In the frequency domain, this corresponds to the complex conjugate of the input signal's spectrum: H(f) equals S^*(f) e raised to the power of minus j 2pi f T. Hinglish Concept Samjho: Matched filter ek noise minus killer filter hai. Iski impulse response humesha incoming signal ka mirror image (s(T minus t)) hoti hai. Yeh incoming noisy wave shape ko receiver par pre minus saved template se compare karta hai. Jab wave isse perfectly match hoti hai, tab sampling point par iska output SNR maximum peak ho jata hai! Hinglish Concept: Matched filter ek noise minus killer filter hai. Iski impulse response humesha incoming signal ka mirror image (s(T minus t)) hoti hai. Yeh incoming noisy wave shape ko receiver par pre minus saved template se compare karta hai. Jab wave isse perfectly match hoti hai, tab sampling point par iska output SNR maximum peak ho jata hai!",
+    "start_ms": 822788,
+    "end_ms": 921716
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: In M minus ary digital modulation, explain the trade minus off between spectral efficiency and power efficiency.",
+    "start_ms": 923216,
+    "end_ms": 932504
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: In M minus ary signaling (e.g., 16 minus PSK, 64 minus QAM), increasing the modulation levels M (or bits per symbol n equals \\log 2(M)) yields: Spectral Efficiency Improvement: More bits are transmitted per unit hertz, compressing required bandwidth. Power Efficiency Degradation: As M increases, the constellation points become closer for a fixed transmitter power. The Euclidean distance between points decreases, making the system much more vulnerable to noise. To maintain the same Bit Error Rate (BER), transmitter power (E b over N 0) must be increased. Hence, M minus ary signaling improves bandwidth efficiency but degrades power efficiency. Hinglish Concept Samjho: Jab hum levels (M) badhate hain, toh hum same time interval mein dheron bits bhej sakte hain (Bandwidth bachti hai). Lekin constellation plane par bheed badh jati hai aur saare points aapas mein pass minus pass aa jate hain. Thodi si bhi noise unhe mix kar degi. Is accuracy error se bachne ke liye humein signal power bohot zyada lagani padti hai. Hinglish Concept: Jab hum levels (M) badhate hain, toh hum same time interval mein dheron bits bhej sakte hain (Bandwidth bachti hai). Lekin constellation plane par bheed badh jati hai aur saare points aapas mein pass minus pass aa jate hain. Thodi si bhi noise unhe mix kar degi. Is accuracy error se bachne ke liye humein signal power bohot zyada lagani padti hai.",
+    "start_ms": 933504,
+    "end_ms": 1038216
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: How can ASK and FSK be demodulated non minus coherently? Why can't we do this for PSK?",
+    "start_ms": 1039716,
+    "end_ms": 1047660
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: Non minus coherent demodulation avoids complex local carrier recovery circuits: ASK: Can be demodulated using a simple diode **envelope detector** because amplitude levels themselves carry the information. FSK: Demodulated using two parallel bandpass filters (one tuned to mark f 1 and one to space f 2), followed by envelope detectors and a comparator. PSK: Cannot use envelope detection because carrier amplitude is constant. PSK contains information in the phase changes, which can only be decoded relative to a coherent carrier reference (or by relative delay minus phase comparison in DPSK). Hinglish Concept Samjho: Non minus coherent detection mein receiver sasta ho jata hai. ASK mein hum envelope detector (diode) se direct current check kar lete hain. FSK mein do bandpass filters lga kar dono frequencies ki envelopes ko aapas mein compare kar lete hain. Par PSK mein amplitude badalta hi nahi hai (constant energy), information phase ke modon mein band hoti hai. Isliye diode detector PSK mein fail ho jata hai! Hinglish Concept: Non minus coherent detection mein receiver sasta ho jata hai. ASK mein hum envelope detector (diode) se direct current check kar lete hain. FSK mein do bandpass filters lga kar dono frequencies ki envelopes ko aapas mein compare kar lete hain. Par PSK mein amplitude badalta hi nahi hai (constant energy), information phase ke modon mein band hoti hai. Isliye diode detector PSK mein fail ho jata hai!",
+    "start_ms": 1048660,
+    "end_ms": 1155916
+  }
+]

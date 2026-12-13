@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Detailed - 8051 C Programming & Interfacing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit V: 8051 C Programming & Interfacing
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Keil C51 data structures, I/O registers, code ROM tables, and peripheral hardware interfaces.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">UNIT 5 READY</span>
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-cdata" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 C Data Types</a>
+            <a href="#sec-io-ops" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 I/O & Logic</a>
+            <a href="#sec-conversion" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Data Conversion</a>
+            <a href="#sec-code-rom" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Accessing ROM</a>
+            <a href="#sec-interfacing" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Interfacing</a>
+            <a href="#sec-sandbox" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Live Sandbox</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-cdata" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 C Data Types & Delays</a>
+                            <a href="#sec-io-ops" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 I/O & Logic Operations</a>
+                            <a href="#sec-conversion" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Data Conversion Programs</a>
+                            <a href="#sec-code-rom" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Accessing Code ROM</a>
+                            <a href="#sec-interfacing" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Peripheral Interfacing</a>
+                            <a href="#sec-sandbox" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Interactive Lab Sandbox</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTEI401<br>
+                        Department: CSE/IT/EC-IoT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: C DATA TYPES & TIME DELAYS -->
+                <section id="sec-cdata" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 8051 C Data Types, Registers, and Delay Loops
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 Microcontroller ko C language me program karne ke liye Keil C51 ya similar cross-compilers use kiye jaate hain. Embedded system design me RAM aur ROM resources extremely limited hote hain, isiliye variables aur data structures ka selection hume standard desktop programming se bilkul alag dhang se karna padta hai.
+                        </p>
+
+                        <!-- Data Types Detail -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-slate-200 font-mono-tech uppercase tracking-wider">1.1 Standard and Keil-Specific Embedded C Data Types</h3>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3">DATA TYPE</th>
+                                            <th class="p-3">SIZE</th>
+                                            <th class="p-3">RANGE</th>
+                                            <th class="p-3">COMPILER mapping & memory allocation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-850 text-slate-400">
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">unsigned char</td>
+                                            <td class="p-3">8-bit (1 Byte)</td>
+                                            <td class="p-3 text-emerald-400">0 to 255</td>
+                                            <td class="p-3">Highly recommended! 8051 ek 8-bit processor hai, isiliye 1-byte data ko compile karke single instruction me run kiya jaa sakta hai. SFR registers aur loop counters me use hota hai.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">signed char</td>
+                                            <td class="p-3">8-bit (1 Byte)</td>
+                                            <td class="p-3 text-purple-400">-128 to +127</td>
+                                            <td class="p-3">2's complement representation. Temperature readings ya signed offsets ko represent karne me use hota hai.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">unsigned int</td>
+                                            <td class="p-3">16-bit (2 Bytes)</td>
+                                            <td class="p-3 text-emerald-400">0 to 65,535</td>
+                                            <td class="p-3">16-bit Timer registers (`TH0/TL0`, `TH1/TL1`) ya fir bada time delay counter define karne ke liye memory registers consume karta hai.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">signed int</td>
+                                            <td class="p-3">16-bit (2 Bytes)</td>
+                                            <td class="p-3 text-purple-400">-32,768 to +32,767</td>
+                                            <td class="p-3">Signed calculations jisme result ranges 8-bit limit ko cross karti hain.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">sbit (Single Bit)</td>
+                                            <td class="p-3">1-bit</td>
+                                            <td class="p-3 text-emerald-400">0 or 1</td>
+                                            <td class="p-3">Keil-specific. Mapped to single bit-addressable pins in SFR registers (e.g., `sbit LED = P1^5;`). Internal Bit-addressable RAM ya I/O pins control karne ke kaam aata hai.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">sfr</td>
+                                            <td class="p-3">8-bit</td>
+                                            <td class="p-3">Byte Address</td>
+                                            <td class="p-3">Keil-specific. Port registers aur control registers ko byte addresses par link karta hai. Example: `sfr P1 = 0x90;`</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-3 font-bold text-cyan-400">bit</td>
+                                            <td class="p-3">1-bit</td>
+                                            <td class="p-3">0 or 1</td>
+                                            <td class="p-3">Keil-specific. User-defined global/local status bits ko 8051 ke Bit-Addressable RAM space (`20H` to `2FH`) me store karta hai.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Time Delay Calculations -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-slate-200 font-mono-tech uppercase tracking-wider">1.2 Time Delay Calculation in 8051 C</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Assembly programming me hum `NOP` ya `DJNZ` instructions se exact delays count kar lete hain, par Embedded C compiler (Keil) optimization levels (0 se 9) ke basis par code ko alter karta hai. Isiliye hum standard clock calculations ka base banakar approximate nested delay loops design karte hain.
+                            </p>
+
+                            <!-- MathJax Formula Box -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-xs leading-relaxed space-y-3">
+                                <span class="text-cyan-400 font-bold font-mono-tech block">MATHJAX TIMING FORMULA:</span>
+                                <div class="text-slate-300">
+                                    For standard 8051 architecture, 1 Machine Cycle (MC) consists of 12 oscillator periods:
+                                    $$f_{mc} = \frac{f_{osc}}{12}$$
+                                    $$\text{Machine Cycle Time } (T_{mc}) = \frac{1}{f_{mc}} = \frac{12}{f_{osc}}$$
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                    <div class="p-3 rounded bg-slate-900/60 border border-slate-850">
+                                        <span class="text-[10px] font-bold text-slate-400 block font-mono-tech">CASE 1: Crystal = 11.0592 MHz</span>
+                                        <div class="text-emerald-400 font-mono-tech font-bold text-[11px] mt-1">
+                                            $$T_{mc} = \frac{12}{11.0592 \times 10^6} \approx 1.085\,\mu\text{s}$$
+                                        </div>
+                                    </div>
+                                    <div class="p-3 rounded bg-slate-900/60 border border-slate-850">
+                                        <span class="text-[10px] font-bold text-slate-400 block font-mono-tech">CASE 2: Crystal = 12.0000 MHz</span>
+                                        <div class="text-cyan-400 font-mono-tech font-bold text-[11px] mt-1">
+                                            $$T_{mc} = \frac{12}{12.0000 \times 10^6} = 1.000\,\mu\text{s}$$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Keil Compiler standard logic me nested loops ko evaluate karta hai. Example C loop:
+                            </p>
+                            <div class="bg-[#030712] p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400">
+<pre>
+void delay_ms(unsigned int ms) {
+    unsigned int i, j;
+    for(i = 0; i < ms; i++) {
+        for(j = 0; j < 112; j++); // 11.0592 MHz crystal standard calibration loops
+    }
+}
+</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Locker Cabinets & Stopwatches 🗄️⏱️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                1. <strong class="text-white">sbit vs bit:</strong> `sbit` ek physical pin ya special register ka button hai (jaise pure cabinet me ek specific special button). Agar use press kiya to sidhe pin state badal jayegi. Lekin `bit` kya hai? Yeh aapka private locker memory (RAM location `20H-2FH`) me save hone wala custom check-mark hai jise aap internal variables save karne me use karte ho.
+                                <br><br>
+                                2. <strong class="text-white">C Delay Loop Constant 112/120:</strong> Jab hum C compiler ko bolte hain `for(j=0; j<112; j++)`, toh compiler use target processor machine instructions (jaise registers load karna aur subtract jumps chalana) me translate karta hai jo loop control me ~922 ticks consume karta hai. Isiliye hum 1ms delay achieve karne ke liye experimentally test karke constant values set karte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: I/O PROGRAMMING & LOGIC OPERATIONS -->
+                <section id="sec-io-ops" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Port I/O Programming and Bitwise Logic Operations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 ke charon ports (P0, P1, P2, P3) bidirectional hote hain aur unhe direct byte operations ya specific bitwise logical operations se program kiya jaata hai. Let's study how port pins are configured as input/output and how masking operations work in C.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech text-slate-400">
+                            <!-- Port Programming -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">2.1 Reading and Writing to Ports</span>
+                                <p class="leading-relaxed">
+                                    8051 registers quasi-bidirectional hain.
+                                    <strong class="text-white">Input Configuration:</strong> Port pin ko input banane ke liye pin latch ko `1` par configure kiya jata hai (High Impedance State). 
+                                </p>
+                                <pre class="bg-slate-900 p-3 rounded text-emerald-400 leading-relaxed">
+#include &lt;reg51.h&gt;
+
+void main() {
+    P0 = 0xFF;  // Configure P0 as input port
+    P1 = 0x00;  // Configure P1 as output port
+    while(1) {
+        // Read input byte from P0, send to P1
+        P1 = P0; 
+    }
+}</pre>
+                            </div>
+
+                            <!-- Bitwise Logic -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">2.2 Masking & Read-Modify-Write Concepts</span>
+                                    <p class="mb-2 leading-relaxed">
+                                        Masking parameters standard bitwise operators se design hote hain:
+                                    </p>
+                                    <ul class="space-y-1.5 list-disc list-inside mb-3">
+                                        <li><strong class="text-white">& (AND):</strong> Clear specific bits (Bit Masking).</li>
+                                        <li><strong class="text-white">| (OR):</strong> Set specific bits without affecting others.</li>
+                                        <li><strong class="text-white">^ (XOR):</strong> Toggle pins / toggle logic levels.</li>
+                                        <li><strong class="text-white">~ (NOT):</strong> Bit invert operations.</li>
+                                    </ul>
+                                </div>
+                                <pre class="bg-slate-900 p-3 rounded text-emerald-400 leading-relaxed">
+P1 = P1 | 0x01; // Set pin P1.0 High
+P1 = P1 & 0xFE; // Clear pin P1.0 Low
+P1 = P1 ^ 0x20; // Toggle pin P1.5</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Why input needs "1" and Latch read vs Pin read 🛠️🔌</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                • <strong class="text-white">Pehle '1' kyu bhejein?</strong> 8051 ke pin par internally ek internal pull-up transistor hota hai. Jab hum pin par '1' likhte hain, toh external driver ke liye field open ho jati hai ki woh use ground (0) ya positive (1) par switch kar sake bina high current short circuit ke.
+                                <br><br>
+                                • <strong class="text-white">Read-Modify-Write (RMW):</strong> Jab aap `P1 ^= 0x01` likhte hain, toh CPU direct physical pins ka output state nahi padhta, balki register latch ka state padhta hai. Aisa isliye taaki agar pin par high load ke chalte temporary drop ho, toh galat register state parse na ho!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: DATA CONVERSION PROGRAMS -->
+                <section id="sec-conversion" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Data Conversion Programs (BCD, Hex, ASCII)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Data transmission aur display interfaces strictly ASCII aur standard representation codes demand karte hain. Iske liye C structures me Hex to Decimal, Packed BCD to ASCII aur dynamic parsing mechanisms implement hote hain.
+                        </p>
+
+                        <!-- Packed BCD to ASCII -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold text-white font-mono-tech uppercase">3.1 Packed BCD to ASCII Conversion</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Packed BCD format ek single byte me 2 digits save karta hai (e.g., `0x45`). ASCII representation me conversion ke liye is byte ke upper aur lower nibbles ko separate karke `0x30` add kiya jata hai.
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 leading-relaxed">
+<pre>
+void bcd_to_ascii(unsigned char packed_bcd, unsigned char *ascii_high, unsigned char *ascii_low) {
+    // 1. Separate Lower Nibble and convert
+    *ascii_low = packed_bcd & 0x0F;
+    *ascii_low = *ascii_low | 0x30; // 0x30 translates digit to matching ASCII character
+    
+    // 2. Separate Upper Nibble and convert
+    *ascii_high = packed_bcd & 0xF0;
+    *ascii_high = *ascii_high >> 4; // Shift right by 4 bits
+    *ascii_high = *ascii_high | 0x30;
+}
+</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hex to Decimal -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3 class="text-xs font-bold text-white font-mono-tech uppercase">3.2 Hexadecimal (Binary) to Decimal (BCD)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Processor internal data binary (Hex) format me execute karta hai. Is byte to decimal conversion logic me hum repeatedly decimal factors se mathematical division perform karte hain:
+                            </p>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 leading-relaxed">
+<pre>
+void hex_to_decimal(unsigned char hex_val, unsigned char *hund, unsigned char *ten, unsigned char *unit) {
+    *hund = hex_val / 100;       // Hundreds place digit
+    hex_val = hex_val % 100;     // Remainder
+    
+    *ten = hex_val / 10;         // Tens place digit
+    *unit = hex_val % 10;        // Units place digit
+}
+</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Why ASCII Conversion is Needed? 🖥️🎨</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Agar controller memory me count hai `0x05`, aur hum use directly 16x2 LCD display monitor par print kar dein, to LCD display display screen par blank ya random glitch garbage show hoga. Aisa isliye kyuki LCD to standard display standards ke mutabik characters search karta hai. ASCII Table ke anusaar number `5` print karne ke liye display code `0x35` ('5') hona chahiye. Isiliye hum conversion loops run karte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: ACCESSING CODE ROM SPACE -->
+                <section id="sec-code-rom" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Accessing Code ROM Space in 8051 C
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 ek Harvard Architecture machine hai, jisme program code memory (ROM) aur data memory (RAM) ka storage space system separate compartments me split hota hai. Kyuki 8051 on-chip RAM bohot choti hoti hai (only 128 or 256 bytes), lookup tables aur static strings ko memory bloat se bachane ke liye hum Keil C51 compiler ke special keyword **`code`** ka use karte hain.
+                        </p>
+
+                        <!-- Memory mapping details -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech">
+                            <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40">
+                                <span class="text-rose-400 font-bold block mb-1">Standard Declarations (RAM Exhaustion):</span>
+                                <code class="text-white block bg-slate-950 p-2 rounded">unsigned char lookup_table[] = {0, 1, 2, 3, 4};</code>
+                                <p class="text-slate-400 mt-2 leading-relaxed">
+                                    Yeh array program startup par flash se uthakar valuable 5 bytes internal data RAM me dump kar dega. Agar tables bade hain, to internal stack space crash ho jayega.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-900/40">
+                                <span class="text-emerald-400 font-bold block mb-1">Optimum ROM Declarations (Flash Saved):</span>
+                                <code class="text-white block bg-slate-950 p-2 rounded">unsigned char code lookup_table[] = {0, 1, 2, 3, 4};</code>
+                                <p class="text-slate-400 mt-2 leading-relaxed">
+                                    `code` specifier compiler ko command deta hai ki is lookup array ko RAM memory parameters se hatakar direct external/internal program Flash ROM space me map kare. Active RAM space consumptions is zero!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Table of Keil memory spaces -->
+                        <div class="space-y-3 pt-2">
+                            <span class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider block">4.1 Keil Memory Spaces Allocation</span>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80 text-xs font-mono-tech">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3">SPACE NAME</th>
+                                            <th class="p-3">PHYSICAL LOCATION</th>
+                                            <th class="p-3">ACCESS TIME / ASSEMBLY INSTRUCTION</th>
+                                            <th class="p-3">SUITABILITY</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-850 text-slate-400">
+                                        <tr class="hover:bg-slate-900/10">
+                                            <td class="p-3 font-bold text-white">data</td>
+                                            <td class="p-3">Directly addressable Internal RAM (00H-7FH)</td>
+                                            <td class="p-3 text-cyan-400">Fastest (direct address modes, `MOV`)</td>
+                                            <td class="p-3">Highly frequent local variables, stacks.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/10">
+                                            <td class="p-3 font-bold text-white">idata</td>
+                                            <td class="p-3">Indirectly addressable Internal RAM (00H-FFH)</td>
+                                            <td class="p-3 text-cyan-400">Moderate (indirect register access, `@R0`)</td>
+                                            <td class="p-3">Slightly larger temporary arrays or structures.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/10">
+                                            <td class="p-3 font-bold text-white">xdata</td>
+                                            <td class="p-3">External RAM Space (0000H-FFFFH)</td>
+                                            <td class="p-3 text-purple-400">Slowest (using data pointer, `MOVX`)</td>
+                                            <td class="p-3">Large memory buffers, sensor log storage.</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/10">
+                                            <td class="p-3 font-bold text-white">code</td>
+                                            <td class="p-3">Program Code Flash ROM (0000H-FFFFH)</td>
+                                            <td class="p-3 text-emerald-400">Moderate (using code instructions, `MOVC`)</td>
+                                            <td class="p-3">7-Segment hex arrays, LCD message strings.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Study Desk & Library Analogy 📚🛋️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Internal RAM (`data` space) aapki <strong class="text-white">work desk</strong> ki tarah hai, jahan aap sirf active copy aur pen rakhte ho. Agar aapne desk par bohot badi library dictionaries (Look-up tables) rakh di, to likhne ki jagah hi nahi bachegi. `code` keyword ka use karke hum un constant parameters ko desk se hatakar permanent <strong class="text-emerald-400">Library Storage Rack (ROM)</strong> me lock kar dete hain. Jab zarurat hoti hai, hum `MOVC` command se direct reference access kar lete hain, taaki work desk khali rahe!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: PERIPHERAL INTERFACING EXPLORER -->
+                <section id="sec-interfacing" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Peripheral Interfacing & Pin Diagnostics
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 microcontroller ke external interfaces ko implement karne ke liye hardware schematics ko deeply design karna hota hai. Niche diye gaye tabbed panel se kisibhi active interface ka diagram, operational code aur detailed pin layout process interactively check karein.
+                        </p>
+
+                        <!-- Tab Selection Menu -->
+                        <div class="flex flex-wrap gap-2 p-1.5 bg-slate-950 border border-slate-850 rounded-2xl font-mono-tech text-xs uppercase font-bold max-w-2xl">
+                            <button id="tabBtnLed" onclick="switchInterfaceTab('led')" class="px-4 py-2.5 rounded-xl bg-cyan-500 text-black shadow-lg transition-all">1.0 LED Interface</button>
+                            <button id="tabBtnLcd" onclick="switchInterfaceTab('lcd')" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all">2.0 16x2 LCD Matrix</button>
+                            <button id="tabBtnAdc" onclick="switchInterfaceTab('adc')" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all">3.0 ADC0804 Resolver</button>
+                            <button id="tabBtnDac" onclick="switchInterfaceTab('dac')" class="px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all">4.0 DAC0808 Wave generator</button>
+                        </div>
+
+                        <!-- Main Tab Container -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mt-4">
+                            <!-- Left Block: Schematic Diagram Render (7 cols) -->
+                            <div class="lg:col-span-7 bg-[#040815] p-5 rounded-3xl border border-slate-900/90 relative overflow-x-auto min-h-[460px] flex items-center justify-center">
+                                <div class="absolute inset-0 scanlines pointer-events-none opacity-10"></div>
+                                
+                                <!-- Dynamic Schematics Divs -->
+                                <div class="w-full flex justify-center">
+                                    <!-- LED Interfacing SVG (Matching user reference layout precisely) -->
+                                    <div id="svgContainerLed" class="w-full flex justify-center">
+                                        <svg width="600" height="420" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full">
+                                            <!-- Background grid lines -->
+                                            <rect width="600" height="420" fill="#030712" rx="16"/>
+                                            <path d="M 0 50 H 600 M 0 100 H 600 M 0 150 H 600 M 0 200 H 600 M 0 250 H 600 M 0 300 H 600 M 0 350 H 600 M 0 400 H 600" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+                                            <path d="M 50 0 V 420 M 100 0 V 420 M 150 0 V 420 M 200 0 V 420 M 250 0 V 420 M 300 0 V 420 M 350 0 V 420 M 400 0 V 420 M 450 0 V 420 M 500 0 V 420 M 550 0 V 420" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+                                            
+                                            <!-- AT89C51 Chip representation -->
+                                            <rect x="220" y="70" width="130" height="290" rx="4" fill="#090d1a" stroke="#ef4444" stroke-width="2"/>
+                                            <text x="285" y="90" fill="#f87171" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">AT89C51</text>
+                                            
+                                            <!-- Pin Names Inside AT89C51 -->
+                                            <!-- Left side pins -->
+                                            <text x="230" y="125" fill="#94a3b8" font-size="8" font-family="monospace">RST (9)</text>
+                                            <text x="230" y="165" fill="#94a3b8" font-size="8" font-family="monospace">XTAL1 (19)</text>
+                                            <text x="230" y="205" fill="#94a3b8" font-size="8" font-family="monospace">XTAL2 (18)</text>
+                                            <text x="230" y="245" fill="#94a3b8" font-size="8" font-family="monospace">GND (20)</text>
+                                            <text x="230" y="285" fill="#94a3b8" font-size="8" font-family="monospace">EA* (31)</text>
+                                            
+                                            <!-- Right side pins (Port 0) -->
+                                            <text x="340" y="125" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.0 (39)</text>
+                                            <text x="340" y="155" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.1 (38)</text>
+                                            <text x="340" y="185" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.2 (37)</text>
+                                            <text x="340" y="215" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.3 (36)</text>
+                                            <text x="340" y="245" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.4 (35)</text>
+                                            <text x="340" y="275" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.5 (34)</text>
+                                            <text x="340" y="305" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.6 (33)</text>
+                                            <text x="340" y="335" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P0.7 (32)</text>
+                                            
+                                            <!-- VCC pin -->
+                                            <text x="285" y="350" fill="#f87171" font-size="8" font-family="monospace" text-anchor="middle">VCC (40)</text>
+                                            <line x1="285" y1="340" x2="285" y2="380" stroke="#f87171" stroke-width="1.5"/>
+                                            <path d="M 285 380 L 281 376 H 289 Z" fill="#f87171"/>
+                                            <text x="285" y="392" fill="#f87171" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+
+                                            <!-- EA* pullup to +5V (Pin 31) -->
+                                            <line x1="220" y1="285" x2="160" y2="285" stroke="#a855f7" stroke-width="1.5"/>
+                                            <rect x="120" y="275" width="40" height="15" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="140" y="285" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">10K</text>
+                                            <line x1="120" y1="285" x2="100" y2="285" stroke="#f87171" stroke-width="1.5"/>
+                                            <line x1="100" y1="285" x2="100" y2="265" stroke="#f87171" stroke-width="1.5"/>
+                                            <path d="M 100 265 L 96 269 H 104 Z" fill="#f87171"/>
+                                            <text x="100" y="258" fill="#f87171" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+
+                                            <!-- XTAL Crystal oscillator connection (Pins 18, 19) -->
+                                            <line x1="220" y1="165" x2="160" y2="165" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="220" y1="205" x2="160" y2="205" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Crystal box -->
+                                            <rect x="150" y="175" width="20" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <line x1="155" y1="175" x2="155" y2="195" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="165" y1="175" x2="165" y2="195" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="160" y1="165" x2="160" y2="175" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="160" y1="205" x2="160" y2="195" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="120" y="190" fill="#cbd5e1" font-size="7" font-family="monospace">11.0592MHz</text>
+                                            <!-- Caps to ground -->
+                                            <line x1="160" y1="165" x2="110" y2="165" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="160" y1="205" x2="110" y2="205" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="165" x2="110" y2="175" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="205" x2="110" y2="195" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Capacitor Symbols -->
+                                            <line x1="105" y1="175" x2="115" y2="175" stroke="#38bdf8" stroke-width="2"/>
+                                            <line x1="105" y1="178" x2="115" y2="178" stroke="#38bdf8" stroke-width="2"/>
+                                            <line x1="105" y1="195" x2="115" y2="195" stroke="#38bdf8" stroke-width="2"/>
+                                            <line x1="105" y1="192" x2="115" y2="192" stroke="#38bdf8" stroke-width="2"/>
+                                            <!-- Caps to GND -->
+                                            <line x1="110" y1="178" x2="110" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="192" x2="110" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="185" x2="80" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="80" y1="185" x2="80" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- GND Symbol -->
+                                            <line x1="70" y1="190" x2="90" y2="190" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="75" y1="193" x2="85" y2="193" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <line x1="78" y1="196" x2="82" y2="196" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="115" y="172" fill="#38bdf8" font-size="6" font-family="monospace">33pF</text>
+                                            <text x="115" y="202" fill="#38bdf8" font-size="6" font-family="monospace">33pF</text>
+
+                                            <!-- Manual Reset Circuit on RST (Pin 9) -->
+                                            <line x1="220" y1="125" x2="150" y2="125" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Resistor to GND -->
+                                            <line x1="150" y1="125" x2="150" y2="105" stroke="#cbd5e1" stroke-width="1"/>
+                                            <rect x="140" y="85" width="20" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="150" y="97" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">10K</text>
+                                            <line x1="150" y1="85" x2="150" y2="65" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="150" y1="65" x2="150" y2="60" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- GND Symbol -->
+                                            <line x1="140" y1="60" x2="160" y2="60" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="145" y1="57" x2="155" y2="57" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <line x1="148" y1="54" x2="152" y2="54" stroke="#cbd5e1" stroke-width="1"/>
+
+                                            <!-- Capacitor + Switch to VCC -->
+                                            <line x1="150" y1="125" x2="80" y2="125" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Capacitor -->
+                                            <line x1="80" y1="125" x2="80" y2="110" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Electrolytic capacitor symbol -->
+                                            <line x1="75" y1="110" x2="85" y2="110" stroke="#cbd5e1" stroke-width="2"/>
+                                            <path d="M 75 105 A 5 5 0 0 1 85 105" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="80" y1="103" x2="80" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="65" y="105" fill="#cbd5e1" font-size="6" font-family="monospace">10uF</text>
+                                            <!-- Push Button in parallel -->
+                                            <line x1="80" y1="125" x2="110" y2="125" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="125" x2="110" y2="115" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="110" y1="90" x2="110" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+                                            <!-- Switch poles -->
+                                            <circle cx="110" cy="115" r="2" fill="#cbd5e1"/>
+                                            <circle cx="110" cy="90" r="2" fill="#cbd5e1"/>
+                                            <!-- Switch actuator -->
+                                            <line x1="102" y1="102" x2="118" y2="102" stroke="#ef4444" stroke-width="2"/>
+                                            <line x1="110" y1="102" x2="110" y2="98" stroke="#ef4444" stroke-width="1.5"/>
+                                            <rect x="107" y="94" width="6" height="4" fill="#ef4444"/>
+                                            <line x1="110" y1="80" x2="80" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="80" y1="80" x2="80" y2="40" stroke="#f87171" stroke-width="1.5"/>
+                                            <path d="M 80 40 L 76 44 H 84 Z" fill="#f87171"/>
+                                            <text x="80" y="32" fill="#f87171" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+
+                                            <!-- LED Resistor Pack & 8 LEDs (Common Cathode to GND) -->
+                                            <!-- Connector bus lines -->
+                                            <line x1="350" y1="125" x2="390" y2="125" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="155" x2="390" y2="155" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="185" x2="390" y2="185" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="215" x2="390" y2="215" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="245" x2="390" y2="245" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="275" x2="390" y2="275" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="305" x2="390" y2="305" stroke="#38bdf8" stroke-width="1.5"/>
+                                            <line x1="350" y1="335" x2="390" y2="335" stroke="#38bdf8" stroke-width="1.5"/>
+
+                                            <!-- 8 x 1K Resistor Network Block -->
+                                            <rect x="390" y="110" width="40" height="240" rx="2" fill="#090d1a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="410" y="230" fill="#cbd5e1" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle" writing-mode="vertical-rl">8 x 1KΩ Resistors</text>
+                                            
+                                            <!-- Resistor outputs to LEDs -->
+                                            <line x1="430" y1="125" x2="480" y2="125" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="155" x2="480" y2="155" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="185" x2="480" y2="185" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="215" x2="480" y2="215" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="245" x2="480" y2="245" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="275" x2="480" y2="275" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="305" x2="480" y2="305" stroke="#34d399" stroke-width="1.5"/>
+                                            <line x1="430" y1="335" x2="480" y2="335" stroke="#34d399" stroke-width="1.5"/>
+
+                                            <!-- Diodes / LEDs symbols -->
+                                            <!-- Macro for drawing LED symbol at X=480, Y=val -->
+                                            <g transform="translate(480, 115)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 145)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 175)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 205)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 235)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 265)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 295)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+                                            <g transform="translate(480, 325)">
+                                                <polygon points="0,5 12,0 0,-5" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="-7" x2="12" y2="7" stroke="#f43f5e" stroke-width="1.5"/>
+                                                <line x1="12" y1="0" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1"/>
+                                                <circle cx="6" cy="0" r="12" fill="none" stroke="#f43f5e" stroke-width="1" opacity="0.3"/>
+                                            </g>
+
+                                            <!-- Common Cathode ground line -->
+                                            <line x1="505" y1="125" x2="525" y2="125" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="155" x2="525" y2="155" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="185" x2="525" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="215" x2="525" y2="215" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="245" x2="525" y2="245" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="275" x2="525" y2="275" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="305" x2="525" y2="305" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="505" y1="335" x2="525" y2="335" stroke="#cbd5e1" stroke-width="1"/>
+                                            
+                                            <!-- Short ground rail -->
+                                            <line x1="525" y1="125" x2="525" y2="335" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <line x1="525" y1="335" x2="525" y2="360" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <!-- GND Symbol -->
+                                            <line x1="515" y1="360" x2="535" y2="360" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="520" y1="363" x2="530" y2="363" stroke="#cbd5e1" stroke-width="1.5"/>
+                                            <line x1="523" y1="366" x2="527" y2="366" stroke="#cbd5e1" stroke-width="1"/>
+                                            
+                                            <text x="545" y="240" fill="#94a3b8" font-size="8" font-family="monospace" writing-mode="vertical-rl" text-anchor="middle">Common Cathode GND</text>
+                                        </svg>
+                                    </div>
+
+                                    <!-- LCD Interfacing SVG -->
+                                    <div id="svgContainerLcd" class="hidden w-full flex justify-center">
+                                        <svg width="600" height="420" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full">
+                                            <rect width="600" height="420" fill="#030712" rx="16"/>
+                                            <path d="M 0 50 H 600 M 0 100 H 600 M 0 150 H 600 M 0 200 H 600 M 0 250 H 600 M 0 300 H 600 M 0 350 H 600 M 0 400 H 600" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+                                            <path d="M 50 0 V 420 M 100 0 V 420 M 150 0 V 420 M 200 0 V 420 M 250 0 V 420 M 300 0 V 420 M 350 0 V 420 M 400 0 V 420 M 450 0 V 420 M 500 0 V 420 M 550 0 V 420" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+
+                                            <!-- 8051 representation -->
+                                            <rect x="50" y="100" width="130" height="260" rx="4" fill="#090d1a" stroke="#a855f7" stroke-width="2"/>
+                                            <text x="115" y="120" fill="#c084fc" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">AT89C51</text>
+                                            <!-- Pin Mapping -->
+                                            <text x="170" y="160" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P1.0 - P1.7 (Pins 1-8)</text>
+                                            <text x="170" y="220" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P2.0 (RS - Pin 21)</text>
+                                            <text x="170" y="250" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P2.1 (R/W - Pin 22)</text>
+                                            <text x="170" y="280" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P2.2 (E - Pin 23)</text>
+                                            
+                                            <!-- LCD 16x2 Box -->
+                                            <rect x="360" y="60" width="200" height="320" rx="6" fill="#062f25" stroke="#10b981" stroke-width="2"/>
+                                            <text x="460" y="85" fill="#34d399" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">16x2 LCD Module</text>
+
+                                            <!-- LCD Pins labels inside screen -->
+                                            <text x="375" y="125" fill="#cbd5e1" font-size="8" font-family="monospace">VSS (1)</text>
+                                            <text x="375" y="145" fill="#cbd5e1" font-size="8" font-family="monospace">VDD (2)</text>
+                                            <text x="375" y="165" fill="#cbd5e1" font-size="8" font-family="monospace">VEE (3)</text>
+                                            <text x="375" y="195" fill="#cbd5e1" font-size="8" font-family="monospace">RS (4)</text>
+                                            <text x="375" y="215" fill="#cbd5e1" font-size="8" font-family="monospace">R/W (5)</text>
+                                            <text x="375" y="235" fill="#cbd5e1" font-size="8" font-family="monospace">E (6)</text>
+                                            <text x="375" y="275" fill="#cbd5e1" font-size="8" font-family="monospace">D0 - D7 (7-14)</text>
+                                            <text x="375" y="325" fill="#cbd5e1" font-size="8" font-family="monospace">LED+ (15)</text>
+                                            <text x="375" y="345" fill="#cbd5e1" font-size="8" font-family="monospace">LED- (16)</text>
+
+                                            <!-- Data Bus Routing -->
+                                            <path d="M 180 160 H 260 V 275 H 360" stroke="#38bdf8" stroke-width="3" fill="none"/>
+                                            <text x="240" y="210" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="middle">8-Bit Data Bus</text>
+
+                                            <!-- Controls Routing -->
+                                            <path d="M 180 220 H 280 V 195 H 360" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
+                                            <path d="M 180 250 H 290 V 215 H 360" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
+                                            <path d="M 180 280 H 300 V 235 H 360" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
+
+                                            <!-- VSS and VDD Wiring -->
+                                            <!-- VSS to Ground -->
+                                            <line x1="360" y1="125" x2="300" y2="125" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="300" y1="125" x2="300" y2="80" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="290" y1="80" x2="310" y2="80" stroke="#64748b" stroke-width="2"/>
+                                            <line x1="293" y1="77" x2="307" y2="77" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="296" y1="74" x2="304" y2="74" stroke="#64748b" stroke-width="1"/>
+                                            <text x="320" y="77" fill="#64748b" font-size="7" font-family="monospace">GND</text>
+
+                                            <!-- VDD to +5V -->
+                                            <line x1="360" y1="145" x2="280" y2="145" stroke="#ef4444" stroke-width="1.5"/>
+                                            <line x1="280" y1="145" x2="280" y2="80" stroke="#ef4444" stroke-width="1.5"/>
+                                            <path d="M 280 80 L 276 84 H 284 Z" fill="#ef4444"/>
+                                            <text x="280" y="72" fill="#ef4444" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+
+                                            <!-- VEE Potentiometer Contrast circuit -->
+                                            <line x1="360" y1="165" x2="320" y2="165" stroke="#fb923c" stroke-width="1.5"/>
+                                            <!-- Pot Box -->
+                                            <rect x="300" y="185" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="320" y="197" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">10K Pot</text>
+                                            <line x1="320" y1="165" x2="320" y2="185" stroke="#fb923c" stroke-width="1.5"/>
+                                            <!-- Pot ends to +5V and GND -->
+                                            <line x1="300" y1="195" x2="280" y2="195" stroke="#ef4444" stroke-width="1"/>
+                                            <line x1="280" y1="195" x2="280" y2="145" stroke="#ef4444" stroke-width="1"/>
+                                            <line x1="340" y1="195" x2="350" y2="195" stroke="#64748b" stroke-width="1"/>
+                                            <line x1="350" y1="195" x2="350" y2="125" stroke="#64748b" stroke-width="1"/>
+
+                                            <!-- Backlight LEDs +5V and Ground -->
+                                            <!-- LED+ to +5V with 220 ohm resistor -->
+                                            <line x1="360" y1="325" x2="320" y2="325" stroke="#ef4444" stroke-width="1.5"/>
+                                            <rect x="280" y="315" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="300" y="327" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">220Ω</text>
+                                            <line x1="280" y1="325" x2="260" y2="325" stroke="#ef4444" stroke-width="1.5"/>
+                                            <line x1="260" y1="325" x2="260" y2="145" stroke="#ef4444" stroke-width="1"/>
+
+                                            <!-- LED- to Ground -->
+                                            <line x1="360" y1="345" x2="300" y2="345" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="300" y1="345" x2="300" y2="125" stroke="#64748b" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- ADC0804 Interfacing SVG -->
+                                    <div id="svgContainerAdc" class="hidden w-full flex justify-center">
+                                        <svg width="600" height="420" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full">
+                                            <rect width="600" height="420" fill="#030712" rx="16"/>
+                                            <path d="M 0 50 H 600 M 0 100 H 600 M 0 150 H 600 M 0 200 H 600 M 0 250 H 600 M 0 300 H 600 M 0 350 H 600 M 0 400 H 600" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+                                            <path d="M 50 0 V 420 M 100 0 V 420 M 150 0 V 420 M 200 0 V 420 M 250 0 V 420 M 300 0 V 420 M 350 0 V 420 M 400 0 V 420 M 450 0 V 420 M 500 0 V 420 M 550 0 V 420" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+
+                                            <!-- 8051 representation -->
+                                            <rect x="40" y="80" width="130" height="280" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                                            <text x="105" y="105" fill="#22d3ee" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">AT89C51</text>
+                                            
+                                            <text x="160" y="150" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">P1 (DB0-DB7)</text>
+                                            <text x="160" y="210" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P3.6 (WR' - Pin 16)</text>
+                                            <text x="160" y="240" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P3.7 (RD' - Pin 17)</text>
+                                            <text x="160" y="270" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="end">P3.2 (INTR' - Pin 12)</text>
+
+                                            <!-- ADC0804 Block -->
+                                            <rect x="360" y="70" width="190" height="300" rx="6" fill="#090d1a" stroke="#fb7185" stroke-width="2"/>
+                                            <text x="455" y="95" fill="#f43f5e" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">ADC0804</text>
+
+                                            <!-- ADC Pin Labels -->
+                                            <text x="375" y="130" fill="#cbd5e1" font-size="8" font-family="monospace">CS' (1)</text>
+                                            <text x="375" y="150" fill="#cbd5e1" font-size="8" font-family="monospace">RD' (2)</text>
+                                            <text x="375" y="170" fill="#cbd5e1" font-size="8" font-family="monospace">WR' (3)</text>
+                                            <text x="375" y="195" fill="#cbd5e1" font-size="8" font-family="monospace">INTR' (5)</text>
+                                            <text x="375" y="225" fill="#cbd5e1" font-size="8" font-family="monospace">DB0 - DB7 (18-11)</text>
+                                            <text x="375" y="265" fill="#cbd5e1" font-size="8" font-family="monospace">CLK IN (4) | CLK R (19)</text>
+                                            <text x="375" y="305" fill="#cbd5e1" font-size="8" font-family="monospace">Vin(+) (6) | Vin(-) (7)</text>
+                                            <text x="375" y="340" fill="#cbd5e1" font-size="8" font-family="monospace">Vref/2 (9)</text>
+
+                                            <!-- Connections Routing -->
+                                            <!-- Data bus -->
+                                            <path d="M 170 150 H 260 V 225 H 360" stroke="#38bdf8" stroke-width="3" fill="none"/>
+                                            <text x="240" y="190" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="middle">8-Bit Data Bus</text>
+
+                                            <!-- Control lines -->
+                                            <path d="M 170 210 H 270 V 170 H 360" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
+                                            <path d="M 170 240 H 280 V 150 H 360" stroke="#f43f5e" stroke-width="1.5" fill="none"/>
+                                            <path d="M 170 270 H 290 V 195 H 360" stroke="#34d399" stroke-width="1.5" fill="none"/>
+
+                                            <!-- CS' Grounded -->
+                                            <line x1="360" y1="130" x2="310" y2="130" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="310" y1="130" x2="310" y2="110" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="300" y1="110" x2="320" y2="110" stroke="#64748b" stroke-width="2"/>
+                                            <line x1="303" y1="107" x2="317" y2="107" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="306" y1="104" x2="314" y2="104" stroke="#64748b" stroke-width="1"/>
+
+                                            <!-- RC Self-Clocking circuit (CLK IN - Pin 4 & CLK R - Pin 19) -->
+                                            <!-- Resistor 10K between CLK IN and CLK R -->
+                                            <path d="M 470 265 H 520 V 230" stroke="#fb923c" stroke-width="1.5" fill="none"/>
+                                            <rect x="500" y="210" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1" transform="rotate(90, 520, 220)"/>
+                                            <text x="535" y="220" fill="#cbd5e1" font-size="7" font-family="monospace">10KΩ</text>
+                                            <path d="M 520 200 V 180 H 450 V 255" stroke="#fb923c" stroke-width="1.5" fill="none"/>
+                                            <!-- Cap from CLK IN (4) to GND -->
+                                            <path d="M 520 230 H 570 V 280" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+                                            <!-- Capacitor symbol -->
+                                            <line x1="565" y1="280" x2="575" y2="280" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="565" y1="283" x2="575" y2="283" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="570" y1="283" x2="570" y2="300" stroke="#cbd5e1" stroke-width="1"/>
+                                            <line x1="560" y1="300" x2="580" y2="300" stroke="#64748b" stroke-width="2"/>
+                                            <line x1="565" y1="303" x2="575" y2="303" stroke="#64748b" stroke-width="1.5"/>
+                                            <text x="580" y="275" fill="#cbd5e1" font-size="7" font-family="monospace">150pF</text>
+
+                                            <!-- Analog Input Divider and Potentiometer -->
+                                            <line x1="360" y1="305" x2="310" y2="305" stroke="#a855f7" stroke-width="1.5"/>
+                                            <!-- Input voltage potentiometer symbol -->
+                                            <rect x="230" y="315" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="250" y="327" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">Input Pot</text>
+                                            <!-- Pot ends connected to Vcc and Ground -->
+                                            <line x1="230" y1="325" x2="210" y2="325" stroke="#ef4444" stroke-width="1.5"/>
+                                            <line x1="210" y1="325" x2="210" y2="300" stroke="#ef4444" stroke-width="1.5"/>
+                                            <path d="M 210 300 L 206 304 H 214 Z" fill="#ef4444"/>
+                                            <text x="210" y="292" fill="#ef4444" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+                                            
+                                            <line x1="270" y1="325" x2="290" y2="325" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="290" y1="325" x2="290" y2="340" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="280" y1="340" x2="300" y2="340" stroke="#64748b" stroke-width="2"/>
+                                            <!-- wiper to Vin(+) -->
+                                            <path d="M 250 315 V 305 H 310" stroke="#a855f7" stroke-width="1.5" fill="none"/>
+                                            <text x="230" y="298" fill="#a855f7" font-size="7" font-family="monospace">Analog Vin</text>
+
+                                            <!-- Vref/2 to a fixed 2.50V divider -->
+                                            <line x1="360" y1="340" x2="320" y2="340" stroke="#fb923c" stroke-width="1.5"/>
+                                            <rect x="270" y="350" width="40" height="18" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="290" y="361" fill="#cbd5e1" font-size="6" font-family="monospace" text-anchor="middle">2.5V Ref Pot</text>
+                                            <line x1="320" y1="340" x2="320" y2="359" stroke="#fb923c" stroke-width="1.5"/>
+                                            <line x1="320" y1="359" x2="310" y2="359" stroke="#fb923c" stroke-width="1.5"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- DAC0808 Interfacing SVG -->
+                                    <div id="svgContainerDac" class="hidden w-full flex justify-center">
+                                        <svg width="600" height="420" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full">
+                                            <rect width="600" height="420" fill="#030712" rx="16"/>
+                                            <path d="M 0 50 H 600 M 0 100 H 600 M 0 150 H 600 M 0 200 H 600 M 0 250 H 600 M 0 300 H 600 M 0 350 H 600 M 0 400 H 600" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+                                            <path d="M 50 0 V 420 M 100 0 V 420 M 150 0 V 420 M 200 0 V 420 M 250 0 V 420 M 300 0 V 420 M 350 0 V 420 M 400 0 V 420 M 450 0 V 420 M 500 0 V 420 M 550 0 V 420" stroke="#1e293b" stroke-width="0.3" opacity="0.3"/>
+
+                                            <!-- 8051 representation -->
+                                            <rect x="40" y="90" width="130" height="260" rx="4" fill="#090d1a" stroke="#8b5cf6" stroke-width="2"/>
+                                            <text x="105" y="115" fill="#a78bfa" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">AT89C51</text>
+                                            
+                                            <text x="160" y="170" fill="#38bdf8" font-size="8" font-family="monospace" text-anchor="end">Port 1 (A1 - A8)</text>
+                                            <text x="160" y="180" fill="#cbd5e1" font-size="6" font-family="monospace" text-anchor="end">Digital Out Bus</text>
+
+                                            <!-- DAC0808 Block -->
+                                            <rect x="290" y="90" width="140" height="260" rx="6" fill="#090d1a" stroke="#ec4899" stroke-width="2"/>
+                                            <text x="360" y="115" fill="#f472b6" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">DAC0808</text>
+
+                                            <!-- DAC pins labels inside -->
+                                            <text x="300" y="170" fill="#cbd5e1" font-size="8" font-family="monospace">A1 - A8 (5-12)</text>
+                                            <text x="300" y="210" fill="#cbd5e1" font-size="8" font-family="monospace">VCC (13)</text>
+                                            <text x="300" y="230" fill="#cbd5e1" font-size="8" font-family="monospace">VEE (3)</text>
+                                            <text x="300" y="260" fill="#cbd5e1" font-size="8" font-family="monospace">Vref+ (14) | Vref- (15)</text>
+                                            <text x="420" y="290" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">Iout (4)</text>
+
+                                            <!-- Connections Routing -->
+                                            <!-- Data bus from P1 to A1-A8 -->
+                                            <path d="M 170 170 H 290" stroke="#38bdf8" stroke-width="3"/>
+
+                                            <!-- Reference and Supply Voltages -->
+                                            <!-- VCC (+5V) -->
+                                            <line x1="290" y1="210" x2="250" y2="210" stroke="#ef4444" stroke-width="1.5"/>
+                                            <line x1="250" y1="210" x2="250" y2="70" stroke="#ef4444" stroke-width="1.5"/>
+                                            <path d="M 250 70 L 246 74 H 254 Z" fill="#ef4444"/>
+                                            <text x="250" y="62" fill="#ef4444" font-size="8" font-family="monospace" text-anchor="middle">+5V</text>
+
+                                            <!-- VEE (-15V) -->
+                                            <line x1="290" y1="230" x2="230" y2="230" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="220" y="233" fill="#3b82f6" font-size="8" font-family="monospace" text-anchor="end">-15V Rail</text>
+
+                                            <!-- Vref+ via 5K to +5V -->
+                                            <line x1="290" y1="260" x2="260" y2="260" stroke="#fb923c" stroke-width="1.5"/>
+                                            <rect x="220" y="250" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="240" y="262" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">5KΩ</text>
+                                            <line x1="220" y1="260" x2="200" y2="260" stroke="#ef4444" stroke-width="1.5"/>
+                                            <line x1="200" y1="260" x2="200" y2="70" stroke="#ef4444" stroke-width="1.5"/>
+
+                                            <!-- Vref- via 5K to GND -->
+                                            <path d="M 290 270 H 260" stroke="#64748b" stroke-width="1.5"/>
+                                            <rect x="220" y="280" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="240" y="292" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">5KΩ</text>
+                                            <path d="M 260 270 V 290 H 260" stroke="#64748b" stroke-width="1.5"/>
+                                            <path d="M 220 290 H 200 V 310" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                                            <line x1="190" y1="310" x2="210" y2="310" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="195" y1="313" x2="205" y2="313" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                                            <!-- LM741 Op-Amp current-to-voltage converter -->
+                                            <polygon points="460,250 460,330 520,290" fill="#090d1a" stroke="#10b981" stroke-width="2"/>
+                                            <text x="480" y="295" fill="#10b981" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">LM741</text>
+                                            
+                                            <!-- Op-amp pin markers -->
+                                            <text x="465" y="275" fill="#cbd5e1" font-size="8" font-family="monospace">(-) 2</text>
+                                            <text x="465" y="315" fill="#cbd5e1" font-size="8" font-family="monospace">(+) 3</text>
+                                            <text x="510" y="285" fill="#cbd5e1" font-size="8" font-family="monospace">6</text>
+
+                                            <!-- DAC Iout to Op-Amp (-) pin 2 -->
+                                            <line x1="430" y1="290" x2="445" y2="290" stroke="#ec4899" stroke-width="1.5"/>
+                                            <line x1="445" y1="290" x2="445" y2="270" stroke="#ec4899" stroke-width="1.5"/>
+                                            <line x1="445" y1="270" x2="460" y2="270" stroke="#ec4899" stroke-width="1.5"/>
+
+                                            <!-- Non-inverting input (+) pin 3 grounded -->
+                                            <line x1="460" y1="310" x2="440" y2="310" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="440" y1="310" x2="440" y2="330" stroke="#64748b" stroke-width="1.5"/>
+                                            <line x1="430" y1="330" x2="450" y2="330" stroke="#cbd5e1" stroke-width="2"/>
+                                            <line x1="435" y1="333" x2="445" y2="333" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                                            <!-- Feedback resistor 5K between pin 2 and pin 6 -->
+                                            <path d="M 445 270 V 200 H 540 V 290 H 520" stroke="#10b981" stroke-width="1.5" fill="none"/>
+                                            <rect x="475" y="190" width="40" height="20" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                                            <text x="495" y="202" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">5KΩ Rf</text>
+
+                                            <!-- Output voltage node -->
+                                            <line x1="520" y1="290" x2="570" y2="290" stroke="#34d399" stroke-width="2"/>
+                                            <circle cx="570" cy="290" r="3" fill="#34d399"/>
+                                            <text x="570" y="280" fill="#34d399" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">Vout (Analog)</text>
+                                            
+                                            <!-- Op-amp Supply rails -->
+                                            <line x1="490" y1="270" x2="490" y2="250" stroke="#ef4444" stroke-width="1.5"/>
+                                            <text x="490" y="245" fill="#ef4444" font-size="7" font-family="monospace" text-anchor="middle">+15V (7)</text>
+                                            
+                                            <line x1="490" y1="310" x2="490" y2="330" stroke="#3b82f6" stroke-width="1.5"/>
+                                            <text x="490" y="340" fill="#3b82f6" font-size="7" font-family="monospace" text-anchor="middle">-15V (4)</text>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Block: Keil C code display & Pin Table (5 cols) -->
+                            <div class="lg:col-span-5 glass-panel p-5 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <span class="text-[9px] font-bold text-slate-500 block uppercase font-mono-tech">KEIL C INTERFACING SOURCE CODE</span>
+                                    <div class="bg-[#030712] p-4 rounded-xl border border-slate-900 text-[10px] font-mono-tech text-emerald-400 leading-relaxed overflow-x-auto max-h-[220px]">
+                                        <pre id="interfacingCodeOutput">Switch tab to load code...</pre>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Pin Table & Hinglish guide -->
+                                <div class="space-y-2 text-xs">
+                                    <span class="text-[9px] font-bold text-slate-500 block uppercase font-mono-tech">PIN CONNECTIONS & HINGLISH GUIDE</span>
+                                    <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-900 leading-relaxed max-h-[160px] overflow-y-auto" id="interfacingHinglishGuide">
+                                        Loading details...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: INTERACTIVE INTERFACING EXPLORER PLAYGROUND -->
+                <section id="sec-sandbox" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive Peripheral Interfacing Sandbox
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech">
+                            Choose a peripheral to interface. Adjust the sliders to simulate live hardware interactions, update the generated waveforms, and see the corresponding Keil C code update in real-time.
+                        </p>
+
+                        <!-- Sandbox Selector Buttons -->
+                        <div class="flex flex-wrap gap-2 p-1.5 bg-slate-950 border border-slate-850 rounded-2xl mb-6 font-mono-tech text-[10px] uppercase font-bold max-w-xl">
+                            <button id="btnLedFl" onclick="setSandboxModule('led')" class="px-4 py-2 rounded-xl bg-cyan-500 text-black shadow-lg transition-all">LED Flasher</button>
+                            <button id="btnLcdS" onclick="setSandboxModule('lcd')" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-all">16x2 LCD Matrix</button>
+                            <button id="btnAdcS" onclick="setSandboxModule('adc')" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-all">ADC0804 Resolver</button>
+                            <button id="btnDacS" onclick="setSandboxModule('dac')" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-all">DAC Wave Synthesizer</button>
+                        </div>
+
+                        <!-- Simulator Main Display Split Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            
+                            <!-- Left: Emulated Hardware View (7 cols) -->
+                            <div class="lg:col-span-6 bg-[#040914] p-6 rounded-3xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+                                <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                                
+                                <!-- HW Header -->
+                                <div class="flex justify-between items-center text-[9px] font-mono-tech text-slate-500 border-b border-slate-900 pb-3 mb-4 z-20">
+                                    <span id="hwTitle">LED HARDWARE SIMULATOR</span>
+                                    <span>REAL-TIME STATUS</span>
+                                </div>
+
+                                <!-- Dynamically populated hardware screens -->
+                                <div class="flex-grow flex items-center justify-center z-20" id="hwBody">
+                                    <!-- LED flashing bar -->
+                                    <div id="hwLedScreen" class="flex gap-3 justify-center w-full">
+                                        <!-- Rendered by JS -->
+                                    </div>
+                                    <!-- LCD screen matrix -->
+                                    <div id="hwLcdScreen" class="hidden w-full bg-[#3f6212] p-4 border-4 border-slate-950 rounded-xl font-mono-tech text-slate-950 text-sm shadow-inner relative flex flex-col justify-between select-none">
+                                        <div class="h-6 overflow-hidden uppercase font-bold tracking-widest leading-6 border-b border-slate-900/10" id="lcdLine1">SVVV INDORE PORTAL</div>
+                                        <div class="h-6 overflow-hidden uppercase font-bold tracking-widest leading-6" id="lcdLine2">READY TO TEST</div>
+                                    </div>
+                                    <!-- ADC controller inputs -->
+                                    <div id="hwAdcScreen" class="hidden w-full space-y-4">
+                                        <div class="space-y-1 font-mono-tech text-xs">
+                                            <div class="flex justify-between">
+                                                <span class="text-slate-400">ANALOG INPUT VOLTAGE (Vin)</span>
+                                                <span class="text-cyan-400 font-bold" id="lblVin">2.50 Volts</span>
+                                            </div>
+                                            <input id="sliderVin" type="range" min="0" max="500" value="250" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none" oninput="resolveAdcState()">
+                                        </div>
+                                        <!-- ADC Pin Signals -->
+                                        <div class="grid grid-cols-4 gap-2 text-center font-mono-tech text-[10px] text-slate-400">
+                                            <div class="p-1 rounded bg-slate-900" id="pinWR">WR': 1</div>
+                                            <div class="p-1 rounded bg-slate-900 animate-pulse" id="pinINTR">INTR': 0</div>
+                                            <div class="p-1 rounded bg-slate-900" id="pinRD">RD': 1</div>
+                                            <div class="p-1 rounded bg-slate-900 font-bold text-cyan-400" id="pinData">DB: 80H</div>
+                                        </div>
+                                    </div>
+                                    <!-- DAC scopes wave -->
+                                    <div id="hwDacScreen" class="hidden w-full h-48 bg-slate-950 border border-slate-900 rounded-xl relative">
+                                        <canvas id="dacCanvas" class="w-full h-full block bg-[#030712]"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Tuning controls slider (if any) -->
+                                <div class="mt-4 pt-3 border-t border-slate-900 flex justify-between items-center text-xs font-mono-tech text-slate-500 z-20" id="hwControls">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Right: Real-time C code updates (5 cols) -->
+                            <div class="lg:col-span-6 glass-panel p-6 rounded-3xl border border-slate-800/80 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[9px] font-bold text-slate-500 block uppercase mb-3 font-mono-tech">KEIL C51 GENERATED CODE</span>
+                                    <div class="bg-[#030712] p-4 rounded-xl border border-slate-900 text-[10px] font-mono-tech text-emerald-400 leading-relaxed overflow-x-auto min-h-[220px]">
+                                        <pre id="codeOutput">Loading C code template...</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 5 MPMC STUDY COMPLETE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-rose-400 font-bold">ALL SYLLABUS WORKSPACES CONSOLIDATED ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        let sandboxMode = 'led'; // 'led' or 'lcd' or 'adc' or 'dac'
+
+        // Code Templates Databases for sandbox
+        const codeTemplates = {
+            led: `#include <reg51.h>
+
+sbit LED = P1^5; // LED connected to P1.5
+
+void delay(unsigned int ms) {
+    unsigned int i, j;
+    for(i=0; i<ms; i++)
+        for(j=0; j<112; j++); // 1ms delay
+}
+
+void main() {
+    while(1) {
+        LED = 0; // Turn ON (Active-Low)
+        delay(500); // 500ms delay
+        LED = 1; // Turn OFF
+        delay(500);
+    }
+}`,
+
+            lcd: `#include <reg51.h>
+
+#define LCD_DATA P1
+sbit RS = P2^0;
+sbit EN = P2^2;
+
+void delay(unsigned int ms) {
+    unsigned int i, j;
+    for(i=0; i<ms; i++)
+        for(j=0; j<112; j++);
+}
+
+void lcd_cmd(unsigned char cmd) {
+    LCD_DATA = cmd;
+    RS = 0; // Command Mode
+    EN = 1; delay(1); EN = 0; // Latch command
+}
+
+void lcd_data(unsigned char d) {
+    LCD_DATA = d;
+    RS = 1; // Data Mode
+    EN = 1; delay(1); EN = 0; // Latch data
+}
+
+void main() {
+    lcd_cmd(0x38); // 2 lines, 5x7 matrix
+    lcd_cmd(0x0E); // Display ON, Cursor ON
+    lcd_cmd(0x01); // Clear screen
+    
+    lcd_data('S'); lcd_data('V'); lcd_data('V'); lcd_data('V');
+    while(1);
+}`,
+
+            adc: `#include <reg51.h>
+
+#define ADC_DATA P1
+sbit WR_PIN = P2^0;
+sbit RD_PIN = P2^1;
+sbit INTR_PIN = P2^2;
+
+unsigned char read_adc() {
+    unsigned char result;
+    WR_PIN = 0; // Start conversion
+    WR_PIN = 1; 
+    while(INTR_PIN == 1); // Wait for EOC
+    RD_PIN = 0; // Enable Output
+    result = ADC_DATA;
+    RD_PIN = 1; // Disable Output
+    return result;
+}
+
+void main() {
+    while(1) {
+        P0 = read_adc(); // Display digital on Port 0
+    }
+}`,
+
+            dac: `#include <reg51.h>
+
+#define DAC_DATA P1
+
+void main() {
+    unsigned char i;
+    while(1) {
+        // Generate continuous Ramp Waveform
+        for(i = 0; i < 255; i++) {
+            DAC_DATA = i;
+        }
+    }
+}`
+        };
+
+        // Complete source codes for module 5 tabs
+        const interfacingSourceCodes = {
+            led: `#include <reg51.h>
+
+/* Active-High Configuration (Port 0 sourcing current through resistor network) */
+void delay(unsigned int ms) {
+    unsigned int i, j;
+    for(i = 0; i < ms; i++) {
+        for(j = 0; j < 112; j++); // 1ms Delay under 11.0592MHz Crystal
+    }
+}
+
+void main() {
+    P0 = 0x00; // Output low initially (All LEDs OFF)
+    while(1) {
+        P0 = 0xFF; // Output High on Port 0 (All LEDs ON)
+        delay(500); // 500ms delay
+        P0 = 0x00; // Output Low (All LEDs OFF)
+        delay(500);
+    }
+}`,
+            lcd: `#include <reg51.h>
+
+#define LCD_DATA P1     // Data lines D0-D7 connected to Port 1
+sbit RS = P2^0;         // Register Select (0=Command, 1=Data)
+sbit RW = P2^1;         // Read/Write (0=Write, 1=Read)
+sbit EN = P2^2;         // Enable (High-to-low trigger latch)
+
+void delay(unsigned int ms) {
+    unsigned int i, j;
+    for(i = 0; i < ms; i++)
+        for(j = 0; j < 112; j++);
+}
+
+void lcd_cmd(unsigned char cmd) {
+    LCD_DATA = cmd;     // Put command code on Port 1
+    RS = 0;             // RS = 0 for command mode
+    RW = 0;             // RW = 0 for write
+    EN = 1;             // Strobe Enable high
+    delay(2);
+    EN = 0;             // Latches data on High-to-Low transition
+}
+
+void lcd_data(unsigned char my_char) {
+    LCD_DATA = my_char; // Put character ASCII code on Port 1
+    RS = 1;             // RS = 1 for data mode
+    RW = 0;             // RW = 0 for write
+    EN = 1;
+    delay(2);
+    EN = 0;
+}
+
+void main() {
+    delay(15);          // LCD power-on delay (minimum 15ms)
+    lcd_cmd(0x38);      // 2 lines, 5x7 matrix setup
+    lcd_cmd(0x0E);      // Display ON, cursor blinking ON
+    lcd_cmd(0x01);      // Clear display screen
+    lcd_cmd(0x80);      // Cursor at 1st Line, 1st position
+    
+    lcd_data('E'); lcd_data('M'); lcd_data('B'); lcd_data('E'); lcd_data('D');
+    while(1);
+}`,
+            adc: `#include <reg51.h>
+
+#define ADC_DATA P1     // DB0-DB7 connected to Port 1
+sbit WR_PIN = P2^0;     // WR pin of ADC0804
+sbit RD_PIN = P2^1;     // RD pin of ADC0804
+sbit INTR_PIN = P2^2;   // INTR pin connected to P2.2 (polling)
+
+unsigned char read_adc() {
+    unsigned char val;
+    WR_PIN = 0;         // Pull WR low to start conversion (EOC goes high)
+    _nop_();            // Minor compiler delay tick
+    WR_PIN = 1;         // Start Conversion triggers on rising edge
+    
+    while(INTR_PIN == 1); // Poll INTR. Low indicates conversion complete
+    
+    RD_PIN = 0;         // Enable DB0-DB7 digital buffers
+    val = ADC_DATA;     // Read byte
+    RD_PIN = 1;         // Disable data lines buffers
+    return val;
+}
+
+void main() {
+    P1 = 0xFF;          // Configure Port 1 as input port
+    while(1) {
+        P0 = read_adc(); // Display digital output value on Port 0
+    }
+}`,
+            dac: `#include <reg51.h>
+
+#define DAC_DATA P1     // A1-A8 connected to Port 1
+
+void delay() {
+    unsigned char i;
+    for(i=0; i<10; i++);
+}
+
+void main() {
+    unsigned char i;
+    while(1) {
+        // 1. Generate Ramp Waveform
+        for(i = 0; i < 255; i++) {
+            DAC_DATA = i; // Increments step voltage linearly
+        }
+        
+        // 2. Generate Triangular Waveform
+        for(i = 0; i < 255; i++) {
+            DAC_DATA = i;
+            delay();
+        }
+        for(i = 255; i > 0; i--) {
+            DAC_DATA = i;
+            delay();
+        }
+    }
+}`
+        };
+
+        const interfacingGuides = {
+            led: `<strong class="text-cyan-400 font-mono-tech uppercase block mb-1">LED Interfacing Guide:</strong>
+            <p class="text-xs text-slate-300 font-mono-tech leading-relaxed">
+                • <strong>Connections:</strong> Port 0 pins (P0.0 - P0.7) are mapped to 8 LEDs through a current limiting 1KΩ resistor pack. Pin 9 (RST) connects to the manual reset switch/capacitor network. XTAL1/XTAL2 (Pins 19/18) connect to an 11.0592MHz crystal with 33pF caps. Pin 31 (EA*) is tied to +5V.
+                <br>
+                • <strong>Hinglish:</strong> Isme LEDs Active-High configuration me common-cathode grounded hain. Port 0 open-drain hai, isliye isme external drive active high signals pass karne par LEDs ON hongi. Reset circuit switch dabane par high level (1) supply karke MCU reset karta hai.
+            </p>`,
+            lcd: `<strong class="text-purple-400 font-mono-tech uppercase block mb-1">16x2 LCD Interfacing Guide:</strong>
+            <p class="text-xs text-slate-300 font-mono-tech leading-relaxed">
+                • <strong>Connections:</strong> Data lines D0-D7 connect to Port 1. Control pins RS (P2.0), R/W (P2.1), and E (P2.2) manage commands. Potentiometer (10K) connects to VEE (Contrast Pin 3) to modify VEE voltage levels.
+                <br>
+                • <strong>Hinglish:</strong> 16x2 LCD display chalane ke liye 2 lines control karte hain. RS = 0 se commands bhejte hain (jaise clear screen ya lines define karna) aur RS = 1 se ASCII character codes bhejte hain. RW ko ground (0) par lock karte hain (Write-only) aur EN pin ko software logic me high-to-low pulse dekar latch trigger karte hain.
+            </p>`,
+            adc: `<strong class="text-emerald-400 font-mono-tech uppercase block mb-1">ADC0804 Interfacing Guide:</strong>
+            <p class="text-xs text-slate-300 font-mono-tech leading-relaxed">
+                • <strong>Connections:</strong> Output DB0-DB7 mapped to Port 1. Controls WR (P2.0), RD (P2.1), and INTR (P2.2) manage handshaking. Vref/2 pin has 2.5V input divider. CLK IN/CLK R are in self-clocking config (10K resistor, 150pF capacitor).
+                <br>
+                • <strong>Hinglish:</strong> Analog to Digital conversion start karne ke liye micro-controller WR (Write) pin ko low-high pulse deta hai. Jab conversion completed ho jata hai, tab ADC device INTR (Interrupt) pin ko low karke interrupt trigger deta hai. Controller polling me loop lock karke RD (Read) pin ko low karke digital values data lines se read kar leta hai.
+            </p>`,
+            dac: `<strong class="text-pink-400 font-mono-tech uppercase block mb-1">DAC0808 Interfacing Guide:</strong>
+            <p class="text-xs text-slate-300 font-mono-tech leading-relaxed">
+                • <strong>Connections:</strong> Digital inputs A1-A8 connect to Port 1. Supply rails VCC (+5V) and VEE (-15V) drive the internal R-2R ladder network. Iout (Pin 4) goes to LM741 Op-amp pin 2 inverting node, output taken from pin 6.
+                <br>
+                • <strong>Hinglish:</strong> DAC0808 direct output current ($I_{out}$) generate karta hai. Is analog current ko standard voltage waveforms (like Ramp or Triangle) me translate karne ke liye Op-Amp LM741 ko Current-to-Voltage converter (Transimpedance Amplifier) configuration me lagaya jata hai, jisme feedback resistor $R_f = 5K\Omega$ output control karta hai.
+            </p>`
+        };
+
+        // Switch Interfacing Tab
+        function switchInterfaceTab(tab) {
+            // Button Styles Reset
+            const btnLed = document.getElementById('tabBtnLed');
+            const btnLcd = document.getElementById('tabBtnLcd');
+            const btnAdc = document.getElementById('tabBtnAdc');
+            const btnDac = document.getElementById('tabBtnDac');
+
+            [btnLed, btnLcd, btnAdc, btnDac].forEach(b => {
+                b.className = "px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all";
+            });
+
+            // SVG Container Toggles
+            const svgLed = document.getElementById('svgContainerLed');
+            const svgLcd = document.getElementById('svgContainerLcd');
+            const svgAdc = document.getElementById('svgContainerAdc');
+            const svgDac = document.getElementById('svgContainerDac');
+
+            svgLed.classList.add('hidden');
+            svgLcd.classList.add('hidden');
+            svgAdc.classList.add('hidden');
+            svgDac.classList.add('hidden');
+
+            const codeBox = document.getElementById('interfacingCodeOutput');
+            const guideBox = document.getElementById('interfacingHinglishGuide');
+
+            if (tab === 'led') {
+                btnLed.className = "px-4 py-2.5 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                svgLed.classList.remove('hidden');
+            } else if (tab === 'lcd') {
+                btnLcd.className = "px-4 py-2.5 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                svgLcd.classList.remove('hidden');
+            } else if (tab === 'adc') {
+                btnAdc.className = "px-4 py-2.5 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                svgAdc.classList.remove('hidden');
+            } else if (tab === 'dac') {
+                btnDac.className = "px-4 py-2.5 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                svgDac.classList.remove('hidden');
+            }
+
+            codeBox.textContent = interfacingSourceCodes[tab];
+            guideBox.innerHTML = interfacingGuides[tab];
+        }
+
+        // Live Sandbox Module Loader
+        function setSandboxModule(module) {
+            sandboxMode = module;
+            
+            // Adjust buttons styles
+            const btnLed = document.getElementById('btnLedFl');
+            const btnLcd = document.getElementById('btnLcdS');
+            const btnAdc = document.getElementById('btnAdcS');
+            const btnDac = document.getElementById('btnDacS');
+
+            [btnLed, btnLcd, btnAdc, btnDac].forEach(b => {
+                b.className = "px-4 py-2 rounded-xl text-slate-400 hover:text-white transition-all";
+            });
+
+            // Adjust active layouts
+            const hwLed = document.getElementById('hwLedScreen');
+            const hwLcd = document.getElementById('hwLcdScreen');
+            const hwAdc = document.getElementById('hwAdcScreen');
+            const hwDac = document.getElementById('hwDacScreen');
+            
+            hwLed.classList.add('hidden');
+            hwLcd.classList.add('hidden');
+            hwAdc.classList.add('hidden');
+            hwDac.classList.add('hidden');
+
+            const hwTitle = document.getElementById('hwTitle');
+            const hwControls = document.getElementById('hwControls');
+            const codeBox = document.getElementById('codeOutput');
+
+            // Load C code template
+            codeBox.textContent = codeTemplates[module];
+
+            if (module === 'led') {
+                btnLed.className = "px-4 py-2 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                hwLed.classList.remove('hidden');
+                hwTitle.textContent = "LED HARDWARE SIMULATOR";
+                hwControls.innerHTML = `
+                    <span>ADJUST TIMING INTERVAL:</span>
+                    <input id="sliderLedDelay" type="range" min="100" max="1000" value="500" step="50" class="w-32 appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                    <span id="lblLedDelay" class="text-cyan-400 font-bold">500 ms</span>
+                `;
+                // Hook slider event
+                document.getElementById('sliderLedDelay').addEventListener('input', (e) => {
+                    ledDelay = parseInt(e.target.value);
+                    document.getElementById('lblLedDelay').textContent = ledDelay + " ms";
+                });
+            } 
+            else if (module === 'lcd') {
+                btnLcd.className = "px-4 py-2 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                hwLcd.classList.remove('hidden');
+                hwTitle.textContent = "16x2 LCD CORE SIMULATOR";
+                hwControls.innerHTML = `
+                    <span>LCD USER DATA STRING:</span>
+                    <input id="inputLcdStr" type="text" value="SVVV INDORE" class="w-44 bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-cyan-400 text-xs">
+                `;
+                // Hook text input event
+                document.getElementById('inputLcdStr').addEventListener('input', (e) => {
+                    let str = e.target.value.toUpperCase() || "SVVV";
+                    document.getElementById('lcdLine1').textContent = str.substring(0, 16);
+                });
+            }
+            else if (module === 'adc') {
+                btnAdc.className = "px-4 py-2 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                hwAdc.classList.remove('hidden');
+                hwTitle.textContent = "ADC0804 SYSTEM DECIDER";
+                hwControls.innerHTML = `<span>Simulates successive approximation logic timings.</span>`;
+                resolveAdcState();
+            }
+            else if (module === 'dac') {
+                btnDac.className = "px-4 py-2 rounded-xl bg-cyan-500 text-black shadow-lg transition-all";
+                hwDac.classList.remove('hidden');
+                hwTitle.textContent = "DAC0808 ANALOG OSCILLOSCOPE";
+                hwControls.innerHTML = `
+                    <span>SELECT WAVEFORM TYPE:</span>
+                    <select id="selectDacWave" class="bg-slate-950 border border-slate-800 text-[11px] font-mono-tech rounded px-2.5 py-1 text-slate-200 focus:outline-none">
+                        <option value="ramp">Ramp wave</option>
+                        <option value="triangular">Triangular wave</option>
+                        <option value="square">Square wave</option>
+                    </select>
+                `;
+            }
+        }
+
+        // ADC0804 converter math
+        function resolveAdcState() {
+            if (sandboxMode !== 'adc') return;
+            const slider = document.getElementById('sliderVin');
+            let vin = parseFloat(slider.value) / 100;
+            document.getElementById('lblVin').textContent = vin.toFixed(2) + " Volts";
+
+            // Digital value = round(Vin / (Vref / 256)) assuming Vref = 5.0V
+            let step = 5.0 / 256;
+            let dValue = Math.round(vin / step);
+            let dValueHex = dValue.toString(16).toUpperCase().padStart(2, '0') + "H";
+
+            document.getElementById('pinData').textContent = "DB: " + dValueHex;
+            
+            const wr = document.getElementById('pinWR');
+            const intr = document.getElementById('pinINTR');
+            const rd = document.getElementById('pinRD');
+
+            // Standard state
+            wr.textContent = "WR': 1";
+            intr.textContent = "INTR': 0";
+            rd.textContent = "RD': 0";
+
+            wr.className = "p-1 rounded bg-slate-900 text-slate-500";
+            intr.className = "p-1 rounded bg-cyan-950/60 border border-cyan-800 text-cyan-400 font-bold";
+            rd.className = "p-1 rounded bg-cyan-950/60 border border-cyan-800 text-cyan-400 font-bold";
+        }
+
+        // Animated Loops for LED and DAC scopes
+        let ledDelay = 500;
+        let lastLedToggle = 0;
+        let activeLedIndex = 0;
+
+        function runLedLoop(timestamp) {
+            if (sandboxMode === 'led') {
+                if (!lastLedToggle) lastLedToggle = timestamp;
+                let elapsed = timestamp - lastLedToggle;
+
+                if (elapsed >= ledDelay) {
+                    activeLedIndex++;
+                    if (activeLedIndex >= 8) activeLedIndex = 0;
+                    lastLedToggle = timestamp;
+
+                    // Redraw LED state
+                    const ledContainer = document.getElementById('hwLedScreen');
+                    ledContainer.innerHTML = '';
+                    for (let i = 0; i < 8; i++) {
+                        let activeStyle = i === activeLedIndex ? 'bg-cyan-400 shadow-[0_0_15px_#22d3ee]' : 'bg-slate-950 border border-slate-800';
+                        ledContainer.innerHTML += `
+                            <div class="w-7 h-7 rounded-full transition-all duration-150 ${activeStyle}"></div>
+                        `;
+                    }
+                }
+            }
+            requestAnimationFrame(runLedLoop);
+        }
+
+        // DAC wave visualizer canvas
+        const dacCanvas = document.getElementById('dacCanvas');
+        const dacCtx = dacCanvas.getContext('2d');
+        let dacOffset = 0;
+
+        function runDacScope() {
+            if (dacCanvas.width !== dacCanvas.clientWidth || dacCanvas.height !== dacCanvas.clientHeight) {
+                dacCanvas.width = dacCanvas.clientWidth;
+                dacCanvas.height = dacCanvas.clientHeight;
+            }
+
+            dacCtx.clearRect(0, 0, dacCanvas.width, dacCanvas.height);
+            let w = dacCanvas.width;
+            let h = dacCanvas.height;
+            let midY = h / 2;
+
+            // Draw scope grid lines
+            dacCtx.strokeStyle = '#051b14';
+            dacCtx.lineWidth = 0.5;
+            for (let x = 0; x < w; x += 30) {
+                dacCtx.beginPath(); dacCtx.moveTo(x, 0); dacCtx.lineTo(x, h); dacCtx.stroke();
+            }
+            for (let y = 0; y < h; y += 30) {
+                dacCtx.beginPath(); dacCtx.moveTo(0, y); dacCtx.lineTo(w, y); dacCtx.stroke();
+            }
+
+            // Draw Waveform depending on selection
+            if (sandboxMode === 'dac') {
+                const selectWave = document.getElementById('selectDacWave');
+                let waveType = selectWave ? selectWave.value : 'ramp';
+
+                dacCtx.lineWidth = 2.5;
+                dacCtx.strokeStyle = '#10b981';
+                dacCtx.shadowBlur = 8;
+                dacCtx.shadowColor = '#10b981';
+                dacCtx.beginPath();
+
+                for (let x = 0; x < w; x++) {
+                    let t = (x / w) * 6 * Math.PI + dacOffset;
+                    let yVal = midY;
+
+                    if (waveType === 'ramp') {
+                        let period = 2 * Math.PI;
+                        let localT = t % period;
+                        let rawStepValue = Math.floor((localT / period) * 16) / 16;
+                        yVal = h - 20 - rawStepValue * (h - 40);
+                    } 
+                    else if (waveType === 'triangular') {
+                        let period = 2 * Math.PI;
+                        let localT = t % period;
+                        let normT = localT / period;
+                        let rawStepValue = normT < 0.5 ? normT * 2 : 2 * (1 - normT);
+                        let quantStep = Math.floor(rawStepValue * 16) / 16;
+                        yVal = h - 20 - quantStep * (h - 40);
+                    }
+                    else if (waveType === 'square') {
+                        let isHigh = Math.sin(t) > 0 ? 1 : 0;
+                        yVal = isHigh ? 20 : h - 20;
+                    }
+
+                    if (x === 0) dacCtx.moveTo(x, yVal);
+                    else dacCtx.lineTo(x, yVal);
+                }
+                dacCtx.stroke();
+                dacCtx.shadowBlur = 0;
+                dacOffset -= 0.05;
+            }
+
+            requestAnimationFrame(runDacScope);
+        }
+
+        // Initialize simulator systems on launch
+        window.addEventListener('DOMContentLoaded', () => {
+            switchInterfaceTab('led');
+            setSandboxModule('led');
+            requestAnimationFrame(runLedLoop);
+            requestAnimationFrame(runDacScope);
+        });
+    </script>
+</body>
+</html>

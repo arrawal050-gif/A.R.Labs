@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Detailed - Digital Conversion of Analog Signals</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
+                    Unit III: Digital Conversion of Analog Signals
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit3exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all hover:scale-105">EXAM REVISION</a>
+                <a href="unit3viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all hover:scale-105">VIVA PREP</a>
+                <a href="unit3experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all hover:scale-105">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout with Desktop sticky outline navigator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Sticky Outline Navigator (Desktop Only) -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-8 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">ON-PAGE NAVIGATOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#intro-sampling" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 Sampling Theorem</a>
+                            <a href="#aliasing-filter" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Aliasing & Anti-Aliasing</a>
+                            <a href="#natural-flat" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Sampling Topologies</a>
+                            <a href="#telemetry-scope" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Interactive Scope</a>
+                            <a href="#quantization-sqnr" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Quantization & SQNR</a>
+                            <a href="#pcm-block" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Pulse Code Modulation</a>
+                            <a href="#delta-mod" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0 Delta Modulation</a>
+                            <a href="#dpcm-adm" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">8.0 DPCM & ADM</a>
+                        </nav>
+                    </div>
+
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Notice: Formula components render via mathematical MathJax processing loops.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Extreme Academic Reads -->
+            <main class="lg:col-span-9 space-y-12">
+                
+                <!-- SECTION 1: SAMPLING THEOREM -->
+                <section id="intro-sampling" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 The Sampling Theorem & Nyquist Criteria
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Natural signals (human speech, background audio, physical variables) are completely analog—continuous in both time and amplitude. To transmit them over highly secure, noise-immune digital links, we must map them into discrete-time matrices. The critical bridge for this conversion is the **Sampling Theorem**.
+                        </p>
+
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-4 text-xs leading-relaxed text-slate-300">
+                            <span class="text-cyan-400 font-bold font-mono-tech block uppercase">1.1 Mathematical Formulation of Sampling</span>
+                            <p>
+                                Mathematically, sampling a continuous-time signal \(x(t)\) is modeled as multiplying the signal by an infinite periodic train of unit Dirac delta impulses \(\delta_{T_s}(t)\) with spacing period \(T_s\):
+                                $$\delta_{T_s}(t) = \sum_{n=-\infty}^{\infty} \delta(t - nT_s)$$
+                                The sampled signal \(x_s(t)\) is given by:
+                                $$x_s(t) = x(t) \cdot \delta_{T_s}(t) = \sum_{n=-\infty}^{\infty} x(nT_s) \delta(t - nT_s)$$
+                            </p>
+                            <p>
+                                Applying the Fourier Transform to this multiplication yields a convolution in the frequency domain, showing that the sampled spectrum \(X_s(f)\) consists of periodic replicas of the original spectrum \(X(f)\), scaled by the sampling rate \(f_s = 1/T_s\):
+                                $$X_s(f) = f_s \sum_{n=-\infty}^{\infty} X(f - n f_s)$$
+                            </p>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            To ensure the original continuous signal \(x(t)\) can be reconstructed with zero loss of information, these periodic spectral replicas must not overlap. This leads directly to the **Nyquist Sampling Criterion**:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs">
+                                <span class="text-emerald-400 font-bold block mb-1">NYQUIST SAMPLING RATE:</span>
+                                The minimum sampling frequency \(f_s\) required to prevent spectral overlap:
+                                <div class="my-3 text-center text-sm font-bold text-white">
+                                    \(f_s \ge 2f_m\)
+                                </div>
+                                Where \(f_m\) is the maximum frequency component present in the analog signal.
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs">
+                                <span class="text-purple-400 font-bold block mb-1">NYQUIST SAMPLING INTERVAL:</span>
+                                The maximum allowable time gap \(T_s\) between successive discrete samples:
+                                <div class="my-3 text-center text-sm font-bold text-white">
+                                    \(T_s \le \frac{1}{2f_m}\)
+                                </div>
+                                Sampling at intervals larger than \(T_s\) leads directly to information loss.
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Cinema Frame Rate Analogy 🎬🎥</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Socho aap ek movie dekh rahe ho jisme ek gaadi (car) speed mein chal rahi hai. Screen par aapko sab kuch continuous dikhta hai, lekin kya sach mein video continuous hai? Bilkul nahi! 
+                                <br><br>
+                                Video camera ne ek second mein <strong class="text-white">24 alag-alag photos (discrete frames)</strong> click kiye hain. Jab un frames ko humari aankhon ke samne se bohot jaldi guzaara jata hai, toh humare dimaag ko lagta hai ki gaadi lagatar chal rahi hai. 
+                                <br><br>
+                                Yahi **Sampling** hai! continuous signal ko barabar time intervals (\(T_s\)) par katna. Agar camera ek second mein sirf 2-3 photos click karega, toh movie "laggy" lagegi aur aap clear motion nahi dekh payenge. Isliye information bachane ke liye ek minimum speed par frames click karna zaroori hai, jise hum <strong class="text-cyan-400">Nyquist Rate (\(2f_m\))</strong> bolte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: ALIASING AND ANTI-ALIASING FILTER -->
+                <section id="aliasing-filter" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Spectral Aliasing & Anti-Aliasing Filters
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            If we sample an analog signal below its Nyquist rate (\(f_s < 2f_m\)), adjacent cycles in the sampled spectrum \(X_s(f)\) will physically overlap. This spectral overlap is called <strong class="text-rose-400">Aliasing</strong>.
+                        </p>
+                        
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 text-xs leading-relaxed">
+                            <span class="text-rose-400 font-bold font-mono-tech block mb-2 uppercase">The Mathematics of Overlap</span>
+                            During undersampling, high frequency components from adjacent spectral bands fold back into lower frequencies. Once this spectral corruption occurs, no low-pass reconstruction filter, no matter how sharp, can separate the overlapping signals to recover the original waveform cleanly.
+                        </div>
+
+                        <p>To eliminate this distortion, real-world communication systems implement two defenses:</p>
+                        <ol class="list-decimal list-inside space-y-3 pl-2">
+                            <li>
+                                <strong class="text-cyan-400">Anti-Aliasing Filter (AAF):</strong> A low-pass analog filter placed *before* the sampler. It restricts the bandwidth of the incoming analog signal by filtering out any stray high-frequency noise components above \(f_m\).
+                            </li>
+                            <li>
+                                <strong class="text-cyan-400">Oversampling:</strong> Sampling at rates significantly higher than the bare minimum Nyquist boundary (\(f_s \gg 2f_m\)) to create a wide "guard band" between spectral replicas, simplifying reconstruction filter designs.
+                            </li>
+                        </ol>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-rose-500 bg-rose-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-rose-300 font-mono-tech font-bold">Wagon Wheel Effect (Wheel Rotating Backward!) 🎡</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Aapne TV par ya movies mein dekha hoga ki jab koi gaadi tez bhagti hai, toh uske <strong class="text-white">wheels piche ki taraf ghoomte dikhte hain (Wagon Wheel Effect)</strong>. 
+                                <br><br>
+                                Yeh aliasing ka sabse bada real-life example hai! Kyunki gaadi ke wheel ke ghoomne ki frequency (\(f_m\)) camera ki frame-rate speed (\(f_s\)) se zyada ho chuki hoti hai. Is undersampling ki wajah se humare dimaag mein galat aur fake (alias) low-frequency components register hote hain, aur ghoomta hua wheel ulta ghoomta dikhne lagta hai. Is issue se bachne ke liye hi hum sampler se pehle ek <strong class="text-cyan-400">Anti-Aliasing Filter</strong> lagate hain jo extra high-frequencies ko block kar deta hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: SAMPLING TOPOLOGIES -->
+                <section id="natural-flat" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Sampling Topologies: Instantaneous, Natural, & Flat-Top
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            In theoretical analysis, we assume ideal sampling using infinitesimally thin Dirac impulses. In practical hardware circuits, impulse widths are finite, which leads to different sampling topologies:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Instantaneous -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-cyan-400 font-bold font-mono-tech text-xs block mb-2">1. IDEAL SAMPLING</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Multiplies the wave by a theoretical delta train. The resulting pulses have zero width (\(\tau \to 0\)). This is mathematically perfect but physically impossible to build.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-slate-500 mt-4 block">Impulse Train Spectrum</span>
+                            </div>
+
+                            <!-- Natural -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-emerald-400 font-bold font-mono-tech text-xs block mb-2">2. NATURAL SAMPLING</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Multiplies the wave by a rectangular pulse train. The amplitude of each resulting pulse retains the exact natural slope and curvature of the continuous signal during its on-time interval \(\tau\).
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-slate-500 mt-4 block">Easy to demodulate</span>
+                            </div>
+
+                            <!-- Flat-Top -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-purple-400 font-bold font-mono-tech text-xs block mb-2">3. FLAT-TOP SAMPLING</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        The most common hardware topology. The sampler takes a momentary reading and holds its amplitude completely flat across the pulse width interval \(\tau\) using a sample-and-hold circuit.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-slate-500 mt-4 block">Prone to Aperture Effect</span>
+                            </div>
+                        </div>
+
+                        <!-- Aperture Effect & Equalizer Math block -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs">
+                            <span class="text-rose-400 font-bold block uppercase">The Aperture Effect & Equalization Formula</span>
+                            <p class="text-slate-400">
+                                In Flat-Top sampling, holding the pulse flat across width \(\tau\) introduces high-frequency amplitude attenuation during reconstruction. Mathematically, this acts as filtering the output through a sinc filter:
+                                $$H(f) = \tau \text{ sinc}(f\tau) = \tau \frac{\sin(\pi f \tau)}{\pi f \tau}$$
+                            </p>
+                            <p class="text-slate-400">
+                                This high-frequency roll-off distortion is known as the **Aperture Effect**. To correct this in hardware, reconstruction filters are paired with an **Equalizer circuit** having an inverse frequency response to flatten the output band:
+                                $$H_{eq}(f) = \frac{1}{H(f)} = \frac{1}{\tau \text{ sinc}(f\tau)}$$
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: INTERACTIVE SAMPLING & QUANTIZATION SCOPE (CANVAS) -->
+                <section id="telemetry-scope" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Interactive Sampling & Quantization Scope
+                    </h2>
+                    <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden flex flex-col">
+                        
+                        <!-- Telemetry Headers -->
+                        <div class="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex flex-col md:flex-row justify-between md:items-center gap-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-white font-mono-tech flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                                    REAL-TIME ADC TELEMETRY MONITOR
+                                </h3>
+                                <p class="text-[10px] text-slate-500 font-mono-tech mt-0.5">Vary the sampling rate and bit depth to see PAM pulses and staircase quantization changes instantly.</p>
+                            </div>
+                            <!-- Live numerical readout metrics -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10px] font-mono-tech text-slate-400 bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                                <div><span class="text-cyan-400 font-bold block">LEVELS (L):</span> <span id="telL">256</span></div>
+                                <div><span class="text-purple-400 font-bold block">STEP SIZE (S):</span> <span id="telS">0.03 V</span></div>
+                                <div><span class="text-emerald-400 font-bold block">SQNR (dB):</span> <span id="telSQNR">49.8 dB</span></div>
+                                <div><span class="text-rose-400 font-bold block">NYQUIST RATE:</span> <span id="telNyquist">4.0 kHz</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Canvas scope frame -->
+                        <div class="bg-[#020617] p-4 relative">
+                            <!-- Retrospective scanlines overlay -->
+                            <div class="absolute inset-0 scanlines pointer-events-none opacity-20 z-10"></div>
+                            <div class="bg-slate-950/80 border border-slate-900 rounded-lg p-2 h-64">
+                                <canvas id="adcCanvas" class="w-full h-full block bg-[#040914]"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- System Controls Grid -->
+                        <div class="p-6 bg-slate-900/40 border-t border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono-tech text-[10px]">
+                                    <span class="text-slate-400">SAMPLING RATE (Fs)</span>
+                                    <span class="text-cyan-400 font-bold" id="lblFs">4.0 kHz</span>
+                                </div>
+                                <input id="ctrlFs" type="range" min="2" max="25" value="8" step="1" class="w-full appearance-none bg-slate-800 rounded-full h-1 focus:outline-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono-tech text-[10px]">
+                                    <span class="text-slate-400">QUANTIZATION DEPTH (Bits)</span>
+                                    <span class="text-purple-400 font-bold" id="lblBits">3 Bits</span>
+                                </div>
+                                <input id="ctrlBits" type="range" min="2" max="8" value="3" step="1" class="w-full appearance-none bg-slate-800 rounded-full h-1 focus:outline-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between font-mono-tech text-[10px]">
+                                    <span class="text-slate-400">SIGNAL FREQ (Fm)</span>
+                                    <span class="text-emerald-400 font-bold" id="lblFm">2.0 kHz</span>
+                                </div>
+                                <input id="ctrlFm" type="range" min="1" max="5" value="2" step="0.5" class="w-full appearance-none bg-slate-800 rounded-full h-1 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: QUANTIZATION AND SQNR DERIVATION -->
+                <section id="quantization-sqnr" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Mathematical Quantization & SQNR Derivation
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Sampling discretizes continuous time, but the sampled amplitudes are still continuous. To convert these amplitudes into binary numbers, we must discretize the amplitude range. This process is called **Quantization**.
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-sm">Derivation of Uniform Quantization Noise Power (\(N_q = S^2/12\))</span>
+                            <p>
+                                Let \(S\) be the quantization step size. For a peak-to-peak signal range from \(-V_p\) to \(+V_p\) divided into \(L = 2^n\) levels, the step size is:
+                                $$S = \frac{V_{\text{max}} - V_{\text{min}}}{L} = \frac{2 V_p}{2^n}$$
+                            </p>
+                            <p>
+                                The quantization error \(e_q\) is the difference between the continuous input amplitude and its nearest quantized level. Assuming a uniform probability density function (PDF) for the error between \([-S/2, +S/2]\):
+                                $$f(e_q) = \frac{1}{S} \quad \text{for } -\frac{S}{2} \le e_q \le \frac{S}{2}$$
+                            </p>
+                            <p>
+                                The quantization noise power (or variance \(\sigma_e^2\)) is calculated as the expected mean-square error:
+                                $$N_q = E[e_q^2] = \int_{-S/2}^{S/2} e_q^2 f(e_q) d e_q = \int_{-S/2}^{S/2} e_q^2 \left(\frac{1}{S}\right) d e_q$$
+                                $$N_q = \frac{1}{S} \left[ \frac{e_q^3}{3} \right]_{-S/2}^{S/2} = \frac{1}{3S} \left[ \frac{S^3}{8} - \left(-\frac{S^3}{8}\right) \right] = \frac{1}{3S} \left[ \frac{2S^3}{8} \right] = \frac{S^2}{12}$$
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                            <span class="text-emerald-400 font-bold block uppercase text-sm">Derivation of Sinusoidal Signal SQNR (\(1.76 + 6n\text{ dB}\))</span>
+                            <p>
+                                Let the input message signal be a sinusoidal wave of amplitude \(V_p\): \(m(t) = V_p \cos(\omega_m t)\). 
+                                The average signal power \(P_s\) of this sine wave is:
+                                $$P_s = \frac{V_p^2}{2}$$
+                            </p>
+                            <p>
+                                Substituting our step-size expression \(S = \frac{2 V_p}{2^n}\) into the noise power equation yields:
+                                $$N_q = \frac{S^2}{12} = \frac{(2 V_p / 2^n)^2}{12} = \frac{4 V_p^2}{12 \cdot 2^{2n}} = \frac{V_p^2}{3 \cdot 2^{2n}}$$
+                            </p>
+                            <p>
+                                Now, find the ratio of average signal power to quantization noise power (SQNR):
+                                $$SQNR = \frac{P_s}{N_q} = \frac{V_p^2 / 2}{V_p^2 / (3 \cdot 2^{2n})} = \frac{3}{2} \cdot 2^{2n} = 1.5 \cdot 2^{2n}$$
+                            </p>
+                            <p>
+                                Expressing this SQNR in decibels (dB):
+                                $$SQNR_{\text{dB}} = 10 \log_{10}(1.5 \cdot 2^{2n}) = 10 \log_{10}(1.5) + 10 \log_{10}(2^{2n})$$
+                                $$SQNR_{\text{dB}} = 1.76 + 2n \cdot 10 \log_{10}(2) = 1.76 + 20n(0.301) \approx 1.76 + 6n\text{ dB}$$
+                            </p>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Staircase Step Rounding Analogy 🪜</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Maan lo aapka weight machine continuous readings dikhati hai jaise \(62.457\text{ kg}\), \(62.459\text{ kg}\), ya \(62.891\text{ kg}\). Lekin aapse koi weight poochta hai toh aap bolte ho "62 kg" ya "63 kg"—yaani aap value ko <strong class="text-white">round-off (discretize)</strong> karte ho.
+                                <br><br>
+                                Quantization bilkul yahi staircase ki tarah kaam karta hai. Analog values seedhiyon (staircase) ki tarah unchiyon par chalti hain. Jo unchi-nichi continuous values humare paas aati hain, hum unhe nearest static level par set kar dete hain. 
+                                <br><br>
+                                Is rounding process mein hum jo choti si mathematical value chhod dete hain (jaise \(62.45\text{ kg}\) ko \(62\text{ kg}\) likhne par \(0.45\text{ kg}\) gayab ho gaya), wahi <strong class="text-cyan-400">Quantization Noise (\(N_q = S^2/12\))</strong> hai. Agar seedhiyan bohot paas-paas hongi (High Bit Depth \(n\)), toh round-off galti bohot kam ho jayegi aur humein crystal-clear sound milegi! Har \(1\text{ Bit}\) badhane se SQNR sidha \(6\text{ dB}\) badhta hai (6 dB rule).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: PULSE CODE MODULATION -->
+                <section id="pcm-block" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Pulse Code Modulation (PCM) Block Diagrams
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Pulse Code Modulation (PCM) is the standard scheme used to convert an analog wave into a digital binary stream. The system consists of three distinct stages: the Transmitter, the Transmission Path (with Regenerative Repeaters), and the Receiver.
+                        </p>
+
+                        <!-- PCM Transmitter Diagram SVG -->
+                        <div class="bg-slate-950/80 p-6 rounded-xl border border-slate-900">
+                            <p class="text-[10px] font-mono-tech text-cyan-400 text-center uppercase tracking-widest mb-4">PCM TRANSMITTER PIPELINE</p>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center text-center font-mono-tech text-xs">
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <span class="font-bold text-white block mb-1">I. LPF (AA Filter)</span>
+                                    <span class="text-[9px] text-slate-500">Filters components above \(f_m\)</span>
+                                </div>
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <span class="font-bold text-white block mb-1">II. SAMPLER</span>
+                                    <span class="text-[9px] text-slate-500">Nyquist rate conversion (\(f_s\))</span>
+                                </div>
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <span class="font-bold text-white block mb-1">III. QUANTIZER</span>
+                                    <span class="text-[9px] text-slate-500">Maps continuous values to \(2^n\) levels</span>
+                                </div>
+                                <div class="p-3 bg-cyan-950/40 border border-cyan-800/80 rounded-lg">
+                                    <span class="font-bold text-cyan-400 block mb-1">IV. ENCODER</span>
+                                    <span class="text-[9px] text-slate-500">Outputs \(n\)-bit binary codes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono-tech text-xs text-slate-400 border-t border-slate-800 pt-6">
+                            <div>
+                                <strong class="text-slate-200 block mb-1 uppercase">Transmission Bit Rate (\(R_b\)):</strong>
+                                The speed at which encoded digital bits are transmitted:
+                                <div class="mt-2 text-white font-bold text-sm">
+                                    \(R_b = n \cdot f_s\) bits/sec
+                                </div>
+                            </div>
+                            <div class="border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
+                                <strong class="text-slate-200 block mb-1 uppercase">Minimum Channel Bandwidth (\(BW_{\text{min}}\)):</strong>
+                                According to Nyquist's rate criteria, the minimum channel bandwidth needed to transmit PCM without ISI is:
+                                <div class="mt-2 text-white font-bold text-sm">
+                                    \(BW_{\text{min}} = \frac{R_b}{2} = \frac{n \cdot f_s}{2}\)
+                                </div>
+                            </div>
+                            <div class="border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-4">
+                                <strong class="text-slate-200 block mb-1 uppercase">Regenerative Repeaters:</strong>
+                                Placed at regular intervals along the transmission path, these devices perform three operations (Re-shape, Re-time, Re-generate) to reconstruct clean binary pulses and eliminate accumulated channel noise.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: DELTA MODULATION -->
+                <section id="delta-mod" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Delta Modulation (DM) & Mathematical Noise Profiles
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Pulse Code Modulation requires a wide transmission bandwidth. To reduce this bandwidth, we use **Delta Modulation (DM)**, which is the simplest form of Differential PCM. In DM, the message signal is quantized using a single bit (\(n = 1\)) per sample. It does not transmit the absolute amplitude; instead, it transmits just a single bit representing whether the current sample is higher (bit 1) or lower (bit 0) than the previous step.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Slope Overload -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-rose-400 font-bold font-mono-tech text-xs block mb-2">1. SLOPE OVERLOAD DISTORTION</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                        Occurs when the input message signal \(m(t)\) rises or falls faster than the modulator can track. If the rate of change of the signal exceeds the maximum step rate:
+                                        $$\left| \frac{d m(t)}{dt} \right| > \frac{\Delta}{T_s} = \Delta \cdot f_s$$
+                                        The staircase output falls behind and fails to track the rapid changes of the waveform.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-rose-500 font-bold">To avoid: \(\Delta \cdot f_s \ge A_m \omega_m\) (for sinusoids)</span>
+                            </div>
+
+                            <!-- Granular Noise -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-amber-400 font-bold font-mono-tech text-xs block mb-2">2. GRANULAR / IDLE NOISE</span>
+                                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                        Occurs when the input message signal \(m(t)\) is relatively flat or varies very slowly compared to the step size. The modulator is forced to constantly oscillate up and down by \(\pm \Delta\) around the flat signal, introducing a high-frequency ripple known as granular noise.
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-amber-500 font-bold">Solution: Reduce step size \(\Delta\) during flat intervals</span>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-rose-500 bg-rose-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-rose-300 font-mono-tech font-bold">The Slow Turtle and the Steep Mountain Analogy 🐢⛰️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Delta Modulation (DM) ke dono primary errors ko is simple analogy se samjho:
+                                <br><br>
+                                Maan lo aapka message signal ek <strong class="text-white">unche-niche raste wala pahad (Mountain)</strong> hai, aur DM modulator ek <strong class="text-white">chota kachhua (Slow Turtle)</strong> hai jo har baar ek fixed step (\(\Delta\)) upar ya niche le sakta hai.
+                                <br><br>
+                                1. <strong class="text-rose-400">Slope Overload:</strong> Jab pahad ki chadhai ekdum steep (khadi chadhaai) ho jati hai, aur turtle bohot dheere-dheere fixed steps lekar upar chadh raha hota hai. Pahad tezi se upar chala gaya par kachhua niche hi reh gaya! Is gap ko <strong class="text-white">Slope Overload distortion</strong> kehte hain. 
+                                <br><br>
+                                2. <strong class="text-amber-400">Granular Noise:</strong> Jab ekdum flat rasta (plain ground) aata hai. Kachhue ko upar ya niche chalne ki aadat hai, toh woh plain flat raste par bhi bina wajah ek baar upar koodega aur ek baar niche koodega (\(\pm \Delta\) oscillations). Is bina wajah ki jumping se jo shor paida hota hai use hum <strong class="text-white">Granular Noise</strong> bolte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 8: DPCM & ADM -->
+                <section id="dpcm-adm" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        8.0 Advanced Coding Formats: DPCM & ADM
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- ADM Panel -->
+                        <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-xs font-bold font-mono-tech px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/50">ADM</span>
+                                    <span class="text-xs text-slate-500 font-mono-tech">Adaptive Step</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-100 mb-2">Adaptive Delta Modulation</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    To solve both slope overload and granular noise simultaneously, ADM dynamically adapts its step size \(\Delta\). 
+                                    If the signal is rising rapidly, the step size increases exponentially to track the steep slope. When the signal flattens out, the step size scales down automatically to minimize idle ripples.
+                                </p>
+                            </div>
+                            <span class="text-slate-500 text-[11px] font-mono-tech">Removes DM noise trade-offs</span>
+                        </div>
+
+                        <!-- DPCM Panel -->
+                        <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-xs font-bold font-mono-tech px-2.5 py-0.5 rounded bg-purple-950 text-purple-400 border border-purple-800/50">DPCM</span>
+                                    <span class="text-xs text-slate-500 font-mono-tech">Predictive Code</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-100 mb-2">Differential Pulse Code Modulation</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                                    Audio and video signals contain highly redundant information between consecutive samples. 
+                                    Instead of transmitting the absolute sample values, DPCM uses a prediction filter to predict the next sample value. It then quantizes and transmits only the difference (prediction error) between the actual and predicted values, saving significant bandwidth.
+                                </p>
+                            </div>
+                            <span class="text-slate-500 text-[11px] font-mono-tech">Saves transmission bandwidth</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Sticky Bottom Bar -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 DETAILED ANALYSIS ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:text-cyan-400 transition-colors">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit3exam.html" class="hover:text-amber-400 transition-colors">NEXT: EXAM MODULES &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Telemetry Scope Rendering Engine Scripts -->
+    <script>
+        let fmVal = 2.0;    // Signal Frequency
+        let fsVal = 8.0;    // Sampling Frequency
+        let bitsVal = 3;    // Quantization Bits
+
+        // Interface select pointers
+        const sliderFs = document.getElementById('ctrlFs');
+        const sliderBits = document.getElementById('ctrlBits');
+        const sliderFm = document.getElementById('ctrlFm');
+
+        const lblFs = document.getElementById('lblFs');
+        const lblBits = document.getElementById('lblBits');
+        const lblFm = document.getElementById('lblFm');
+
+        const telL = document.getElementById('telL');
+        const telS = document.getElementById('telS');
+        const telSQNR = document.getElementById('telSQNR');
+        const telNyquist = document.getElementById('telNyquist');
+
+        const canvas = document.getElementById('adcCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Parameter update hooks
+        sliderFs.addEventListener('input', (e) => {
+            fsVal = parseFloat(e.target.value);
+            lblFs.textContent = fsVal.toFixed(1) + " kHz";
+            updateTelemetry();
+        });
+
+        sliderBits.addEventListener('input', (e) => {
+            bitsVal = parseInt(e.target.value);
+            lblBits.textContent = bitsVal + " Bits";
+            updateTelemetry();
+        });
+
+        sliderFm.addEventListener('input', (e) => {
+            fmVal = parseFloat(e.target.value);
+            lblFm.textContent = fmVal.toFixed(1) + " kHz";
+            updateTelemetry();
+        });
+
+        function updateTelemetry() {
+            // Calculate levels L = 2^n
+            let L = Math.pow(2, bitsVal);
+            telL.textContent = L;
+
+            // Calculate step size S for peak-to-peak amplitude (let's assume peak to peak of 6V)
+            let S = 6.0 / L;
+            telS.textContent = S.toFixed(3) + " V";
+
+            // Calculate SQNR in dB = 1.76 + 6n
+            let sqnrVal = 1.76 + (6 * bitsVal);
+            telSQNR.textContent = sqnrVal.toFixed(1) + " dB";
+
+            // Calculate Nyquist Rate = 2 * Fm
+            let nyquist = 2 * fmVal;
+            telNyquist.textContent = nyquist.toFixed(1) + " kHz";
+            
+            if (fsVal < nyquist) {
+                telNyquist.className = "text-rose-500 font-bold";
+                telNyquist.innerHTML = nyquist.toFixed(1) + " kHz <span class='text-[8px] animate-pulse block'>(ALIASING ERROR)</span>";
+            } else {
+                telNyquist.className = "text-emerald-400 font-bold";
+                telNyquist.textContent = nyquist.toFixed(1) + " kHz (Safe)";
+            }
+        }
+
+        // Live ADC scope animation loop
+        let xOffset = 0;
+        function renderAdcScope() {
+            if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+                canvas.width = canvas.clientWidth;
+                canvas.height = canvas.clientHeight;
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let midY = canvas.height / 2;
+            let width = canvas.width;
+            let height = canvas.height;
+
+            // Draw clean background horizontal divider grid lines
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < width; x += 40) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = 0; y < height; y += 40) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // Central axes coordinates
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, midY); ctx.lineTo(width, midY);
+            ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height);
+            ctx.stroke();
+
+            // Setup continuous signal parameters (Assume peak value is 2.5V, scaled to pixel height)
+            let ampScale = 40; // pixel scale factor
+            let peakAmp = 2.5;
+
+            // TRACE 1: Continuous Analog Wave (Cyan)
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (let x = 0; x < width; x++) {
+                let t = (x / width) * 4 * Math.PI;
+                let yVal = midY + (peakAmp * Math.sin(fmVal * t + xOffset)) * ampScale;
+                if (x === 0) ctx.moveTo(x, yVal);
+                else ctx.lineTo(x, yVal);
+            }
+            ctx.stroke();
+
+            // TRACE 2: Discrete Samples (PAM Spikes - Green)
+            // Number of sample intervals across screen depends on Fs
+            let totalSamples = Math.floor(fsVal * 5);
+            let sampleSpacing = width / totalSamples;
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = '#10b981';
+
+            let samplesArray = []; // Store sample values for quantization staircase rendering
+
+            for (let i = 0; i < totalSamples; i++) {
+                let sampleX = i * sampleSpacing;
+                let t = (sampleX / width) * 4 * Math.PI;
+                let sampleVal = peakAmp * Math.sin(fmVal * t + xOffset);
+                let sampleY = midY + sampleVal * ampScale;
+
+                ctx.beginPath();
+                ctx.moveTo(sampleX, midY);
+                ctx.lineTo(sampleX, sampleY);
+                ctx.stroke();
+
+                // Draw tiny terminal dot on sample peak
+                ctx.fillStyle = '#34d399';
+                ctx.beginPath();
+                ctx.arc(sampleX, sampleY, 3, 0, 2 * Math.PI);
+                ctx.fill();
+
+                samplesArray.push({ x: sampleX, val: sampleVal });
+            }
+            ctx.shadowBlur = 0; // reset glow
+
+            // TRACE 3: Staircase Quantized Output (Purple)
+            // Map sample values to nearest quantization level
+            let L = Math.pow(2, bitsVal);
+            let stepVal = (2 * peakAmp) / L; // Voltage size of step
+
+            ctx.strokeStyle = '#a855f7';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            for (let i = 0; i < samplesArray.length; i++) {
+                let s = samplesArray[i];
+                // Quantization process: find the nearest level
+                let rawValNormalized = s.val + peakAmp; // Shift range to 0 - 2*peakAmp
+                let levelIndex = Math.round(rawValNormalized / stepVal);
+                let quantizedVal = (levelIndex * stepVal) - peakAmp; // Shift back
+                let quantY = midY + quantizedVal * ampScale;
+
+                let nextX = (i === samplesArray.length - 1) ? width : samplesArray[i + 1].x;
+
+                if (i === 0) {
+                    ctx.moveTo(s.x, quantY);
+                }
+                ctx.lineTo(nextX, quantY);
+            }
+            ctx.stroke();
+
+            // Animate phase sweep velocity
+            xOffset -= 0.02;
+            requestAnimationFrame(renderAdcScope);
+        }
+
+        // Initialize state outputs
+        window.onload = function() {
+            updateTelemetry();
+            renderAdcScope();
+        };
+    </script>
+</body>
+</html>

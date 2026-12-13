@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit III: Digital Conversion Exam Companion
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit3detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit3viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="unit3experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">The Quantization Range Trap:</strong> When calculating uniform step size \(S = \frac{V_{\max} - V_{\min}}{L}\), students often use only the peak voltage \(V_p\) in the numerator instead of the peak-to-peak voltage range \(2V_p\). Always use the full range (\(2V_p\)) for sinusoidal signals.</li>
+                    <li><strong class="text-rose-300">Nyquist Rate and Nyquist Interval Confusion:</strong> Students frequently mix up these definitions. Remember: Nyquist Rate is the minimum sampling frequency \(f_s = 2f_m\) (measured in Hz or samples/sec), whereas Nyquist Interval is the maximum time spacing \(T_s = \frac{1}{2f_m}\) (measured in seconds).</li>
+                    <li><strong class="text-rose-300">Delta Modulation Slope Overload Condition:</strong> For a sinusoidal signal \(m(t) = A_m \cos(2\pi f_m t)\), the maximum slope of the message is \(A_m \cdot 2\pi f_m\), NOT just \(A_m \cdot f_m\). Forgetting the \(2\pi\) factor in the slope overload avoidance equation (\(\Delta \cdot f_s \ge 2\pi f_m A_m\)) will result in a completely incorrect calculation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Sampling Theorem (Q3A from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q3(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3(A): State and prove the Sampling Theorem for low-pass band-limited signals.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>Statement:</strong> A continuous-time band-limited signal \(x(t)\) having no frequency components higher than \(f_m\) Hz can be uniquely determined and completely reconstructed from its samples taken at uniform intervals \(T_s\), provided that the sampling frequency \(f_s\) satisfies the condition:</p>
+                    <p class="text-center font-bold text-slate-100">$$f_s \ge 2f_m \quad \text{or} \quad T_s \le \frac{1}{2f_m}$$</p>
+                    
+                    <p><strong>Mathematical Proof:</strong></p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <p>1. Let \(x(t)\) be a continuous signal whose Fourier Transform \(X(f) = 0\) for \(|f| > f_m\).</p>
+                        <p>2. Mathematically, sampling is modeled as multiplying \(x(t)\) by a periodic train of unit Dirac impulses \(\delta(t)\) with period \(T_s\):</p>
+                        <p class="text-center text-slate-200">$$x_s(t) = x(t) \cdot \sum_{n=-\infty}^{\infty} \delta(t - nT_s)$$</p>
+                        <p>3. Representing the periodic impulse train using its Fourier Series expansion:</p>
+                        <p class="text-center text-slate-200">$$\sum_{n=-\infty}^{\infty} \delta(t - nT_s) = f_s \sum_{n=-\infty}^{\infty} e^{j 2\pi n f_s t}$$</p>
+                        <p>4. Substituting this back into the sampled signal equation yields:</p>
+                        <p class="text-center text-slate-200">$$x_s(t) = f_s \sum_{n=-\infty}^{\infty} x(t) e^{j 2\pi n f_s t}$$</p>
+                        <p>5. Applying the Fourier Transform to both sides (using the frequency shifting property):</p>
+                        <p class="text-center text-cyan-300 font-bold">$$X_s(f) = f_s \sum_{n=-\infty}^{\infty} X(f - n f_s)$$</p>
+                        <p>This shows that the spectrum of the sampled signal consists of periodic replicas of the original spectrum \(X(f)\) scaled by \(f_s\). To prevent overlap (aliasing), adjacent spectral envelopes must satisfy: \(f_s - f_m \ge f_m \implies f_s \ge 2f_m\).</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Sampling theorem continuous signal ko discrete pulses mein convert karne ka math rule hai. Jab hum signal ko sample karte hain, toh frequency spectrum mein message ki triangular profiles \(0, \pm f_s, \pm 2f_s\) par copy hokar repeat hoti hain. Agar sampling rate \(f_s < 2f_m\) ho gaya, toh ye profiles aapas mein overlap hokar signal kharab kar dengi. Isi overlap se bachne ke liye Nyquist rate (\(f_s \ge 2f_m\)) ki condition lagayi jati hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: Uniform vs Non-Uniform Quantization & Companding (Q3B from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q3(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3(B): Differentiate between Uniform and Non-Uniform Quantization. Why is Companding required for speech signals?</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-400">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            <strong class="text-white block mb-1">Uniform Quantization:</strong>
+                            <p class="leading-relaxed">
+                                The quantization step size (\(S\)) remains strictly constant throughout the entire dynamic range of the input signal. It is simple to implement but performs poorly for signals with wide dynamic ranges (like speech) because low-amplitude components suffer from a very low Signal-to-Quantization Noise Ratio (SQNR).
+                            </p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            <strong class="text-white block mb-1">Non-Uniform Quantization:</strong>
+                            <p class="leading-relaxed">
+                                The step size varies dynamically in proportion to the signal amplitude. Smaller step sizes are allocated to lower amplitudes (where weak components need high precision), and larger step sizes are used for high amplitudes, providing a constant, optimal SQNR across the signal's range.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="font-bold text-white">The Need for Companding in Speech Signals:</p>
+                    <p class="text-slate-300 text-sm">
+                        Speech signals contain quiet whispers and loud vocal bursts. In uniform quantization, the fixed step size makes quiet speech suffer from heavy quantization noise. Rather than building complex, variable hardware steps, we use **Companding (Compressing + Expanding)**:
+                    </p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-2 font-mono-tech text-xs text-slate-400">
+                        <p>1. <strong>Compression (At Transmitter):</strong> Low-amplitude signals are logarithmically boosted, while high-amplitude levels are compressed before uniform quantization. It uses standard curves: \(\mu\)-law (North America/Japan, \(\mu = 255\)) or A-law (Europe/India, \(A = 87.6\)).</p>
+                        <p>2. <strong>Expansion (At Receiver):</strong> Performs the exact inverse logarithmic operation after decoding to restore the original signal dynamics.</p>
+                        <p class="text-emerald-400 font-bold">Benefit: Achieves constant, high SQNR across all vocal volume levels without increasing bandwidth.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Uniform quantization mein seedhiyan (step size) hamesha barabar size ki hoti hain, jo low-volume vocals ko kharab kar deti hai. Non-uniform quantization iska upaye hai par iska hardware banana complex hai. Isiliye hum standard uniform ADC ke pehle ek **Logarithmic Compressor** (using \(\mu\)-law ya A-law) laga dete hain jo dheemi aawaz ko boost aur loud aawaz ko compress kar deta hai. Receiver par iska ulta process (**Expansion**) karke data saaf recover kar lete hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: PCM Transmitter/Receiver & Bitrate (Q3C from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q3(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3(C): Draw the detailed block diagram of a Pulse Code Modulation (PCM) transmitter and receiver. Derive its transmission bit rate and minimum channel bandwidth.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    
+                    <!-- PCM Tx/Rx Block Diagrams -->
+                    <div class="border border-slate-800 p-4 rounded-xl bg-slate-900/40 space-y-4">
+                        <span class="text-slate-500 font-bold block text-[10px] text-center uppercase font-mono-tech">PCM SYSTEM ARCHITECTURE FLOW</span>
+                        <div class="w-full overflow-x-auto">
+                            <svg class="mx-auto" width="600" height="120" viewBox="0 0 600 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Transmitter -->
+                                <rect x="10" y="10" width="80" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                <rect x="110" y="10" width="80" height="30" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="1.5"/>
+                                <rect x="210" y="10" width="85" height="30" rx="4" fill="#090d1a" stroke="#334155"/>
+                                <rect x="315" y="10" width="80" height="30" rx="4" fill="#090d1a" stroke="#10b981" stroke-width="1.5"/>
+                                <rect x="420" y="10" width="165" height="30" rx="4" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+
+                                <!-- Paths -->
+                                <path d="M 90 25 H 110" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                <path d="M 190 25 H 210" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                <path d="M 295 25 H 315" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                <path d="M 395 25 H 420" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                                <!-- Labels -->
+                                <text x="50" y="28" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">Input Analog</text>
+                                <text x="150" y="28" fill="#06b6d4" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">1. LPF (AAF)</text>
+                                <text x="252" y="28" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">2. Sampler</text>
+                                <text x="355" y="28" fill="#10b981" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">3. Quantizer</text>
+                                <text x="502" y="28" fill="#8b5cf6" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">4. Encoder & Parallel-to-Serial</text>
+                                <text x="500" y="55" fill="#8b5cf6" font-size="8" font-family="monospace" text-anchor="middle">Digital Bitstream (Rb) out &rarr;</text>
+                                
+                                <defs>
+                                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                        </marker>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-rose-400 font-bold block uppercase text-[10px] tracking-wider">MATHEMATICAL RATE & BANDWIDTH PROOFS:</span>
+                        <p>1. <strong>Transmission Bit Rate (\(R_b\)):</strong> Let the continuous signal be sampled at a rate of \(f_s\) samples per second. If each sample is encoded into an \(n\)-bit binary word, the total number of bits transmitted per second is:</p>
+                        <p class="text-center font-bold text-slate-200">$$R_b = n \cdot f_s \quad \text{bits/second (bps)}$$</p>
+                        
+                        <p>2. <strong>Minimum Channel Bandwidth (\(BW_{\min}\)):</strong> According to the Nyquist rate for low-pass channels, a maximum of \(2B\) symbols/sec can be transmitted over a channel of bandwidth \(B\). Since our symbol transmission rate is \(R_b\) bits/sec (using binary signaling where 1 bit = 1 symbol):</p>
+                        <p class="text-center font-bold text-cyan-300">$$BW_{\min} = \frac{R_b}{2} = \frac{n \cdot f_s}{2} \text{ Hz}$$</p>
+                        <p class="text-slate-450 italic">Note: For practical systems, we introduce a roll-off filter factor \(\alpha\) (typically \(0.1 \le \alpha \le 1\)), which increases the required bandwidth to: \(BW = \frac{1+\alpha}{2} R_b\).</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> PCM Transmitter analog aawaz ko purely digital 0s aur 1s mein badalta hai. LPF extra high frequency block karta hai, Sampler pulses banata hai (PAM), Quantizer unhe nearest step level par round-off karta hai, aur Encoder unhe binary bits me badal kar serial output bhejta hai. Har second mein transmit hone wala total data \(R_b = n \cdot f_s\) hota hai aur channel ki min bandwidth is bit rate ki aadhi (\(R_b/2\)) lagti hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Delta Modulation Drawbacks & ADM (Q3C OR from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q3(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3(C) OR: Explain the operational principles of Delta Modulation (DM). Discuss its limitations and explain how they are resolved in Adaptive Delta Modulation (ADM).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>Delta Modulation (DM):</strong> It is a 1-bit differential predictive coding technique. Instead of transmitting the absolute amplitude of a sample, DM transmits a single bit indicating whether the current sample is larger (bit 1) or smaller (bit 0) than the previous accumulated approximation. It uses a fixed step size \(\Delta\).</p>
+                    
+                    <p class="font-bold text-white">Major Drawbacks of Delta Modulation:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-400">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            <strong class="text-rose-400 block mb-1">1. Slope Overload Distortion (\(\Delta\) is too small):</strong>
+                            <p class="leading-relaxed">
+                                Occurs when the input message signal \(m(t)\) varies faster than the modulator can track. If the rate of change of the message exceeds the maximum staircase step rate:
+                                $$\left| \frac{d m(t)}{dt} \right| > \Delta \cdot f_s$$
+                                For a sinusoid \(A_m \cos(2\pi f_m t)\), slope overload happens if:
+                                <span class="text-rose-400 font-bold block my-1">$$A_m \cdot 2\pi f_m > \Delta \cdot f_s$$</span>
+                                The staircase output falls behind, clipping the high-speed transitions.
+                            </p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            <strong class="text-amber-400 block mb-1">2. Granular / Idle Noise (\(\Delta\) is too large):</strong>
+                            <p class="leading-relaxed">
+                                Occurs when the message signal \(m(t)\) is flat or varies very slowly. Since the step size \(\Delta\) is fixed and large, the modulator is forced to constantly oscillate up and down by \(\pm \Delta\) around the flat signal, introducing an unwanted high-frequency ripple known as granular noise.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="font-bold text-white">How ADM Resolves These Drawbacks:</p>
+                    <p class="text-slate-300 text-sm">
+                        **Adaptive Delta Modulation (ADM)** introduces a **variable step size** \(\Delta(t)\) to eliminate both distortions simultaneously:
+                    </p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-2 font-mono-tech text-xs text-slate-400">
+                        <p>• <strong>During steep slopes (Slope Overload Zone):</strong> The ADM controller detects consecutive identical bits (e.g., \(1,1,1\) or \(0,0,0\)), indicating that the staircase is falling behind. It exponentially increases the step size to catch up rapidly with the signal.</p>
+                        <p>• <strong>During flat intervals (Granular Noise Zone):</strong> The ADM controller detects alternating bits (e.g., \(1,0,1,0\)), indicating a flat signal. It automatically reduces the step size to a minimum value, suppressing granular idle ripples.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Delta Modulation (DM) mein step size \(\Delta\) fixed hoti hai, jo iski sabse badi kamzori hai. Chadhai par step size chota pad jata hai, jise <strong class="text-white">Slope Overload</strong> kehte hain. Flat areas mein wahi step size bina wajah bade ripples banata hai, jise <strong class="text-white">Granular Noise</strong> kehte hain. ADM mein hum controller lagakar step size ko dynamic bana dete hain—chadhai par step size bada, aur plain surface par ekdum chota!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Why PCM is Digital and PPM/PWM is Analog (SVVV Bonus / Lab aligned) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HIGH-YIELD SPECIAL</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain why Pulse Code Modulation (PCM) is classified as a purely digital modulation system while Pulse Width Modulation (PWM) and Pulse Position Modulation (PPM) are classified as analog pulse modulation systems.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>The distinction between analog pulse modulation and digital modulation depends strictly on how the information is represented inside the transmitted pulses:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white">1. Pulse Width Modulation (PWM) & Pulse Position Modulation (PPM):</strong>
+                            <p class="mt-1">In PWM and PPM, we only discretize the **time** axis (via sampling), but the parameter varied (pulse width in PWM or pulse position in PPM) remains **continuous** and can take any value within a given range. Because the pulse parameters are not quantized into discrete amplitudes, any channel noise that alters the width or position directly corrupts the signal. Thus, they are classified as **Analog Pulse Modulation** techniques.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white">2. Pulse Code Modulation (PCM):</strong>
+                            <p class="mt-1">In PCM, we discretize both **time** (via sampling) and **amplitude** (via quantization). Each quantized sample is mapped to a discrete, finite set of levels and encoded into a fixed-length binary sequence (\(0\)s and \(1\)s). Since the transmitted signal consists only of binary pulses representing discrete numbers, it is immune to small analog variations and is classified as a **purely digital modulation system**.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> PWM aur PPM mein hum sir time ko koshish karke split karte hain, par unki pulse width ya position abhi bhi continuous hoti hai (yaani koi bhi decimal value le sakti hai). Isiliye channel ki thodi si noise bhi unhe kharab kar degi, aur ye analog hi rehte hain. PCM mein hum value ko nearest step par round-off (quantize) karke strict binary codes (0 aur 1) bhejte hain, jisse ye ekdum pure digital banta hai!
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE PCM PARAMETER & QUANTIZATION STEP SOLVER TOOL -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">PCM Parameter & Quantization Step Solver</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter your signal parameters below to compute uniform quantization step sizes, noise powers, bitrates, and min bandwidths, formatted step-by-step for university answer sheets.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SIGNAL BANDWIDTH (fm) in kHz</label>
+                        <input id="solveFm" type="number" value="3.4" step="0.1" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SAMPLING RATE (fs) in kHz</label>
+                        <input id="solveFs" type="number" value="8" step="0.5" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">QUANTIZATION BITS (n)</label>
+                        <input id="solveN" type="number" value="8" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">PEAK SINE VOLTAGE (Vp) in Volts</label>
+                        <input id="solveVp" type="number" value="5" step="0.5" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <!-- Solver Output display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED UNIVERSITY EXAM ANSWERS SHEETS:</span>
+                    <div class="text-slate-400 space-y-2 leading-relaxed">
+                        <div>1. Nyquist Rate Check:
+                            <span id="solNyquistText" class="text-slate-200 block font-bold">$$f_{s,\text{min}} = 2 f_m = 2 \times 3.4\text{ kHz} = 6.8\text{ kHz} \quad (\text{Status: } f_s \ge 6.8\text{ kHz, Safe})$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">2. Number of Quantization Levels (\(L\)):
+                            <span class="text-slate-200 block font-bold">$$L = 2^n = 2^{\text{<span id="solNVal1">8</span>}} = \text{<span id="solLText">256</span>} \text{ levels}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">3. Uniform Step Size (\(S\)) (for Peak-to-Peak range \([-V_p, V_p] = 2 V_p\)):
+                            <span class="text-slate-200 block font-bold">$$S = \frac{2 V_p}{L} = \frac{2 \times \text;<span id="solVpVal">5</span>}{\text{<span id="solLRef">256</span>}} = \text{<span id="solSText">0.039</span>} \text{ Volts}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">4. Quantization Noise Power (\(N_q\)):
+                            <span class="text-slate-200 block font-bold">$$N_q = \frac{S^2}{12} = \frac{(\text{<span id="solSRef">0.0391</span>})^2}{12} = \text{<span id="solNqText">1.27e-4</span>} \text{ Watts}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">5. Sinusoidal SQNR in dB (Standard Formula):
+                            <span class="text-slate-200 block font-bold">$$SQNR_{\text{dB}} = 1.76 + 6n = 1.76 + 6(\text{<span id="solNVal2">8</span>}) = \text{<span id="solSqnrText">49.76</span>}\text{ dB}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">6. Transmission Bit Rate (\(R_b\)) and Minimum Channel Bandwidth (\(BW_{\min}\)):
+                            <span class="text-emerald-400 block font-bold">$$R_b = n \cdot f_s = \text{<span id="solNVal3">8</span>} \times \text{<span id="solFsVal">8.0</span>}\text{ kHz} = \text{<span id="solRbText">64.0</span>}\text{ kbps}$$</span>
+                            <span class="text-emerald-400 block font-bold">$$BW_{\min} = \frac{R_b}{2} = \frac{\text{<span id="solRbRef">64.0</span>}\text{ kbps}}{2} = \text{<span id="solBwText">32.0</span>}\text{ kHz}$$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 EXAM PREP MODULE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit3viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // PCM Solver Panel Logic
+        const solveFm = document.getElementById('solveFm');
+        const solveFs = document.getElementById('solveFs');
+        const solveN = document.getElementById('solveN');
+        const solveVp = document.getElementById('solveVp');
+
+        function runPCMSolver() {
+            let fmVal = parseFloat(solveFm.value) || 3.4;
+            let fsVal = parseFloat(solveFs.value) || 8.0;
+            let nVal = parseInt(solveN.value) || 8;
+            let vpVal = parseFloat(solveVp.value) || 5.0;
+
+            // Calculations
+            let nyquist = 2 * fmVal;
+            let L = Math.pow(2, nVal);
+            let S = (2 * vpVal) / L;
+            let Nq = (S * S) / 12;
+            let sqnr = 1.76 + (6 * nVal);
+            let Rb = nVal * fsVal;
+            let bwMin = Rb / 2;
+
+            // Update MathJax outputs
+            const isSafe = fsVal >= nyquist ? `<span class="text-emerald-400">Safe</span>` : `<span class="text-rose-500 font-bold animate-pulse">Aliasing Error!</span>`;
+            
+            document.getElementById('solNyquistText').innerHTML = `$$f_{s,\\text{min}} = 2 f_m = 2 \\times ${fmVal}\\text{ kHz} = ${nyquist.toFixed(1)}\\text{ kHz} \\quad (\\text{Status: } f_s \\ge ${nyquist.toFixed(1)}\\text{ kHz, } ${isSafe})$$`;
+            
+            document.getElementById('solNVal1').textContent = nVal;
+            document.getElementById('solLText').textContent = L;
+            
+            document.getElementById('solVpVal').textContent = vpVal.toFixed(1);
+            document.getElementById('solLRef').textContent = L;
+            document.getElementById('solSText').textContent = S.toFixed(4);
+            
+            document.getElementById('solSRef').textContent = S.toFixed(4);
+            document.getElementById('solNqText').textContent = Nq.toExponential(3);
+            
+            document.getElementById('solNVal2').textContent = nVal;
+            document.getElementById('solSqnrText').textContent = sqnr.toFixed(2);
+            
+            document.getElementById('solNVal3').textContent = nVal;
+            document.getElementById('solFsVal').textContent = fsVal.toFixed(1);
+            document.getElementById('solRbText').textContent = Rb.toFixed(1);
+            
+            document.getElementById('solRbRef').textContent = Rb.toFixed(1);
+            document.getElementById('solBwText').textContent = bwMin.toFixed(1);
+
+            // Re-render formulas with MathJax
+            MathJax.typesetPromise();
+        }
+
+        // Add event listeners for inputs
+        [solveFm, solveFs, solveN, solveVp].forEach(input => {
+            input.addEventListener('input', runPCMSolver);
+        });
+
+        // Initialize progress tracker at load
+        window.onload = function() {
+            calculateProgress();
+            runPCMSolver();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Q3(A): State and prove the Sampling Theorem for low minus pass band minus limited signals.", "start_ms": 0, "end_ms": 7608}, {"element_id": "a1", "text": "Answer: Statement: A continuous minus time band minus limited signal x(t) having no frequency components higher than f m Hz can be uniquely determined and completely reconstructed from its samples taken at uniform intervals T s, provided that the sampling frequency f s satisfies the condition: f s greater than or equal to 2f m or T s less than or equal to 1 over 2f m Mathematical Proof: 1. Let x(t) be a continuous signal whose Fourier Transform X(f) equals 0 for |f| > f m. 2. Mathematically, sampling is modeled as multiplying x(t) by a periodic train of unit Dirac impulses \\delta(t) with period T s: x s(t) equals x(t) times \\sum n equals minus in fty raised to the power of in fty \\delta(t minus nT s) 3. Representing the periodic impulse train using its Fourier Series expansion: \\sum n equals minus in fty raised to the power of in fty \\delta(t minus nT s) equals f s \\sum n equals minus in fty raised to the power of in fty e raised to the power of j 2pi n f s t 4. Substituting this back into the sampled signal equation yields: x s(t) equals f s \\sum n equals minus in fty raised to the power of in fty x(t) e raised to the power of j 2pi n f s t 5. Applying the Fourier Transform to both sides (using the frequency shifting property): X s(f) equals f s \\sum n equals minus in fty raised to the power of in fty X(f minus n f s) This shows that the spectrum of the sampled signal consists of periodic replicas of the original spectrum X(f) scaled by f s. To prevent overlap (aliasing), adjacent spectral envelopes must satisfy: f s minus f m greater than or equal to f m \\implies f s greater than or equal to 2f m. Hinglish Concept: Sampling theorem continuous signal ko discrete pulses mein convert karne ka math rule hai. Jab hum signal ko sample karte hain, toh frequency spectrum mein message ki triangular profiles 0, plus or minus f s, plus or minus 2f s par copy hokar repeat hoti hain. Agar sampling rate f s < 2f m ho gaya, toh ye profiles aapas mein overlap hokar signal kharab kar dengi. Isi overlap se bachne ke liye Nyquist rate (f s greater than or equal to 2f m) ki condition lagayi jati hai.", "start_ms": 8608, "end_ms": 185680}, {"element_id": "q2", "text": "Question 2: Q3(B): Differentiate between Uniform and Non minus Uniform Quantization. Why is Companding required for speech signals?", "start_ms": 187180, "end_ms": 197068}, {"element_id": "a2", "text": "Answer: Uniform Quantization: The quantization step size (S) remains strictly constant throughout the entire dynamic range of the input signal. It is simple to implement but performs poorly for signals with wide dynamic ranges (like speech) because low minus amplitude components suffer from a very low Signal minus to minus Quantization Noise Ratio (SQNR). Non minus Uniform Quantization: The step size varies dynamically in proportion to the signal amplitude. Smaller step sizes are allocated to lower amplitudes (where weak components need high precision), and larger step sizes are used for high amplitudes, providing a constant, optimal SQNR across the signal's range. The Need for Companding in Speech Signals: Speech signals contain quiet whispers and loud vocal bursts. In uniform quantization, the fixed step size makes quiet speech suffer from heavy quantization noise. Rather than building complex, variable hardware steps, we use **Companding (Compressing plus Expanding)**: 1. Compression (At Transmitter): Low minus amplitude signals are logarithmically boosted, while high minus amplitude levels are compressed before uniform quantization. It uses standard curves: mu minus law (North America over Japan, mu equals 255) or A minus law (Europe over India, A equals 87.6). 2. Expansion (At Receiver): Performs the exact inverse logarithmic operation after decoding to restore the original signal dynamics. Benefit: Achieves constant, high SQNR across all vocal volume levels without increasing bandwidth. Hinglish Concept: Uniform quantization mein seedhiyan (step size) hamesha barabar size ki hoti hain, jo low minus volume vocals ko kharab kar deti hai. Non minus uniform quantization iska upaye hai par iska hardware banana complex hai. Isiliye hum standard uniform ADC ke pehle ek **Logarithmic Compressor** (using mu minus law ya A minus law) laga dete hain jo dheemi aawaz ko boost aur loud aawaz ko compress kar deta hai. Receiver par iska ulta process (**Expansion**) karke data saaf recover kar lete hain.", "start_ms": 198068, "end_ms": 343484}, {"element_id": "q3", "text": "Question 3: Q3(C): Draw the detailed block diagram of a Pulse Code Modulation (PCM) transmitter and receiver. Derive its transmission bit rate and minimum channel bandwidth.", "start_ms": 344984, "end_ms": 358064}, {"element_id": "a3", "text": "Answer: PCM SYSTEM ARCHITECTURE FLOW Input Analog 1. LPF (AAF) 2. Sampler 3. Quantizer 4. Encoder & Parallel minus to minus Serial Digital Bitstream (Rb) out → MATHEMATICAL RATE & BANDWIDTH PROOFS: 1. Transmission Bit Rate (R b): Let the continuous signal be sampled at a rate of f s samples per second. If each sample is encoded into an n minus bit binary word, the total number of bits transmitted per second is: R b equals n times f s bits over second (bps) 2. Minimum Channel Bandwidth (BW \\min): According to the Nyquist rate for low minus pass channels, a maximum of 2B symbols over sec can be transmitted over a channel of bandwidth B. Since our symbol transmission rate is R b bits over sec (using binary signaling where 1 bit equals 1 symbol): BW \\min equals R b over 2 equals n times f s over 2 Hz Note: For practical systems, we introduce a roll minus off filter factor \\alpha (typically 0.1 less than or equal to \\alpha less than or equal to 1), which increases the required bandwidth to: BW equals 1 plus \\alpha over 2 R b. Hinglish Concept: PCM Transmitter analog aawaz ko purely digital 0s aur 1s mein badalta hai. LPF extra high frequency block karta hai, Sampler pulses banata hai (PAM), Quantizer unhe nearest step level par round minus off karta hai, aur Encoder unhe binary bits me badal kar serial output bhejta hai. Har second mein transmit hone wala total data R b equals n times f s hota hai aur channel ki min bandwidth is bit rate ki aadhi (R b over 2) lagti hai.", "start_ms": 359064, "end_ms": 474120}, {"element_id": "q4", "text": "Question 4: Q3(C) OR: Explain the operational principles of Delta Modulation (DM). Discuss its limitations and explain how they are resolved in Adaptive Delta Modulation (ADM).", "start_ms": 475620, "end_ms": 489492}, {"element_id": "a4", "text": "Answer: Delta Modulation (DM): It is a 1 minus bit differential predictive coding technique. Instead of transmitting the absolute amplitude of a sample, DM transmits a single bit indicating whether the current sample is larger (bit 1) or smaller (bit 0) than the previous accumulated approximation. It uses a fixed step size delta. Major Drawbacks of Delta Modulation: 1. Slope Overload Distortion (delta is too small): Occurs when the input message signal m(t) varies faster than the modulator can track. If the rate of change of the message exceeds the maximum staircase step rate: less than or equal to ft| d m(t) over dt \\right| > delta times f s For a sinusoid A m \\cos(2pi f m t), slope overload happens if: A m times 2pi f m > delta times f s The staircase output falls behind, clipping the high minus speed transitions. 2. Granular over Idle Noise (delta is too large): Occurs when the message signal m(t) is flat or varies very slowly. Since the step size delta is fixed and large, the modulator is forced to constantly oscillate up and down by plus or minus delta around the flat signal, introducing an unwanted high minus frequency ripple known as granular noise. How ADM Resolves These Drawbacks: **Adaptive Delta Modulation (ADM)** introduces a **variable step size** delta(t) to eliminate both distortions simultaneously: • During steep slopes (Slope Overload Zone): The ADM controller detects consecutive identical bits (e.g., 1,1,1 or 0,0,0), indicating that the staircase is falling behind. It exponentially increases the step size to catch up rapidly with the signal. • During flat intervals (Granular Noise Zone): The ADM controller detects alternating bits (e.g., 1,0,1,0), indicating a flat signal. It automatically reduces the step size to a minimum value, suppressing granular idle ripples. Hinglish Concept: Delta Modulation (DM) mein step size delta fixed hoti hai, jo iski sabse badi kamzori hai. Chadhai par step size chota pad jata hai, jise Slope Overload kehte hain. Flat areas mein wahi step size bina wajah bade ripples banata hai, jise Granular Noise kehte hain. ADM mein hum controller lagakar step size ko dynamic bana dete hain—chadhai par step size bada, aur plain surface par ekdum chota!", "start_ms": 490492, "end_ms": 652372}, {"element_id": "q5", "text": "Question 5: Explain why Pulse Code Modulation (PCM) is classified as a purely digital modulation system while Pulse Width Modulation (PWM) and Pulse Position Modulation (PPM) are classified as analog pulse modulation systems.", "start_ms": 653872, "end_ms": 671608}, {"element_id": "a5", "text": "Answer: The distinction between analog pulse modulation and digital modulation depends strictly on how the information is represented inside the transmitted pulses: 1. Pulse Width Modulation (PWM) & Pulse Position Modulation (PPM): In PWM and PPM, we only discretize the **time** axis (via sampling), but the parameter varied (pulse width in PWM or pulse position in PPM) remains **continuous** and can take any value within a given range. Because the pulse parameters are not quantized into discrete amplitudes, any channel noise that alters the width or position directly corrupts the signal. Thus, they are classified as **Analog Pulse Modulation** techniques. 2. Pulse Code Modulation (PCM): In PCM, we discretize both **time** (via sampling) and **amplitude** (via quantization). Each quantized sample is mapped to a discrete, finite set of levels and encoded into a fixed minus length binary sequence (0s and 1s). Since the transmitted signal consists only of binary pulses representing discrete numbers, it is immune to small analog variations and is classified as a **purely digital modulation system**. Hinglish Concept: PWM aur PPM mein hum sir time ko koshish karke split karte hain, par unki pulse width ya position abhi bhi continuous hoti hai (yaani koi bhi decimal value le sakti hai). Isiliye channel ki thodi si noise bhi unhe kharab kar degi, aur ye analog hi rehte hain. PCM mein hum value ko nearest step par round minus off (quantize) karke strict binary codes (0 aur 1) bhejte hain, jisse ye ekdum pure digital banta hai!", "start_ms": 672608, "end_ms": 782840}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 MPMC Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit I: 8086 Interactive Viva Console
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit1detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="mp_unit1exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="mp_unit1experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit I Microprocessors Oral Evaluation. I will be assessing your fundamental understanding of the 8086 processor, BIU/EU segmentation pipelines, register files, and multiplexing pins. Select a category below to filter your revision, and expand any card to view detailed equations, block diagrams, and simple Hinglish summaries."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all" class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('architecture')" id="tab-architecture" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">BIU & EU Architecture</button>
+            <button onclick="filterViva('segmentation')" id="tab-segmentation" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Segmentation & Math</button>
+            <button onclick="filterViva('pins')" id="tab-pins" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Pins & Modes</button>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+            
+            <!-- Q1: Demultiplexing & ALE -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(1)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why are the Address and Data buses multiplexed in the 8086? How does the processor separate them?</h4>
+                    </div>
+                    <span id="arrow-1" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-1" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 features a 20-bit address bus and a 16-bit data bus. If independent physical pins were used for each, the CPU's pin count would exceed 56 pins (including control, power, and clock), requiring a massive, expensive IC package.</p>
+                        <p>To reduce the pin count, Intel multiplexed the address and data lines onto the same physical pins (\(AD_0 - AD_{15}\)). They are separated using the **Address Latch Enable (ALE)** signal and external latches (e.g., 74LS373):</p>
+                        <ul class="list-disc list-inside space-y-1 pl-2">
+                            <li>During the first clock state (\(T_1\)), the CPU sets <strong class="text-white">\(ALE = 1\)</strong>. This instructs the external latches to capture and lock the 16-bit address on the bus.</li>
+                            <li>During subsequent clock cycles (\(T_2, T_3, T_4\)), the CPU drops <strong class="text-white">\(ALE = 0\)</strong>. The address is now held stable by the latches, and the CPU's pins are freed up to act as a bidirectional data bus.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Isko ek <strong class="text-white">"Double-Decker Bus"</strong> ki tarah samjho jo din me do alag-alag shift me chalti hai. Agar hum address aur data ke liye alag wires lagate, toh chip par pins ki bheed ho jati. Intel ne dimaag lagaya: pin ko ek banaya (\(AD_0 - AD_{15}\)). Pehle cycle (\(T_1\)) mein <strong class="text-white">ALE = 1 (Green light)</strong> bhej kar dynamic address ko external memory locker (latch) mein lock karwa diya, aur bache hue cycles me usi wire se data transfer karwa diya!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: Instruction Queue & Pipelining -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="architecture">
+                <div onclick="toggleAnswer(2)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the purpose of the 6-Byte Instruction Queue in the BIU? What happens to it during a branch instruction?</h4>
+                    </div>
+                    <span id="arrow-2" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-2" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 6-byte instruction queue is a First-In-First-Out (FIFO) buffer inside the Bus Interface Unit (BIU). Its primary purpose is to implement **Instruction Pipelining**:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-2">
+                            <li>Whenever the queue has an empty space of at least 2 bytes (for 8086) and the Execution Unit (EU) is busy executing an instruction, the BIU automatically pre-fetches the next instruction bytes from memory.</li>
+                            <li>This overlaps the fetching and executing phases, ensuring the EU almost never has to wait for a fetch cycle.</li>
+                        </ul>
+                        <p><strong>During Branch Instructions (Jump, Call, Loop):</strong> The pre-fetched instructions currently sitting in the queue are no longer the ones to be executed. The CPU must perform a **Pipeline Flush**:</p>
+                        <p class="text-slate-400">1. The 6-byte queue is completely cleared (flushed).</p>
+                        <p class="text-slate-400">2. The BIU fetches the new target instruction from the branch destination address, which causes the pipeline to pause momentarily (Branch Penalty).</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Yeh queue bilkul ek hotel ke buffer system jaisa hai. Chef (EU) jab tak kitchen mein plate saja raha hai, tab tak waiter (BIU) fridge se agle 6 ingredients nikal kar shelf par rakh deta hai. Lekin agar customer achanak order badal de (Branch/JMP instruction), toh waiter ko saara purana samaan phekna padega (<strong class="text-white">Pipeline Flush</strong>) aur bilkul naya raw material target address se fetch karna padega, jiski wajah se delay (Branch Penalty) hota hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: Segmentation Motivation -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="segmentation">
+                <div onclick="toggleAnswer(3)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the primary physical reason for dividing the 8086's 1MB memory into segments?</h4>
+                    </div>
+                    <span id="arrow-3" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-3" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 has a 20-bit address bus, enabling it to access a 1MB physical memory space. However, all internal registers (including IP and pointers) are only 16-bit. A 16-bit register can only address up to \(2^{16} = 64\text{ KB}\) of memory.</p>
+                        <p>To bridge this gap and address a full 1MB space using 16-bit registers, Intel introduced **Memory Segmentation**:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-2">
+                            <li>The 1MB space is divided into logical segments of 64KB each.</li>
+                            <li>The base address of a segment is stored in a 16-bit **Segment Register** (CS, DS, SS, or ES), and the local address within that segment is tracked by a 16-bit **Offset Register** (IP, SP, BP, SI, or DI).</li>
+                            <li>The BIU shifts the segment address left by 4 bits and adds the offset to generate the 20-bit physical address, as shown below:</li>
+                        </ul>
+                        <p class="text-center font-bold text-cyan-400">$$\text{Physical Address} = (\text{Segment} \times 10\text{H}) + \text{Offset}$$</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> registers ke haath chote hain (16-bit), woh sirf 64KB tak hi reach kar sakte hain. Par physical memory bohot badi hai (1MB). Agar poori memory ko flat rakhte, toh address ke liye 20-bit ke bade registers lagate, jisse CPU complex aur costly ho jata. Intel ne smart partition kiya: memory ko 64KB ke drawers (segments) mein baant diya. Ab bas drawer number (Segment) aur uske andar ka index (Offset) dalke physical point tak pahunch jate hain.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: Segment and Offset Registers Default Pairings -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="segmentation">
+                <div onclick="toggleAnswer(4)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">What are the default offset registers paired with Code, Data, Stack, and Extra segments?</h4>
+                    </div>
+                    <span id="arrow-4" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-4" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 BIU uses default segment-offset pairings to calculate physical memory addresses during operations, though some can be overridden using a segment override prefix:</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                            <table class="w-full text-left border-collapse text-[10px] font-mono-tech text-slate-400">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-2">Segment Register</th>
+                                        <th class="p-2">Default Offset Register</th>
+                                        <th class="p-2">Purpose</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60">
+                                    <tr>
+                                        <td class="p-2 text-white font-bold">CS (Code Segment)</td>
+                                        <td class="p-2">IP (Instruction Pointer)</td>
+                                        <td class="p-2">Points to the next instruction opcode to fetch.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 text-white font-bold">DS (Data Segment)</td>
+                                        <td class="p-2">BX, SI, DI, Direct Address</td>
+                                        <td class="p-2">Points to memory variables and data arrays.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 text-white font-bold">SS (Stack Segment)</td>
+                                        <td class="p-2">SP (Stack Pointer), BP (Base Pointer)</td>
+                                        <td class="p-2">Points to stack operations and local variables.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 text-white font-bold">ES (Extra Segment)</td>
+                                        <td class="p-2">DI (Destination Index)</td>
+                                        <td class="p-2">Used as the target block during string instructions.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Har segment ka apna ek default parikshak (partner register) hai. <strong class="text-white">CS</strong> humesha <strong class="text-white">IP</strong> ke sath dosti rakhta hai taaki agla code step read ho sake. <strong class="text-white">SS</strong> stack operations ke liye <strong class="text-white">SP</strong> ya <strong class="text-white">BP</strong> ke sath pair hota hai. Data segment <strong class="text-white">BX/SI</strong> ko default partner manta hai, aur Extra segment string copy operations me <strong class="text-white">DI</strong> ke sath locked rehta hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: Flag Register breakdown -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="architecture">
+                <div onclick="toggleAnswer(5)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is the 16-Bit Flag Register structured? Differentiate between Status and Control flags.</h4>
+                    </div>
+                    <span id="arrow-5" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-5" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 contains a 16-bit flag register, of which only **9 bits are active**. These are divided into two distinct categories:</p>
+                        <ul class="list-disc list-inside space-y-2 pl-1">
+                            <li><strong>6 Status Flags (CF, PF, AF, ZF, SF, OF):</strong> These are automatically set or cleared by the ALU to reflect the results of the most recently executed arithmetic or logical operation. For example, if a calculation results in zero, the Zero Flag (ZF) is set to 1.</li>
+                            <li><strong>3 Control Flags (TF, IF, DF):</strong> These are set or cleared by the programmer to control the operational behavior of the CPU:
+                                <br>• <strong class="text-white">TF (Trap Flag):</strong> Enables single-step debugging when set to 1.
+                                <br>• <strong class="text-white">IF (Interrupt Flag):</strong> Enables hardware interrupts on the INTR pin when set to 1.
+                                <br>• <strong class="text-white">DF (Direction Flag):</strong> Determines the scanning direction (left-to-right if 0, right-to-left if 1) for string instructions.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Flag register ko ek dashboard ki tarah samjho. <strong class="text-white">Status Flags</strong> automatic indicator lights hain jo batati hain ki pichli gadi chalaane (ALU operation) me kya hua—jaise carry aaya (CF=1), result zero hua (ZF=1), ya sign negative hua (SF=1). <strong class="text-white">Control Flags</strong> manually switches hain jise driver (programmer) daba kar gadi ka mode set karta hai—jaise single-step debug (TF), interrupt enable (IF), ya string direction (DF).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: Minimum vs Maximum Mode -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(6)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">How does the 8086 switch between Minimum and Maximum modes? What is the role of the 8288 Bus Controller in Max mode?</h4>
+                    </div>
+                    <span id="arrow-6" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-6" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The operating mode is determined by the hardware wiring of the **\(MN/\overline{MX}\)** pin (Pin 33):</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Minimum Mode (\(MN/\overline{MX} = 1\)):</strong> The pin is tied to +5V. Designed for simple, single-processor systems. The CPU directly generates all control signals (like \(\overline{RD}\), \(\overline{WR}\), \(M/\overline{IO}\), \(ALE\)) on pins 24 to 31.</li>
+                            <li><strong>Maximum Mode (\(MN/\overline{MX} = 0\)):</strong> The pin is tied to Ground (0V). Designed for complex, multi-processor systems containing co-processors like the 8087 numeric coprocessor. Pins 24 to 31 are redefined to output status signals (\(\overline{S_0}, \overline{S_1}, \overline{S_2}\)).</li>
+                        </ul>
+                        <p><strong>Role of 8288 Bus Controller:</strong> In Maximum Mode, the CPU cannot generate write, read, or latch signals on its own. An external **8288 Bus Controller IC** is connected to monitor the CPU's status pins (\(\overline{S_0}, \overline{S_1}, \overline{S_2}\)), decode the active bus cycle, and generate all control bus signals (such as \(MRDC'\), \(MWTC'\), \(IORC'\), \(IOWC'\), and \(ALE\)) for the rest of the system.</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Minimum mode ek <strong class="text-white">choti dukaan (single-chip system)</strong> hai jahan dukaan ka malik (8086 CPU) khud hi saare control bill generate karta hai. Maximum mode ek <strong class="text-white">badi corporate company (multi-processor)</strong> hai jahan CEO (CPU) sirf internal status updates deta hai. CEO har chote kaam ke liye khud sign nahi karta; un status signals (\(\overline{S_0}, \overline{S_1}, \overline{S_2}\)) ko use karke saare physical bills aur execution orders generate karne ke liye hum ek external manager <strong class="text-white">8288 Bus Controller IC</strong> appoint kar dete hain.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: Bus High Enable (BHE) pin -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(7)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the significance of the \(\overline{BHE}\) and \(A_0\) signals? How do they handle even and odd memory banks?</h4>
+                    </div>
+                    <span id="arrow-7" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-7" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 physical memory space is divided into two 512KB banks to allow both 8-bit and 16-bit operations:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-1">
+                            <li><strong>Even Bank (Lower Bank):</strong> Connected to data lines \(D_0 - D_7\). Activated when address bit \(A_0 = 0\).</li>
+                            <li><strong>Odd Bank (Upper Bank):</strong> Connected to data lines \(D_8 - D_{15}\). Activated when **Bus High Enable** \(\overline{BHE} = 0\).</li>
+                        </ul>
+                        <p>They control byte and word transfers using this logical selection table:</p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                            <table class="w-full text-center border-collapse text-[10px] font-mono-tech text-slate-400">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-2">\(\overline{BHE}\)</th>
+                                        <th class="p-2">\(A_0\)</th>
+                                        <th class="p-2">Type of Transfer</th>
+                                        <th class="p-2">Bus Lines Active</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60">
+                                    <tr><td>0</td><td>0</td><td>16-Bit Word Transfer (Aligned)</td><td>\(D_0 - D_{15}\) (Single cycle)</td></tr>
+                                    <tr><td>1</td><td>0</td><td>8-Bit Byte Transfer from Even Bank</td><td>\(D_0 - D_7\) (Lower byte)</td></tr>
+                                    <tr><td>0</td><td>1</td><td>8-Bit Byte Transfer from Odd Bank</td><td>\(D_8 - D_{15}\) (Upper byte)</td></tr>
+                                    <tr><td>0</td><td>1</td><td>16-Bit Word Transfer (Misaligned)</td><td>Requires 2 separate bus cycles!</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8086 ki 1MB memory do parts me divided hoti hai: <strong class="text-white">Even Bank (0, 2, 4...)</strong> aur <strong class="text-white">Odd Bank (1, 3, 5...)</strong>. Even bank ko access karne ke liye address bit <strong class="text-white">\(A_0 = 0\)</strong> chahiye, aur Odd bank se data nikalne ke liye chip select signal <strong class="text-white">\(\overline{BHE} = 0\)</strong> chahiye. Agar humein ek sath poora 16-bit word aligned address par read karna ho, toh hum dono banks ko ek sath chalu kar dete hain (\(\overline{BHE}=0, A_0=0\)). Lekin agar data misaligned hai (odd address par), toh CPU ko double mehnat (2 separate bus cycles) karni padti hai!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: Address lines math -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="segmentation">
+                <div onclick="toggleAnswer(8)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do we mathematically calculate the number of address lines needed for any memory size? Give an example of a 512KB chip.</h4>
+                    </div>
+                    <span id="arrow-8" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-8" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>To find the number of address lines (\(x\)) required to access a memory space of capacity \(C\) with 8-bit byte organization, we convert the memory size into bytes and express it as a power of 2:</p>
+                        <div class="p-3 bg-slate-900 rounded-lg text-center font-bold text-cyan-400 font-mono-tech text-sm">
+                            \(\text{Capacity in Bytes} = 2^x \implies x = \log_2(\text{Capacity in Bytes})\)
+                        </div>
+                        <p><strong>Example: Calculating for 512KB chip:</strong></p>
+                        <p class="text-slate-400">1. Convert 512KB to bytes: \(512\text{ KB} = 512 \times 1024\text{ bytes}\)</p>
+                        <p class="text-slate-400">2. Convert both factors to base 2: \(512 = 2^9\) and \(1\text{ KB} = 2^{10}\)</p>
+                        <p class="text-slate-400">3. Combine powers: \(2^9 \times 2^{10} = 2^{19}\text{ bytes}\)</p>
+                        <p class="text-slate-200 font-bold">Therefore, \(2^x = 2^{19} \implies x = 19\) address lines.</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Kisi bhi chip ki memory lines nikalne ka rule bohot direct hai—poure size ko base-2 ki power mein change kar do. Jaise \(512\text{ KB}\) me \(512 = 2^9\) hota hai aur \(\text{KB}\) humesha \(2^{10}\) hota hai. Multiplication me exponents add ho jate hain, toh \(9 + 10 = 19\). Iska matlab humein physical selection ke liye exact <strong class="text-white">19 address lines</strong> ki zaroorat padegi.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: Stack operations and SP/BP roles -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="architecture">
+                <div onclick="toggleAnswer(9)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the purpose of the Stack memory in the 8086? How do SP and BP registers manage it?</h4>
+                    </div>
+                    <span id="arrow-9" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-9" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The **Stack** is a dedicated LIFO (Last-In-First-Out) memory segment used to temporarily store data and return addresses during subroutines (`CALL`), interrupt service routines (ISRs), or when registers need to be preserved (`PUSH`/`POP`).</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">Stack Pointer (SP):</strong> A 16-bit register inside the EU that holds the offset address of the current top of the stack. During a `PUSH` operation, SP is decremented by 2, and the 16-bit data is written to address \(SS:SP\). During a `POP` operation, the data is read, and SP is incremented by 2.</li>
+                            <li><strong class="text-white">Base Pointer (BP):</strong> Used primarily to access local variables or parameters passed to subroutines on the stack. Unlike SP, which points strictly to the top, BP can be used for relative stack offsets (e.g., `MOV AX, [BP+4]`).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Stack ek temporary <strong class="text-white">"plate-rack"</strong> jaisa hai. Jab bhi hum kisi subroutine par jate hain, hum current register ka data stack par rakh dete hain (`PUSH`). Kaam khatam hone par wapas nikal lete hain (`POP`). <strong class="text-white">SP (Stack Pointer)</strong> humesha rack ki sabse upar wali plate (top of stack) ko track karta hai. <strong class="text-white">BP (Base Pointer)</strong> ek helper hai jo stack ke andar ki plates ko scale karne me madad karta hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: 8086 Hardware Interrupts -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="pins">
+                <div onclick="toggleAnswer(10)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the difference between maskable (INTR) and non-maskable (NMI) hardware interrupts in the 8086?</h4>
+                    </div>
+                    <span id="arrow-10" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-10" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8086 has two dedicated pins for handling hardware interrupts:</p>
+                        <ul class="list-disc list-inside space-y-3 pl-1">
+                            <li>
+                                <strong class="text-white">1. INTR (Interrupt Request) - Pin 18 (Maskable):</strong> 
+                                This is a level-triggered input. The CPU can choose to ignore (mask) this interrupt by clearing the Interrupt Enable Flag to 0 (\(IF = 0\) using the `CLI` instruction). If \(IF = 1\), the CPU will respond, initiate an interrupt acknowledge cycle (\(\overline{INTA}\)), and read the interrupt vector type from the external data bus.
+                            </li>
+                            <li>
+                                <strong class="text-white">2. NMI (Non-Maskable Interrupt) - Pin 17 (Non-Maskable):</strong> 
+                                This is an edge-triggered input (positive-going transition). The CPU cannot ignore this interrupt, regardless of the state of the \(IF\) flag. It does not perform an \(\overline{INTA}\) cycle; instead, it immediately executes the Type 2 interrupt handler routine. It is reserved for critical hardware failures like power-loss warnings or memory parity errors.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> <strong class="text-white">INTR</strong> ek normal call bell hai. Agar aap busy ho aur padhai kar rahe ho, toh aap dnd mode (<strong class="text-white">\(IF = 0\)</strong>) laga kar interrupts ko block kar sakte ho. Lekin <strong class="text-white">NMI</strong> fire-alarm (critical hardware issue) ki tarah hai! Aap use block nahi kar sakte; chahe aap kitne bhi busy ho, aapko turant saara kaam chhod kar Type-2 interrupt function par jana hi padega.
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 MPMC VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit1experiment.html" class="hover:underline text-purple-400 font-bold">NEXT: VIRTUAL LAB BENCH &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and accordion controller script -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if(answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Emerald green active color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active styling states on buttons
+            const tabs = ['all', 'architecture', 'segmentation', 'pins'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Iterate and hide card nodes that do not match the criteria
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Why are the Address and Data buses multiplexed in the 8086? How does the processor separate them?", "start_ms": 0, "end_ms": 7704}, {"element_id": "a1", "text": "Answer: The 8086 features a 20 minus bit address bus and a 16 minus bit data bus. If independent physical pins were used for each, the CPU's pin count would exceed 56 pins (including control, power, and clock), requiring a massive, expensive IC package. To reduce the pin count, Intel multiplexed the address and data lines onto the same physical pins (AD 0 minus AD 15). They are separated using the **Address Latch Enable (ALE)** signal and external latches (e.g., 74LS373): During the first clock state (T 1), the CPU sets ALE equals 1. This instructs the external latches to capture and lock the 16 minus bit address on the bus. During subsequent clock cycles (T 2, T 3, T 4), the CPU drops ALE equals 0. The address is now held stable by the latches, and the CPU's pins are freed up to act as a bidirectional data bus. Hinglish Concept: Isko ek \"Double minus Decker Bus\" ki tarah samjho jo din me do alag minus alag shift me chalti hai. Agar hum address aur data ke liye alag wires lagate, toh chip par pins ki bheed ho jati. Intel ne dimaag lagaya: pin ko ek banaya (AD 0 minus AD 15). Pehle cycle (T 1) mein ALE equals 1 (Green light) bhej kar dynamic address ko external memory locker (latch) mein lock karwa diya, aur bache hue cycles me usi wire se data transfer karwa diya!", "start_ms": 8704, "end_ms": 108376}, {"element_id": "q2", "text": "Question 2: What is the purpose of the 6 minus Byte Instruction Queue in the BIU? What happens to it during a branch instruction?", "start_ms": 109876, "end_ms": 117628}, {"element_id": "a2", "text": "Answer: The 6 minus byte instruction queue is a First minus In minus First minus Out (FIFO) buffer inside the Bus Interface Unit (BIU). Its primary purpose is to implement **Instruction Pipelining**: Whenever the queue has an empty space of at least 2 bytes (for 8086) and the Execution Unit (EU) is busy executing an instruction, the BIU automatically pre minus fetches the next instruction bytes from memory. This overlaps the fetching and executing phases, ensuring the EU almost never has to wait for a fetch cycle. During Branch Instructions (Jump, Call, Loop): The pre minus fetched instructions currently sitting in the queue are no longer the ones to be executed. The CPU must perform a **Pipeline Flush**: 1. The 6 minus byte queue is completely cleared (flushed). 2. The BIU fetches the new target instruction from the branch destination address, which causes the pipeline to pause momentarily (Branch Penalty). Hinglish Concept: Yeh queue bilkul ek hotel ke buffer system jaisa hai. Chef (EU) jab tak kitchen mein plate saja raha hai, tab tak waiter (BIU) fridge se agle 6 ingredients nikal kar shelf par rakh deta hai. Lekin agar customer achanak order badal de (Branch over JMP instruction), toh waiter ko saara purana samaan phekna padega (Pipeline Flush) aur bilkul naya raw material target address se fetch karna padega, jiski wajah se delay (Branch Penalty) hota hai.", "start_ms": 118628, "end_ms": 213332}, {"element_id": "q3", "text": "Question 3: What is the primary physical reason for dividing the 8086's 1MB memory into segments?", "start_ms": 214832, "end_ms": 223064}, {"element_id": "a3", "text": "Answer: The 8086 has a 20 minus bit address bus, enabling it to access a 1MB physical memory space. However, all internal registers (including IP and pointers) are only 16 minus bit. A 16 minus bit register can only address up to 2 raised to the power of 16 equals 64 KB of memory. To bridge this gap and address a full 1MB space using 16 minus bit registers, Intel introduced **Memory Segmentation**: The 1MB space is divided into logical segments of 64KB each. The base address of a segment is stored in a 16 minus bit **Segment Register** (CS, DS, SS, or ES), and the local address within that segment is tracked by a 16 minus bit **Offset Register** (IP, SP, BP, SI, or DI). The BIU shifts the segment address left by 4 bits and adds the offset to generate the 20 minus bit physical address, as shown below: Physical Address equals ( Segment times 10 H ) plus Offset Hinglish Concept: registers ke haath chote hain (16 minus bit), woh sirf 64KB tak hi reach kar sakte hain. Par physical memory bohot badi hai (1MB). Agar poori memory ko flat rakhte, toh address ke liye 20 minus bit ke bade registers lagate, jisse CPU complex aur costly ho jata. Intel ne smart partition kiya: memory ko 64KB ke drawers (segments) mein baant diya. Ab bas drawer number (Segment) aur uske andar ka index (Offset) dalke physical point tak pahunch jate hain.", "start_ms": 224064, "end_ms": 329616}, {"element_id": "q4", "text": "Question 4: What are the default offset registers paired with Code, Data, Stack, and Extra segments?", "start_ms": 331116, "end_ms": 338508}, {"element_id": "a4", "text": "Answer: The 8086 BIU uses default segment minus offset pairings to calculate physical memory addresses during operations, though some can be overridden using a segment override prefix: Segment Register Default Offset Register Purpose CS (Code Segment) IP (Instruction Pointer) Points to the next instruction opcode to fetch. DS (Data Segment) BX, SI, DI, Direct Address Points to memory variables and data arrays. SS (Stack Segment) SP (Stack Pointer), BP (Base Pointer) Points to stack operations and local variables. ES (Extra Segment) DI (Destination Index) Used as the target block during string instructions. Hinglish Concept: Har segment ka apna ek default parikshak (partner register) hai. CS humesha IP ke sath dosti rakhta hai taaki agla code step read ho sake. SS stack operations ke liye SP ya BP ke sath pair hota hai. Data segment BX over SI ko default partner manta hai, aur Extra segment string copy operations me DI ke sath locked rehta hai.", "start_ms": 339508, "end_ms": 409852}, {"element_id": "q5", "text": "Question 5: How is the 16 minus Bit Flag Register structured? Differentiate between Status and Control flags.", "start_ms": 411352, "end_ms": 419752}, {"element_id": "a5", "text": "Answer: The 8086 contains a 16 minus bit flag register, of which only **9 bits are active**. These are divided into two distinct categories: 6 Status Flags (CF, PF, AF, ZF, SF, OF): These are automatically set or cleared by the ALU to reflect the results of the most recently executed arithmetic or logical operation. For example, if a calculation results in zero, the Zero Flag (ZF) is set to 1. 3 Control Flags (TF, IF, DF): These are set or cleared by the programmer to control the operational behavior of the CPU: • TF (Trap Flag): Enables single minus step debugging when set to 1. • IF (Interrupt Flag): Enables hardware interrupts on the INTR pin when set to 1. • DF (Direction Flag): Determines the scanning direction (left minus to minus right if 0, right minus to minus left if 1) for string instructions. Hinglish Concept: Flag register ko ek dashboard ki tarah samjho. Status Flags automatic indicator lights hain jo batati hain ki pichli gadi chalaane (ALU operation) me kya hua—jaise carry aaya (CF equals 1), result zero hua (ZF equals 1), ya sign negative hua (SF equals 1). Control Flags manually switches hain jise driver (programmer) daba kar gadi ka mode set karta hai—jaise single minus step debug (TF), interrupt enable (IF), ya string direction (DF).", "start_ms": 420752, "end_ms": 516176}, {"element_id": "q6", "text": "Question 6: How does the 8086 switch between Minimum and Maximum modes? What is the role of the 8288 Bus Controller in Max mode?", "start_ms": 517676, "end_ms": 527204}, {"element_id": "a6", "text": "Answer: The operating mode is determined by the hardware wiring of the **MN over \\overline MX ** pin (Pin 33): Minimum Mode (MN over \\overline MX equals 1): The pin is tied to plus 5V. Designed for simple, single minus processor systems. The CPU directly generates all control signals (like \\overline RD , \\overline WR , M over \\overline IO , ALE) on pins 24 to 31. Maximum Mode (MN over \\overline MX equals 0): The pin is tied to Ground (0V). Designed for complex, multi minus processor systems containing co minus processors like the 8087 numeric coprocessor. Pins 24 to 31 are redefined to output status signals (\\overline S 0 , \\overline S 1 , \\overline S 2 ). Role of 8288 Bus Controller: In Maximum Mode, the CPU cannot generate write, read, or latch signals on its own. An external **8288 Bus Controller IC** is connected to monitor the CPU's status pins (\\overline S 0 , \\overline S 1 , \\overline S 2 ), decode the active bus cycle, and generate all control bus signals (such as MRDC', MWTC', IORC', IOWC', and ALE) for the rest of the system. Hinglish Concept: Minimum mode ek choti dukaan (single minus chip system) hai jahan dukaan ka malik (8086 CPU) khud hi saare control bill generate karta hai. Maximum mode ek badi corporate company (multi minus processor) hai jahan CEO (CPU) sirf internal status updates deta hai. CEO har chote kaam ke liye khud sign nahi karta; un status signals (\\overline S 0 , \\overline S 1 , \\overline S 2 ) ko use karke saare physical bills aur execution orders generate karne ke liye hum ek external manager 8288 Bus Controller IC appoint kar dete hain.", "start_ms": 528204, "end_ms": 671364}, {"element_id": "q7", "text": "Question 7: What is the significance of the \\overline BHE and A 0 signals? How do they handle even and odd memory banks?", "start_ms": 672864, "end_ms": 682080}, {"element_id": "a7", "text": "Answer: The 8086 physical memory space is divided into two 512KB banks to allow both 8 minus bit and 16 minus bit operations: Even Bank (Lower Bank): Connected to data lines D 0 minus D 7. Activated when address bit A 0 equals 0. Odd Bank (Upper Bank): Connected to data lines D 8 minus D 15. Activated when **Bus High Enable** \\overline BHE equals 0. They control byte and word transfers using this logical selection table: \\overline BHE A 0 Type of Transfer Bus Lines Active 0016 minus Bit Word Transfer (Aligned)D 0 minus D 15 (Single cycle) 108 minus Bit Byte Transfer from Even BankD 0 minus D 7 (Lower byte) 018 minus Bit Byte Transfer from Odd BankD 8 minus D 15 (Upper byte) 0116 minus Bit Word Transfer (Misaligned)Requires 2 separate bus cycles! Hinglish Concept: 8086 ki 1MB memory do parts me divided hoti hai: Even Bank (0, 2, 4...) aur Odd Bank (1, 3, 5...). Even bank ko access karne ke liye address bit A 0 equals 0 chahiye, aur Odd bank se data nikalne ke liye chip select signal \\overline BHE equals 0 chahiye. Agar humein ek sath poora 16 minus bit word aligned address par read karna ho, toh hum dono banks ko ek sath chalu kar dete hain (\\overline BHE equals 0, A 0 equals 0). Lekin agar data misaligned hai (odd address par), toh CPU ko double mehnat (2 separate bus cycles) karni padti hai!", "start_ms": 683080, "end_ms": 797704}, {"element_id": "q8", "text": "Question 8: How do we mathematically calculate the number of address lines needed for any memory size? Give an example of a 512KB chip.", "start_ms": 799204, "end_ms": 809260}, {"element_id": "a8", "text": "Answer: To find the number of address lines (x) required to access a memory space of capacity C with 8 minus bit byte organization, we convert the memory size into bytes and express it as a power of 2: Capacity in Bytes equals 2 raised to the power of x \\implies x equals \\log 2( Capacity in Bytes ) Example: Calculating for 512KB chip: 1. Convert 512KB to bytes: 512 KB equals 512 times 1024 bytes 2. Convert both factors to base 2: 512 equals 2 raised to the power of 9 and 1 KB equals 2 raised to the power of 10 3. Combine powers: 2 raised to the power of 9 times 2 raised to the power of 10 equals 2 raised to the power of 19 bytes Therefore, 2 raised to the power of x equals 2 raised to the power of 19 \\implies x equals 19 address lines. Hinglish Concept: Kisi bhi chip ki memory lines nikalne ka rule bohot direct hai—poure size ko base minus 2 ki power mein change kar do. Jaise 512 KB me 512 equals 2 raised to the power of 9 hota hai aur KB humesha 2 raised to the power of 10 hota hai. Multiplication me exponents add ho jate hain, toh 9 plus 10 equals 19. Iska matlab humein physical selection ke liye exact 19 address lines ki zaroorat padegi.", "start_ms": 810260, "end_ms": 906356}, {"element_id": "q9", "text": "Question 9: What is the purpose of the Stack memory in the 8086? How do SP and BP registers manage it?", "start_ms": 907856, "end_ms": 915632}, {"element_id": "a9", "text": "Answer: The **Stack** is a dedicated LIFO (Last minus In minus First minus Out) memory segment used to temporarily store data and return addresses during subroutines (`CALL`), interrupt service routines (ISRs), or when registers need to be preserved (`PUSH` over `POP`). Stack Pointer (SP): A 16 minus bit register inside the EU that holds the offset address of the current top of the stack. During a `PUSH` operation, SP is decremented by 2, and the 16 minus bit data is written to address SS:SP. During a `POP` operation, the data is read, and SP is incremented by 2. Base Pointer (BP): Used primarily to access local variables or parameters passed to subroutines on the stack. Unlike SP, which points strictly to the top, BP can be used for relative stack offsets (e.g., `MOV AX, [ BP plus 4 ] `). Hinglish Concept: Stack ek temporary \"plate minus rack\" jaisa hai. Jab bhi hum kisi subroutine par jate hain, hum current register ka data stack par rakh dete hain (`PUSH`). Kaam khatam hone par wapas nikal lete hain (`POP`). SP (Stack Pointer) humesha rack ki sabse upar wali plate (top of stack) ko track karta hai. BP (Base Pointer) ek helper hai jo stack ke andar ki plates ko scale karne me madad karta hai.", "start_ms": 916632, "end_ms": 1002600}, {"element_id": "q10", "text": "Question 10: What is the difference between maskable (INTR) and non minus maskable (NMI) hardware interrupts in the 8086?", "start_ms": 1004100, "end_ms": 1014300}, {"element_id": "a10", "text": "Answer: The 8086 has two dedicated pins for handling hardware interrupts: 1. INTR (Interrupt Request) minus Pin 18 (Maskable): This is a level minus triggered input. The CPU can choose to ignore (mask) this interrupt by clearing the Interrupt Enable Flag to 0 (IF equals 0 using the `CLI` instruction). If IF equals 1, the CPU will respond, initiate an interrupt acknowledge cycle (\\overline INTA ), and read the interrupt vector type from the external data bus. 2. NMI (Non minus Maskable Interrupt) minus Pin 17 (Non minus Maskable): This is an edge minus triggered input (positive minus going transition). The CPU cannot ignore this interrupt, regardless of the state of the IF flag. It does not perform an \\overline INTA cycle; instead, it immediately executes the Type 2 interrupt handler routine. It is reserved for critical hardware failures like power minus loss warnings or memory parity errors. Hinglish Concept: INTR ek normal call bell hai. Agar aap busy ho aur padhai kar rahe ho, toh aap dnd mode (IF equals 0) laga kar interrupts ko block kar sakte ho. Lekin NMI fire minus alarm (critical hardware issue) ki tarah hai! Aap use block nahi kar sakte; chahe aap kitne bhi busy ho, aapko turant saara kaam chhod kar Type minus 2 interrupt function par jana hi padega.", "start_ms": 1015300, "end_ms": 1112740}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

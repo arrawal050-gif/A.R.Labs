@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the exact difference between the execution of MOV AX, 1234H and MOV AX, [ 1234H ] ?",
+    "start_ms": 0,
+    "end_ms": 8976
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The differences reside in the addressing modes used and how the operand data is accessed: MOV AX, 1234H (Immediate Addressing Mode): The 16 minus bit constant value 1234 H is a part of the instruction itself (immediate data). The CPU loads this constant value directly into register AX. No memory reference is required. MOV AX, [ 1234H ] (Direct Addressing Mode): The constant 1234 H represents a **memory offset address** (effective address) within the current Data Segment (DS). The BIU calculates the 20 minus bit physical address: Physical Address equals ( DS times 10 H ) plus 1234 H It then performs a memory read operation to fetch the 16 minus bit data stored at that physical location and loads it into AX. Hinglish Concept: • MOV AX, 1234H: Aapne directly register ke haath mein samaan (1234 H ) de diya. Koi memory dhoondhne jaane ki tension nahi hai. • MOV AX, [ 1234H ] : Is brackets ` [ ... ] ` ka matlab hai ki 1234 H samaan nahi hai, yeh ek ghar ka address (offset) hai. CPU pehle is address par memory (RAM) dhoondhne jayega, wahan cupboard ke andar se actual data nikalega, aur phir use AX register mein laakar rakhega.",
+    "start_ms": 9976,
+    "end_ms": 95848
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: How does the operation of MOV BX, OFFSET Var differ from LEA BX, Var?",
+    "start_ms": 97348,
+    "end_ms": 103876
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: While both instructions ultimately load the 16 minus bit offset address of the variable `Var` into the destination register BX, they do so through different pipeline processes: MOV BX, OFFSET Var: The operator `OFFSET` is evaluated entirely by the **assembler during compilation**. It calculates the offset as a constant immediate value and hardcodes it into the instruction. At runtime, this acts as a simple immediate data transfer, making it incredibly fast. LEA BX, Var (Load Effective Address): The effective address computation is performed dynamically by the **CPU at runtime**. LEA is extremely useful when the offset address is not a static constant but is calculated relative to pointer registers, such as `LEA BX, [ SI plus 2000H ] ` or `LEA BX, [ SI plus DI plus 02H ] `. Hinglish Concept: Dono instructions se BX mein variable ka 16 minus bit offset address hi aata hai. Lekin OFFSET ka calculation compiler pehle se karke constant value bana deta hai, jo ki fast hai. LEA real minus time mein CPU se address calculation karwata hai, jo tab zaroori ho jata hai jab address arrays ya multi minus registers (` [ BX plus SI plus displacement ] `) ke combinations par depend kare.",
+    "start_ms": 104876,
+    "end_ms": 187940
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Why does the 8086 processor prohibit direct memory minus to minus memory data transfers (e.g., MOV [ 1000H ] , [ 2000H ] )?",
+    "start_ms": 189440,
+    "end_ms": 201416
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: This limitation is a fundamental constraint of the **von Neumann bus architecture** and the design of the instruction pipeline: To perform a memory minus to minus memory move in a single instruction, the CPU would need to execute **two memory references within a single machine cycle**: first to read the source data, and second to write it to the destination. However, the 8086 only has a single address bus and a single data bus. It cannot generate two separate physical addresses (for reading and writing) simultaneously. To perform this transfer, you must route the data through a temporary internal register: MOV AX, [ 2000H ] ; Read source memory to internal register AX MOV [ 1000H ] , AX ; Write AX data to target destination memory Hinglish Concept: 8086 processor ke paas ek hi data over address bus (gali) hai. Gali ek hi hone ke karan, processor ek hi cycle mein do alag gharon ke pata par chitthi bhejna aur mangwana ek sath nahi kar sakta. Pehle use post minus office (register) mein samaan lana padega (`MOV AX, [ src ] `), fir wahan se target destination par bhejna padega (`MOV [ dst ] , AX`).",
+    "start_ms": 202416,
+    "end_ms": 278832
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: How does the LOOP instruction work in the 8086? Does it modify status flags?",
+    "start_ms": 280332,
+    "end_ms": 286884
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The `LOOP` instruction is a conditional branch command designed specifically to manage iterative program loops. It works as follows: 1. First, it **decrements the CX (Count) register** by 1: CX less than or equal to ftarrow CX minus 1 2. Next, it checks the value of CX. If **CX \\ne 0**, the CPU jumps to the target label. 3. If **CX equals 0**, the loop terminates, and execution continues sequentially. Flag Modification: Crucially, the `LOOP` instruction **does not affect any of the status flags** (such as the Zero Flag, ZF), even though it performs a decrement operation. This is a deliberate design choice that prevents loop counters from interfering with flag conditions inside the loop. Hinglish Concept: Loop instruction purely CX (Count Register) ke upar depend karti hai. Har baar jab loop chalti hai, yeh automatically bina kisi explicit sub instruction ke count register ko 1 se kam kar deti hai (CX equals CX minus 1). Jab tak CX zero nahi ho jata, tab tak loop lagatar chalti rahegi. Aur dhyan rakhna, yeh subtraction status flags par koi asar nahi dalta!",
+    "start_ms": 287884,
+    "end_ms": 367420
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain the memory address and pointer behavior of SP during PUSH and POP.",
+    "start_ms": 368920,
+    "end_ms": 375136
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The 8086 stack memory segment grows **downward** in memory, from high addresses to low addresses. Therefore, the Stack Pointer (SP) moves as follows: During PUSH (e.g., `PUSH AX`): The CPU decrements SP by 2 to reserve space for the 16 minus bit word. It then writes the high byte (AH) to memory address SS:SP plus 1 and the low byte (AL) to SS:SP: SP less than or equal to ftarrow SP minus 2 RAM [ SS:SP ] less than or equal to ftarrow AX During POP (e.g., `POP BX`): The CPU reads the 16 minus bit word from the current top of the stack into register BX, and then increments SP by 2 to free up the memory space: BX less than or equal to ftarrow RAM [ SS:SP ] SP less than or equal to ftarrow SP plus 2 Hinglish Concept: 8086 ki stack memory ulta (downward) chalti hai. Jab aap kisi cheez ko stack par save (PUSH) karte ho, toh SP ki offset address kam hoti hai (SP minus 2). Aur jab aap data stack se nikalte ho (POP), toh address increment hoti hai (SP plus 2). Yeh inverse math exams me clear rakhna!",
+    "start_ms": 376136,
+    "end_ms": 456944
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How does the operation of SUB AX, BX differ from CMP AX, BX?",
+    "start_ms": 458444,
+    "end_ms": 464564
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Both instructions perform the mathematical subtraction of the source (BX) from the destination (AX), but they differ in how they handle the result: SUB AX, BX: Performs the subtraction, updates the status flags (ZF, SF, CF, OF, PF) based on the result, and **saves the resulting difference** directly back into the destination register AX. CMP AX, BX (Compare): Performs the same subtraction and updates the status flags identically, but **discards the resulting difference**, leaving the original value in register AX completely unchanged. It is used to evaluate relationships (greater than, less than, equal to) before conditional jumps without altering data. Hinglish Concept: Dono instructions subtraction karti hain aur flags ko update karti hain. Lekin SUB result ko AX mein overwrite kar deti hai, jisse purana data ud jata hai. CMP sirf dushmani (comparison) nikalne ke liye subtract karti hai, flags update karti hai, par result ko phek deti hai taaki AX ka original data safe rahe.",
+    "start_ms": 465564,
+    "end_ms": 537060
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is an Assembler Directive? Name at least three directives used in the 8086.",
+    "start_ms": 538560,
+    "end_ms": 545232
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: **Assembler Directives** (also called pseudo minus opcodes) are instructions intended strictly for the assembler during compilation. They do not translate into machine language or executable CPU instructions. Instead, they guide the assembler on how to organize memory, allocate variables, and structure segments. Three common assembler directives are: DB (Define Byte): Reserves 1 byte of memory for an 8 minus bit variable (e.g., `NUM DB 05H`). DW (Define Word): Reserves 2 bytes of memory for a 16 minus bit variable (e.g., `ARRAY DW 1234H`). ORG (Origin): Directs the assembler to place subsequent code starting at a specific memory offset (e.g., `ORG 0100H`). Hinglish Concept: Assembler Directives humare CPU ke liye nahi, balki humare software compiler (assembler) ke liye guidelines hoti hain. Yeh compiler ko batati hain ki memory kahan se shuru karni hai (`ORG`), ya kitne bytes ki variables declare karni hain (`DB over DW`). Compile hone ke baad inka physical footprint machine code mein gayab ho jata hai.",
+    "start_ms": 546232,
+    "end_ms": 623056
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: How does the 16 minus bit multiplication instruction MUL CX work? Where is the result stored?",
+    "start_ms": 624556,
+    "end_ms": 632140
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: In 8086 multiplication, the destination operand is always **implied** to reside inside the accumulator. For a 16 minus bit unsigned multiplication (`MUL CX`): 1. The CPU automatically multiplies the value in **AX** (implied 16 minus bit multiplicand) by the value in **CX** (source operand). 2. The product of two 16 minus bit numbers can be up to **32 bits** in length. 3. To store this 32 minus bit result without overflow, the CPU splits it across two 16 minus bit registers: • The **16 high minus order bits** are stored in **DX**. • The **16 low minus order bits** are stored in **AX**. DX:AX equals AX times CX Hinglish Concept: 8086 mein multiplier single operand leta hai (jaise `MUL CX`). Iska matlab ye hai ki dushri value automatically humare accumulator AX mein honi chahiye. Jab do 16 minus bit numbers ka multiply hota hai, toh result 32 minus bit lamba ho sakta hai. Isliye 32 minus bit ke bade data ko store karne ke liye CPU ek register pair DX:AX use karta hai, jisme high value DX aur bachi low value AX mein jati hai.",
+    "start_ms": 633140,
+    "end_ms": 713396
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is the role of the Direction Flag (DF), SI, and DI registers during string operations like MOVSB?",
+    "start_ms": 714896,
+    "end_ms": 723800
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: String operations (like `MOVSB` minus Move String Byte) use index registers **SI (Source Index)** and **DI (Destination Index)** as pointers to process blocks of memory: The source byte is read from memory location [ DS:SI ] and written to destination [ ES:DI ] . The Role of DF (Direction Flag): After each byte transfer, the CPU automatically updates SI and DI to point to the next location. The direction of this update is governed by DF: • If **DF equals 0 (Cleared using `CLD`)**: The pointers auto minus increment (forward scan: SI less than or equal to ftarrow SI plus 1, DI less than or equal to ftarrow DI plus 1). • If **DF equals 1 (Set using `STD`)**: The pointers auto minus decrement (reverse scan: SI less than or equal to ftarrow SI minus 1, DI less than or equal to ftarrow DI minus 1). Hinglish Concept: String operations (array data) ke liye SI (source) aur DI (destination) index registers hain. Ek se byte read hokar dusre me write hota hai. Direction Flag (DF) yeh batata hai ki array ko sidha chalaana hai ya ulta. Agar DF equals 0 (forward) hai toh address pointers automatic badhte hain ( plus ), aur agar DF equals 1 (backward) hai toh address automatic ghat minus te hain ( minus ).",
+    "start_ms": 724800,
+    "end_ms": 817032
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: What is the difference between a Near Jump and a Far Jump in the 8086? Which registers are updated?",
+    "start_ms": 818532,
+    "end_ms": 826500
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: The difference depends on whether the jump destination is within the same code segment or inside a different segment: Near Jump (Intrasegment Jump): The jump destination is within the current **Code Segment (CS)**. Only a 16 minus bit offset displacement is needed. • **Registers updated:** Only the **Instruction Pointer (IP)** is modified. CS remains unchanged. Far Jump (Intersegment Jump): The jump destination is outside the current code segment. • **Registers updated:** Both the **Code Segment (CS)** register (loaded with the target segment base) and the **Instruction Pointer (IP)** (loaded with the target offset) are updated to point to the new location. Hinglish Concept: • Near Jump: Socho aap apne hi apartment building ke floor badal rahe ho (Same CS). Isme aapko sirf stair count (IP) change karna padega. • Far Jump: Socho aap poora apartment hi badal kar dusri building ja rahe ho (New Segment). Isme building base address (CS) aur flat number (IP) dono ko update karna padega.",
+    "start_ms": 827500,
+    "end_ms": 897964
+  }
+]

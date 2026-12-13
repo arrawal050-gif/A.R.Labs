@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Detailed – Angle Modulation Theory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { cyber: { dark: '#020617', panel: '#0f172a', border: '#334155', neon: '#10b981', cyan: '#06b6d4', blue: '#3b82f6', purple: '#8b5cf6', accent: '#f43f5e', slate: '#64748b' } } } }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel { background: rgba(15,23,42,0.75); backdrop-filter: blur(12px); border: 1px solid rgba(51,65,85,0.5); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-emerald-500 selection:text-black">
+
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 relative z-10">
+
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">DETAILED THEORY</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500">
+                    Unit II: Angle Modulation Techniques
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">FM · PM · Carson's Rule · Armstrong Method · FM Detectors · Pre/De-emphasis</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="unit2exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all hover:scale-105">EXAM REVISION</a>
+                <a href="unit2viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all hover:scale-105">VIVA PREP</a>
+                <a href="unit2experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all hover:scale-105">LAB BENCH</a>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Sticky Navigator -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-8 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-emerald-400 font-bold mb-4 uppercase tracking-wider">ON-PAGE NAVIGATOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#intro-angle" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">1.0 Angle Modulation Intro</a>
+                            <a href="#fm-derivation" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">2.0 FM Derivation</a>
+                            <a href="#pm-derivation" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">3.0 PM Derivation</a>
+                            <a href="#fm-spectrum" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">4.0 Spectrum & Carson's Rule</a>
+                            <a href="#nbfm-wbfm" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">5.0 NBFM vs WBFM</a>
+                            <a href="#modulators" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">6.0 FM Modulators</a>
+                            <a href="#detectors" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">7.0 FM Detectors</a>
+                            <a href="#preemphasis" class="block text-slate-400 hover:text-emerald-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-emerald-500">8.0 Pre/De-emphasis</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800/50 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Unit II covers Angle Modulation, the superior noise-immune technique used in commercial FM radio broadcasting worldwide.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="lg:col-span-9 space-y-12">
+
+                <!-- SECTION 1 -->
+                <section id="intro-angle" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">1.0 Introduction to Angle Modulation</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            In <strong class="text-cyan-400">Amplitude Modulation</strong>, the amplitude of the carrier was varied while frequency and phase remained constant. In <strong class="text-emerald-400">Angle Modulation</strong>, the strategy is reversed — the <strong class="text-white">amplitude is kept absolutely constant</strong> while the total phase angle \(\theta_i(t)\) of the carrier is varied according to the message signal.
+                        </p>
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900">
+                            <p class="text-[10px] font-mono-tech text-emerald-400 uppercase tracking-widest mb-3 text-center">GENERAL CARRIER EQUATION</p>
+                            <p class="text-center text-slate-200 text-sm">$$c(t) = A_c \cdot \cos(\theta_i(t))$$</p>
+                            <p class="text-xs text-slate-400 text-center mt-2">Where \(A_c\) = constant amplitude, \(\theta_i(t)\) = instantaneous angle (modulated)</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                            <div class="bg-teal-950/30 border border-teal-800/50 p-4 rounded-xl">
+                                <p class="font-mono-tech text-teal-400 font-bold mb-2">FREQUENCY MODULATION (FM)</p>
+                                <p>The <em>rate of change</em> of \(\theta_i(t)\) (i.e., instantaneous frequency \(f_i\)) varies with the message signal amplitude.</p>
+                            </div>
+                            <div class="bg-indigo-950/30 border border-indigo-800/50 p-4 rounded-xl">
+                                <p class="font-mono-tech text-indigo-400 font-bold mb-2">PHASE MODULATION (PM)</p>
+                                <p>The <em>value</em> of \(\theta_i(t)\) itself varies directly and linearly with the message signal amplitude.</p>
+                            </div>
+                        </div>
+
+                        <!-- AM vs FM Comparison Table -->
+                        <div>
+                            <p class="text-xs font-mono-tech text-emerald-400 uppercase tracking-wider mb-3">COMPARISON: AM vs ANGLE MODULATION</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs font-mono-tech border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-900 border-b border-slate-700">
+                                            <th class="text-left p-3 text-slate-300">Parameter</th>
+                                            <th class="p-3 text-cyan-400">AM</th>
+                                            <th class="p-3 text-emerald-400">FM / PM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/50">
+                                        <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Varied Parameter</td><td class="p-3 text-center text-slate-300">Amplitude</td><td class="p-3 text-center text-slate-300">Frequency / Phase</td></tr>
+                                        <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Noise Immunity</td><td class="p-3 text-center text-red-400">Poor</td><td class="p-3 text-center text-emerald-400">Excellent</td></tr>
+                                        <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Transmitted Power</td><td class="p-3 text-center text-slate-300">Varies with m</td><td class="p-3 text-center text-emerald-400">Constant</td></tr>
+                                        <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Bandwidth</td><td class="p-3 text-center text-slate-300">Narrow: 2f<sub>m</sub></td><td class="p-3 text-center text-slate-300">Wide: 2(Δf + f<sub>m</sub>)</td></tr>
+                                        <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Complexity</td><td class="p-3 text-center text-emerald-400">Simple</td><td class="p-3 text-center text-amber-400">Complex</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-5">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Socho ek circular ghoomti hui phasor vector hai jo fixed speed par gol-gol ghoom rahi hai. Uske ghoomne ki <strong class="text-white">speed (Frequency)</strong> ya uski <strong class="text-white">starting position (Phase)</strong> ko hum message signal ke amplitude ke hisab se control karte hain. Sabse important fayda: carrier ki amplitude bilkul fixed rehti hai — toh atmospheric noise (jo amplitude par attack karti hai) ko receiver par ek simple limiter circuit se "clip" karke nikal sakte hain bina kisi loss ke!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: FM DERIVATION -->
+                <section id="fm-derivation" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">2.0 Frequency Modulation — Mathematical Derivation</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <p>In FM, the <strong class="text-emerald-400">instantaneous frequency</strong> \(f_i(t)\) of the carrier varies proportionally with the message signal:</p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            $$f_i(t) = f_c + k_f \cdot m(t)$$
+                            <p class="text-xs text-slate-400 mt-2">Where \(k_f\) = frequency sensitivity (Hz/Volt), \(f_c\) = unmodulated carrier frequency</p>
+                        </div>
+
+                        <p>For single-tone modulation, let \(m(t) = A_m \cos(2\pi f_m t)\):</p>
+
+                        <div class="space-y-3 font-mono-tech text-xs">
+                            <div class="bg-slate-950/60 p-4 rounded-lg border-l-2 border-emerald-600">
+                                <span class="text-emerald-400 font-bold">Step 1 — Peak Frequency Deviation:</span>
+                                <p class="text-slate-300 mt-1">$$\Delta f = k_f \cdot A_m \quad \Rightarrow \quad f_i(t) = f_c + \Delta f \cdot \cos(2\pi f_m t)$$</p>
+                            </div>
+                            <div class="bg-slate-950/60 p-4 rounded-lg border-l-2 border-teal-600">
+                                <span class="text-teal-400 font-bold">Step 2 — Integrate to get Instantaneous Angle:</span>
+                                <p class="text-slate-300 mt-1">$$\theta_i(t) = 2\pi \int f_i(t)\, dt = 2\pi f_c t + \frac{\Delta f}{f_m} \sin(2\pi f_m t)$$</p>
+                            </div>
+                            <div class="bg-slate-950/60 p-4 rounded-lg border-l-2 border-cyan-600">
+                                <span class="text-cyan-400 font-bold">Step 3 — Define Modulation Index β:</span>
+                                <p class="text-slate-300 mt-1">$$\beta = \frac{\Delta f}{f_m} = \frac{k_f A_m}{f_m}$$</p>
+                            </div>
+                            <div class="bg-emerald-950/40 p-4 rounded-lg border border-emerald-700/50">
+                                <span class="text-emerald-300 font-bold text-sm">✓ FINAL FM WAVE EQUATION:</span>
+                                <p class="text-white mt-2 text-sm">$$\boxed{s_{FM}(t) = A_c \cos(2\pi f_c t + \beta \sin(2\pi f_m t))}$$</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <p class="text-amber-400 font-mono-tech font-bold mb-2">⚡ KEY INSIGHT: Frequency Deviation</p>
+                                <p class="text-slate-300">Δf depends on <em>both</em> sensitivity k<sub>f</sub> and message amplitude A<sub>m</sub>. Double A<sub>m</sub> → double Δf. The modulating frequency f<sub>m</sub> has NO effect on Δf.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <p class="text-amber-400 font-mono-tech font-bold mb-2">⚡ KEY INSIGHT: Modulation Index β</p>
+                                <p class="text-slate-300">β is inversely proportional to f<sub>m</sub>. Halve the message frequency → double the modulation index. This is unique to FM (unlike AM where m is independent of frequency).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: PM -->
+                <section id="pm-derivation" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">3.0 Phase Modulation — Derivation & FM/PM Relationship</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <p>In PM, the instantaneous <strong class="text-indigo-400">phase angle</strong> varies linearly with the message:</p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                            $$\theta_i(t) = 2\pi f_c t + k_p \cdot m(t)$$
+                            <p class="text-xs text-slate-400 mt-2">Where \(k_p\) = phase sensitivity (radians/Volt)</p>
+                        </div>
+                        <p>For \(m(t) = A_m \cos(2\pi f_m t)\), with PM modulation index \(m_p = k_p A_m\):</p>
+                        <div class="bg-indigo-950/40 p-4 rounded-lg border border-indigo-700/50 text-center">
+                            $$\boxed{s_{PM}(t) = A_c \cos(2\pi f_c t + m_p \cos(2\pi f_m t))}$$
+                        </div>
+
+                        <p class="font-bold text-white">Generating FM from PM and Vice Versa:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 font-mono-tech text-xs">
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-teal-800/50">
+                                <p class="text-teal-400 font-bold mb-3">FM from PM (Indirect):</p>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-slate-900 px-2 py-1 rounded border border-slate-700">m(t)</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-teal-900/50 px-2 py-1 rounded border border-teal-700">INTEGRATOR</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-indigo-900/50 px-2 py-1 rounded border border-indigo-700">PHASE MOD</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-emerald-900/50 px-2 py-1 rounded border border-emerald-700">FM Output</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-purple-800/50">
+                                <p class="text-purple-400 font-bold mb-3">PM from FM (Indirect):</p>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="bg-slate-900 px-2 py-1 rounded border border-slate-700">m(t)</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-purple-900/50 px-2 py-1 rounded border border-purple-700">DIFFERENTIATOR</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-blue-900/50 px-2 py-1 rounded border border-blue-700">FREQ MOD</span>
+                                    <span class="text-slate-500">→</span>
+                                    <span class="bg-indigo-900/50 px-2 py-1 rounded border border-indigo-700">PM Output</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FM vs PM comparison -->
+                        <div class="overflow-x-auto">
+                            <p class="text-xs font-mono-tech text-emerald-400 uppercase tracking-wider mb-2">FM vs PM KEY DIFFERENCES</p>
+                            <table class="w-full text-xs font-mono-tech border-collapse">
+                                <thead><tr class="bg-slate-900 border-b border-slate-700">
+                                    <th class="text-left p-3 text-slate-300">Feature</th>
+                                    <th class="p-3 text-emerald-400">FM</th>
+                                    <th class="p-3 text-indigo-400">PM</th>
+                                </tr></thead>
+                                <tbody class="divide-y divide-slate-800/50">
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Modulation Index</td><td class="p-3 text-center">β = Δf/f<sub>m</sub> (depends on f<sub>m</sub>)</td><td class="p-3 text-center">m<sub>p</sub> = k<sub>p</sub>A<sub>m</sub> (independent of f<sub>m</sub>)</td></tr>
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Freq Deviation Δf</td><td class="p-3 text-center">Independent of f<sub>m</sub></td><td class="p-3 text-center">Proportional to f<sub>m</sub></td></tr>
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Application</td><td class="p-3 text-center">Analog broadcasting</td><td class="p-3 text-center">Digital (PSK, QAM)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: SPECTRUM -->
+                <section id="fm-spectrum" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">4.0 FM Spectrum & Carson's Rule</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <p>Unlike AM's two sidebands, an FM wave contains an <strong class="text-emerald-400">infinite number of sideband pairs</strong> spaced at intervals of f<sub>m</sub> around f<sub>c</sub>, described by Bessel functions:</p>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-center">
+                            $$s_{FM}(t) = A_c \sum_{n=-\infty}^{\infty} J_n(\beta) \cos(2\pi(f_c + nf_m)t)$$
+                        </div>
+
+                        <!-- Spectrum Visual -->
+                        <div class="bg-slate-950/90 p-5 rounded-xl border border-slate-800">
+                            <p class="text-[10px] font-mono-tech text-emerald-400 text-center uppercase tracking-widest mb-4">FM FREQUENCY SPECTRUM (CONCEPTUAL)</p>
+                            <div class="flex items-end justify-center gap-1 h-28 font-mono-tech text-[8px]">
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-slate-700 rounded-t" style="height:15%"></div><span class="text-slate-600">J₃</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-teal-700 rounded-t" style="height:30%"></div><span class="text-teal-500">J₂</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-emerald-500 rounded-t" style="height:55%"></div><span class="text-emerald-400">J₁</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-6 bg-white rounded-t" style="height:100%"></div><span class="text-white font-bold">J₀</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-emerald-500 rounded-t" style="height:55%"></div><span class="text-emerald-400">J₁</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-teal-700 rounded-t" style="height:30%"></div><span class="text-teal-500">J₂</span></div>
+                                <div class="flex flex-col items-center gap-1"><div class="w-4 bg-slate-700 rounded-t" style="height:15%"></div><span class="text-slate-600">J₃</span></div>
+                            </div>
+                            <div class="flex justify-center gap-8 text-[9px] font-mono-tech text-slate-500 mt-2">
+                                <span>f<sub>c</sub>−3f<sub>m</sub></span><span>f<sub>c</sub>−f<sub>m</sub></span><span class="text-white">f<sub>c</sub></span><span>f<sub>c</sub>+f<sub>m</sub></span><span>f<sub>c</sub>+3f<sub>m</sub></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-white mb-3">Carson's Rule for Practical Bandwidth:</p>
+                            <div class="bg-emerald-950/40 p-5 rounded-xl border border-emerald-700/50 text-center">
+                                $$\boxed{B_T = 2(\Delta f + f_m) = 2f_m(\beta + 1)}$$
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <p class="text-cyan-400 font-bold mb-2">AMPS (1G Cellular):</p>
+                                <p class="text-slate-300">f<sub>m</sub> = 3 kHz, Δf = 12 kHz</p>
+                                <p class="text-emerald-400 mt-1">B<sub>T</sub> = 2(12+3) = <strong>30 kHz</strong></p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                                <p class="text-purple-400 font-bold mb-2">Commercial FM Radio:</p>
+                                <p class="text-slate-300">f<sub>m</sub> = 15 kHz, Δf = 75 kHz</p>
+                                <p class="text-emerald-400 mt-1">B<sub>T</sub> = 2(75+15) = <strong>180 kHz</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: NBFM vs WBFM -->
+                <section id="nbfm-wbfm" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">5.0 Narrowband FM vs Wideband FM</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-5">
+                                <p class="font-mono-tech text-yellow-400 font-bold mb-2">NBFM (β ≤ 0.3)</p>
+                                <p class="text-xs leading-relaxed">When β is very small, we apply the small-angle approximations: cos(β·sin θ) ≈ 1 and sin(β·sin θ) ≈ β·sin θ. This simplifies the FM equation to:</p>
+                                <div class="mt-3 text-center">
+                                    $$s_{NBFM}(t) \approx A_c\cos(\omega_c t) - \beta A_c\sin(\omega_c t)\sin(\omega_m t)$$
+                                </div>
+                                <p class="text-xs mt-2 text-slate-400">This produces <strong class="text-white">exactly 3 components</strong> (carrier + 2 sidebands), identical to AM. BW = 2f<sub>m</sub>.</p>
+                                <p class="text-xs mt-1 text-yellow-300">But: lower sideband has a negative sign → sidebands are 90° out-of-phase with carrier (unlike AM where they're in-phase).</p>
+                            </div>
+                            <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-5">
+                                <p class="font-mono-tech text-emerald-400 font-bold mb-2">WBFM (β &gt; 0.3)</p>
+                                <p class="text-xs leading-relaxed">Large β generates infinite sideband pairs. The full Bessel function expansion must be used. This is the standard used in commercial broadcasting.</p>
+                                <div class="mt-3 space-y-1 text-xs font-mono-tech">
+                                    <div class="flex justify-between bg-slate-900 px-3 py-1 rounded"><span>β (typical)</span><span class="text-emerald-400">5 to 100</span></div>
+                                    <div class="flex justify-between bg-slate-900 px-3 py-1 rounded"><span>Δf (commercial)</span><span class="text-emerald-400">75 kHz</span></div>
+                                    <div class="flex justify-between bg-slate-900 px-3 py-1 rounded"><span>BW</span><span class="text-emerald-400">2(Δf + f<sub>m</sub>)</span></div>
+                                    <div class="flex justify-between bg-slate-900 px-3 py-1 rounded"><span>Noise immunity</span><span class="text-emerald-400">Excellent</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: MODULATORS -->
+                <section id="modulators" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">6.0 FM Modulators — Generation of FM</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-sm text-slate-300 leading-relaxed">
+                        <div>
+                            <p class="font-bold text-white mb-2">Method 1: Direct Method (Varactor Diode)</p>
+                            <p class="text-xs leading-relaxed text-slate-300">The message signal varies the reverse-bias voltage across a <strong class="text-emerald-400">varactor diode</strong>, which acts as a voltage-controlled capacitor. The diode is placed in the LC tank circuit of an RF oscillator. Since resonant frequency \(f = 1/(2\pi\sqrt{LC})\), varying C dynamically varies the output frequency. <span class="text-red-400 font-mono-tech">Limitation: LC oscillators drift with temperature — poor frequency stability.</span></p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white mb-2">Method 2: Indirect Method — Armstrong Modulator</p>
+                            <p class="text-xs leading-relaxed text-slate-300 mb-4">Uses a <strong class="text-emerald-400">crystal oscillator</strong> (highly stable) to generate NBFM, then multiplies it up to WBFM using frequency multipliers. Solves the instability problem of the direct method.</p>
+
+                            <!-- Armstrong Block Diagram -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 font-mono-tech text-[10px]">
+                                <p class="text-emerald-400 text-center uppercase tracking-widest mb-4">ARMSTRONG INDIRECT FM BLOCK DIAGRAM</p>
+                                <div class="flex flex-wrap gap-2 items-center justify-center mb-3">
+                                    <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded text-center"><p class="text-yellow-400 font-bold">Crystal OSC</p><p class="text-slate-500">f<sub>c1</sub></p></div>
+                                    <span class="text-slate-500">→</span>
+                                    <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded text-center"><p class="text-blue-400 font-bold">Phase Shifter</p><p class="text-slate-500">−90°</p></div>
+                                    <span class="text-slate-500">→</span>
+                                    <div class="bg-teal-900/40 border border-teal-700 px-3 py-2 rounded text-center"><p class="text-teal-400 font-bold">Balanced Mod</p><p class="text-slate-500">DSB-SC</p></div>
+                                    <span class="text-slate-500">→</span>
+                                    <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded text-center"><p class="text-white font-bold">Σ (Adder)</p><p class="text-slate-500">+Carrier</p></div>
+                                    <span class="text-emerald-400 font-bold">→ NBFM</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2 items-center justify-center">
+                                    <span class="text-emerald-400">NBFM →</span>
+                                    <div class="bg-purple-900/40 border border-purple-700 px-3 py-2 rounded text-center"><p class="text-purple-400 font-bold">Freq Multiplier ×N₁</p></div>
+                                    <span class="text-slate-500">→</span>
+                                    <div class="bg-slate-900 border border-slate-700 px-3 py-2 rounded text-center"><p class="text-blue-400 font-bold">Mixer + BPF</p></div>
+                                    <span class="text-slate-500">→</span>
+                                    <div class="bg-purple-900/40 border border-purple-700 px-3 py-2 rounded text-center"><p class="text-purple-400 font-bold">Freq Multiplier ×N₂</p></div>
+                                    <span class="text-emerald-400 font-bold">→ WBFM</span>
+                                </div>
+                                <p class="text-slate-500 text-center mt-3">Multiplier rule: f<sub>new</sub> = N·f<sub>old</sub>, Δf<sub>new</sub> = N·Δf<sub>old</sub>, f<sub>m</sub> unchanged</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: DETECTORS -->
+                <section id="detectors" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">7.0 FM Detectors (Demodulation)</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                                <p class="font-mono-tech text-cyan-400 font-bold mb-2">Slope Detector</p>
+                                <p class="text-xs">Exploits the slope of a detuned LC circuit's frequency response to convert FM→AM, then envelope-detects. <span class="text-red-400">Highly non-linear over wide deviations.</span></p>
+                            </div>
+                            <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                                <p class="font-mono-tech text-teal-400 font-bold mb-2">Balanced Slope Detector</p>
+                                <p class="text-xs">Uses two detuned circuits (one above, one below f<sub>c</sub>). Outputs subtracted → produces a linear S-curve over wider frequency range.</p>
+                            </div>
+                            <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                                <p class="font-mono-tech text-emerald-400 font-bold mb-2">Foster-Seeley Discriminator</p>
+                                <p class="text-xs">Uses a double-tuned center-tapped transformer. At f<sub>c</sub>: output = 0V. Above f<sub>c</sub>: positive output. Below f<sub>c</sub>: negative output. Linear S-curve response. <span class="text-red-400">Requires external limiter for amplitude noise rejection.</span></p>
+                            </div>
+                            <div class="bg-emerald-950/30 p-5 rounded-xl border border-emerald-800/50">
+                                <p class="font-mono-tech text-emerald-300 font-bold mb-2">Ratio Detector ⭐</p>
+                                <p class="text-xs">Modified Foster-Seeley with one diode reversed + large stabilizing capacitor (10–100µF). The capacitor clamps amplitude variations → <strong class="text-emerald-400">inherent amplitude limiting without a separate limiter stage</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                            <p class="font-mono-tech text-blue-400 font-bold mb-3">PLL (Phase-Locked Loop) Detector</p>
+                            <p class="text-xs mb-3">Modern standard — can be fabricated on a single IC chip. No bulky inductors needed.</p>
+                            <div class="flex flex-wrap gap-2 items-center font-mono-tech text-[10px]">
+                                <span class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded">FM Input</span>
+                                <span class="text-slate-500">→</span>
+                                <span class="bg-blue-900/40 border border-blue-700 px-3 py-1.5 rounded text-blue-300">Phase Detector</span>
+                                <span class="text-slate-500">→</span>
+                                <span class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded">LPF</span>
+                                <span class="text-slate-500">→</span>
+                                <span class="text-emerald-400 font-bold">m(t) Output</span>
+                                <br class="w-full">
+                                <span class="text-slate-500 ml-8 mt-2">↑ feedback</span>
+                                <span class="bg-purple-900/40 border border-purple-700 px-3 py-1.5 rounded text-purple-300 mt-2">VCO</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2">The VCO tracks the FM signal frequency. The control voltage required to track = demodulated message!</p>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs font-mono-tech border-collapse">
+                                <thead><tr class="bg-slate-900 border-b border-slate-700">
+                                    <th class="text-left p-3 text-slate-300">Feature</th>
+                                    <th class="p-3 text-emerald-400">Foster-Seeley</th>
+                                    <th class="p-3 text-teal-400">Ratio Detector</th>
+                                </tr></thead>
+                                <tbody class="divide-y divide-slate-800/50">
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Diode Direction</td><td class="p-3 text-center">Same direction</td><td class="p-3 text-center">One reversed</td></tr>
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Amplitude Limiting</td><td class="p-3 text-center text-red-400">Needs external limiter</td><td class="p-3 text-center text-emerald-400">Inherent (C<sub>s</sub>)</td></tr>
+                                    <tr class="hover:bg-slate-900/40"><td class="p-3 text-slate-400">Alignment</td><td class="p-3 text-center text-emerald-400">Easy</td><td class="p-3 text-center text-amber-400">Difficult</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 8: PRE/DE-EMPHASIS -->
+                <section id="preemphasis" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-emerald-500 pl-3">8.0 Pre-Emphasis & De-Emphasis Filters</h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <p>FM noise PSD increases parabolically with frequency — high-frequency audio components have poor SNR. Pre/De-emphasis compensates for this:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="bg-slate-950/60 p-5 rounded-xl border border-amber-800/30">
+                                <p class="font-mono-tech text-amber-400 font-bold mb-2">PRE-EMPHASIS (Transmitter)</p>
+                                <p class="text-xs leading-relaxed">An active high-pass RC network <strong class="text-white">boosts high-frequency message components</strong> before modulation, so they arrive at the channel with higher SNR. Time constant τ = RC.</p>
+                                <div class="mt-2 text-xs font-mono-tech bg-slate-900 p-2 rounded text-slate-400">
+                                    τ = 75 µs (USA) | τ = 50 µs (India/Europe)
+                                </div>
+                            </div>
+                            <div class="bg-slate-950/60 p-5 rounded-xl border border-teal-800/30">
+                                <p class="font-mono-tech text-teal-400 font-bold mb-2">DE-EMPHASIS (Receiver)</p>
+                                <p class="text-xs leading-relaxed">A passive low-pass RC network performs the <strong class="text-white">exact inverse operation</strong> after demodulation — attenuating high frequencies back to normal. This simultaneously suppresses the high-frequency channel noise, greatly improving SNR.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 font-mono-tech text-xs">
+                            <p class="text-slate-400 text-center mb-2">Combined Effect: Pre + De emphasis = Flat frequency response + Lower noise</p>
+                            <div class="flex items-center justify-center gap-2 text-[10px] flex-wrap">
+                                <span class="bg-amber-950/50 border border-amber-700 px-3 py-2 rounded text-amber-300">PRE-EMPHASIS<br>+6 dB/octave boost</span>
+                                <span class="text-slate-500">+</span>
+                                <span class="bg-slate-900 border border-slate-700 px-3 py-2 rounded">Channel Noise<br>Added Here</span>
+                                <span class="text-slate-500">+</span>
+                                <span class="bg-teal-950/50 border border-teal-700 px-3 py-2 rounded text-teal-300">DE-EMPHASIS<br>−6 dB/octave cut</span>
+                                <span class="text-emerald-400 font-bold">= Flat + Clean</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <footer class="mt-12 border-t border-slate-800 pt-6 text-center text-xs font-mono-tech text-slate-600">
+            <span class="text-emerald-400">RF CORE PORTAL</span> • Unit II: Angle Modulation • SVVV Indore — EEE Dept • BTECIOT501
+        </footer>
+    </div>
+</body>
+</html>

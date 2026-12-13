@@ -1,0 +1,146 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the difference between Primitive and Non minus Primitive data structures?",
+    "start_ms": 0,
+    "end_ms": 5784
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Primitive Data Structures are basic, atomic data structures that are directly supported by CPU instructions. They store single values (e.g., `int`, `char`, `float`, `double`, pointers) and are characterized by fixed predefined memory widths. Non minus Primitive Data Structures are complex, user minus defined structures built from primitive types. They can store multiple values and organize them linearly (e.g., Arrays, Linked Lists, Stacks, Queues) or non minus linearly (e.g., Trees, Graphs). Hinglish Concept: Primitive DS basic atomic tools hain (jaise single raw brick), jisse CPU directly manipulate kar sakta hai. Non minus primitive un primitive blocks ko jodkar banta hai (jaise poori building), jisse hum multiple data values ko organize karke store karte hain.",
+    "start_ms": 6784,
+    "end_ms": 61840
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Define Time and Space Complexity. Which one is generally prioritized in modern systems, and why?",
+    "start_ms": 63340,
+    "end_ms": 71164
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Time Complexity is a measure of the number of basic execution steps performed by an algorithm as a function of the input size N. Space Complexity is the total auxiliary memory required by the algorithm during runtime. In modern software systems, Time Complexity is prioritized. Memory (RAM) has become relatively cheap and abundant, while user experience demands real minus time processing and low latency. This gives rise to the **Time minus Space Trade minus off**, where we deliberately use extra memory space (e.g., hash tables, lookup tables) to save valuable CPU computation cycles. Hinglish Concept: Time complexity ka matlab hai execution steps, aur Space complexity ka matlab hai RAM usage. Aajkal memory (RAM) sasti hai aur devices me kaafi space hota hai, par user ko processing speed fatfat chahiye hoti hai. Isliye hum speed badhane ke liye memory thodi waste karna accept kar lete hain.",
+    "start_ms": 72164,
+    "end_ms": 135692
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What are Asymptotic Notations? Define Big minus O, Big minus Omega, and Big minus Theta mathematically.",
+    "start_ms": 137192,
+    "end_ms": 146312
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Asymptotic notations are mathematical frameworks used to analyze the growth rates of algorithms. The definitions are: Big minus O (Big O): Upper bound (worst minus case). f(n) equals Big O(g(n)) if there exist positive constants c and n 0 such that 0 less than or equal to f(n) less than or equal to c times g(n) for all n greater than or equal to n 0. Big minus Omega (Big Omega): Lower bound (best minus case). f(n) equals Big Omega(g(n)) if there exist positive constants c and n 0 such that 0 less than or equal to c times g(n) less than or equal to f(n) for all n greater than or equal to n 0. Big minus Theta (Big Theta): Tight bound (average minus case). f(n) equals Big Theta(g(n)) if there exist constants c 1, c 2 and n 0 such that c 1 g(n) less than or equal to f(n) less than or equal to c 2 g(n) for all n greater than or equal to n 0. Hinglish Concept: Algorithms ke scale bounds ko set karne ke mathematical rules hain. Big minus O upper limit set karta hai (worst minus case traffic time), Big minus Omega lower limit set karta hai (best minus case clear road travel time), aur Big minus Theta middle tight bound set karta hai.",
+    "start_ms": 147312,
+    "end_ms": 239928
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Why does accessing an element in an array take Big O(1) constant time?",
+    "start_ms": 241428,
+    "end_ms": 247284
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Arrays store elements of homogeneous types in contiguous memory locations. Because of this contiguous placement, the exact memory address of any element at index i can be computed using a direct mathematical formula: Address (A [ i ] ) equals Base Address plus (i minus L o) times W where W is the size of each element in bytes and L o is the lower bound (usually 0). Since this computation involves only basic multiplication and addition operations, the CPU can resolve the memory address in a single calculation step, requiring Big O(1) time. Hinglish Concept: Array ke saare elements physical memory (RAM) me line se baithte hain aur sabka size same hota hai. Isliye kisi element par jaane ke liye loop chalakar dhoondhne ki jarurat nahi hoti; direct math calculations ( Base plus i times W ) karke CPU us exact space address par jump kar jata hai.",
+    "start_ms": 248284,
+    "end_ms": 310684
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain the difference between Row minus Major Order (RMO) and Column minus Major Order (CMO) for 2D arrays. Write their address formulas.",
+    "start_ms": 312184,
+    "end_ms": 323920
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: Physical computer memory is purely 1D. To represent a 2D array grid of size M times N (with rows from L r..H r and columns from L c..H c), we must flatten it: Row minus Major Order (RMO): Elements are stored row minus by minus row. To locate A [ i ] [ j ] , we skip (i minus L r) rows of length N plus (j minus L c) elements in the active row: Addr (A [ i ] [ j ] ) equals Base plus W times [ (i minus L r) times N plus (j minus L c) ] Column minus Major Order (CMO): Elements are stored column minus by minus column. To locate A [ i ] [ j ] , we skip (j minus L c) columns of length M plus (i minus L r) elements in the active column: Addr (A [ i ] [ j ] ) equals Base plus W times [ (j minus L c) times M plus (i minus L r) ] Hinglish Concept: 2D table ko linear RAM wire me daalne ke 2 methods hain. RMO me hum pehle row 0 ke saare elements line se rakhte hain, fir row 1 ke. CMO me vertical columns wise elements sequentially store hote hain. C over C plus plus row minus major order follow karti hai.",
+    "start_ms": 324920,
+    "end_ms": 407120
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: What are the Row minus Major and Column minus Major formulas for a 3D array?",
+    "start_ms": 408620,
+    "end_ms": 415340
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: For a 3D array A [ d 1 ] [ d 2 ] [ d 3 ] (with lower bounds L 1, L 2, L 3) at target index [ i ] [ j ] [ k ] : Row minus Major Order (RMO): We skip i 2D pages of size d 2 times d 3, then j 1D rows of size d 3, then k elements: Address equals Base plus W [ (i minus L 1) times d 2 times d 3 plus (j minus L 2) times d 3 plus (k minus L 3) ] Column minus Major Order (CMO): We skip k 2D pages of size d 1 times d 2, then j 1D columns of size d 1, then i elements: Address equals Base plus W [ (k minus L 3) times d 1 times d 2 plus (j minus L 2) times d 1 plus (i minus L 1) ] Hinglish Concept: 3D array index calculations me layers skip kiye jaate hain. RMO me target box tak jaane ke liye pehle kitne complete shelves ( i times d 2 times d 3 ) skip karne hain wo calculate karte hain, fir specific row aur column offset add hota hai.",
+    "start_ms": 416340,
+    "end_ms": 489084
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is a Sparse Matrix? Explain its Triplet representation.",
+    "start_ms": 490584,
+    "end_ms": 496296
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: A Sparse Matrix is a matrix where the number of zero elements is much larger than the number of non minus zero elements. Storing it as a standard 2D array is highly inefficient. The Triplet representation (3 minus Tuple form) compresses this by storing only non minus zero values in a 2D array with 3 columns: ** [ Row, Column, Value ] **. Row 0 stores metadata: total rows, total columns, and total non minus zero elements. All subsequent rows contain the coordinates and value of each non minus zero element. Hinglish Concept: Jab matrix me 80 minus 90% data zeros (0) hote hain, to hum zeroes ko store na karke sirf non minus zero data ko save karte hain. Triplet table ke columns hote hain ` [ Row, Col, Value ] `. Row 0 total size and density metadata store karta hai.",
+    "start_ms": 497296,
+    "end_ms": 555256
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: What are the major drawbacks of using linear arrays?",
+    "start_ms": 556756,
+    "end_ms": 561268
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: The three main drawbacks of static linear arrays are: Static Size: Size must be defined at compile minus time and cannot grow over shrink dynamically. This causes memory waste (if over minus allocated) or program crash (if under minus allocated). Expensive Shifting Operations: Inserting or deleting elements in the middle of the array requires shifting elements left or right, costing Big O(N) time in the worst case. Memory Fragmentation: Requires a single contiguous block of memory. If memory is highly fragmented, allocation will fail even if total free RAM size is large enough. Hinglish Concept: Array ke 3 major constraints hain: Pehla, size fixed hota hai, compile time ke baad adjust nahi hota. Doosra, array ke beech me edit (insert over delete) karne par saare elements aage minus piche shift karne padte hain ( Big O(N) shifting cost). Teesa, memory linear block me hi milni chahiye.",
+    "start_ms": 562268,
+    "end_ms": 626900
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: Explain Structure Alignment and Memory Padding.",
+    "start_ms": 628400,
+    "end_ms": 632936
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: Modern CPUs access physical memory in word blocks (e.g., 4 or 8 bytes at a time) rather than single bytes. To optimize CPU read over write speeds, variables must be aligned to memory addresses that are multiples of their sizes. If a structure has heterogeneous elements like a `char` (1 byte) followed by an `int` (4 bytes), the compiler inserts empty padding bytes (3 bytes in this case) between them. This forces the `int` to align on a 4 minus byte boundary, preventing multiple slow CPU split read cycles. Hinglish Concept: CPU memory block to byte minus by minus byte nahi, balki direct 4 ya 8 bytes ke chunks me uthata hai. Data access speed up karne ke liye compiler variables ke beech me blank slots (padding bytes) daal deta hai, taaki data alignment registers slots me perfectly match ho jaye.",
+    "start_ms": 633936,
+    "end_ms": 689520
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: How does Pointer Arithmetic behave on 1D arrays?",
+    "start_ms": 691020,
+    "end_ms": 695628
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: Pointer arithmetic is typed. When you increment a pointer (e.g. `p plus plus ` or `p plus 1`), it does not increment the physical address value by 1 byte. Instead, it scales by the size of the data type it points to: New Address equals Base Address plus Offset times sizeof(data\\ type) For example, if `p` is an `int` pointer (4 bytes) at memory address 1000, `p plus 1` evaluates to 1004. This ensures the pointer points to the next adjacent element in the contiguous array. Hinglish Concept: Pointer arithmetic types dependent hoti hai. Agar hum data types scale index `p plus plus ` karte hain to address single byte jump nahi karta, balki data size (jaise integer ke case me 4 bytes) automatic jump karta hai taaki direct next variable index par reach kiya ja sake.",
+    "start_ms": 696628,
+    "end_ms": 750652
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: Explain double dereferencing syntax *(*(matrix plus i) plus j) in a 2D array.",
+    "start_ms": 752152,
+    "end_ms": 759904
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: In a 2D array `int matrix [ M ] [ N ] `, `matrix` decays to a pointer to row arrays of size N: matrix plus i: Points to the i minus th row sub minus array. *(matrix plus i): Dereferencing gets the base address of row i, which is equivalent to &matrix [ i ] [ 0 ] . *(matrix plus i) plus j: Adds column offset, pointing to &matrix [ i ] [ j ] . *(*(matrix plus i) plus j): The second dereference yields the actual integer value stored at matrix [ i ] [ j ] . Hinglish Concept: 2D array basic arrays ka array hota hai. `matrix plus i` se hum target row level par pahunchte hain. Pehli asterisk `*(matrix plus i)` lagane se hum row base address extract karte hain. column add karke double dereference `*(*(matrix plus i) plus j)` se value bahar aati hai.",
+    "start_ms": 760904,
+    "end_ms": 822056
+  },
+  {
+    "element_id": "q12",
+    "text": "Question 12: What is the difference in memory layout and modifiability between char *p equals \"Hello\" and char s [ ] equals \"Hello\"?",
+    "start_ms": 823556,
+    "end_ms": 833156
+  },
+  {
+    "element_id": "a12",
+    "text": "Answer: The differences are: char *p equals \"Hello\": This allocates a pointer variable `p` on the stack, which points to a **read minus only string literal** stored in the code over constant ROM segment. Any attempt to modify characters (e.g. `p [ 0 ] equals 'X'`) results in undefined behavior (segmentation fault). char s [ ] equals \"Hello\": This allocates a **writable character array** on the Stack segment and copies \"Hello\\0\" into it. Because stack array characters are read minus write, they can be freely modified (e.g. `s [ 0 ] equals 'X'`). Hinglish Concept: `char *p` me data read minus only ROM segment area me store hota hai jise edit nahi kiya ja sakta (crash ho jayega). Jabki `char s [ ] ` local stack space block me copy create karta hai, jise hum variables ki tarah normal update kar sakte hain.",
+    "start_ms": 834156,
+    "end_ms": 891492
+  }
+]

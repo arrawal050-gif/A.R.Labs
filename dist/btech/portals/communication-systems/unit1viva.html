@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit I: Interactive Viva Companion
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit1detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+                    STUDY</a>
+                <a href="unit1exam.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+                    REVISION</a>
+                <a href="unit1experiment.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB
+                    BENCH</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit 1 Viva Evaluation. I have curated critical, conceptual, and experimental
+                        questions from Amplitude Modulation, DSB-SC, SSB, VSB, and envelope detectors. Use the filter
+                        controls to target your weaknesses, and click any question to reveal its comprehensive proof
+                        along with direct, easy-to-digest Hinglish explanations."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('basic')" id="tab-basic"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Basic
+                Modulation</button>
+            <button onclick="filterViva('carrier')" id="tab-carrier"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Carrier
+                Suppression</button>
+            <button onclick="filterViva('detector')" id="tab-detector"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Detectors
+                & Filters</button>
+            <button onclick="filterViva('lab')" id="tab-lab"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Lab
+                & Experiments</button>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- V1: Need of Modulation -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basic">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why can't we transmit baseband audio signals
+                            directly without modulation?</h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>There are three major bottlenecks:</p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li><strong>Antenna Height:</strong> Since optimum antenna size \(L \approx \lambda/4 = c /
+                                4f\), a 3 kHz baseband signal would require a 25 km high antenna.</li>
+                            <li><strong>Radiation Power:</strong> Radiated power \(P \propto (l/\lambda)^2\). Low
+                                frequency yields extremely long wavelengths, meaning almost all power is lost as heat.
+                            </li>
+                            <li><strong>Frequency Multiplexing:</strong> Without modulation, multiple transmissions
+                                would share the same band, overlapping and jamming each other completely.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Imagine ek paper plane ko bina kisi weight ke phekna.
+                        Woh direct hawa mein gir jayega. Lekin agar hum use ek heavy patthar (carrier signal) se bandh
+                        kar phekenge (modulate karenge), toh woh asani se target tak pahunch jayega. Patthar sirf carry
+                        karne ke liye hai! Target par jaakar hum paper ko unwrap kar lete hain (demodulation).
+                    </div>
+                </div>
+            </div>
+
+            <!-- V2: Modulation Index Limit -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="basic">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the physical significance of the modulation
+                            index, and what happens when it exceeds 1?</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The modulation index \(m = A_m/A_c\) defines the depth of modulation or how deeply the
+                            carrier amplitude varies. When \(m > 1\), it is called <strong>Overmodulation</strong>.</p>
+                        <p>During overmodulation, the carrier amplitude falls below zero, causing 180-degree phase
+                            reversals. The modulated envelope crashes and dips, making simple envelope (diode) detectors
+                            output a severely clipped and distorted audio signal.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Modulation index humein batata hai ki kitna "depth"
+                        hai signal mein. Agar \(m > 1\) ho gaya, toh continuous signal zero line ke niche jaakar
+                        negative side mein overlap karne lagega (Envelope Crash). Receiver ke pass jab hum standard
+                        diode lagayenge, toh woh dynamic values decode nahi kar payega aur continuous aawaz cut-cut ke
+                        aayegi (harmonic distortion).
+                    </div>
+                </div>
+            </div>
+
+            <!-- V3: DSB-SC vs SSB-SC -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="carrier">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why do we shift from Standard AM to DSB-SC and
+                            SSB-SC modulation?</h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>To improve power and bandwidth efficiency:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Power Efficiency:</strong> In standard AM, the carrier consumes at least 66.7%
+                                of total power but contains no message. By suppressing the carrier in
+                                <strong>DSB-SC</strong>, we save 100% of the carrier power.</li>
+                            <li><strong>Bandwidth Efficiency:</strong> Both sidebands contain identical information. In
+                                <strong>SSB-SC</strong>, we suppress the carrier and filter out one sideband, saving 50%
+                                bandwidth and reducing the channel space to exactly \(f_m\).</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar hum standard AM signal bhej rahe hain, toh hum
+                        carrier ke bade dabba (shipping container) ko bhejne mein fuzool fuel (power) waste kar rahe
+                        hain jabki actual watch (message) bohot choti hai. DSB-SC mein hum dabba bacha lete hain. SSB-SC
+                        mein aur smart bante hain: watch ki extra extra straps (mirror sidebands) ko bhi hata dete hain
+                        taaki shipping charge (bandwidth) aadha ho jaye!
+                    </div>
+                </div>
+            </div>
+
+            <!-- V4: Envelope Detector Diagonal Clipping -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="detector">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">What causes Diagonal Clipping and Ripple distortion
+                            in an envelope detector?</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The RC time constant controls the capacitor's discharge rate. It must satisfy:
+                            \(\frac{1}{f_c} \ll RC \ll \frac{1}{f_m}\).</p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li><strong>Diagonal Clipping (RC is too large):</strong> The capacitor discharges too
+                                slowly. When the carrier envelope drops fast, the capacitor voltage cannot keep up and
+                                cuts across the wave diagonally, causing clipping.</li>
+                            <li><strong>Ripple Distortion (RC is too small):</strong> The capacitor discharges too
+                                quickly between carrier peaks, causing high-frequency spikes and ripples in the output
+                                signal.</li>
+                        </ol>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Capacitor ko message signal ke envelope ki dhaal par
+                        slide karna hota hai. Agar humne bohot bada <strong class="text-white">RC value</strong> chuna,
+                        toh capacitor bohot dheere niche utrega, jabki envelope fast utar jayega. Is mismatch ki wajah
+                        se ek diagonal straight line ban jati hai, jo message signal ke fast fluctuations ko duba deti
+                        hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- V5: Why Coherent Detection is complex -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="detector">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why can't we use an envelope detector for DSB-SC
+                            and SSB-SC signals?</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>An envelope detector depends on a strong, continuous carrier to trace a clear signal
+                            envelope. Because DSB-SC and SSB-SC suppress the carrier, the signal's zero-crossings shift,
+                            and phase reversals occur.</p>
+                        <p>Consequently, the envelope no longer represents the original message. To decode
+                            suppressed-carrier signals, we must use <strong>Coherent Detection</strong>, which uses a
+                            local oscillator at the receiver that is perfectly synchronized in frequency and phase with
+                            the transmitter's carrier.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Bina carrier ke humari wave zero line ko baar-baar
+                        cross karti hai. Humara normal diode (envelope detector) sirf simple positive fluctuations ko
+                        trace karta hai, isliye bina dabba (carrier) ke signal decode karte hi noise ban jayega. Humein
+                        receiver end par exact same speed wala generator (Coherent Detector) lagana hoga jo signal ke
+                        phases se perfectly sync ho.
+                    </div>
+                </div>
+            </div>
+
+            <!-- V6: VSB Need in Television -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="carrier">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is VSB preferred over SSB for video signal
+                            transmission in Television?</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Video signals contain high frequencies (representing fine details) and extremely low
+                            frequencies close to 0 Hz (representing background brightness). </p>
+                        <p>To use SSB, we would need to filter out one entire sideband starting exactly at 0 Hz from the
+                            carrier. Creating a hardware filter with such an incredibly sharp cutoff is physically
+                            impossible. <strong>VSB</strong> solves this by allowing a small "vestige" (trace) of the
+                            unwanted sideband to pass, making filter design easy and practical while saving significant
+                            bandwidth.</p>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Agar hum video ke liye perfect SSB filter banayenge,
+                        toh low-frequency components cut jayenge, aur video screen black and distorted dikhegi. Real
+                        filters ki deewar thodi sloped hoti hai. VSB isi filter slop ko balance karta hai—thoda sa
+                        vestige pass hone deta hai taaki design practical ho aur bandwidth bhi kam se kam lage (around
+                        5.5 MHz instead of 10 MHz).
+                    </div>
+                </div>
+            </div>
+
+            <!-- V7: Lab Experiment Peak-to-Peak Index -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20"
+                data-category="lab">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do you calculate the modulation index (m)
+                            practically using a CRO?</h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>During the lab session on a CRO, we measure the maximum peak-to-peak amplitude
+                            (\(V_{\text{max}}\)) of the AM envelope and the minimum peak-to-peak amplitude
+                            (\(V_{\text{min}}\)). We then apply the formula:</p>
+                        <div
+                            class="p-3 bg-slate-900 rounded-lg text-center font-bold text-cyan-400 font-mono-tech text-sm">
+                            \(m = \frac{V_{\text{max}} - V_{\text{min}}}{V_{\text{max}} + V_{\text{min}}}\)
+                        </div>
+                    </div>
+
+                    <div
+                        class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> CRO screen par standard sinusoid AM signal dhyan se
+                        dekhna. Uski upper profile ki sabse unchi unchai \(V_{\text{max}}\) hai aur sabse dabi hui
+                        nichli amplitude \(V_{\text{min}}\) hai. Is formula se, bina components ke direct raw values se
+                        practical calculation asan ho jati hai.
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 VIVA PRACTICE CONSOLE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit1experiment.html" class="hover:underline text-purple-400 font-bold">NEXT: VIRTUAL LAB BENCH
+                    &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Interactive script triggers -->
+    <script>
+        // Collapsible trigger logic
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#10b981'; // Active emerald green
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate
+            }
+        }
+
+        // Active dynamic filter controls
+        function filterViva(category) {
+            // Reset active styles on tabs
+            const tabs = ['all', 'basic', 'carrier', 'detector', 'lab'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Iterate and hide cards that do not match the criteria
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Why can't we transmit baseband audio signals directly without modulation?", "start_ms": 0, "end_ms": 6216}, {"element_id": "a1", "text": "Answer: There are three major bottlenecks: Antenna Height: Since optimum antenna size L is approximately lambda over 4 equals c over 4f, a 3 kHz baseband signal would require a 25 km high antenna. Radiation Power: Radiated power P is proportional to (l over lambda) raised to the power of 2. Low frequency yields extremely long wavelengths, meaning almost all power is lost as heat. Frequency Multiplexing: Without modulation, multiple transmissions would share the same band, overlapping and jamming each other completely. Hinglish Concept: Imagine ek paper plane ko bina kisi weight ke phekna. Woh direct hawa mein gir jayega. Lekin agar hum use ek heavy patthar (carrier signal) se bandh kar phekenge (modulate karenge), toh woh asani se target tak pahunch jayega. Patthar sirf carry karne ke liye hai! Target par jaakar hum paper ko unwrap kar lete hain (demodulation).", "start_ms": 7216, "end_ms": 72040}, {"element_id": "q2", "text": "Question 2: What is the physical significance of the modulation index, and what happens when it exceeds 1?", "start_ms": 73540, "end_ms": 80716}, {"element_id": "a2", "text": "Answer: The modulation index m equals A m over A c defines the depth of modulation or how deeply the carrier amplitude varies. When m > 1, it is called Overmodulation. During overmodulation, the carrier amplitude falls below zero, causing 180 minus degree phase reversals. The modulated envelope crashes and dips, making simple envelope (diode) detectors output a severely clipped and distorted audio signal. Hinglish Concept: Modulation index humein batata hai ki kitna \"depth\" hai signal mein. Agar m > 1 ho gaya, toh continuous signal zero line ke niche jaakar negative side mein overlap karne lagega (Envelope Crash). Receiver ke pass jab hum standard diode lagayenge, toh woh dynamic values decode nahi kar payega aur continuous aawaz cut minus cut ke aayegi (harmonic distortion).", "start_ms": 81716, "end_ms": 140804}, {"element_id": "q3", "text": "Question 3: Why do we shift from Standard AM to DSB minus SC and SSB minus SC modulation?", "start_ms": 142304, "end_ms": 150392}, {"element_id": "a3", "text": "Answer: To improve power and bandwidth efficiency: Power Efficiency: In standard AM, the carrier consumes at least 66.7% of total power but contains no message. By suppressing the carrier in DSB minus SC, we save 100% of the carrier power. Bandwidth Efficiency: Both sidebands contain identical information. In SSB minus SC, we suppress the carrier and filter out one sideband, saving 50% bandwidth and reducing the channel space to exactly f m. Hinglish Concept: Agar hum standard AM signal bhej rahe hain, toh hum carrier ke bade dabba (shipping container) ko bhejne mein fuzool fuel (power) waste kar rahe hain jabki actual watch (message) bohot choti hai. DSB minus SC mein hum dabba bacha lete hain. SSB minus SC mein aur smart bante hain: watch ki extra extra straps (mirror sidebands) ko bhi hata dete hain taaki shipping charge (bandwidth) aadha ho jaye!", "start_ms": 151392, "end_ms": 218256}, {"element_id": "q4", "text": "Question 4: What causes Diagonal Clipping and Ripple distortion in an envelope detector?", "start_ms": 219756, "end_ms": 225876}, {"element_id": "a4", "text": "Answer: The RC time constant controls the capacitor's discharge rate. It must satisfy: 1 over f c is much less than RC is much less than 1 over f m. Diagonal Clipping (RC is too large): The capacitor discharges too slowly. When the carrier envelope drops fast, the capacitor voltage cannot keep up and cuts across the wave diagonally, causing clipping. Ripple Distortion (RC is too small): The capacitor discharges too quickly between carrier peaks, causing high minus frequency spikes and ripples in the output signal. Hinglish Concept: Capacitor ko message signal ke envelope ki dhaal par slide karna hota hai. Agar humne bohot bada RC value chuna, toh capacitor bohot dheere niche utrega, jabki envelope fast utar jayega. Is mismatch ki wajah se ek diagonal straight line ban jati hai, jo message signal ke fast fluctuations ko duba deti hai.", "start_ms": 226876, "end_ms": 286780}, {"element_id": "q5", "text": "Question 5: Why can't we use an envelope detector for DSB minus SC and SSB minus SC signals?", "start_ms": 288280, "end_ms": 296080}, {"element_id": "a5", "text": "Answer: An envelope detector depends on a strong, continuous carrier to trace a clear signal envelope. Because DSB minus SC and SSB minus SC suppress the carrier, the signal's zero minus crossings shift, and phase reversals occur. Consequently, the envelope no longer represents the original message. To decode suppressed minus carrier signals, we must use Coherent Detection, which uses a local oscillator at the receiver that is perfectly synchronized in frequency and phase with the transmitter's carrier. Hinglish Concept: Bina carrier ke humari wave zero line ko baar minus baar cross karti hai. Humara normal diode (envelope detector) sirf simple positive fluctuations ko trace karta hai, isliye bina dabba (carrier) ke signal decode karte hi noise ban jayega. Humein receiver end par exact same speed wala generator (Coherent Detector) lagana hoga jo signal ke phases se perfectly sync ho.", "start_ms": 297080, "end_ms": 359672}, {"element_id": "q6", "text": "Question 6: Why is VSB preferred over SSB for video signal transmission in Television?", "start_ms": 361172, "end_ms": 367724}, {"element_id": "a6", "text": "Answer: Video signals contain high frequencies (representing fine details) and extremely low frequencies close to 0 Hz (representing background brightness). To use SSB, we would need to filter out one entire sideband starting exactly at 0 Hz from the carrier. Creating a hardware filter with such an incredibly sharp cutoff is physically impossible. VSB solves this by allowing a small \"vestige\" (trace) of the unwanted sideband to pass, making filter design easy and practical while saving significant bandwidth. Hinglish Concept: Agar hum video ke liye perfect SSB filter banayenge, toh low minus frequency components cut jayenge, aur video screen black and distorted dikhegi. Real filters ki deewar thodi sloped hoti hai. VSB isi filter slop ko balance karta hai—thoda sa vestige pass hone deta hai taaki design practical ho aur bandwidth bhi kam se kam lage (around 5.5 MHz instead of 10 MHz).", "start_ms": 368724, "end_ms": 433884}, {"element_id": "q7", "text": "Question 7: How do you calculate the modulation index (m) practically using a CRO?", "start_ms": 435384, "end_ms": 441552}, {"element_id": "a7", "text": "Answer: During the lab session on a CRO, we measure the maximum peak minus to minus peak amplitude (V_ max ) of the AM envelope and the minimum peak minus to minus peak amplitude (V_ min ). We then apply the formula: m equals \\frac V_ max minus V_ min V_ max plus V_ min Hinglish Concept: CRO screen par standard sinusoid AM signal dhyan se dekhna. Uski upper profile ki sabse unchi unchai V_ max hai aur sabse dabi hui nichli amplitude V_ min hai. Is formula se, bina components ke direct raw values se practical calculation asan ho jati hai.", "start_ms": 442552, "end_ms": 487072}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

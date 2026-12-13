@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Experiment - Digital Modulation Lab Bench</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Glowing Jack Contacts */
+        .jack-terminal {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+        .jack-terminal:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px currentColor;
+        }
+        .jack-terminal.selected-jack {
+            animation: pulse-border 1.2s infinite alternate;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 4px currentColor; transform: scale(1.05); }
+            100% { box-shadow: 0 0 20px currentColor; transform: scale(1.15); }
+        }
+        /* Custom range styling */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #020617;
+            border-radius: 9999px;
+            height: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #06b6d4;
+            border-radius: 9999px;
+            height: 16px;
+            width: 16px;
+            box-shadow: 0 0 8px #06b6d4;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <!-- Active Patch Cords SVG Rendering Layer -->
+    <svg id="patchCordLayer" class="absolute inset-0 w-full h-full pointer-events-none z-50"></svg>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-purple-400 mb-1">
+                    <a href="index.html" class="hover:text-purple-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIRTUAL LAB STATION</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-500">
+                    Unit IV Virtual Digital Modulation Bench
+                </h1>
+                <p class="text-[11px] font-mono-tech text-slate-400 mt-1">SVVV Indore • Department of EEE • Code: BTECIOT501</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit4detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <a href="unit4exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all hover:scale-105">EXAM REVISION</a>
+                <a href="unit4viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all hover:scale-105">VIVA PREP</a>
+            </div>
+        </header>
+
+        <!-- EXPERIMENT CHANGER SELECTOR BAR -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="switchExperiment(8)" id="expTab-8" class="px-4 py-2.5 rounded-xl bg-purple-500 text-black shadow-lg transition-all transform hover:scale-[1.02]">Exp 8: Amplitude Shift Keying (ASK)</button>
+            <button onclick="switchExperiment(9)" id="expTab-9" class="px-4 py-2.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 transition-all transform hover:scale-[1.02]">Exp 9: Frequency Shift Keying (FSK)</button>
+            <button onclick="switchExperiment(10)" id="expTab-10" class="px-4 py-2.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 transition-all transform hover:scale-[1.02]">Exp 10: Binary Phase Shift Keying (BPSK)</button>
+        </section>
+
+        <!-- LAB OBJECTIVES & INFO SUMMARY -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="lg:col-span-2 glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div class="space-y-2 text-xs">
+                    <span class="font-mono-tech text-purple-400 uppercase font-bold text-[10px] tracking-wider block" id="expLabel">EXPERIMENT 8 PROFILE</span>
+                    <h3 class="text-base font-bold text-slate-100" id="expTitle">Amplitude Shift Keying (ASK) Modulation & Demodulation</h3>
+                    <p class="text-slate-300 leading-relaxed" id="expAim">
+                        <strong>Aim:</strong> To study the generation & detection of Amplitude Shift Keying (ASK) using a digital unipolar NRZ signal, analyze its frequency spectrum, and construct envelope detectors.
+                    </p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-850 grid grid-cols-3 text-[10px] text-slate-500 font-mono-tech">
+                    <span>STATUS: READY</span>
+                    <span class="text-center" id="benchModel">BOARD: ST2106</span>
+                    <span class="text-right">SVVV LAB-3</span>
+                </div>
+            </div>
+
+            <!-- PATCH CORD CONNECTION CONTROLLER -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <span class="font-mono-tech text-amber-400 uppercase font-bold text-[10px] tracking-wider block">CONNECTOR PATCH CONSOLE</span>
+                    <h4 class="text-xs font-bold text-slate-200 mt-2">How to Wire:</h4>
+                    <p class="text-slate-400 text-xs mt-1 leading-relaxed">
+                        1. Click on any <span class="text-cyan-400 font-bold">TP Jack</span> on the Scitech kit.<br>
+                        2. Click a <span class="text-purple-400 font-bold">CH Jack</span> on the CRO to connect a glowing wire.<br>
+                        3. Switch CRO modes to sweep waveforms.
+                    </p>
+                </div>
+                <div class="mt-4 flex gap-2 font-mono-tech text-[10px]">
+                    <button id="btnResetWiring" class="w-full bg-slate-950 hover:bg-slate-900 border border-slate-800 text-red-400 hover:text-red-300 py-1.5 font-bold rounded-lg transition-colors">
+                        RESET WIRE HARNESS
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN LAB BENCH AREA (KIT & CRO) -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-8 mb-10 items-stretch">
+            
+            <!-- VIRTUAL SCITECH DIGITAL TRANSMITTER (XL: 7) -->
+            <div class="xl:col-span-7 glass-panel p-6 rounded-3xl border border-slate-800 flex flex-col justify-between relative overflow-hidden bg-slate-950/20 shadow-2xl">
+                <!-- Branding Header -->
+                <div class="flex justify-between items-center border-b border-slate-800/80 pb-4 mb-6">
+                    <div class="font-mono-tech text-xs">
+                        <span class="text-cyan-400 font-extrabold tracking-widest text-sm">SCITECH</span>
+                        <span class="text-slate-500 ml-1" id="kitPlate">ST2106 ASK MODULE</span>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono-tech text-[10px]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-400">BOARD POWER: ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                    <!-- SECTION A: DIGITAL SIGNAL DATA GENERATOR -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[230px]">
+                        <div>
+                            <span class="font-mono-tech text-cyan-400 font-bold text-[10px] uppercase block tracking-wider mb-2">A. Digital Bitstream Generator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-4">
+                                Configures the message data rate and binary pattern for the modulating sequence \(b(t)\).
+                            </p>
+                            
+                            <!-- Generator sliders -->
+                            <div class="space-y-4">
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-300">BIT RATE (Rb)</span>
+                                        <span class="text-cyan-400 font-bold" id="lblRb">2.0 kbps</span>
+                                    </div>
+                                    <input id="sliderRb" type="range" min="1.0" max="4.0" value="2.0" step="0.5" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="text-[10px] font-mono-tech text-slate-400 block">BINARY SEQUENCY PATTERN</span>
+                                    <div class="grid grid-cols-8 gap-1 font-mono-tech font-bold text-center text-xs mt-1 text-slate-300">
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">1</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">0</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">1</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">1</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">0</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">1</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">0</span>
+                                        <span class="p-1 bg-slate-950 rounded border border-slate-800">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TP1 data jack -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase" id="tp1Name">TP1: DATA OUT (NRZ-L)</span>
+                            <div id="jack-tp1" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-cyan-500 text-cyan-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">1</div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION B: CARRIER OSCILLATORS -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[230px]">
+                        <div>
+                            <span class="font-mono-tech text-amber-500 font-bold text-[10px] uppercase block tracking-wider mb-2" id="blkTitleB">B. Carrier Wave Generator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-4" id="blkDescB">
+                                Configures parameters for the high-frequency carrier wave generator.
+                            </p>
+                            
+                            <!-- Carrier sliders -->
+                            <div class="space-y-4">
+                                <div class="space-y-1">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-300">CARRIER AMP (Ac)</span>
+                                        <span class="text-amber-500 font-bold" id="lblAc">4.0 V</span>
+                                    </div>
+                                    <input id="sliderAc" type="range" min="1.0" max="5.0" value="4.0" step="0.2" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                                <div class="space-y-1" id="boxParam2">
+                                    <div class="flex justify-between font-mono-tech text-[10px]">
+                                        <span class="text-slate-300" id="lblParam2Name">CARRIER 1 (fc)</span>
+                                        <span class="text-amber-500 font-bold" id="lblParam2Val">100 kHz</span>
+                                    </div>
+                                    <input id="sliderParam2" type="range" min="50" max="200" value="100" step="10" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TP2 carrier jack -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase" id="tp2Name">TP2: CARRIER OUT</span>
+                            <div id="jack-tp2" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-amber-500 text-amber-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION C & D: PROCESSOR & DETECTOR -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <!-- Modulator output block -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[180px]">
+                        <div>
+                            <span class="font-mono-tech text-purple-400 font-bold text-[10px] uppercase block tracking-wider mb-2" id="blkCName">C. Product Modulator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-3">
+                                Performs mathematical multiplication of data and carrier waves.
+                            </p>
+                        </div>
+
+                        <!-- TP3 modulated output -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase" id="tp3Name">TP3: ASK SIGNAL OUT</span>
+                            <div id="jack-tp3" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-purple-500 text-purple-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">3</div>
+                        </div>
+                    </div>
+
+                    <!-- Demodulator stage -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between min-h-[180px]">
+                        <div>
+                            <span class="font-mono-tech text-rose-400 font-bold text-[10px] uppercase block tracking-wider" id="blkDName">D. Diode Envelope Demodulator</span>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-3">
+                                Performs non-coherent rectification and low-pass filtering.
+                            </p>
+                        </div>
+
+                        <!-- TP4 demodulated output -->
+                        <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-800/40">
+                            <span class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase" id="tp4Name">TP4: RECOVERED DATA OUT</span>
+                            <div id="jack-tp4" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-rose-500 text-rose-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OSCILLOSCOPE (CRO) HARDWARE INTERFACE (XL: 5) -->
+            <div class="xl:col-span-5 bg-[#1e293b] p-6 rounded-3xl border-4 border-slate-500 shadow-2xl flex flex-col justify-between min-h-[500px]">
+                <div>
+                    <!-- Scope header -->
+                    <div class="flex justify-between items-center border-b border-slate-700/60 pb-3 mb-4">
+                        <span class="text-[10px] font-mono-tech font-bold text-slate-300 uppercase tracking-widest">OSCILLOSCOPE TRC-201</span>
+                        <div class="flex items-center gap-1.5 font-mono-tech text-[9px] text-slate-400">
+                            <span id="croIndicator" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>TRIGGER: AUTO</span>
+                        </div>
+                    </div>
+
+                    <!-- Scope CRT View Screen -->
+                    <div class="bg-[#022c22] border-4 border-slate-950 rounded-xl p-2 relative overflow-hidden mb-6 flex items-center justify-center h-64 shadow-[inner_0_4px_8px_rgba(0,0,0,0.8)]">
+                        <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                        <canvas id="croCanvas" class="w-full h-full block min-h-[220px] bg-[#042f1a]"></canvas>
+                    </div>
+
+                    <!-- Dynamic CRT Telemetry Readings -->
+                    <div class="grid grid-cols-2 gap-4 bg-slate-950/80 p-3 rounded-xl border border-slate-800/50 font-mono-tech text-[10px] text-slate-400 mb-6">
+                        <div>
+                            <span class="text-slate-500 block">CH1 INPUT FEED:</span>
+                            <span id="lblCh1Wiring" class="text-cyan-400 font-bold uppercase">DISCONNECTED</span>
+                        </div>
+                        <div class="border-l border-slate-800 pl-4">
+                            <span class="text-slate-500 block">CH2 INPUT FEED:</span>
+                            <span id="lblCh2Wiring" class="text-cyan-400 font-bold uppercase">DISCONNECTED</span>
+                        </div>
+                    </div>
+
+                    <!-- Scope Control Knobs and Switches -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Horizontal timebases -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/40 space-y-3 text-xs font-mono-tech">
+                            <label class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">HORIZONTAL SETS</label>
+                            
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[10px] text-slate-300">
+                                    <span>TIME/DIV</span>
+                                    <span class="text-cyan-400" id="lblTimeDiv">1.0 ms</span>
+                                </div>
+                                <input id="knobTime" type="range" min="5" max="25" value="10" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Vertical channels and dual modes -->
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/40 space-y-3 text-xs font-mono-tech">
+                            <label class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block">CHANNEL CONFIG</label>
+                            
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-[10px] text-slate-300">
+                                    <span>VOLTS/DIV</span>
+                                    <span class="text-cyan-400" id="lblVoltsDiv">1.0 V</span>
+                                </div>
+                                <input id="knobVolts" type="range" min="10" max="50" value="25" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode Selectors Grid -->
+                    <div class="grid grid-cols-4 gap-1 bg-slate-950 p-1.5 rounded-xl text-[9px] font-mono-tech uppercase font-bold text-slate-400 mt-4">
+                        <button id="modeCh1" onclick="setCroMode('ch1')" class="py-1 rounded bg-purple-500 text-black shadow-lg text-center transition-all">CH1</button>
+                        <button id="modeCh2" onclick="setCroMode('ch2')" class="py-1 rounded text-center transition-all hover:bg-slate-900">CH2</button>
+                        <button id="modeDual" onclick="setCroMode('dual')" class="py-1 rounded text-center transition-all hover:bg-slate-900">Dual</button>
+                        <button id="modeXy" onclick="setCroMode('xy')" class="py-1 rounded text-center transition-all hover:bg-slate-900">X-Y (Const)</button>
+                    </div>
+                </div>
+
+                <!-- Input connection jacks on CRO -->
+                <div class="border-t border-slate-700/60 pt-6 mt-6 flex justify-between items-center text-xs font-mono-tech">
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] text-slate-400 font-bold">CH1 INPUT:</span>
+                        <div id="jack-ch1" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-blue-500 text-blue-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">C1</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[10px] text-slate-400 font-bold">CH2 INPUT:</span>
+                        <div id="jack-ch2" class="jack-terminal w-8 h-8 rounded-full bg-slate-950 border-4 border-emerald-500 text-emerald-500 flex items-center justify-center font-bold text-xs cursor-pointer select-none">C2</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOISE GENERATOR PANEL -->
+        <section class="glass-panel p-6 rounded-2xl border border-slate-800 mb-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <span class="font-mono-tech text-rose-400 font-bold text-[10px] uppercase block tracking-wider mb-2">Additive White Gaussian Noise (AWGN) Injector</span>
+                <p class="text-slate-300 text-xs leading-relaxed">
+                    Inject thermal white noise into the communication channel. Observe how the signal trace on the oscilloscope blurs and the symbol clusters scatter on the constellation diagram.
+                </p>
+            </div>
+            <div class="flex flex-col justify-center space-y-1.5 font-mono-tech text-xs">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">CHANNEL NOISE DENSITY (N0)</span>
+                    <span class="text-rose-400 font-bold" id="lblN0">0.00 V</span>
+                </div>
+                <input id="sliderN0" type="range" min="0" max="80" value="0" step="5" class="w-full appearance-none bg-slate-950 h-1 rounded-full focus:outline-none">
+            </div>
+        </section>
+
+        <!-- LAB SHEET OBSERVATION TABLE & LIVE REPORT PANEL -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+            <!-- Part 1: Interactive Observation Ledger -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-mono-tech text-cyan-400 font-bold text-[10px] uppercase block tracking-wider">Experimental Observations</span>
+                        <button onclick="logCurrentReading()" class="bg-cyan-500 hover:bg-cyan-600 text-black text-[10px] font-mono-tech font-bold px-3 py-1 rounded transition-all">
+                            LOG READINGS
+                        </button>
+                    </div>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                        Perform observations with different settings and click "LOG READINGS" above to populate your required active laboratory observations sheet:
+                    </p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table id="observationTable" class="w-full text-left border-collapse text-[10px] font-mono-tech text-slate-400">
+                            <thead id="obsTableHead">
+                                <!-- Appended dynamically depending on current active experiment -->
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60" id="obsTableBody">
+                                <!-- Readings appended dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-cyan-950/20 rounded-xl border border-cyan-900/30 text-[11px] text-cyan-300 font-mono-tech leading-relaxed">
+                    <strong>Analytical Parameter Notice:</strong> Ensure parameters conform to Nyquist and spectral orthogonal guidelines to secure clean signal recovery.
+                </div>
+            </div>
+
+            <!-- Part 2: Report compilation parameters -->
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <span class="font-mono-tech text-purple-400 font-bold text-[10px] uppercase block tracking-wider mb-2">Automated Lab Report Compiler</span>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-4">
+                        Input your student parameters to compile, download, and print your formatted Shri Vaishnav Vidyapeeth Vishwavidyalaya laboratory sheet.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 font-mono-tech text-xs">
+                        <div class="space-y-1">
+                            <label class="text-slate-500 block">STUDENT NAME:</label>
+                            <input id="studentName" type="text" placeholder="John Doe" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-purple-500 text-white">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-slate-500 block">ROLL NUMBER:</label>
+                            <input id="studentRoll" type="text" placeholder="0801EC211045" class="w-full bg-slate-950 border border-slate-800 rounded px-3 py-1.5 focus:outline-none focus:border-purple-500 text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-2">
+                    <button onclick="compileLabReport()" class="w-full bg-purple-500 hover:bg-purple-600 text-black font-mono-tech font-bold text-xs py-2.5 rounded-lg transition-all transform hover:scale-[1.02]">
+                        GENERATE PRINTABLE LAB REPORT SHEET
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINTABLE LAB REPORT MODAL PREVIEW -->
+        <div id="reportModal" class="fixed inset-0 bg-black/95 z-[9999] hidden overflow-y-auto p-4 flex items-center justify-center animate-fade-in">
+            <div class="bg-white text-black p-8 max-w-3xl w-full rounded-2xl shadow-2xl relative font-sans">
+                <button onclick="closeReportModal()" class="absolute top-4 right-4 bg-slate-200 hover:bg-slate-300 text-black px-3 py-1.5 rounded-lg font-bold text-xs">
+                    CLOSE PREVIEW
+                </button>
+                <div class="border-b-2 border-slate-800 pb-4 mb-6 text-center">
+                    <h2 class="text-xl font-extrabold uppercase">Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore</h2>
+                    <p class="text-sm font-semibold text-slate-600 uppercase">Department of Electrical and Electronics Engineering</p>
+                    <p class="text-xs text-slate-500 font-mono mt-1">Course Code: BTECIOT501 • Communication Systems Laboratory</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-xs font-semibold bg-slate-100 p-4 rounded-lg mb-6 border border-slate-300">
+                    <div>NAME: <span id="reportName" class="font-normal text-slate-800">--</span></div>
+                    <div>ROLL NUMBER: <span id="reportRoll" class="font-normal text-slate-800">--</span></div>
+                    <div>EXPERIMENT NO: <span id="reportExpNo" class="font-normal text-slate-800">8</span></div>
+                    <div>DATE COMPLETED: <span id="reportDate" class="font-normal text-slate-800">--</span></div>
+                </div>
+
+                <div class="space-y-4 text-xs text-slate-800 leading-relaxed">
+                    <p><strong>AIM:</strong> <span id="reportAim">To analyze Amplitude Shift Keying.</span></p>
+                    <p><strong>APPARATUS USED:</strong> Virtual Scitech digital modulation kit, Patch Cords, Virtual Cathode Ray Oscilloscope (CRO), AWGN Noise Injector.</p>
+                    
+                    <h3 class="font-bold border-b border-slate-300 pb-1 mt-4">1.0 LAB REPORT OBSERVATIONS LOG:</h3>
+                    <table class="w-full text-left border-collapse border border-slate-300 text-[10px] mt-2">
+                        <thead id="reportTableHead" class="bg-slate-100">
+                            <!-- Populated on compile -->
+                        </thead>
+                        <tbody id="rTableBody">
+                            <!-- Populated on compile -->
+                        </tbody>
+                    </table>
+
+                    <h3 class="font-bold border-b border-slate-300 pb-1 mt-4">2.0 DIGITAL TRANSCEIVER STAGES AND VERIFICATION:</h3>
+                    <p id="reportSummary">The student successfully simulated passband digital modulation on the virtual trainer kit. By varying signal amplitudes, bit rates, and channel noise margins, the output constellation scatter was evaluated. Error probabilities were mathematically verified to confirm optimal coherent detection parameters.</p>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-slate-300 flex justify-between text-xs text-slate-500 font-semibold">
+                    <span>Signature of Faculty Member</span>
+                    <span>Evaluation Grade: __________</span>
+                </div>
+
+                <div class="mt-6 flex justify-end gap-2">
+                    <button onclick="window.print()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow-md">
+                        PRINT REPORT SHEET
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 EXPERIMENTAL STATION</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit4detailed.html" class="hover:underline text-cyan-400">DETAILED THEORIES &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Live simulation scripts -->
+    <script>
+        // State parameters
+        let expId = 8;     // Active experiment selection (8: ASK, 9: FSK, 10: BPSK)
+        let rb = 2.0;      // Message bit rate (kbps)
+        let ac = 4.0;      // Carrier amplitude (V)
+        let param2 = 100;  // Carrier 1 (fc) in kHz (or second carrier for FSK)
+        let noiseSigma = 0; // Channel AWGN noise amplitude
+
+        // Wiring state tracks
+        let selectedJackId = null;
+        let activeConnections = {
+            'ch1': null, // Source jack connected to CH1 input
+            'ch2': null  // Source jack connected to CH2 input
+        };
+
+        // CRO configurations
+        let croMode = 'ch1';
+        let voltsScale = 25; // Vert multiplier
+        let timeScale = 10;  // Horiz multiplier
+
+        // Observation arrays indexed by experiment
+        let readingsLog = { 8: [], 9: [], 10: [] };
+
+        // DOM elements
+        const sliderRb = document.getElementById('sliderRb');
+        const sliderAc = document.getElementById('sliderAc');
+        const sliderParam2 = document.getElementById('sliderParam2');
+        const sliderN0 = document.getElementById('sliderN0');
+
+        const lblRb = document.getElementById('lblRb');
+        const lblAc = document.getElementById('lblAc');
+        const lblParam2Val = document.getElementById('lblParam2Val');
+        const lblParam2Name = document.getElementById('lblParam2Name');
+        const lblN0 = document.getElementById('lblN0');
+
+        const canvas = document.getElementById('croCanvas');
+        const ctx = canvas.getContext('2d');
+        const patchCordLayer = document.getElementById('patchCordLayer');
+
+        // Parameter change listeners
+        sliderRb.addEventListener('input', (e) => {
+            rb = parseFloat(e.target.value);
+            lblRb.textContent = rb.toFixed(1) + " kbps";
+            drawPatchCords();
+        });
+
+        sliderAc.addEventListener('input', (e) => {
+            ac = parseFloat(e.target.value);
+            lblAc.textContent = ac.toFixed(1) + " V";
+            drawPatchCords();
+        });
+
+        sliderParam2.addEventListener('input', (e) => {
+            param2 = parseInt(e.target.value);
+            if (expId === 9) {
+                lblParam2Val.textContent = param2 + " kHz";
+            } else {
+                lblParam2Val.textContent = param2 + " kHz";
+            }
+            drawPatchCords();
+        });
+
+        sliderN0.addEventListener('input', (e) => {
+            noiseSigma = parseFloat(e.target.value) / 100;
+            lblN0.textContent = noiseSigma.toFixed(2) + " V";
+        });
+
+        // Switch active experiment configuration
+        function switchExperiment(id) {
+            expId = id;
+            
+            // Adjust tabs styles
+            [8, 9, 10].forEach(num => {
+                const tab = document.getElementById(`expTab-${num}`);
+                if (num === id) {
+                    tab.className = "px-4 py-2.5 rounded-xl bg-purple-500 text-black shadow-lg transition-all transform hover:scale-[1.02]";
+                } else {
+                    tab.className = "px-4 py-2.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850 transition-all transform hover:scale-[1.02]";
+                }
+            });
+
+            // Reset dynamic jacks and coordinates
+            selectedJackId = null;
+            activeConnections = { 'ch1': null, 'ch2': null };
+            document.getElementById('lblCh1Wiring').textContent = "DISCONNECTED";
+            document.getElementById('lblCh2Wiring').textContent = "DISCONNECTED";
+
+            const expLabel = document.getElementById('expLabel');
+            const expTitle = document.getElementById('expTitle');
+            const expAim = document.getElementById('expAim');
+            const benchModel = document.getElementById('benchModel');
+            const kitPlate = document.getElementById('kitPlate');
+
+            if (id === 8) {
+                expLabel.textContent = "EXPERIMENT 8 PROFILE";
+                expTitle.textContent = "Amplitude Shift Keying (ASK) Modulation & Demodulation";
+                expAim.innerHTML = "<strong>Aim:</strong> To study the generation & detection of Amplitude Shift Keying (ASK) using a digital unipolar NRZ signal, analyze its frequency spectrum, and construct envelope detectors.";
+                benchModel.textContent = "BOARD: ST2106";
+                kitPlate.textContent = "ST2106 ASK TRAINER";
+
+                lblParam2Name.textContent = "CARRIER FREQ (fc)";
+                sliderParam2.min = 50;
+                sliderParam2.max = 200;
+                sliderParam2.value = 100;
+                sliderParam2.step = 10;
+                param2 = 100;
+                lblParam2Val.textContent = "100 kHz";
+
+                document.getElementById('tp1Name').textContent = "TP1: DATA OUT (NRZ-L)";
+                document.getElementById('tp2Name').textContent = "TP2: CARRIER OUT";
+                document.getElementById('tp3Name').textContent = "TP3: ASK SIGNAL OUT";
+                document.getElementById('tp4Name').textContent = "TP4: RECOVERED DATA OUT";
+                document.getElementById('blkCName').textContent = "C. Product Modulator";
+                document.getElementById('blkDName').textContent = "D. Diode Envelope Demodulator";
+
+                activeConnections['ch1'] = 'tp1';
+                activeConnections['ch2'] = 'tp3';
+                document.getElementById('lblCh1Wiring').textContent = "TP1: NRZ-L Data";
+                document.getElementById('lblCh2Wiring').textContent = "TP3: ASK Out";
+            } 
+            else if (id === 9) {
+                expLabel.textContent = "EXPERIMENT 9 PROFILE";
+                expTitle.textContent = "Frequency Shift Keying (FSK) Modulation & Demodulation";
+                expAim.innerHTML = "<strong>Aim:</strong> To study the generation & detection of Frequency Shift Keying (FSK) using mark and space carriers, and investigate dual-filter non-coherent demodulator loops.";
+                benchModel.textContent = "BOARD: ST2106";
+                kitPlate.textContent = "ST2106 FSK TRAINER";
+
+                lblParam2Name.textContent = "SPACE CARRIER (f2)";
+                sliderParam2.min = 30;
+                sliderParam2.max = 90;
+                sliderParam2.value = 60;
+                sliderParam2.step = 5;
+                param2 = 60;
+                lblParam2Val.textContent = "60 kHz";
+
+                document.getElementById('tp1Name').textContent = "TP1: DATA OUT (NRZ-L)";
+                document.getElementById('tp2Name').textContent = "TP2: MARK CARRIER (f1)";
+                document.getElementById('tp3Name').textContent = "TP3: FSK COMBINED OUT";
+                document.getElementById('tp4Name').textContent = "TP4: RECOVERED DATA OUT";
+                document.getElementById('blkCName').textContent = "C. Dual-Modulator Adder";
+                document.getElementById('blkDName').textContent = "D. Dual-Bandpass Discriminator";
+
+                activeConnections['ch1'] = 'tp1';
+                activeConnections['ch2'] = 'tp3';
+                document.getElementById('lblCh1Wiring').textContent = "TP1: NRZ-L Data";
+                document.getElementById('lblCh2Wiring').textContent = "TP3: FSK Out";
+            }
+            else if (id === 10) {
+                expLabel.textContent = "EXPERIMENT 10 PROFILE";
+                expTitle.textContent = "Binary Phase Shift Keying (BPSK) Modulation & Demodulation";
+                expAim.innerHTML = "<strong>Aim:</strong> To study the generation & coherent detection of Binary Phase Shift Keying (BPSK) using a polar bipolar bitstream, and analyze constellation vector configurations.";
+                benchModel.textContent = "BOARD: ADCL-01";
+                kitPlate.textContent = "ADCL-01 BPSK SYSTEM";
+
+                lblParam2Name.textContent = "CARRIER FREQ (fc)";
+                sliderParam2.min = 50;
+                sliderParam2.max = 200;
+                sliderParam2.value = 100;
+                sliderParam2.step = 10;
+                param2 = 100;
+                lblParam2Val.textContent = "100 kHz";
+
+                document.getElementById('tp1Name').textContent = "TP1: BIPOLAR DATA (NRZ)";
+                document.getElementById('tp2Name').textContent = "TP2: COHERENT CARRIER (0°)";
+                document.getElementById('tp3Name').textContent = "TP3: BPSK MODULATED OUT";
+                document.getElementById('tp4Name').textContent = "TP4: DECODED DATA OUT";
+                document.getElementById('blkCName').textContent = "C. Balanced Phase Modulator";
+                document.getElementById('blkDName').textContent = "D. Coherent Product Detector";
+
+                activeConnections['ch1'] = 'tp1';
+                activeConnections['ch2'] = 'tp3';
+                document.getElementById('lblCh1Wiring').textContent = "TP1: Bipolar NRZ";
+                document.getElementById('lblCh2Wiring').textContent = "TP3: BPSK Out";
+            }
+
+            setupObservationLedgerHeaders();
+            drawPatchCords();
+        }
+
+        // Setup observation columns dynamically
+        function setupObservationLedgerHeaders() {
+            const head = document.getElementById('obsTableHead');
+            const tableBody = document.getElementById('obsTableBody');
+            tableBody.innerHTML = ''; // reset on-screen items
+
+            if (expId === 8) {
+                head.innerHTML = `
+                    <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                        <th class="p-2">READING</th>
+                        <th class="p-2">Data Rate (kbps)</th>
+                        <th class="p-2">Carrier Amp (V)</th>
+                        <th class="p-2">Carrier Freq (kHz)</th>
+                        <th class="p-2">Min BW (kHz)</th>
+                        <th class="p-2">Noise (V)</th>
+                        <th class="p-2">Status</th>
+                    </tr>
+                `;
+            } else if (expId === 9) {
+                head.innerHTML = `
+                    <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                        <th class="p-2">READING</th>
+                        <th class="p-2">Data Rate (kbps)</th>
+                        <th class="p-2">Carrier f1 (kHz)</th>
+                        <th class="p-2">Carrier f2 (kHz)</th>
+                        <th class="p-2">FSK BW (kHz)</th>
+                        <th class="p-2">Orthogonality</th>
+                    </tr>
+                `;
+            } else if (expId === 10) {
+                head.innerHTML = `
+                    <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                        <th class="p-2">READING</th>
+                        <th class="p-2">Data Rate (kbps)</th>
+                        <th class="p-2">Bipolar Amp (V)</th>
+                        <th class="p-2">Carrier Freq (kHz)</th>
+                        <th class="p-2">Euclidean Dist</th>
+                        <th class="p-2">Est. Pe Error</th>
+                    </tr>
+                `;
+            }
+            MathJax.typeset();
+        }
+
+        // Patch-cord jacks logic
+        function handleJackSelection(jackId) {
+            const el = document.getElementById(`jack-${jackId}`);
+
+            // Ignore inputs to CH1/CH2 if no output source is selected first
+            if ((jackId === 'ch1' || jackId === 'ch2') && selectedJackId === null) {
+                return;
+            }
+
+            if (jackId.startsWith('tp')) {
+                if (selectedJackId !== null) {
+                    document.getElementById(`jack-${selectedJackId}`).classList.remove('selected-jack');
+                }
+                selectedJackId = jackId;
+                el.classList.add('selected-jack');
+            } else if (jackId.startsWith('ch') && selectedJackId !== null) {
+                activeConnections[jackId] = selectedJackId;
+                document.getElementById(`jack-${selectedJackId}`).classList.remove('selected-jack');
+
+                const tpNames8 = { 'tp1': 'TP1: NRZ-L', 'tp2': 'TP2: Carrier', 'tp3': 'TP3: ASK Out', 'tp4': 'TP4: Recovered' };
+                const tpNames9 = { 'tp1': 'TP1: NRZ-L', 'tp2': 'TP2: Carrier f1', 'tp3': 'TP3: FSK Out', 'tp4': 'TP4: Recovered' };
+                const tpNames10 = { 'tp1': 'TP1: Bipolar', 'tp2': 'TP2: Carrier 0°', 'tp3': 'TP3: BPSK Out', 'tp4': 'TP4: Recovered' };
+
+                let targetMap = tpNames8;
+                if (expId === 9) targetMap = tpNames9;
+                else if (expId === 10) targetMap = tpNames10;
+
+                document.getElementById(`lbl${jackId.toUpperCase()}Wiring`).textContent = targetMap[selectedJackId];
+
+                selectedJackId = null;
+                drawPatchCords();
+            }
+        }
+
+        // Draw connections dynamically in SVG overlay
+        function drawPatchCords() {
+            patchCordLayer.innerHTML = '';
+
+            Object.keys(activeConnections).forEach(croJack => {
+                const sourceJack = activeConnections[croJack];
+                if (sourceJack) {
+                    const srcEl = document.getElementById(`jack-${sourceJack}`);
+                    const destEl = document.getElementById(`jack-${croJack}`);
+
+                    if (srcEl && destEl) {
+                        const srcRect = srcEl.getBoundingClientRect();
+                        const destRect = destEl.getBoundingClientRect();
+                        const scrollX = window.scrollX;
+                        const scrollY = window.scrollY;
+
+                        const x1 = srcRect.left + srcRect.width / 2 + scrollX;
+                        const y1 = srcRect.top + srcRect.height / 2 + scrollY;
+                        const x2 = destRect.left + destRect.width / 2 + scrollX;
+                        const y2 = destRect.top + destRect.height / 2 + scrollY;
+
+                        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        const midY = Math.max(y1, y2) + 120; // sag factor
+
+                        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + 40} ${midY} ${x2 - 40} ${midY} ${x2} ${y2}`);
+
+                        const colors = { 'ch1': '#3b82f6', 'ch2': '#10b981' };
+                        path.setAttribute('stroke', colors[croJack]);
+                        path.setAttribute('stroke-width', '4');
+                        path.setAttribute('fill', 'none');
+                        path.setAttribute('filter', 'drop-shadow(0px 0px 8px ' + colors[croJack] + ')');
+                        path.setAttribute('opacity', '0.85');
+
+                        patchCordLayer.appendChild(path);
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('resize', drawPatchCords);
+        window.addEventListener('scroll', drawPatchCords);
+
+        // Box-Muller Transform for AWGN Noise Simulation
+        function getGaussianNoise(sigma) {
+            let u = 0, v = 0;
+            while(u === 0) u = Math.random(); 
+            while(v === 0) v = Math.random();
+            return sigma * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        }
+
+        // READINGS LOGGING ENGINE
+        function logCurrentReading() {
+            if (expId === 8) {
+                let minBw = 2 * rb;
+                let statusVal = noiseSigma > 0.4 ? "High BER (Noisy)" : "Optimal";
+                let reading = {
+                    rb: rb.toFixed(1),
+                    ac: ac.toFixed(1),
+                    fc: param2,
+                    bw: minBw.toFixed(1),
+                    noise: noiseSigma.toFixed(2),
+                    status: statusVal
+                };
+                readingsLog[8].push(reading);
+            } 
+            else if (expId === 9) {
+                // FSK Bandwidth: (f1 - f2) + 2*Rb (rested at f1 = 120 kHz)
+                let markFreq = 120;
+                let spacing = Math.abs(markFreq - param2);
+                let fskBw = spacing + (2 * rb);
+                let isOrthogonal = (spacing % (rb * 0.5) === 0) ? "Orthogonal" : "Non-Orthogonal";
+                let reading = {
+                    rb: rb.toFixed(1),
+                    f1: markFreq,
+                    f2: param2,
+                    bw: fskBw.toFixed(1),
+                    orthogonal: isOrthogonal
+                };
+                readingsLog[9].push(reading);
+            }
+            else if (expId === 10) {
+                let euclideanDist = 2 * Math.sqrt(ac); // using Ac as proxy for bit energy Eb
+                let snr = ac / (noiseSigma + 0.01);
+                let errorProb = 0.5 * Math.exp(-snr * 0.5); // Simplified DPSK/BPSK Pe estimate
+                let reading = {
+                    rb: rb.toFixed(1),
+                    vBipolar: ac.toFixed(1),
+                    fc: param2,
+                    dist: euclideanDist.toFixed(2),
+                    pe: errorProb < 1e-4 ? "Pe < 10^-4 (Excellent)" : errorProb.toExponential(2)
+                };
+                readingsLog[10].push(reading);
+            }
+            renderObservationTable();
+        }
+
+        function renderObservationTable() {
+            const tableBody = document.getElementById('obsTableBody');
+            tableBody.innerHTML = '';
+            
+            let list = readingsLog[expId];
+            list.forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/40 divide-x divide-slate-800/40";
+                
+                if (expId === 8) {
+                    let stColor = r.status === "Optimal" ? "text-emerald-400" : "text-rose-400";
+                    tr.innerHTML = `
+                        <td class="p-2 border-b border-slate-800/60 text-slate-500 font-bold">${idx + 1}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.rb}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.ac}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.fc} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.bw} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.noise} V</td>
+                        <td class="p-2 border-b border-slate-800/60 font-bold ${stColor}">${r.status}</td>
+                    `;
+                } else if (expId === 9) {
+                    let orthColor = r.orthogonal === "Orthogonal" ? "text-emerald-400" : "text-amber-400";
+                    tr.innerHTML = `
+                        <td class="p-2 border-b border-slate-800/60 text-slate-500 font-bold">${idx + 1}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.rb}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.f1} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.f2} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60 text-cyan-400 font-bold">${r.bw} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60 font-bold ${orthColor}">${r.orthogonal}</td>
+                    `;
+                } else if (expId === 10) {
+                    tr.innerHTML = `
+                        <td class="p-2 border-b border-slate-800/60 text-slate-500 font-bold">${idx + 1}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.rb}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.vBipolar}</td>
+                        <td class="p-2 border-b border-slate-800/60">${r.fc} kHz</td>
+                        <td class="p-2 border-b border-slate-800/60 text-cyan-400 font-bold">${r.dist}</td>
+                        <td class="p-2 border-b border-slate-800/60 text-purple-400 font-bold">${r.pe}</td>
+                    `;
+                }
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // OSCILLOSCOPE TIME DOMAIN & XY CONSTELLATION RENDER LOOP
+        let tOffset = 0;
+        function renderOscilloscope() {
+            if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+                canvas.width = canvas.clientWidth;
+                canvas.height = canvas.clientHeight;
+                drawPatchCords();
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let midY = canvas.height / 2;
+            let width = canvas.width;
+            let height = canvas.height;
+
+            // Trace grids
+            ctx.strokeStyle = '#051f15';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < width; x += 25) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = 0; y < height; y += 25) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // Central axes lines
+            ctx.strokeStyle = '#0f3a2c';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, midY); ctx.lineTo(width, midY);
+            ctx.moveTo(width / 2, 0); ctx.lineTo(width / 2, height);
+            ctx.stroke();
+
+            // MAPPED SIGNAL ALGORITHMS
+            const getSignalValue = (jackId, t) => {
+                if (!jackId) return 0;
+
+                // Modulating bitstream generation
+                let period = 2 * Math.PI / (rb * 1.5);
+                let bitValue = Math.sign(Math.sin(rb * 1.5 * t)); // polar: +-1
+
+                // Noise factor
+                let activeNoise = getGaussianNoise(noiseSigma);
+
+                if (jackId === 'tp1') {
+                    // Data Out
+                    let dataSignal = expId === 10 ? bitValue : (bitValue > 0 ? 1 : 0); // polar vs unipolar
+                    return dataSignal * 2.0;
+                } else if (jackId === 'tp2') {
+                    // Carrier 1 Out
+                    let carrierFreq = expId === 9 ? 120 : param2; // FSK mark is fixed at 120 kHz
+                    return ac * Math.sin(carrierFreq * 0.12 * t);
+                } else if (jackId === 'tp3') {
+                    // Modulated Output (ASK/FSK/BPSK)
+                    if (expId === 8) {
+                        // ASK: Unipolar NRZ * Carrier
+                        let unipolar = bitValue > 0 ? 1 : 0;
+                        return unipolar * ac * Math.sin(param2 * 0.12 * t) + activeNoise;
+                    } else if (expId === 9) {
+                        // FSK: shifts frequency between mark (120 kHz) and space (param2 kHz)
+                        let freq = bitValue > 0 ? 120 : param2;
+                        return ac * Math.sin(freq * 0.12 * t) + activeNoise;
+                    } else if (expId === 10) {
+                        // BPSK: Polar NRZ * Carrier (Phase flips at transitions)
+                        return bitValue * ac * Math.sin(param2 * 0.12 * t) + activeNoise;
+                    }
+                } else if (jackId === 'tp4') {
+                    // Demodulated output (recovers NRZ data with slight low-pass rounding)
+                    let baseValue = expId === 10 ? bitValue : (bitValue > 0 ? 1 : 0);
+                    // Add noise degradation to recovered data
+                    let noisyData = baseValue * 2.0 + activeNoise * 1.5;
+                    // Low pass filtering smoothing
+                    return noisyData * 0.85;
+                }
+                return 0;
+            };
+
+            ctx.lineWidth = 2.5;
+            ctx.shadowBlur = 4;
+
+            let ampDivFactor = voltsScale / 25;
+            let sweepDivFactor = (timeScale / 10) * 0.08;
+
+            if (croMode === 'xy') {
+                // RENDER CONSTELLATION CLUSTERS (2D I/Q MAP WITH ACTIVE NOISE SCATTER)
+                let ch1Jack = activeConnections['ch1'];
+                let ch2Jack = activeConnections['ch2'];
+
+                // Check wiring: CH1 must connect to data source (TP1) & CH2 to Modulated (TP3)
+                if (ch1Jack === 'tp1' && ch2Jack === 'tp3') {
+                    ctx.shadowBlur = 0;
+                    let cCenterX = width / 2;
+                    let cCenterY = midY;
+                    let scaleX = 40;
+
+                    // Ideal target clusters mapping based on active experiment
+                    let targetPoints = [];
+                    let ampFactor = Math.sqrt(ac) * 1.2;
+
+                    if (expId === 8) {
+                        // ASK: Symbol 0 at origin, Symbol 1 on positive I-axis
+                        targetPoints.push({ i: ampFactor, q: 0, color: '#06b6d4' });
+                        targetPoints.push({ i: 0, q: 0, color: '#64748b' });
+                    } else if (expId === 9) {
+                        // FSK: Two orthogonal coordinates
+                        targetPoints.push({ i: ampFactor, q: 0, color: '#10b981' });
+                        targetPoints.push({ i: 0, q: ampFactor, color: '#8b5cf6' });
+                    } else if (expId === 10) {
+                        // BPSK: antipodal coordinates (+- sqrt(Eb))
+                        targetPoints.push({ i: ampFactor, q: 0, color: '#06b6d4' });
+                        targetPoints.push({ i: -ampFactor, q: 0, color: '#f43f5e' });
+                    }
+
+                    targetPoints.forEach(pt => {
+                        // Render scattered Gaussian cloud of particles matching noise intensity
+                        ctx.fillStyle = pt.color;
+                        ctx.globalAlpha = 0.15;
+                        for (let k = 0; k < 20; k++) {
+                            let nI = getGaussianNoise(noiseSigma);
+                            let nQ = getGaussianNoise(noiseSigma);
+                            let drawX = cCenterX + (pt.i + nI) * scaleX;
+                            let drawY = cCenterY - (pt.q + nQ) * scaleX;
+                            ctx.beginPath();
+                            ctx.arc(drawX, drawY, 2, 0, 2 * Math.PI);
+                            ctx.fill();
+                        }
+
+                        // Render solid clean ideal coordinate point
+                        ctx.globalAlpha = 1.0;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 1;
+                        let pxX = cCenterX + pt.i * scaleX;
+                        let pxY = cCenterY - pt.q * scaleX;
+                        ctx.beginPath();
+                        ctx.arc(pxX, pxY, 4, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.stroke();
+                    });
+                } else {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '11px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText("XY CONSTELLATION ERROR: Connect TP1 to C1", width / 2, midY - 15);
+                    ctx.fillText("& TP3 to C2 with standard passband mode", width / 2, midY + 15);
+                }
+            } else {
+                // STANDARD TIMESPAN OSCILLOSCOPE TRACE
+                const drawTrace = (jackId, strokeColor) => {
+                    ctx.strokeStyle = strokeColor;
+                    ctx.shadowColor = strokeColor;
+                    ctx.beginPath();
+
+                    for (let x = 0; x < width; x++) {
+                        let t = x * sweepDivFactor + tOffset;
+                        let value = getSignalValue(jackId, t);
+                        let targetScreenY = midY - (value * 15) / ampDivFactor;
+
+                        if (x === 0) ctx.moveTo(x, targetScreenY);
+                        else ctx.lineTo(x, targetScreenY);
+                    }
+                    ctx.stroke();
+                };
+
+                if (croMode === 'ch1' || croMode === 'dual') {
+                    if (activeConnections['ch1']) drawTrace(activeConnections['ch1'], '#3b82f6');
+                }
+                if (croMode === 'ch2' || croMode === 'dual') {
+                    if (activeConnections['ch2']) drawTrace(activeConnections['ch2'], '#10b981');
+                }
+            }
+
+            ctx.shadowBlur = 0;
+            ctx.globalAlpha = 1.0;
+            tOffset += 0.05;
+            requestAnimationFrame(renderOscilloscope);
+        }
+
+        // LAB REPORT COMPILING & PRINTING CONTROLLER
+        function compileLabReport() {
+            const name = document.getElementById('studentName').value || 'John Doe';
+            const roll = document.getElementById('studentRoll').value || '0801EC211045';
+
+            document.getElementById('reportName').textContent = name;
+            document.getElementById('reportRoll').textContent = roll;
+            document.getElementById('reportDate').textContent = new Date().toLocaleDateString();
+            document.getElementById('reportExpNo').textContent = expId;
+
+            const rAim = document.getElementById('reportAim');
+            const rSummary = document.getElementById('reportSummary');
+
+            if (expId === 8) {
+                rAim.textContent = "To Analyze Amplitude Shift Keying.";
+                rSummary.textContent = "The student successfully modeled ASK passband digital conversion processes. High-speed digital NRZ unipolar signals were multiplied by a 100 kHz carrier. Coherent and non-coherent diode envelope detectors reconstructed the sequence.";
+            } else if (expId === 9) {
+                rAim.textContent = "To Analyze Frequency Shift Keying.";
+                rSummary.textContent = "The student investigated FSK modulation. By switching the carrier frequency between a 120 kHz mark and space carriers, the FSK combined waveform was successfully generated and orthogonal carrier spacing boundaries verified.";
+            } else if (expId === 10) {
+                rAim.textContent = "To Analyze Binary Phase Shift Keying.";
+                rSummary.textContent = "The student analyzed BPSK antipodal constellation vector configurations. By mapping a polar bipolar data stream onto carrier phases of 0 and 180 degrees, the 2.00 Euclidean distance bounds were successfully calculated and matched filter coherent detector SNR verified.";
+            }
+
+            // Sync Table
+            const rTableHead = document.getElementById('reportTableHead');
+            const rTableBody = document.getElementById('rTableBody');
+
+            rTableHead.innerHTML = document.getElementById('obsTableHead').innerHTML;
+            rTableBody.innerHTML = '';
+
+            // If empty, force-log one current row
+            if (readingsLog[expId].length === 0) {
+                logCurrentReading();
+            }
+
+            readingsLog[expId].forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-300";
+
+                if (expId === 8) {
+                    tr.innerHTML = `
+                        <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
+                        <td class="p-1.5 border border-slate-300">${r.rb} kbps</td>
+                        <td class="p-1.5 border border-slate-300">${r.ac} V</td>
+                        <td class="p-1.5 border border-slate-300">${r.fc} kHz</td>
+                        <td class="p-1.5 border border-slate-300">${r.bw} kHz</td>
+                        <td class="p-1.5 border border-slate-300">${r.noise} V</td>
+                        <td class="p-1.5 border border-slate-300 font-bold">${r.status}</td>
+                    `;
+                } else if (expId === 9) {
+                    tr.innerHTML = `
+                        <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
+                        <td class="p-1.5 border border-slate-300">${r.rb} kbps</td>
+                        <td class="p-1.5 border border-slate-300">${r.f1} kHz</td>
+                        <td class="p-1.5 border border-slate-300">${r.f2} kHz</td>
+                        <td class="p-1.5 border border-slate-300 font-bold text-cyan-800">${r.bw} kHz</td>
+                        <td class="p-1.5 border border-slate-300 font-bold">${r.orthogonal}</td>
+                    `;
+                } else if (expId === 10) {
+                    tr.innerHTML = `
+                        <td class="p-1.5 border border-slate-300 font-bold">${idx + 1}</td>
+                        <td class="p-1.5 border border-slate-300">${r.rb} kbps</td>
+                        <td class="p-1.5 border border-slate-300">${r.vBipolar} V</td>
+                        <td class="p-1.5 border border-slate-300">${r.fc} kHz</td>
+                        <td class="p-1.5 border border-slate-300 font-bold text-cyan-800">${r.dist}</td>
+                        <td class="p-1.5 border border-slate-300 font-bold text-purple-800">${r.pe}</td>
+                    `;
+                }
+                rTableBody.appendChild(tr);
+            });
+
+            document.getElementById('reportModal').classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.add('hidden');
+        }
+
+        // Initialize state on load
+        window.onload = function() {
+            switchExperiment(8); // Start with Exp 8 (ASK)
+            renderOscilloscope();
+        };
+    </script>
+</body>
+</html>

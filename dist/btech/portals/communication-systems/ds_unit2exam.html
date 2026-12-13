@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit II: Linked Lists & Memory Exam Console
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank, Memory Strategies, & Linked List Implementations.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit2detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">EXAM READY</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Dangling Pointers:</strong> When deleting a node in C++, always assign the deallocated pointer to <code class="text-rose-400">nullptr</code> or <code class="text-rose-400">NULL</code> after calling <code class="text-rose-400">delete</code> or <code class="text-rose-400">free()</code>. Leaving it unassigned results in dangling pointers that cause system crashes during subsequent traversals.</li>
+                    <li><strong class="text-rose-300">Pointer Reassignment Order:</strong> When inserting a node, always link the *new* node first before breaking the old connection. Writing <code class="text-rose-400">temp->next = newNode; newNode->next = temp->next;</code> is a fatal logical loop error because <code class="text-rose-400">temp->next</code> was already overwritten! The correct order is: <code class="text-emerald-400">newNode->next = temp->next; temp->next = newNode;</code>.</li>
+                    <li><strong class="text-rose-300">Confusing Allocation Strategies:</strong> Best-Fit does not mean the first block available. It means the block with the *minimum* remaining internal fragmentation. Tracing Best-Fit without sorting/comparing all candidate blocks is a common scoring bottleneck.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Static vs Dynamic Memory (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Compare Static Memory Allocation and Dynamic Memory Allocation with reference to C++.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Memory allocation in C++ differs in terms of time, size, and system storage partitions:</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-3">PARAMETER</th>
+                                    <th class="p-3 text-cyan-400">STATIC ALLOCATION</th>
+                                    <th class="p-3 text-purple-400">DYNAMIC ALLOCATION</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Memory Area</td>
+                                    <td class="p-3 text-cyan-300">Allocated in the **Stack** partition.</td>
+                                    <td class="p-3 text-purple-300">Allocated in the **Heap** partition.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Allocation Time</td>
+                                    <td class="p-3 text-cyan-300">Occurs at **Compile-time**.</td>
+                                    <td class="p-3 text-purple-300">Occurs at **Run-time** (during execution).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Operator/Functions</td>
+                                    <td class="p-3 text-cyan-300">Standard variables declaration (e.g. <code class="text-cyan-300">int arr[100];</code>).</td>
+                                    <td class="p-3 text-purple-300">Uses <code class="text-purple-300">new</code> & <code class="text-purple-300">delete</code> operators in C++ (or <code class="text-purple-300">malloc()</code> & <code class="text-purple-300">free()</code>).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Size Flexibility</td>
+                                    <td class="p-3 text-cyan-300">Fixed size. Cannot grow or shrink.</td>
+                                    <td class="p-3 text-purple-300">Highly flexible. Allocated size can be adjusted dynamically.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> <strong class="text-white">Static memory (Stack)</strong> bilkul hotel room booking jaisa hai jahan aapne pehle se fix kar liya ki kitne bande rukenge (compile-time boundary). <strong class="text-white">Dynamic memory (Heap)</strong> dosto ke sath outing jaisa hai—raste me jitne bande judte jayenge, hum raste mein hi unki seat book karwate chalenge (`new`/`delete` using Heap) runtime ke dauran.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: DLL Node Structure & Advantages (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Describe the node structure of a Doubly Linked List (DLL) and discuss its advantages over a Singly Linked List (SLL).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A **Doubly Linked List (DLL)** is a linear data structure where each node contains three fields: data, a pointer to the previous node, and a pointer to the next node.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px]">1. C++ DLL Node Representation:</span>
+                        <pre class="bg-slate-900 p-3 rounded text-emerald-400 leading-relaxed">
+struct DLLNode {
+    int data;          // Data segment
+    DLLNode* prev;     // Pointer to preceding node
+    DLLNode* next;     // Pointer to succeeding node
+};</pre>
+                        
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px] pt-2">2. Core Advantages of DLL over SLL:</span>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong class="text-white">Bidirectional Traversal:</strong> We can traverse both forward (using `next`) and backward (using `prev`). SLL only allows forward traversal.</li>
+                            <li><strong class="text-white">Efficient Deletion:</strong> Deleting a node in SLL requires finding its predecessor, which takes \(O(N)\) time. In DLL, the node has direct reference to its predecessor via `prev`, enabling \(O(1)\) deletion if the node pointer is known.</li>
+                            <li><strong class="text-white">Easier Node Insertion:</strong> We can easily insert a new node before a given node without traversing from the head.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> SLL ek unidirectional rasta hai—aap sirf aage ja sakte ho. Agar kisi element ko delete karna ho toh humein starting se traverse karke pichla node dhoondhna padta hai. <strong class="text-white">DLL (Doubly Linked List)</strong> mein har node ke paas pichle node ka address (`prev`) aur agle node ka address (`next`) dono hote hain, isiliye bidirectional driving asan ho jati hai aur deletion \(O(1)\) speed par ho jata hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: SLL Specific Position Insertion (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Write a complete, well-commented C++ algorithm/function to insert a node at a specific position \(k\) in a Singly Linked List (SLL).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected C++ Implementation:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <pre class="bg-slate-900 p-4 rounded text-emerald-400 overflow-x-auto leading-relaxed">
+struct Node {
+    int data;
+    Node* next;
+    Node(int val) : data(val), next(nullptr) {}
+};
+
+// Function to insert a node at position k (1-indexed)
+void insertAtPosition(Node*& head, int val, int k) {
+    Node* newNode = new Node(val); // Step 1: Allocate new node on Heap
+
+    // Step 2: Handle edge case: Insertion at the head (position k = 1)
+    if (k == 1) {
+        newNode->next = head; // Point new node next to current head
+        head = newNode;       // Update head to point to the new node
+        return;
+    }
+
+    // Step 3: Traverse to the (k-1)-th node
+    Node* temp = head;
+    for (int i = 1; temp != nullptr && i < k - 1; i++) {
+        temp = temp->next;
+    }
+
+    // Step 4: Handle case where position k exceeds list bounds
+    if (temp == nullptr) {
+        std::cout << "Invalid Position!" << std::endl;
+        delete newNode; // Free allocated memory to prevent memory leaks
+        return;
+    }
+
+    // Step 5: Adjust pointer links (ORDER IS CRUCIAL!)
+    newNode->next = temp->next; // Connect new node's next to the next node in line
+    temp->next = newNode;       // Point predecessor's next to the new node
+}</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> SLL ke beech mein node insert karte waqt hamesha pehle naye node ko aage connect karo (<code class="text-white">newNode->next = temp->next;</code>) aur fir pichle node ko naye node se link karo (<code class="text-white">temp->next = newNode;</code>). Agar aapne pichla link pehle tod diya, toh aage ki poori chain memory mein khogo jayegi aur dynamic data leakage ho jayega!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Memory Allocation Strategies (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Describe the First-Fit, Best-Fit, and Worst-Fit memory allocation strategies. Given a free memory list of blocks: 150 KB, 300 KB, 50 KB, and 200 KB, trace which block is allocated for a request of 120 KB using each strategy.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer & Allocation Trace:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">1. Explanation of Strategies:</strong>
+                            <ul class="list-disc list-inside space-y-1.5 pl-2">
+                                <li><strong class="text-white">First-Fit:</strong> Scans the free list from the head and allocates the **very first block** that is large enough. It is incredibly fast but leads to memory fragmentation at the beginning of the list.</li>
+                                <li><strong class="text-white">Best-Fit:</strong> Scans the entire list and allocates the **smallest block** that is large enough. This minimizes wasted space (internal fragmentation) but is slow because it has to search the entire list.</li>
+                                <li><strong class="text-white">Worst-Fit:</strong> Scans the entire list and allocates the **largest available block**, leaving a large remaining fragment that is still useful for other allocations.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-cyan-400 block mb-1">2. Tracing Proof for Request Size = 120 KB:</strong>
+                            <p class="text-slate-400 mt-1">Given Free List Blocks: [150 KB, 300 KB, 50 KB, 200 KB]</p>
+                            <ul class="list-decimal list-inside space-y-2 mt-2">
+                                <li><strong class="text-white">First-Fit:</strong> 
+                                    <br>Scans from the head. The first block is **150 KB**. Since \(150\text{ KB} \ge 120\text{ KB}\), it allocates **150 KB**.
+                                    <br><span class="text-emerald-400 font-bold">Remaining Internal Fragmentation</span> \(= 150 - 120 = 30\text{ KB}\).
+                                </li>
+                                <li><strong class="text-white">Best-Fit:</strong> 
+                                    <br>Scans all blocks to find the smallest block \(\ge 120\text{ KB}\). The candidate blocks are 150 KB, 300 KB, and 200 KB. The smallest among these is **150 KB**, so it allocates **150 KB**.
+                                    <br><span class="text-emerald-400 font-bold">Remaining Internal Fragmentation</span> \(= 150 - 120 = 30\text{ KB}\).
+                                </li>
+                                <li><strong class="text-white">Worst-Fit:</strong> 
+                                    <br>Scans all blocks to find the largest available block. The largest block is **300 KB**. Since \(300\text{ KB} \ge 120\text{ KB}\), it allocates **300 KB**.
+                                    <br><span class="text-emerald-400 font-bold">Remaining Internal Fragmentation</span> \(= 300 - 120 = 180\text{ KB}\).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Memory strategies ko parking space ki tarah samjho:
+                        <br>
+                        • <strong class="text-white">First-Fit (Fastest):</strong> Pehli khali jagah jo gadi ke size ki dikhi, wahan gadi thonk di (`150 KB`).
+                        <br>
+                        • <strong class="text-white">Best-Fit (Sasta):</strong> Poori parking dhoondi aur sabse tight fits space dhoondi jisme sabse kam jagah waste ho (`150 KB`).
+                        <br>
+                        • <strong class="text-white">Worst-Fit (Raja Size):</strong> Sabse bada space chunna taaki bachi hui space me ek aur choti car (process) baad mein khadi ho sake (`300 KB`).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Polynomial Addition using Linked List (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain how a single-variable polynomial can be represented using a Linked List. Write a complete, well-commented C++ algorithm/function to perform the addition of two polynomials.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Unlike arrays where sparse polynomials waste memory, a linked list represents only non-zero terms dynamically. Each node has three fields: **Coefficient (coeff)**, **Exponent (exp)**, and a **Next pointer**:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-purple-400 font-bold block uppercase">C++ Polynomial Addition Algorithm:</span>
+                        <pre class="bg-slate-900 p-4 rounded text-emerald-400 overflow-x-auto leading-relaxed">
+struct PolyNode {
+    int coeff;
+    int exp;
+    PolyNode* next;
+    PolyNode(int c, int e) : coeff(c), exp(e), next(nullptr) {}
+};
+
+// Function to add two polynomials represented as linked lists
+PolyNode* addPolynomials(PolyNode* poly1, PolyNode* poly2) {
+    PolyNode* dummy = new PolyNode(0, 0); // Dummy header node
+    PolyNode* temp = dummy;
+
+    while (poly1 != nullptr && poly2 != nullptr) {
+        if (poly1->exp > poly2->exp) {
+            // Case A: Exponent 1 is greater, copy Poly1 node
+            temp->next = new PolyNode(poly1->coeff, poly1->exp);
+            poly1 = poly1->next;
+        } else if (poly1->exp < poly2->exp) {
+            // Case B: Exponent 2 is greater, copy Poly2 node
+            temp->next = new PolyNode(poly2->coeff, poly2->exp);
+            poly2 = poly2->next;
+        } else {
+            // Case C: Exponents are equal, add coefficients
+            int sumCoeff = poly1->coeff + poly2->coeff;
+            if (sumCoeff != 0) { // Only store non-zero terms
+                temp->next = new PolyNode(sumCoeff, poly1->exp);
+            }
+            poly1 = poly1->next;
+            poly2 = poly2->next;
+        }
+        if (temp->next != nullptr) temp = temp->next;
+    }
+
+    // Append any remaining terms from either polynomial
+    while (poly1 != nullptr) {
+        temp->next = new PolyNode(poly1->coeff, poly1->exp);
+        poly1 = poly1->next;
+        temp = temp->next;
+    }
+    while (poly2 != nullptr) {
+        temp->next = new PolyNode(poly2->coeff, poly2->exp);
+        poly2 = poly2->next;
+        temp = temp->next;
+    }
+
+    PolyNode* resultHead = dummy->next;
+    delete dummy; // Deallocate dummy header node
+    return resultHead;
+}</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Polynomial addition algorithm standard merge sort logic par chalta hai. Hum dono polynomials ke head pointers se traverse karte hain. Agar exponents mismatch hain, toh bade power wale node ko copy karte hain. Agar exponents match hain, toh dono ke coefficients ko add karke result node bante hain, aur pointer ko aage badha dete hain.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE PLACEMENT STRATEGY SIMULATOR -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Dynamic Memory Placement Strategy Simulator</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter your available memory partition blocks (comma-separated, e.g. `150, 300, 50, 200`) and the target request size to instantly trace and resolve the allocation, formatted step-by-step for university answers sheets.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">MEMORY BLOCKS LIST (KB, comma-separated)</label>
+                        <input id="inputBlocks" type="text" value="150, 300, 50, 200" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runPlacementSim()">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">REQUEST SIZE (KB)</label>
+                        <input id="inputRequest" type="number" value="120" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 text-center font-bold" oninput="runPlacementSim()">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">PLACEMENT STRATEGY</label>
+                        <select id="selectStrategy" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400 font-bold" onchange="runPlacementSim()">
+                            <option value="first">First-Fit (First compliant block)</option>
+                            <option value="best" selected>Best-Fit (Smallest compliant block)</option>
+                            <option value="worst">Worst-Fit (Largest available block)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Blocks visualization row -->
+                <div class="mb-6">
+                    <span class="text-[9px] font-bold text-slate-500 block uppercase font-mono-tech mb-3">Live Memory Partition blocks visualization</span>
+                    <div id="memoryVisualRow" class="flex flex-wrap gap-4 font-mono-tech text-xs">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Solver Output display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED UNIVERSITY EXAM ANSWERS SHEETS:</span>
+                    <div id="solPlacementTrace" class="text-slate-400 space-y-2 leading-relaxed">
+                        <!-- Trace steps populated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 LINKED LISTS EXAM CONSOLE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-rose-400 font-bold">REVISIONS ACTIVE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // Memory Placement Strategy Simulator Logic
+        function runPlacementSim() {
+            const blockStr = document.getElementById('inputBlocks').value || '150, 300, 50, 200';
+            const requestVal = parseInt(document.getElementById('inputRequest').value) || 120;
+            const strategy = document.getElementById('selectStrategy').value;
+
+            // Clean list inputs
+            let blocks = blockStr.split(',').map(b => parseInt(b.trim())).filter(b => !isNaN(b));
+            if (blocks.length === 0) return;
+
+            let allocatedIdx = -1;
+            let traceHtml = "";
+
+            if (strategy === 'first') {
+                // First Fit: Find first block >= request
+                traceHtml += `<div><strong>Strategy: First-Fit</strong></div><div class="pl-2 border-l border-slate-800 mt-1">`;
+                for (let i = 0; i < blocks.length; i++) {
+                    traceHtml += `<div>&bull; Scan block index ${i} (${blocks[i]} KB): `;
+                    if (blocks[i] >= requestVal) {
+                        allocatedIdx = i;
+                        traceHtml += `<span class="text-emerald-400 font-bold">Allocated!</span> (Fits request \(${requestVal} \\text{ KB} \\le ${blocks[i]} \\text{ KB}\))</div>`;
+                        break;
+                    } else {
+                        traceHtml += `<span class="text-rose-400 font-bold">Skipped</span> (Block is too small)</div>`;
+                    }
+                }
+                traceHtml += `</div>`;
+            } 
+            else if (strategy === 'best') {
+                // Best Fit: Find smallest block >= request
+                traceHtml += `<div><strong>Strategy: Best-Fit</strong></div><div class="pl-2 border-l border-slate-800 mt-1">`;
+                let bestIdx = -1;
+                let minFrag = Infinity;
+
+                for (let i = 0; i < blocks.length; i++) {
+                    if (blocks[i] >= requestVal) {
+                        let frag = blocks[i] - requestVal;
+                        traceHtml += `<div>&bull; Block index ${i} (${blocks[i]} KB) fits: Potential fragmentation is \( ${blocks[i]} - ${requestVal} = ${frag} \\text{ KB} \)</div>`;
+                        if (frag < minFrag) {
+                            minFrag = frag;
+                            bestIdx = i;
+                        }
+                    } else {
+                        traceHtml += `<div>&bull; Block index ${i} (${blocks[i]} KB): <span class="text-rose-400">Skipped</span> (Block is too small)</div>`;
+                    }
+                }
+
+                if (bestIdx !== -1) {
+                    allocatedIdx = bestIdx;
+                    traceHtml += `<div class="mt-2 text-emerald-400 font-bold">&bull; Decision: Allocate Block index ${bestIdx} (${blocks[bestIdx]} KB) since it minimizes fragmentation.</div>`;
+                }
+                traceHtml += `</div>`;
+            } 
+            else if (strategy === 'worst') {
+                // Worst Fit: Find largest block >= request
+                traceHtml += `<div><strong>Strategy: Worst-Fit</strong></div><div class="pl-2 border-l border-slate-800 mt-1">`;
+                let worstIdx = -1;
+                let maxFrag = -1;
+
+                for (let i = 0; i < blocks.length; i++) {
+                    if (blocks[i] >= requestVal) {
+                        let frag = blocks[i] - requestVal;
+                        traceHtml += `<div>&bull; Block index ${i} (${blocks[i]} KB) fits: Remaining fragmentation is \( ${blocks[i]} - ${requestVal} = ${frag} \\text{ KB} \)</div>`;
+                        if (frag > maxFrag) {
+                            maxFrag = frag;
+                            worstIdx = i;
+                        }
+                    } else {
+                        traceHtml += `<div>&bull; Block index ${i} (${blocks[i]} KB): <span class="text-rose-400">Skipped</span> (Block is too small)</div>`;
+                    }
+                }
+
+                if (worstIdx !== -1) {
+                    allocatedIdx = worstIdx;
+                    traceHtml += `<div class="mt-2 text-emerald-400 font-bold">&bull; Decision: Allocate Block index ${worstIdx} (${blocks[worstIdx]} KB) since it leaves the largest remaining fragment.</div>`;
+                }
+                traceHtml += `</div>`;
+            }
+
+            // Append Final Result and math proof
+            if (allocatedIdx !== -1) {
+                let blockChosen = blocks[allocatedIdx];
+                let fragmentation = blockChosen - requestVal;
+                traceHtml += `
+                    <div class="border-t border-slate-900 pt-3 mt-3 font-bold text-white text-xs">
+                        $$ \\text{Physical Allocation Result: Block Index } ${allocatedIdx} \\text{ (${blockChosen} KB)} $$
+                        $$ \\text{Internal Fragmentation} = \\text{Block Size} - \\text{Request} = ${blockChosen} - ${requestVal} = ${fragmentation} \\text{ KB} $$
+                    </div>
+                `;
+            } else {
+                traceHtml += `<div class="mt-3 text-rose-500 font-bold">$$ \\text{Error: No available blocks large enough to satisfy } ${requestVal} \\text{ KB request!} $$</div>`;
+            }
+
+            document.getElementById('solPlacementTrace').innerHTML = traceHtml;
+
+            // Render on-screen Blocks visualizer
+            const row = document.getElementById('memoryVisualRow');
+            row.innerHTML = '';
+
+            blocks.forEach((size, idx) => {
+                let borderStyle = "border-slate-800 bg-slate-900/60";
+                let textStyle = "text-slate-400";
+                let labelStyle = "text-slate-600";
+
+                if (idx === allocatedIdx) {
+                    borderStyle = "border-emerald-500 bg-emerald-950/20 shadow-[0_0_15px_rgba(16,185,129,0.15)]";
+                    textStyle = "text-emerald-400 font-bold";
+                    labelStyle = "text-emerald-500 font-bold";
+                } else if (size < requestVal) {
+                    borderStyle = "border-rose-950 bg-rose-950/10 opacity-40";
+                    textStyle = "text-rose-500/80 line-through";
+                    labelStyle = "text-rose-700/80";
+                }
+
+                row.innerHTML += `
+                    <div class="p-4 rounded-xl border flex flex-col items-center w-24 text-center transition-all ${borderStyle}">
+                        <span class="text-[9px] ${labelStyle}">INDEX ${idx}</span>
+                        <span class="text-xs ${textStyle} mt-1">${size} KB</span>
+                    </div>
+                `;
+            });
+
+            // Re-render math
+            MathJax.typesetPromise();
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            runPlacementSim();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Compare Static Memory Allocation and Dynamic Memory Allocation with reference to C plus plus .", "start_ms": 0, "end_ms": 7824}, {"element_id": "a1", "text": "Answer: Memory allocation in C plus plus differs in terms of time, size, and system storage partitions: PARAMETER STATIC ALLOCATION DYNAMIC ALLOCATION Memory Area Allocated in the **Stack** partition. Allocated in the **Heap** partition. Allocation Time Occurs at **Compile minus time**. Occurs at **Run minus time** (during execution). Operator over Functions Standard variables declaration (e.g. int arr [ 100 ] ;). Uses new & delete operators in C plus plus (or malloc() & free()). Size Flexibility Fixed size. Cannot grow or shrink. Highly flexible. Allocated size can be adjusted dynamically. Hinglish Concept: Static memory (Stack) bilkul hotel room booking jaisa hai jahan aapne pehle se fix kar liya ki kitne bande rukenge (compile minus time boundary). Dynamic memory (Heap) dosto ke sath outing jaisa hai—raste me jitne bande judte jayenge, hum raste mein hi unki seat book karwate chalenge (`new` over `delete` using Heap) runtime ke dauran.", "start_ms": 8824, "end_ms": 78112}, {"element_id": "q2", "text": "Question 2: Describe the node structure of a Doubly Linked List (DLL) and discuss its advantages over a Singly Linked List (SLL).", "start_ms": 79612, "end_ms": 89308}, {"element_id": "a2", "text": "Answer: A **Doubly Linked List (DLL)** is a linear data structure where each node contains three fields: data, a pointer to the previous node, and a pointer to the next node. 1. C plus plus DLL Node Representation: struct DLLNode int data; over over Data segment DLLNode* prev; over over Pointer to preceding node DLLNode* next; over over Pointer to succeeding node ; 2. Core Advantages of DLL over SLL: Bidirectional Traversal: We can traverse both forward (using `next`) and backward (using `prev`). SLL only allows forward traversal. Efficient Deletion: Deleting a node in SLL requires finding its predecessor, which takes O(N) time. In DLL, the node has direct reference to its predecessor via `prev`, enabling O(1) deletion if the node pointer is known. Easier Node Insertion: We can easily insert a new node before a given node without traversing from the head. Hinglish Concept: SLL ek unidirectional rasta hai—aap sirf aage ja sakte ho. Agar kisi element ko delete karna ho toh humein starting se traverse karke pichla node dhoondhna padta hai. DLL (Doubly Linked List) mein har node ke paas pichle node ka address (`prev`) aur agle node ka address (`next`) dono hote hain, isiliye bidirectional driving asan ho jati hai aur deletion O(1) speed par ho jata hai.", "start_ms": 90308, "end_ms": 187004}, {"element_id": "q3", "text": "Question 3: Write a complete, well minus commented C plus plus algorithm over function to insert a node at a specific position k in a Singly Linked List (SLL).", "start_ms": 188504, "end_ms": 200504}, {"element_id": "a3", "text": "Answer: Expected C plus plus Implementation: struct Node int data; Node* next; Node(int val) : data(val), next(nullptr) ; over over Function to insert a node at position k (1 minus indexed) void insertAtPosition(Node*& head, int val, int k) Node* newNode equals new Node(val); over over Step 1: Allocate new node on Heap over over Step 2: Handle edge case: Insertion at the head (position k equals 1) if (k equals equals 1) newNode minus >next equals head; over over Point new node next to current head head equals newNode; over over Update head to point to the new node return; over over Step 3: Traverse to the (k minus 1) minus th node Node* temp equals head; for (int i equals 1; temp ! equals nullptr && i < k minus 1; i plus plus ) temp equals temp minus >next; over over Step 4: Handle case where position k exceeds list bounds if (temp equals equals nullptr) std::cout << \"Invalid Position!\" << std::endl; delete newNode; over over Free allocated memory to prevent memory leaks return; over over Step 5: Adjust pointer links (ORDER IS CRUCIAL!) newNode minus >next equals temp minus >next; over over Connect new node's next to the next node in line temp minus >next equals newNode; over over Point predecessor's next to the new node Hinglish Concept: SLL ke beech mein node insert karte waqt hamesha pehle naye node ko aage connect karo (newNode minus >next equals temp minus >next;) aur fir pichle node ko naye node se link karo (temp minus >next equals newNode;). Agar aapne pichla link pehle tod diya, toh aage ki poori chain memory mein khogo jayegi aur dynamic data leakage ho jayega!", "start_ms": 201504, "end_ms": 325200}, {"element_id": "q4", "text": "Question 4: Describe the First minus Fit, Best minus Fit, and Worst minus Fit memory allocation strategies. Given a free memory list of blocks: 150 KB, 300 KB, 50 KB, and 200 KB, trace which block is allocated for a request of 120 KB using each strategy.", "start_ms": 326700, "end_ms": 350244}, {"element_id": "a4", "text": "Answer: Expected Exam Answer & Allocation Trace: 1. Explanation of Strategies: First minus Fit: Scans the free list from the head and allocates the **very first block** that is large enough. It is incredibly fast but leads to memory fragmentation at the beginning of the list. Best minus Fit: Scans the entire list and allocates the **smallest block** that is large enough. This minimizes wasted space (internal fragmentation) but is slow because it has to search the entire list. Worst minus Fit: Scans the entire list and allocates the **largest available block**, leaving a large remaining fragment that is still useful for other allocations. 2. Tracing Proof for Request Size equals 120 KB: Given Free List Blocks: [ 150 KB, 300 KB, 50 KB, 200 KB ] First minus Fit: Scans from the head. The first block is **150 KB**. Since 150 KB greater than or equal to 120 KB , it allocates **150 KB**. Remaining Internal Fragmentation equals 150 minus 120 equals 30 KB . Best minus Fit: Scans all blocks to find the smallest block greater than or equal to 120 KB . The candidate blocks are 150 KB, 300 KB, and 200 KB. The smallest among these is **150 KB**, so it allocates **150 KB**. Remaining Internal Fragmentation equals 150 minus 120 equals 30 KB . Worst minus Fit: Scans all blocks to find the largest available block. The largest block is **300 KB**. Since 300 KB greater than or equal to 120 KB , it allocates **300 KB**. Remaining Internal Fragmentation equals 300 minus 120 equals 180 KB . Hinglish Concept: Memory strategies ko parking space ki tarah samjho: • First minus Fit (Fastest): Pehli khali jagah jo gadi ke size ki dikhi, wahan gadi thonk di (`150 KB`). • Best minus Fit (Sasta): Poori parking dhoondi aur sabse tight fits space dhoondi jisme sabse kam jagah waste ho (`150 KB`). • Worst minus Fit (Raja Size): Sabse bada space chunna taaki bachi hui space me ek aur choti car (process) baad mein khadi ho sake (`300 KB`).", "start_ms": 351244, "end_ms": 514540}, {"element_id": "q5", "text": "Question 5: Explain how a single minus variable polynomial can be represented using a Linked List. Write a complete, well minus commented C plus plus algorithm over function to perform the addition of two polynomials.", "start_ms": 516040, "end_ms": 531280}, {"element_id": "a5", "text": "Answer: Unlike arrays where sparse polynomials waste memory, a linked list represents only non minus zero terms dynamically. Each node has three fields: **Coefficient (coeff)**, **Exponent (exp)**, and a **Next pointer**: C plus plus Polynomial Addition Algorithm: struct PolyNode int coeff; int exp; PolyNode* next; PolyNode(int c, int e) : coeff(c), exp(e), next(nullptr) ; over over Function to add two polynomials represented as linked lists PolyNode* addPolynomials(PolyNode* poly1, PolyNode* poly2) PolyNode* dummy equals new PolyNode(0, 0); over over Dummy header node PolyNode* temp equals dummy; while (poly1 ! equals nullptr && poly2 ! equals nullptr) if (poly1 minus >exp > poly2 minus >exp) over over Case A: Exponent 1 is greater, copy Poly1 node temp minus >next equals new PolyNode(poly1 minus >coeff, poly1 minus >exp); poly1 equals poly1 minus >next; else if (poly1 minus >exp < poly2 minus >exp) over over Case B: Exponent 2 is greater, copy Poly2 node temp minus >next equals new PolyNode(poly2 minus >coeff, poly2 minus >exp); poly2 equals poly2 minus >next; else over over Case C: Exponents are equal, add coefficients int sumCoeff equals poly1 minus >coeff plus poly2 minus >coeff; if (sumCoeff ! equals 0) over over Only store non minus zero terms temp minus >next equals new PolyNode(sumCoeff, poly1 minus >exp); poly1 equals poly1 minus >next; poly2 equals poly2 minus >next; if (temp minus >next ! equals nullptr) temp equals temp minus >next; over over Append any remaining terms from either polynomial while (poly1 ! equals nullptr) temp minus >next equals new PolyNode(poly1 minus >coeff, poly1 minus >exp); poly1 equals poly1 minus >next; temp equals temp minus >next; while (poly2 ! equals nullptr) temp minus >next equals new PolyNode(poly2 minus >coeff, poly2 minus >exp); poly2 equals poly2 minus >next; temp equals temp minus >next; PolyNode* resultHead equals dummy minus >next; delete dummy; over over Deallocate dummy header node return resultHead; Hinglish Concept: Polynomial addition algorithm standard merge sort logic par chalta hai. Hum dono polynomials ke head pointers se traverse karte hain. Agar exponents mismatch hain, toh bade power wale node ko copy karte hain. Agar exponents match hain, toh dono ke coefficients ko add karke result node bante hain, aur pointer ko aage badha dete hain.", "start_ms": 532280, "end_ms": 737120}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

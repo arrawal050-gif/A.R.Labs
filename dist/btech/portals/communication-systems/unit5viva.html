@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5 CS Viva - Oral Q&A Console</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- MathJax for gorgeous LaTeX formulas -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              dark: '#020617',
+              panel: '#0f172a',
+              border: '#334155',
+              neon: '#10b981',
+              cyan: '#06b6d4',
+              blue: '#3b82f6',
+              purple: '#8b5cf6',
+              accent: '#f43f5e',
+              slate: '#64748b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.5);
+    }
+
+    .scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+          rgba(0, 0, 0, 0.12) 50%);
+      background-size: 100% 4px;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+  <!-- Subtle Background Network Grid overlay -->
+  <div
+    class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+    <!-- Navigation Breadcrumbs Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-mono-tech text-rose-400 mb-1">
+          <a href="index.html" class="hover:text-rose-300 transition-colors">DASHBOARD</a>
+          <span class="text-slate-600">/</span>
+          <span class="text-slate-500">UNIT V (CS)</span>
+          <span class="text-slate-600">/</span>
+          <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+        </div>
+        <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-rose-400 to-pink-500">
+          Unit V: Information Theory Oral Viva Prep
+        </h1>
+      </div>
+      <!-- Quick Hub Links -->
+      <div class="flex flex-wrap gap-2">
+        <a href="unit5detailed.html"
+          class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+          STUDY</a>
+        <a href="unit5exam.html"
+          class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+          REVISION</a>
+      </div>
+    </header>
+
+    <!-- VIRTUAL EXAMINER INTERFACE -->
+    <section class="mb-8">
+      <div
+        class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+        <div
+          class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-rose-950 border-2 border-rose-500 text-rose-400 font-bold text-lg">
+          <span>Prof</span>
+          <span
+            class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-200 font-mono-tech">External Examiner: </h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+            "Welcome to your Information Theory evaluation. I will be checking if you can explain entropy limits, binary
+            prefix codes, and the mathematics of systematic Linear Block Codes. Let's start. Make sure to mention key
+            formulas and limits."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+    <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+      <button onclick="filterViva('all')" id="tab-all"
+        class="px-4 py-2 rounded-lg bg-rose-500 text-black shadow-lg">Show All</button>
+      <button onclick="filterViva('information')" id="tab-information"
+        class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Information
+        & Capacity</button>
+      <button onclick="filterViva('source')" id="tab-source"
+        class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Source
+        Coding</button>
+      <button onclick="filterViva('channel')" id="tab-channel"
+        class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Channel
+        Coding</button>
+    </section>
+
+    <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+    <section class="mb-8">
+      <div
+        class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h4 class="text-xs font-bold text-white font-mono-tech">CS VIVA PERFORMANCE SCORECARD</h4>
+          <p class="text-[11px] text-slate-500">Check off questions as you answer them correctly to update your
+            estimated viva grade.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-rose-500 text-rose-400 font-mono-tech text-xs font-bold"
+            id="txtScore">
+            0 / 10
+          </div>
+          <div class="text-left font-mono-tech">
+            <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+            <span id="txtGradeLabel" class="text-xs font-bold text-red-500 animate-pulse">UNPREPARED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+    <main class="space-y-4" id="vivaContainer">
+
+      <!-- Q1: Information Content definition -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="information">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(1)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q1</span>
+            <h4 class="text-sm font-bold text-slate-200">How do you define self-information mathematically? What is its
+              relationship with event probability?</h4>
+          </div>
+          <span id="arrow-1"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-1"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>The information content $I(x_i)$ of a discrete message $x_i$ is inversely proportional to its probability
+              of occurrence $p(x_i)$. It is defined mathematically using a logarithmic base of 2 (unit: bits):</p>
+            <p class="text-center font-bold text-slate-200">$$I(x_i) = \log_2\left(\frac{1}{p(x_i)}\right) = -\log_2
+              p(x_i)$$</p>
+            <p><strong>Key Properties:</strong></p>
+            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+              <li>If $p(x_i) = 1$ (certain event), $I(x_i) = 0$ bits. No new information is gained.</li>
+              <li>If $p(x_i) = 0$ (impossible event), $I(x_i) \to \infty$ bits. Maximum uncertainty or "surprise"
+                occurs.</li>
+              <li>If two events are independent, their joint information is the sum of their individual
+                self-informations: $I(x_i y_j) = I(x_i) + I(y_j)$.</li>
+            </ul>
+          </div>
+
+          <!-- Hinglish Box -->
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Information content seedhe-seedhe <strong
+              class="text-white">"surprise element"</strong> par depend karta hai. Agar koi kaam hamesha hota hai
+            (probability = 1), jaise "kal subah suraj ugayega", toh usse koi nayi baat pata nahi chalti (information =
+            0). Lekin agar koi aisi cheez ho jaye jiske chance bohot kam the (low probability), jaise "Indore mein baraf
+            giri", toh iski information content bohot high hogi kyunki surprise element maximum hai!
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(1, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2: Entropy definition and limits -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="information">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(2)">
+          <div class="flex items-center gap-3">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q2</span>
+            <h4 class="text-sm font-bold text-slate-200">What is Entropy? Under what condition is it maximized?</h4>
+          </div>
+          <span id="arrow-2"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-2"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p><strong>Entropy $H(X)$</strong> is the mathematical expectation (average value) of the self-information
+              of all symbols emitted by a discrete memoryless source $X$:</p>
+            <p class="text-center font-bold text-slate-200">$$H(X) = E[I(x_i)] = -\sum_{i=1}^{M} p_i \log_2 p_i \quad
+              \text{bits/symbol}$$</p>
+            <p><strong>Maximized Condition:</strong> Entropy is maximized when all $M$ symbols are **equiprobable**
+              (i.e., $p_i = 1/M$ for all $i$). Under this condition, the maximum entropy is:</p>
+            <p class="text-center font-bold text-cyan-400">$$H_{\max} = \log_2 M \quad \text{bits/symbol}$$</p>
+            <p>For a binary source ($M = 2$), $H_{\max} = \log_2(2) = 1$ bit/symbol when $p_1 = p_2 = 0.5$.</p>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Entropy kisi source ki **average uncertainty** hoti hai. Agar
+            humein pehle se hi pata hai ki kaunsa symbol aane wala hai, toh entropy zero hogi. Sabse zyada suspense tab
+            hota hai jab saare symbols ke aane ke chances ekdum barabar hain (\(p = 1/M\)), isiliye tab source ki
+            average entropy maximum (\(H_{\max} = \log_2 M\)) hoti hai.
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(2, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3: Information Rate -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="information">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(3)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q3</span>
+            <h4 class="text-sm font-bold text-slate-200">Define Information Rate ($R$). How is it related to average
+              symbol transmission speed ($r$)?</h4>
+          </div>
+          <span id="arrow-3"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-3"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>The **Information Rate ($R$)** represents the average amount of information transmitted per unit time
+              (seconds). It is calculated as the product of the average symbol transmission rate ($r$, in symbols/sec)
+              and the source entropy ($H$, in bits/symbol):</p>
+            <p class="text-center font-bold text-slate-200">$$R = r \cdot H \quad \text{bits/second (bps)}$$</p>
+            <p><strong>Physical Significance:</strong> Even if a transmitter sends symbols very fast (large $r$), the
+              actual information rate $R$ will be low if the symbols carry highly repetitive or redundant data
+              (resulting in low $H$).</p>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Agar aap ek phone call par bohot tezi se baat kar rahe ho (symbol
+            speed $r$ is high), par aap sirf a-b-c-a-b-c hi repeat kar rahe ho, toh aapki baaton ka average message
+            weight (entropy $H$) zero ke barabar hoga. Information Rate $R$ tabhi badhega jab aapki baat karne ki speed
+            to tezi ho hi, sath hi har word naya aur unpredictably content-heavy ho!
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(3, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4: Shannon-Hartley Theorem and Tradeoff -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="information">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(4)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q4</span>
+            <h4 class="text-sm font-bold text-slate-200">State the Shannon-Hartley Theorem. Explain the trade-off
+              between Bandwidth and SNR.</h4>
+          </div>
+          <span id="arrow-4"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-4"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>The **Shannon-Hartley Theorem** defines the maximum theoretical error-free data transmission rate
+              (Channel Capacity, $C$) over a continuous channel of bandwidth $B$ (Hz) in the presence of additive white
+              Gaussian noise (AWGN) of signal power $S$ and noise power $N$:</p>
+            <p class="text-center font-bold text-slate-200">$$C = B \log_2\left(1 + \frac{S}{N}\right) \quad
+              \text{bits/second}$$</p>
+            <p><strong>The Bandwidth-SNR Trade-off:</strong></p>
+            <p>To maintain a constant channel capacity $C$, you can swap bandwidth for Signal-to-Noise Ratio (SNR):</p>
+            <ul class="list-disc list-inside space-y-1 pl-2 text-slate-400">
+              <li>You can transmit data over a narrower bandwidth ($B$) if you increase the signal transmission power to
+                achieve a high SNR.</li>
+              <li>Conversely, you can use low transmission power (low SNR) if you spread the signal over a wider
+                bandwidth ($B$), a technique widely leveraged in spread-spectrum communication (e.g., CDMA, GPS).</li>
+            </ul>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Shannon's capacity formula ye batata hai ki kisi bhi noisy channel
+            se maximum kitne speed par bina error ke data bheja ja sakta hai. Isme Bandwidth ($B$) aur $S/N$ (Signal
+            Power to Noise ratio) ka trade-off hota hai. Agar aapke paas signal power kam hai, toh aap bade bandwidth
+            wali broad signal space use kar lo data bhejney ke liye (CDMA/GPS technique). Aur agar bandwidth kam hai,
+            toh high signal power dalke high SNR ke help se data bhej do!
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(4, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5: Shannon Limit on infinite bandwidth -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="information">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(5)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q5</span>
+            <h4 class="text-sm font-bold text-slate-200">What is the Shannon Limit for a channel with infinite
+              bandwidth? Prove its value.</h4>
+          </div>
+          <span id="arrow-5"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-5"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>It is a common misconception that increasing bandwidth to infinity ($B \to \infty$) yields infinite
+              channel capacity. According to the Shannon-Hartley theorem, as $B$ increases, the thermal noise power $N =
+              N_0 B$ also increases. This establishes a strict physical upper bound known as the **Shannon Limit**:</p>
+            <p>Let's derive this limit using the mathematical identity $\lim_{x \to 0} (1+x)^{1/x} = e$:</p>
+            <div class="bg-slate-900 p-3 rounded border border-slate-850 space-y-2">
+              <p>$$C = B \log_2 \left( 1 + \frac{S}{N_0 B} \right)$$</p>
+              <p>Multiply and divide the exponent by $\frac{S}{N_0 B}$:</p>
+              <p>$$C = B \cdot \frac{S}{N_0 B} \log_2 \left( 1 + \frac{S}{N_0 B} \right)^{\frac{N_0 B}{S}} =
+                \frac{S}{N_0} \log_2 \left( 1 + \frac{S}{N_0 B} \right)^{\frac{N_0 B}{S}}$$</p>
+              <p>Taking the limit as $B \to \infty$, the term $\frac{S}{N_0 B} \to 0$. Therefore:</p>
+              <p class="text-center font-bold text-cyan-400">$$\lim_{B \to \infty} C = \frac{S}{N_0} \log_2(e) \approx
+                1.44 \frac{S}{N_0}$$</p>
+            </div>
+            <p>This proves that the maximum capacity of a channel with infinite bandwidth is strictly capped at **$1.44
+              \frac{S}{N_0}$** bps.</p>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Kuch log sochte hain ki bandwidth infinite karne se channel
+            capacity bhi infinite ho jayegi. Par aisa nahi hota! Bandwidth badhane se, raste mein noise power ($N = N_0
+            B$) bhi badhti jati hai. Isiliye channel capacity infinite hone ke bajaye ek strict limit par aakar freeze
+            ho jati hai, jise **Shannon Limit** kehte hain aur iski mathematical boundary <strong
+              class="text-white">\(1.44 \frac{S}{N_0}\)</strong> hoti hai.
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(5, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6: Source Coding vs Channel Coding -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="source">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(6)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q6</span>
+            <h4 class="text-sm font-bold text-slate-200">How do the objectives of Source Coding differ from Channel
+              Coding?</h4>
+          </div>
+          <span id="arrow-6"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-6"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>Source coding and Channel coding operate with opposing, complementary objectives within the transmitter
+              pipeline:</p>
+            <ul class="list-disc list-inside space-y-2 text-slate-400">
+              <li><strong class="text-white">Source Coding (Goal: Compression):</strong> Removes redundant, repetitive
+                data bits from the source to compress the payload. This reduces overall bit rates and saves transmission
+                bandwidth.
+                <br><span class="text-cyan-400">Key Algorithms:</span> Huffman Coding, Shannon-Fano, Lempel-Ziv.
+              </li>
+              <li><strong class="text-white">Channel Coding (Goal: Error Control):</strong> Systematically injects
+                structured, redundant parity bits into the compressed data block. This allows the receiver to detect and
+                correct transmission errors caused by channel noise.
+                <br><span class="text-cyan-400">Key Algorithms:</span> Linear Block Codes (LBC), Cyclic Codes,
+                Convolutional Codes.
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong>
+            • <strong class="text-white">Source Coding (WinRAR zip):</strong> Iska kaam hai fuzool space bachana. Yeh
+            data se saare repeated bits nikal kar use tight compress kar deta hai taaki kam bandwidth lage.
+            <br>
+            • <strong class="text-white">Channel Coding (Bubble Wrap):</strong> Compressed data noise se jaldi tut sakta
+            hai (corrupt ho sakta hai). Isliye raste mein protection ke liye hum iske upar systematically extra bits
+            lapet dete hain (like wrapping glass with bubble wrap) taaki raste me humare data bits safe rahein aur
+            damage detect ho sake.
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(6, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7: Huffman prefix coding properties -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="source">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(7)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q7</span>
+            <h4 class="text-sm font-bold text-slate-200">Why is Huffman Coding called a variable-length prefix code? Why
+              is this property important?</h4>
+          </div>
+          <span id="arrow-7"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-7"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p><strong>1. Variable-Length:</strong> Huffman coding assigns shorter binary codewords to highly probable
+              symbols, and longer codewords to rare symbols. This optimizes compression by minimizing the average
+              codeword length ($L = \sum p_i l_i$).</p>
+            <p><strong>2. Prefix Property:</strong> A code is called a prefix code if **no codeword is a prefix of
+              another valid codeword**. For example, if '01' is a valid codeword, no other codeword in the set can start
+              with '01' (such as '011' or '010').</p>
+            <p><strong>3. Importance (Instantaneous Decoding):</strong> The prefix property guarantees that the coded
+              bitstream is **uniquely and instantaneously decodable**. The receiver can decode incoming serial bits on
+              the fly without waiting for the entire block or needing extra comma spacer bits between words.</p>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Huffman code ko variable-length isliye bolte hain kyunki jo symbol
+            baar-baar aata hai (high probability), use hum chota code dete hain, aur jo kabhi-kabhi aata hai, use bada
+            code. Ise **Prefix Code** isliye kehte hain taaki decoding ke waqt koi confusion na ho. Agar '0' ek symbol
+            ka code hai, toh kisi aur code ki shuruaat '0' se nahi ho sakti (like '01'). Isse receiver binā kisi delay
+            ya gap ke serial stream se directly symbols instantaneously pehchan leta hai!
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(7, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8: Systematic Block codes matrices structures -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="channel">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(8)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q8</span>
+            <h4 class="text-sm font-bold text-slate-200">What is a systematic Linear Block Code? Explain the structure
+              of its Generator and Parity Check matrices.</h4>
+          </div>
+          <span id="arrow-8"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-8"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>A block code is **systematic** if the generated $n$-bit codeword can be partitioned into two distinct
+              segments: the unchanged $k$-bit message segment followed directly by the $(n-k)$ parity check bits: $C =
+              [M \mid P]$.</p>
+            <p>To implement this systematically, the Generator ($G$) and Parity Check ($H$) matrices must be structured
+              as follows:</p>
+            <ul class="list-disc list-inside space-y-3 text-slate-400 pl-1">
+              <li><strong class="text-white">Systematic Generator Matrix $G$ (dimension $k \times n$):</strong>
+                <p class="pl-4">Used to encode message $M$ into codeword $C = M \cdot G$. Structured as an identity
+                  matrix ($I_k$) appended with parity submatrix ($P$):</p>
+                <p class="text-center font-bold">$$G = [I_k \mid P]$$</p>
+              </li>
+              <li><strong class="text-white">Systematic Parity Check Matrix $H$ (dimension $(n-k) \times n$):</strong>
+                <p class="pl-4">Used by the receiver to verify the received vector. Structured as the transpose of the
+                  parity submatrix ($P^T$) appended with an identity matrix of size $(n-k)$:</p>
+                <p class="text-center font-bold">$$H = [P^T \mid I_{n-k}]$$</p>
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Systematic block code ka matlab hai data bilkul saaf dikhe—pehle
+            $k$-bits message hoga, uske baad parity protection bits. Is setup ke liye Generator matrix me pehle <strong
+              class="text-white">Identity matrix ($I_k$)</strong> lagakar parity submatrix $P$ chipkate hain: $G = [I
+            \mid P]$. Parity check matrix $H$ mein iska transposition $P^T$ pehle aur Identity matrix baad mein lagate
+            hain: $H = [P^T \mid I]$.
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(8, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9: Syndrome Decoding -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="channel">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(9)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q9</span>
+            <h4 class="text-sm font-bold text-slate-200">What is the "Syndrome" ($S$)? How does it detect and localize
+              transmission errors?</h4>
+          </div>
+          <span id="arrow-9"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-9"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>The **Syndrome ($S$)** is an $(n-k)$-bit vector computed by the receiver to detect errors in the received
+              codeword vector $R = C \oplus E$ (where $E$ is the channel error vector):</p>
+            <p class="text-center font-bold text-slate-200">$$S = R \cdot H^T \quad \text{(modulo-2 arithmetic)}$$</p>
+            <p><strong>Error Detection and Localization Mechanics:</strong></p>
+            <ul class="list-disc list-inside space-y-2 text-slate-400 pl-1">
+              <li>1. Substituting $R = C \oplus E$ into the syndrome equation:
+                $$S = (C \oplus E) H^T = C H^T \oplus E H^T$$
+              </li>
+              <li>2. Because any valid codeword satisfies $C H^T = 0$, the syndrome depends strictly on the channel
+                noise error:
+                <p class="text-center font-bold text-cyan-400">$$S = E \cdot H^T$$</p>
+              </li>
+              <li>3. If **$S = 0$**, the received block has no detectable errors.</li>
+              <li>4. If **$S \ne 0$**, errors are present. In single-bit error scenarios, the syndrome vector $S$
+                matches a specific **column of $H$ (or row of $H^T$)**. The matching row index tells the receiver
+                exactly which bit was flipped, allowing immediate bit correction.</li>
+            </ul>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Syndrome bilkul medical checkup ke reports jaisa hai. Agar report
+            clear hai ($S = 0$), toh data bilkul thik hai. Agar report zero nahi hai ($S \ne 0$), toh error (disease)
+            pakka hai. Syndrome ka binary pattern $S$ match karta hai parity check matrix $H^T$ ke rows ke sath. Jis row
+            index se report match kar jaye, samajh lo error usi bit me hua hai! Bus use flip (0 ka 1, ya 1 ka 0) kar do
+            aur data disease-free (corrected) ho jata hai!
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(9, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10: Hamming distance capabilities limits -->
+      <div
+        class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-rose-500/20"
+        data-category="channel">
+        <div class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none"
+          onclick="toggleAnswer(10)">
+          <div class="flex items-center gap-4">
+            <span
+              class="font-mono-tech text-xs text-rose-400 font-bold bg-rose-950/50 border border-rose-800/40 px-2 py-1 rounded">Q10</span>
+            <h4 class="text-sm font-bold text-slate-200">How does the minimum Hamming distance ($d_{\min}$) of a block
+              code determine its error-control capability?</h4>
+          </div>
+          <span id="arrow-10"
+            class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+        </div>
+
+        <div id="ans-10"
+          class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+          <div class="space-y-2">
+            <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+            <p>The **minimum Hamming distance ($d_{\min}$)** of a block code is the minimum number of bit differences
+              between any two valid codewords. It strictly limits the error-control capacity of the code:</p>
+            <ul class="list-disc list-inside space-y-3 text-slate-400">
+              <li><strong class="text-white">1. Error Detection (detect up to $s$ bit errors):</strong>
+                <p class="pl-4">To detect up to $s$ random errors per codeword, the minimum distance must satisfy:</p>
+                <p class="text-center font-bold text-cyan-400">$$d_{\min} \ge s + 1 \implies s \le d_{\min} - 1$$</p>
+              </li>
+              <li><strong class="text-white">2. Error Correction (correct up to $t$ bit errors):</strong>
+                <p class="pl-4">To correct up to $t$ random errors per codeword, the minimum distance must satisfy:</p>
+                <p class="text-center font-bold text-cyan-400">$$d_{\min} \ge 2t + 1 \implies t \le \left\lfloor
+                  \frac{d_{\min} - 1}{2} \right\rfloor$$</p>
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="p-4 bg-rose-950/20 rounded-xl border border-rose-900/40 text-rose-300 font-mono-tech leading-relaxed">
+            <strong>Hinglish Concept Samjho:</strong> Hamming distance ($d_{\min}$) ka matlab hai do valid codewords ke
+            beech ka safe gap (difference).
+            <br>
+            • <strong class="text-white">Error Detection ($s$):</strong> Agar data check karna hai, toh distance kam se
+            kam \(s+1\) honi chahiye taaki corrupted wave kisi valid codeword se na takraye.
+            <br>
+            • <strong class="text-white">Error Correction ($t$):</strong> Agar bigda data khud thik karna hai, toh
+            distance kam se kam \(2t+1\) honi chahiye taaki nearest coordinate hamesha single target direction me hi
+            solve ho sake.
+          </div>
+
+          <div class="flex justify-end pt-2 border-t border-slate-850">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" onchange="markChecked(10, this)"
+                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-rose-500 focus:ring-0">
+              <span
+                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                Answered Correctly!</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Dynamic Footer Navigation -->
+    <footer
+      class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+      <span>UNIT 5 CS VIVA PRACTICE ENGINE</span>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+        <span>|</span>
+        <span class="text-rose-400 font-bold">ALL SYLLABUS REVAMP COMPLETE ✓</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Active dynamic selection filtering and accordion controller script -->
+  <script>
+    function toggleAnswer(id) {
+      const answerEl = document.getElementById(`ans-${id}`);
+      const arrowEl = document.getElementById(`arrow-${id}`);
+
+      if (answerEl.classList.contains('hidden')) {
+        answerEl.classList.remove('hidden');
+        arrowEl.style.transform = 'rotate(180deg)';
+        arrowEl.style.color = '#f43f5e'; // Accent color for active state
+      } else {
+        answerEl.classList.add('hidden');
+        arrowEl.style.transform = 'rotate(0deg)';
+        arrowEl.style.color = '#64748b'; // Reset slate gray
+      }
+    }
+
+    function filterViva(category) {
+      // Update active styling states on buttons
+      const tabs = ['all', 'information', 'source', 'channel'];
+      tabs.forEach(tab => {
+        const btn = document.getElementById(`tab-${tab}`);
+        if (tab === category) {
+          btn.className = "px-4 py-2 rounded-lg bg-rose-500 text-black shadow-lg";
+        } else {
+          btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+        }
+      });
+
+      // Iterate and hide card nodes that do not match the criteria
+      const cards = document.querySelectorAll('.viva-card');
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Checklist Performance Grading System
+    const checkedList = {};
+    function markChecked(id, checkboxEl) {
+      checkedList[id] = checkboxEl.checked;
+      calculateScore();
+    }
+
+    function calculateScore() {
+      let correctCount = 0;
+      for (let i = 1; i <= 10; i++) {
+        if (checkedList[i] === true) correctCount++;
+      }
+
+      document.getElementById('txtScore').textContent = correctCount + " / 10";
+      const gradeLabel = document.getElementById('txtGradeLabel');
+
+      if (correctCount < 4) {
+        gradeLabel.textContent = "UNPREPARED ⚠️";
+        gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+      } else if (correctCount < 8) {
+        gradeLabel.textContent = "MARGINAL PASS ⚡";
+        gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+      } else {
+        gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+        gradeLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+      }
+    }
+  </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: How do you define self minus information mathematically? What is its relationship with event probability?", "start_ms": 0, "end_ms": 7320}, {"element_id": "a1", "text": "Answer: The information content I(x i) of a discrete message x i is inversely proportional to its probability of occurrence p(x i) . It is defined mathematically using a logarithmic base of 2 (unit: bits): I(x i) equals \\log 2 less than or equal to ft(1 over p(x i)\\right) equals minus \\log 2 p(x i) Key Properties: If p(x i) equals 1 (certain event), I(x i) equals 0 bits. No new information is gained. If p(x i) equals 0 (impossible event), I(x i) \\to in fty bits. Maximum uncertainty or \"surprise\" occurs. If two events are independent, their joint information is the sum of their individual self minus informations: I(x i y j) equals I(x i) plus I(y j) . Hinglish Concept: Information content seedhe minus seedhe \"surprise element\" par depend karta hai. Agar koi kaam hamesha hota hai (probability equals 1), jaise \"kal subah suraj ugayega\", toh usse koi nayi baat pata nahi chalti (information equals 0). Lekin agar koi aisi cheez ho jaye jiske chance bohot kam the (low probability), jaise \"Indore mein baraf giri\", toh iski information content bohot high hogi kyunki surprise element maximum hai!", "start_ms": 8320, "end_ms": 102208}, {"element_id": "q2", "text": "Question 2: What is Entropy? Under what condition is it maximized?", "start_ms": 103708, "end_ms": 108796}, {"element_id": "a2", "text": "Answer: Entropy H(X) is the mathematical expectation (average value) of the self minus information of all symbols emitted by a discrete memoryless source X : H(X) equals E [ I(x i) ] equals minus \\sum i equals 1 raised to the power of M p i \\log 2 p i bits over symbol Maximized Condition: Entropy is maximized when all M symbols are **equiprobable** (i.e., p i equals 1 over M for all i ). Under this condition, the maximum entropy is: H \\max equals \\log 2 M bits over symbol For a binary source ( M equals 2 ), H \\max equals \\log 2(2) equals 1 bit over symbol when p 1 equals p 2 equals 0.5 . Hinglish Concept: Entropy kisi source ki **average uncertainty** hoti hai. Agar humein pehle se hi pata hai ki kaunsa symbol aane wala hai, toh entropy zero hogi. Sabse zyada suspense tab hota hai jab saare symbols ke aane ke chances ekdum barabar hain (p equals 1 over M), isiliye tab source ki average entropy maximum (H \\max equals \\log 2 M) hoti hai.", "start_ms": 109796, "end_ms": 188372}, {"element_id": "q3", "text": "Question 3: Define Information Rate ( R ). How is it related to average symbol transmission speed ( r )?", "start_ms": 189872, "end_ms": 197336}, {"element_id": "a3", "text": "Answer: The **Information Rate ( R )** represents the average amount of information transmitted per unit time (seconds). It is calculated as the product of the average symbol transmission rate ( r , in symbols over sec) and the source entropy ( H , in bits over symbol): R equals r times H bits over second (bps) Physical Significance: Even if a transmitter sends symbols very fast (large r ), the actual information rate R will be low if the symbols carry highly repetitive or redundant data (resulting in low H ). Hinglish Concept: Agar aap ek phone call par bohot tezi se baat kar rahe ho (symbol speed r is high), par aap sirf a minus b minus c minus a minus b minus c hi repeat kar rahe ho, toh aapki baaton ka average message weight (entropy H ) zero ke barabar hoga. Information Rate R tabhi badhega jab aapki baat karne ki speed to tezi ho hi, sath hi har word naya aur unpredictably content minus heavy ho!", "start_ms": 198336, "end_ms": 261312}, {"element_id": "q4", "text": "Question 4: State the Shannon minus Hartley Theorem. Explain the trade minus off between Bandwidth and SNR.", "start_ms": 262812, "end_ms": 270924}, {"element_id": "a4", "text": "Answer: The **Shannon minus Hartley Theorem** defines the maximum theoretical error minus free data transmission rate (Channel Capacity, C ) over a continuous channel of bandwidth B (Hz) in the presence of additive white Gaussian noise (AWGN) of signal power S and noise power N : C equals B \\log 2 less than or equal to ft(1 plus S over N\\right) bits over second The Bandwidth minus SNR Trade minus off: To maintain a constant channel capacity C , you can swap bandwidth for Signal minus to minus Noise Ratio (SNR): You can transmit data over a narrower bandwidth ( B ) if you increase the signal transmission power to achieve a high SNR. Conversely, you can use low transmission power (low SNR) if you spread the signal over a wider bandwidth ( B ), a technique widely leveraged in spread minus spectrum communication (e.g., CDMA, GPS). Hinglish Concept: Shannon's capacity formula ye batata hai ki kisi bhi noisy channel se maximum kitne speed par bina error ke data bheja ja sakta hai. Isme Bandwidth ( B ) aur S over N (Signal Power to Noise ratio) ka trade minus off hota hai. Agar aapke paas signal power kam hai, toh aap bade bandwidth wali broad signal space use kar lo data bhejney ke liye (CDMA over GPS technique). Aur agar bandwidth kam hai, toh high signal power dalke high SNR ke help se data bhej do!", "start_ms": 271924, "end_ms": 368692}, {"element_id": "q5", "text": "Question 5: What is the Shannon Limit for a channel with infinite bandwidth? Prove its value.", "start_ms": 370192, "end_ms": 376624}, {"element_id": "a5", "text": "Answer: It is a common misconception that increasing bandwidth to infinity ( B \\to in fty ) yields infinite channel capacity. According to the Shannon minus Hartley theorem, as B increases, the thermal noise power N equals N 0 B also increases. This establishes a strict physical upper bound known as the **Shannon Limit**: Let's derive this limit using the mathematical identity \\lim x \\to 0 (1 plus x) raised to the power of 1 over x equals e : C equals B \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) Multiply and divide the exponent by S over N 0 B : C equals B times S over N 0 B \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) raised to the power of N 0 B over S equals S over N 0 \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) raised to the power of N 0 B over S Taking the limit as B \\to in fty , the term S over N 0 B \\to 0 . Therefore: \\lim B \\to in fty C equals S over N 0 \\log 2(e) is approximately 1.44 S over N 0 This proves that the maximum capacity of a channel with infinite bandwidth is strictly capped at ** 1.44 S over N 0 ** bps. Hinglish Concept: Kuch log sochte hain ki bandwidth infinite karne se channel capacity bhi infinite ho jayegi. Par aisa nahi hota! Bandwidth badhane se, raste mein noise power ( N equals N 0 B ) bhi badhti jati hai. Isiliye channel capacity infinite hone ke bajaye ek strict limit par aakar freeze ho jati hai, jise **Shannon Limit** kehte hain aur iski mathematical boundary 1.44 S over N 0 hoti hai.", "start_ms": 377624, "end_ms": 502856}, {"element_id": "q6", "text": "Question 6: How do the objectives of Source Coding differ from Channel Coding?", "start_ms": 504356, "end_ms": 509276}, {"element_id": "a6", "text": "Answer: Source coding and Channel coding operate with opposing, complementary objectives within the transmitter pipeline: Source Coding (Goal: Compression): Removes redundant, repetitive data bits from the source to compress the payload. This reduces overall bit rates and saves transmission bandwidth. Key Algorithms: Huffman Coding, Shannon minus Fano, Lempel minus Ziv. Channel Coding (Goal: Error Control): Systematically injects structured, redundant parity bits into the compressed data block. This allows the receiver to detect and correct transmission errors caused by channel noise. Key Algorithms: Linear Block Codes (LBC), Cyclic Codes, Convolutional Codes. Hinglish Concept: • Source Coding (WinRAR zip): Iska kaam hai fuzool space bachana. Yeh data se saare repeated bits nikal kar use tight compress kar deta hai taaki kam bandwidth lage. • Channel Coding (Bubble Wrap): Compressed data noise se jaldi tut sakta hai (corrupt ho sakta hai). Isliye raste mein protection ke liye hum iske upar systematically extra bits lapet dete hain (like wrapping glass with bubble wrap) taaki raste me humare data bits safe rahein aur damage detect ho sake.", "start_ms": 510276, "end_ms": 587364}, {"element_id": "q7", "text": "Question 7: Why is Huffman Coding called a variable minus length prefix code? Why is this property important?", "start_ms": 588864, "end_ms": 596664}, {"element_id": "a7", "text": "Answer: 1. Variable minus Length: Huffman coding assigns shorter binary codewords to highly probable symbols, and longer codewords to rare symbols. This optimizes compression by minimizing the average codeword length ( L equals \\sum p i l i ). 2. Prefix Property: A code is called a prefix code if **no codeword is a prefix of another valid codeword**. For example, if '01' is a valid codeword, no other codeword in the set can start with '01' (such as '011' or '010'). 3. Importance (Instantaneous Decoding): The prefix property guarantees that the coded bitstream is **uniquely and instantaneously decodable**. The receiver can decode incoming serial bits on the fly without waiting for the entire block or needing extra comma spacer bits between words. Hinglish Concept: Huffman code ko variable minus length isliye bolte hain kyunki jo symbol baar minus baar aata hai (high probability), use hum chota code dete hain, aur jo kabhi minus kabhi aata hai, use bada code. Ise **Prefix Code** isliye kehte hain taaki decoding ke waqt koi confusion na ho. Agar '0' ek symbol ka code hai, toh kisi aur code ki shuruaat '0' se nahi ho sakti (like '01'). Isse receiver binā kisi delay ya gap ke serial stream se directly symbols instantaneously pehchan leta hai!", "start_ms": 597664, "end_ms": 685696}, {"element_id": "q8", "text": "Question 8: What is a systematic Linear Block Code? Explain the structure of its Generator and Parity Check matrices.", "start_ms": 687196, "end_ms": 695044}, {"element_id": "a8", "text": "Answer: A block code is **systematic** if the generated n minus bit codeword can be partitioned into two distinct segments: the unchanged k minus bit message segment followed directly by the (n minus k) parity check bits: C equals [ M \\mid P ] . To implement this systematically, the Generator ( G ) and Parity Check ( H ) matrices must be structured as follows: Systematic Generator Matrix G (dimension k times n ): Used to encode message M into codeword C equals M times G . Structured as an identity matrix ( I k ) appended with parity submatrix ( P ): G equals [ I k \\mid P ] Systematic Parity Check Matrix H (dimension (n minus k) times n ): Used by the receiver to verify the received vector. Structured as the transpose of the parity submatrix ( P raised to the power of T ) appended with an identity matrix of size (n minus k) : H equals [ P raised to the power of T \\mid I n minus k ] Hinglish Concept: Systematic block code ka matlab hai data bilkul saaf dikhe—pehle k minus bits message hoga, uske baad parity protection bits. Is setup ke liye Generator matrix me pehle Identity matrix ( I k ) lagakar parity submatrix P chipkate hain: G equals [ I \\mid P ] . Parity check matrix H mein iska transposition P raised to the power of T pehle aur Identity matrix baad mein lagate hain: H equals [ P raised to the power of T \\mid I ] .", "start_ms": 696044, "end_ms": 794780}, {"element_id": "q9", "text": "Question 9: What is the \"Syndrome\" ( S )? How does it detect and localize transmission errors?", "start_ms": 796280, "end_ms": 802544}, {"element_id": "a9", "text": "Answer: The **Syndrome ( S )** is an (n minus k) minus bit vector computed by the receiver to detect errors in the received codeword vector R equals C \\oplus E (where E is the channel error vector): S equals R times H raised to the power of T (modulo minus 2 arithmetic) Error Detection and Localization Mechanics: 1. Substituting R equals C \\oplus E into the syndrome equation: S equals (C \\oplus E) H raised to the power of T equals C H raised to the power of T \\oplus E H raised to the power of T 2. Because any valid codeword satisfies C H raised to the power of T equals 0 , the syndrome depends strictly on the channel noise error: S equals E times H raised to the power of T 3. If ** S equals 0 **, the received block has no detectable errors. 4. If ** S \\ne 0 **, errors are present. In single minus bit error scenarios, the syndrome vector S matches a specific **column of H (or row of H raised to the power of T )**. The matching row index tells the receiver exactly which bit was flipped, allowing immediate bit correction. Hinglish Concept: Syndrome bilkul medical checkup ke reports jaisa hai. Agar report clear hai ( S equals 0 ), toh data bilkul thik hai. Agar report zero nahi hai ( S \\ne 0 ), toh error (disease) pakka hai. Syndrome ka binary pattern S match karta hai parity check matrix H raised to the power of T ke rows ke sath. Jis row index se report match kar jaye, samajh lo error usi bit me hua hai! Bus use flip (0 ka 1, ya 1 ka 0) kar do aur data disease minus free (corrected) ho jata hai!", "start_ms": 803544, "end_ms": 919152}, {"element_id": "q10", "text": "Question 10: How does the minimum Hamming distance ( d \\min ) of a block code determine its error minus control capability?", "start_ms": 920652, "end_ms": 929604}, {"element_id": "a10", "text": "Answer: The **minimum Hamming distance ( d \\min )** of a block code is the minimum number of bit differences between any two valid codewords. It strictly limits the error minus control capacity of the code: 1. Error Detection (detect up to s bit errors): To detect up to s random errors per codeword, the minimum distance must satisfy: d \\min greater than or equal to s plus 1 \\implies s less than or equal to d \\min minus 1 2. Error Correction (correct up to t bit errors): To correct up to t random errors per codeword, the minimum distance must satisfy: d \\min greater than or equal to 2t plus 1 \\implies t less than or equal to less than or equal to ft\\lfloor \\frac d \\min minus 1 2 \\right\\rfloor Hinglish Concept: Hamming distance ( d \\min ) ka matlab hai do valid codewords ke beech ka safe gap (difference). • Error Detection ( s ): Agar data check karna hai, toh distance kam se kam s plus 1 honi chahiye taaki corrupted wave kisi valid codeword se na takraye. • Error Correction ( t ): Agar bigda data khud thik karna hai, toh distance kam se kam 2t plus 1 honi chahiye taaki nearest coordinate hamesha single target direction me hi solve ho sake.", "start_ms": 930604, "end_ms": 1018780}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

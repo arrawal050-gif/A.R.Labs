@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Q3(A): State and prove the Sampling Theorem for low minus pass band minus limited signals.",
+    "start_ms": 0,
+    "end_ms": 7608
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Statement: A continuous minus time band minus limited signal x(t) having no frequency components higher than f m Hz can be uniquely determined and completely reconstructed from its samples taken at uniform intervals T s, provided that the sampling frequency f s satisfies the condition: f s greater than or equal to 2f m or T s less than or equal to 1 over 2f m Mathematical Proof: 1. Let x(t) be a continuous signal whose Fourier Transform X(f) equals 0 for |f| > f m. 2. Mathematically, sampling is modeled as multiplying x(t) by a periodic train of unit Dirac impulses \\delta(t) with period T s: x s(t) equals x(t) times \\sum n equals minus in fty raised to the power of in fty \\delta(t minus nT s) 3. Representing the periodic impulse train using its Fourier Series expansion: \\sum n equals minus in fty raised to the power of in fty \\delta(t minus nT s) equals f s \\sum n equals minus in fty raised to the power of in fty e raised to the power of j 2pi n f s t 4. Substituting this back into the sampled signal equation yields: x s(t) equals f s \\sum n equals minus in fty raised to the power of in fty x(t) e raised to the power of j 2pi n f s t 5. Applying the Fourier Transform to both sides (using the frequency shifting property): X s(f) equals f s \\sum n equals minus in fty raised to the power of in fty X(f minus n f s) This shows that the spectrum of the sampled signal consists of periodic replicas of the original spectrum X(f) scaled by f s. To prevent overlap (aliasing), adjacent spectral envelopes must satisfy: f s minus f m greater than or equal to f m \\implies f s greater than or equal to 2f m. Hinglish Concept: Sampling theorem continuous signal ko discrete pulses mein convert karne ka math rule hai. Jab hum signal ko sample karte hain, toh frequency spectrum mein message ki triangular profiles 0, plus or minus f s, plus or minus 2f s par copy hokar repeat hoti hain. Agar sampling rate f s < 2f m ho gaya, toh ye profiles aapas mein overlap hokar signal kharab kar dengi. Isi overlap se bachne ke liye Nyquist rate (f s greater than or equal to 2f m) ki condition lagayi jati hai.",
+    "start_ms": 8608,
+    "end_ms": 185680
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Q3(B): Differentiate between Uniform and Non minus Uniform Quantization. Why is Companding required for speech signals?",
+    "start_ms": 187180,
+    "end_ms": 197068
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Uniform Quantization: The quantization step size (S) remains strictly constant throughout the entire dynamic range of the input signal. It is simple to implement but performs poorly for signals with wide dynamic ranges (like speech) because low minus amplitude components suffer from a very low Signal minus to minus Quantization Noise Ratio (SQNR). Non minus Uniform Quantization: The step size varies dynamically in proportion to the signal amplitude. Smaller step sizes are allocated to lower amplitudes (where weak components need high precision), and larger step sizes are used for high amplitudes, providing a constant, optimal SQNR across the signal's range. The Need for Companding in Speech Signals: Speech signals contain quiet whispers and loud vocal bursts. In uniform quantization, the fixed step size makes quiet speech suffer from heavy quantization noise. Rather than building complex, variable hardware steps, we use **Companding (Compressing plus Expanding)**: 1. Compression (At Transmitter): Low minus amplitude signals are logarithmically boosted, while high minus amplitude levels are compressed before uniform quantization. It uses standard curves: mu minus law (North America over Japan, mu equals 255) or A minus law (Europe over India, A equals 87.6). 2. Expansion (At Receiver): Performs the exact inverse logarithmic operation after decoding to restore the original signal dynamics. Benefit: Achieves constant, high SQNR across all vocal volume levels without increasing bandwidth. Hinglish Concept: Uniform quantization mein seedhiyan (step size) hamesha barabar size ki hoti hain, jo low minus volume vocals ko kharab kar deti hai. Non minus uniform quantization iska upaye hai par iska hardware banana complex hai. Isiliye hum standard uniform ADC ke pehle ek **Logarithmic Compressor** (using mu minus law ya A minus law) laga dete hain jo dheemi aawaz ko boost aur loud aawaz ko compress kar deta hai. Receiver par iska ulta process (**Expansion**) karke data saaf recover kar lete hain.",
+    "start_ms": 198068,
+    "end_ms": 343484
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Q3(C): Draw the detailed block diagram of a Pulse Code Modulation (PCM) transmitter and receiver. Derive its transmission bit rate and minimum channel bandwidth.",
+    "start_ms": 344984,
+    "end_ms": 358064
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: PCM SYSTEM ARCHITECTURE FLOW Input Analog 1. LPF (AAF) 2. Sampler 3. Quantizer 4. Encoder & Parallel minus to minus Serial Digital Bitstream (Rb) out → MATHEMATICAL RATE & BANDWIDTH PROOFS: 1. Transmission Bit Rate (R b): Let the continuous signal be sampled at a rate of f s samples per second. If each sample is encoded into an n minus bit binary word, the total number of bits transmitted per second is: R b equals n times f s bits over second (bps) 2. Minimum Channel Bandwidth (BW \\min): According to the Nyquist rate for low minus pass channels, a maximum of 2B symbols over sec can be transmitted over a channel of bandwidth B. Since our symbol transmission rate is R b bits over sec (using binary signaling where 1 bit equals 1 symbol): BW \\min equals R b over 2 equals n times f s over 2 Hz Note: For practical systems, we introduce a roll minus off filter factor \\alpha (typically 0.1 less than or equal to \\alpha less than or equal to 1), which increases the required bandwidth to: BW equals 1 plus \\alpha over 2 R b. Hinglish Concept: PCM Transmitter analog aawaz ko purely digital 0s aur 1s mein badalta hai. LPF extra high frequency block karta hai, Sampler pulses banata hai (PAM), Quantizer unhe nearest step level par round minus off karta hai, aur Encoder unhe binary bits me badal kar serial output bhejta hai. Har second mein transmit hone wala total data R b equals n times f s hota hai aur channel ki min bandwidth is bit rate ki aadhi (R b over 2) lagti hai.",
+    "start_ms": 359064,
+    "end_ms": 474120
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q3(C) OR: Explain the operational principles of Delta Modulation (DM). Discuss its limitations and explain how they are resolved in Adaptive Delta Modulation (ADM).",
+    "start_ms": 475620,
+    "end_ms": 489492
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Delta Modulation (DM): It is a 1 minus bit differential predictive coding technique. Instead of transmitting the absolute amplitude of a sample, DM transmits a single bit indicating whether the current sample is larger (bit 1) or smaller (bit 0) than the previous accumulated approximation. It uses a fixed step size delta. Major Drawbacks of Delta Modulation: 1. Slope Overload Distortion (delta is too small): Occurs when the input message signal m(t) varies faster than the modulator can track. If the rate of change of the message exceeds the maximum staircase step rate: less than or equal to ft| d m(t) over dt \\right| > delta times f s For a sinusoid A m \\cos(2pi f m t), slope overload happens if: A m times 2pi f m > delta times f s The staircase output falls behind, clipping the high minus speed transitions. 2. Granular over Idle Noise (delta is too large): Occurs when the message signal m(t) is flat or varies very slowly. Since the step size delta is fixed and large, the modulator is forced to constantly oscillate up and down by plus or minus delta around the flat signal, introducing an unwanted high minus frequency ripple known as granular noise. How ADM Resolves These Drawbacks: **Adaptive Delta Modulation (ADM)** introduces a **variable step size** delta(t) to eliminate both distortions simultaneously: • During steep slopes (Slope Overload Zone): The ADM controller detects consecutive identical bits (e.g., 1,1,1 or 0,0,0), indicating that the staircase is falling behind. It exponentially increases the step size to catch up rapidly with the signal. • During flat intervals (Granular Noise Zone): The ADM controller detects alternating bits (e.g., 1,0,1,0), indicating a flat signal. It automatically reduces the step size to a minimum value, suppressing granular idle ripples. Hinglish Concept: Delta Modulation (DM) mein step size delta fixed hoti hai, jo iski sabse badi kamzori hai. Chadhai par step size chota pad jata hai, jise Slope Overload kehte hain. Flat areas mein wahi step size bina wajah bade ripples banata hai, jise Granular Noise kehte hain. ADM mein hum controller lagakar step size ko dynamic bana dete hain—chadhai par step size bada, aur plain surface par ekdum chota!",
+    "start_ms": 490492,
+    "end_ms": 652372
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain why Pulse Code Modulation (PCM) is classified as a purely digital modulation system while Pulse Width Modulation (PWM) and Pulse Position Modulation (PPM) are classified as analog pulse modulation systems.",
+    "start_ms": 653872,
+    "end_ms": 671608
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The distinction between analog pulse modulation and digital modulation depends strictly on how the information is represented inside the transmitted pulses: 1. Pulse Width Modulation (PWM) & Pulse Position Modulation (PPM): In PWM and PPM, we only discretize the **time** axis (via sampling), but the parameter varied (pulse width in PWM or pulse position in PPM) remains **continuous** and can take any value within a given range. Because the pulse parameters are not quantized into discrete amplitudes, any channel noise that alters the width or position directly corrupts the signal. Thus, they are classified as **Analog Pulse Modulation** techniques. 2. Pulse Code Modulation (PCM): In PCM, we discretize both **time** (via sampling) and **amplitude** (via quantization). Each quantized sample is mapped to a discrete, finite set of levels and encoded into a fixed minus length binary sequence (0s and 1s). Since the transmitted signal consists only of binary pulses representing discrete numbers, it is immune to small analog variations and is classified as a **purely digital modulation system**. Hinglish Concept: PWM aur PPM mein hum sir time ko koshish karke split karte hain, par unki pulse width ya position abhi bhi continuous hoti hai (yaani koi bhi decimal value le sakti hai). Isiliye channel ki thodi si noise bhi unhe kharab kar degi, aur ye analog hi rehte hain. PCM mein hum value ko nearest step par round minus off (quantize) karke strict binary codes (0 aur 1) bhejte hain, jisse ye ekdum pure digital banta hai!",
+    "start_ms": 672608,
+    "end_ms": 782840
+  }
+]

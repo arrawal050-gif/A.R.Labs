@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit I: MPMC Exam Revision Console
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit1detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="mp_unit1viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="mp_unit1experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Confusing Hexadecimal with Decimal additions in Segmentation:</strong> When calculating physical addresses, always write equations and perform math in hexadecimal. For example, multiplying Segment \(1020\text{H}\) by \(10\text{H}\) (or shifting left) yields \(10200\text{H}\). Adding Offset \(5000\text{H}\) gives \(15200\text{H}\). Never do standard decimal addition like \(1020 + 5000 = 6020\).</li>
+                    <li><strong class="text-rose-300">Confusing Address Lines with Data Lines on Multiplexed Pins:</strong> Address pins \(AD_0 - AD_{15}\) carry both address and data. In exams, clearly state that **Address Latch Enable (ALE)** is used to separate them. When \(ALE = 1\) (during \(T_1\)), the pins carry the **Address**; when \(ALE = 0\) (during \(T_2, T_3, T_4\)), they carry **Data**.</li>
+                    <li><strong class="text-rose-300">Memory size calculation error:</strong> When computing address lines for a \(256\text{ KB}\) memory, do not write \(2^{10} = 1000\). Always use the exact binary power: \(256\text{ KB} = 256 \times 2^{10} = 2^8 \times 2^{10} = 2^{18}\) bytes, which requires exactly **18 address lines**.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Key Features of 8086 & Role of Buses (Q1A & Q1B from End-Sem) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(A) & (B) [3 + 3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Write down the key features of the 8086 microprocessor, and explain the roles of its Address and Data buses.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Key Features of Intel 8086:</strong></p>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs text-slate-400 font-mono-tech">
+                        <li>It is a <strong class="text-white">16-bit microprocessor</strong> with a 16-bit ALU, 16-bit internal registers, and a 16-bit external data bus.</li>
+                        <li>It features a <strong class="text-white">20-bit address bus</strong>, allowing it to directly address up to \(2^{20} = 1\text{ Megabyte}\) of physical memory space.</li>
+                        <li>It contains an internal <strong class="text-white">6-Byte instruction pre-fetch queue</strong>, enabling instruction pipelining.</li>
+                        <li>It operates in two distinct hardware modes: <strong class="text-white">Minimum Mode</strong> (single-CPU) and <strong class="text-white">Maximum Mode</strong> (multi-CPU).</li>
+                        <li>It can address up to \(2^{16} = 65,536\) separate 8-bit Input/Output ports.</li>
+                    </ul>
+
+                    <p class="font-bold text-white mt-4">2. Role of the Address and Data Bus:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <p>• <strong>20-Bit Address Bus (\(A_0 - A_{19}\)):</strong> Used by the BIU to transmit the 20-bit physical address to external memory or I/O devices. Since it has 20 lines, the addressable memory space is \(1\text{ MB}\). Address lines \(A_0 - A_{15}\) are multiplexed with data lines as \(AD_0 - AD_{15}\), and lines \(A_{16} - A_{19}\) are multiplexed with status signals as \(A_{16}/S_3 - A_{19}/S_6\).</p>
+                        <p>• <strong>16-Bit Data Bus (\(D_0 - D_{15}\)):</strong> Used to transfer data bidirectional between the CPU and memory/I/O. Having a 16-bit data bus means the CPU can read or write 16 bits (one word) of data in a single machine cycle, significantly boosting processing speeds compared to 8-bit processors.</p>
+                        <p>• <strong>Demultiplexing via ALE:</strong> During clock cycle \(T_1\), the address is latched onto the address bus using the **Address Latch Enable (ALE)** signal. During \(T_2, T_3, T_4\), these same lines are freed up to act as the bidirectional data bus.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> 8086 ek 16-bit ka processor hai jiske paas 20 address lines hain (jiski wajah se yeh 1MB tak memory control kar sakta hai) aur 16 data lines hain. Pin ki sankhya bachane ke liye, Intel ne address aur data lines ko mix kar diya (\(AD_0 - AD_{15}\)). Pehle clock cycle (\(T_1\)) mein <strong class="text-white">ALE = 1</strong> karke latch address save kar leta hai, aur baaki cycles mein usi raste se data transfer (read/write) hota hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: BIU vs EU Functional Blocks (Q1C from End-Sem) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Explain the functions of the Bus Interface Unit (BIU) and Execution Unit (EU) in the 8086 microprocessor. How do they enable pipelining?</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>To optimize execution speeds, the 8086 architecture is split internally into two independent, concurrently operating functional units: the **Bus Interface Unit (BIU)** and the **Execution Unit (EU)**.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">1. Bus Interface Unit (BIU) Functions:</strong>
+                            <p class="mt-1">The BIU is the CPU's link to the outside world. It handles all data and instruction transfers over the system buses. Its main functions include:</p>
+                            <ul class="list-disc list-inside space-y-1 pl-2">
+                                <li><strong class="text-white">Instruction Fetching:</strong> Fetches instruction bytes from memory.</li>
+                                <li><strong class="text-white">Address Generation:</strong> Uses the 20-bit adder to calculate physical addresses for memory accesses.</li>
+                                <li><strong class="text-white">Data Transfer:</strong> Reads and writes data from/to memory and I/O ports.</li>
+                                <li><strong class="text-white">Instruction Queue Management:</strong> Pre-fetches up to 6 bytes of upcoming instructions and stores them in a First-In-First-Out (FIFO) queue.</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-purple-400 block mb-1">2. Execution Unit (EU) Functions:</strong>
+                            <p class="mt-1">The EU is responsible for executing instructions. It does not connect directly to the system buses; instead, it works entirely with data inside the CPU. Its main functions include:</p>
+                            <ul class="list-disc list-inside space-y-1 pl-2">
+                                <li><strong class="text-white">Instruction Decoding:</strong> Takes instruction bytes from the BIU queue and translates them into control signals.</li>
+                                <li><strong class="text-white">Data Processing:</strong> Performs arithmetic (ADD, SUB, MUL, DIV) and logical (AND, OR, XOR) operations using its 16-bit ALU.</li>
+                                <li><strong class="text-white">Register & Flag Management:</strong> Manipulates general-purpose registers and updates status flags based on ALU results.</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-emerald-400 block mb-1">3. How they enable Pipelining:</strong>
+                            <p class="mt-1">In older processors (like the 8085), the CPU has to wait for a fetch cycle to finish before starting execution, leaving execution hardware idle. In the 8086, because the BIU and EU operate independently, the BIU can **pre-fetch** the next instructions from memory and store them in the 6-byte queue while the EU is busy executing the current instruction. This overlapping of fetch and execute cycles is called **Pipelining**, and it significantly speeds up program execution.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> 8086 ne execution speed badhane ke liye kaam ko do hisson mein baant diya. <strong class="text-white">BIU (Waiter)</strong> ka kaam hai memory se instructions lana, segment address calculate karna, aur unhe 6-byte ki queue mein saja kar rakhna. <strong class="text-white">EU (Chef)</strong> ka kaam hai queue se instructions lena, unhe decode karna, aur ALU registers ke help se execute karna. Jab dono parallel kaam karte hain, toh use hum <strong class="text-white">Pipelining</strong> kehte hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: Purpose of Memory Segmentation (Q1C OR from End-Sem) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Describe the purpose of segmentation in 8086 memory management in detail. What are its primary advantages?</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>The 8086 has a 20-bit address bus but only 16-bit internal registers. A 16-bit register can only address up to \(2^{16} = 64\text{ KB}\) of memory. To address the full \(1\text{ MB}\) of physical memory space, the CPU uses **Memory Segmentation** to divide the memory into multiple logical segments of up to 64KB each.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">PRIMARY ADVANTAGES OF MEMORY SEGMENTATION:</span>
+                        <ul class="space-y-2 list-decimal list-inside">
+                            <li><strong class="text-white">Addressing 1MB with 16-Bit Registers:</strong> This is the primary physical reason. By shifting a 16-bit segment base address left by 4 bits (multiplying by \(16\) or \(10\text{H}\)) and adding a 16-bit offset, the CPU easily generates a full 20-bit physical address.</li>
+                            <li><strong class="text-white">Relocatable Code capability:</strong> Segmentation separates code, data, and stack segments. This allows programs to be easily relocated to different physical locations in memory simply by changing the segment base values, without needing to rewrite offset references.</li>
+                            <li><strong class="text-white">Multi-tasking & Program Protection:</strong> By isolating Code, Data, and Stack segments into distinct regions, the operating system can prevent different tasks from overlapping, corrupting, or overwriting each other's data blocks, providing memory protection.</li>
+                            <li><strong class="text-white">Dynamic Segment Allocation:</strong> The 1MB memory is divided into four active logical segments at any instant: Code Segment (CS), Data Segment (DS), Stack Segment (SS), and Extra Segment (ES), each pointing to specific functions.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> 8086 ke internal registers sirf 16-bit ke hain (max boundary 64KB), par external address bus 20-bit ki hai (max boundary 1MB). Is discrepancy ko solve karne ke liye hum 1MB memory ko <strong class="text-white">64KB ke logical blocks (segments)</strong> mein baat dete hain. Har segment ka base address alag register me save hota hai. Isse code relocatable ban jata hai (segment register badlo toh poora code memory me shift ho jata hai) aur memory overlapping se surakshit rehti hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Address Lines for 256KB Memory (Q2A from MST-I) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Calculate the number of address lines required for a memory size of 256KB with a data word size of 8 bits.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Mathematical Solution:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs">
+                        <span class="text-rose-400 font-bold block uppercase">1. Understand the parameters:</span>
+                        <p class="text-slate-400">Memory Capacity = \(256\text{ KB}\)</p>
+                        <p class="text-slate-400">Word Size = \(8\text{ bits} = 1\text{ byte}\)</p>
+                        <p class="text-slate-450">This means the memory contains \(256\text{ K}\) unique addressable locations, with each location storing exactly 1 byte (8 bits) of data.</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">2. Convert capacity to binary power of 2:</span>
+                        <p class="text-slate-400">We know that \(1\text{ KB} = 1024\text{ bytes} = 2^{10}\text{ bytes}\).</p>
+                        <p class="text-slate-400">And \(256 = 2^8\).</p>
+                        <p class="text-slate-450">Therefore, we calculate the total number of locations as:</p>
+                        <p class="text-center text-slate-100 font-bold text-sm">$$\text{Total Locations} = 256 \times 1\text{ KB} = 2^8 \times 2^{10} = 2^{18} \text{ locations}$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">3. Solve for required Address Lines (\(x\)):</span>
+                        <p class="text-slate-405">The relationship between the number of address lines (\(x\)) and addressable memory locations is:</p>
+                        <p class="text-center text-slate-100 font-bold">$$\text{Total Locations} = 2^x$$</p>
+                        <p>Substituting our value:</p>
+                        <p class="text-center text-cyan-400 font-bold text-sm">$$2^x = 2^{18} \implies x = 18\text{ lines}$$</p>
+                        
+                        <p class="text-slate-500 italic mt-2">Conclusion: Exactly **18 address lines** are required to address a 256KB memory space with 8-bit word organization.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Yeh MST-1 ka numerical hai. Kisi bhi memory size ke liye address lines nikalni ho, toh size ko \(2\) ki power mein badal do. Jaise \(256\text{ KB}\) me \(256 = 2^8\) aur \(\text{KB} = 2^{10}\) hota hai. Dono ko multiply karne par base same rehne se powers add ho jayengi: \(8 + 10 = 18\). Isliye answer seedhe <strong class="text-white">18 lines</strong> aa jata hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Physical Address calculation (Q2B from MST-I) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Calculate the 20-bit physical address if the segment address and effective offset address are 1020H and 5000H respectively.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Hexadecimal Solution:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs">
+                        <span class="text-rose-400 font-bold block uppercase">1. State the Address calculation formula:</span>
+                        <p class="text-slate-450">The 20-bit physical address is calculated by shifting the segment address left by 4 bits (multiplying by \(10\text{H}\) in hex) and adding the 16-bit offset address:</p>
+                        <p class="text-center font-bold text-slate-100">$$\text{Physical Address} = (\text{Segment Address} \times 10\text{H}) + \text{Offset Address}$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">2. Substitute the given values:</span>
+                        <p class="text-slate-400">Segment Base Address = \(1020\text{H}\)</p>
+                        <p class="text-slate-400">Offset / Effective Address = \(5000\text{H}\)</p>
+                        
+                        <p class="text-slate-450 mt-2">Multiply Segment Address by \(10\text{H}\):</p>
+                        <p class="text-center font-bold text-slate-200">$$\text{Segment Address} \times 10\text{H} = 1020\text{H} \times 10\text{H} = 10200\text{H}$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">3. Add the Offset Address (in Hexadecimal):</span>
+                        <p class="text-center text-cyan-400 font-bold text-sm">
+                            $$\text{Physical Address} = 10200\text{H} + 5000\text{H}$$
+                        </p>
+                        <p class="text-slate-450">Performing hex addition:</p>
+                        <div class="p-3 bg-slate-900 rounded border border-slate-850 max-w-xs mx-auto text-center font-bold text-white">
+                            <pre class="inline-block text-left">
+  1 0 2 0 0 H
++ 0 5 0 0 0 H
+-------------
+  1 5 2 0 0 H
+-------------</pre>
+                        </div>
+                        <p class="text-center text-cyan-400 font-bold text-sm mt-2">$$\text{Physical Address} = 15200\text{H}$$</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Yeh numerical SVVV exams ka sabse bada scorer hai. Segment address ke aage hamesha ek chota zero lagao (yaani \(1020\text{H} \to 10200\text{H}\)), jise hum left shift bolte hain. Phir usme offset address ko seedhe niche rakh kar hexadecimal rule se add kar do. \(10200\text{H} + 5000\text{H}\) ka answer bina kisi decimal mistake ke <strong class="text-white">\(15200\text{H}\)</strong> mil jayega!
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE 8086 MEMORY & ADDRESS DECODER SOLVER TOOL -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">8086 Memory & Address Decoder Solver Sandbox</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter values below to instantly compute 20-bit physical addresses and memory line requirements, formatted step-by-step for university answer sheets.
+                </p>
+
+                <!-- Part A: Address Calculator -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pb-8 border-b border-slate-800/80">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SEGMENT ADDRESS (Hex)</label>
+                        <input id="solveSeg" type="text" value="1020" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" oninput="solveAddressSandbox()">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">OFFSET ADDRESS / IP (Hex)</label>
+                        <input id="solveOffset" type="text" value="5000" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" oninput="solveAddressSandbox()">
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-cyan-950/40 flex flex-col justify-center">
+                        <span class="text-slate-500 block text-[9px] uppercase font-bold">Calculated Physical Address:</span>
+                        <span id="solPAddr" class="text-emerald-400 font-bold text-sm mt-1">15200H</span>
+                    </div>
+                </div>
+
+                <!-- Part B: Address Lines Calculator -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-3 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">INPUT MEMORY CAPACITY (Select Size)</label>
+                        <select id="solveMemSize" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400" onchange="solveLinesSandbox()">
+                            <option value="64">64 KB (Standard Segment Size)</option>
+                            <option value="128">128 KB</option>
+                            <option value="256" selected>256 KB (MST-1 Question)</option>
+                            <option value="512">512 KB</option>
+                            <option value="1024">1 MB (Full 8086 Memory space)</option>
+                        </select>
+                    </div>
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs">
+                        <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider mb-2">Step-by-Step Lines Proof:</span>
+                        <div class="text-slate-400 space-y-1.5 leading-relaxed">
+                            <div>• Total Capacity = <span id="solCapText" class="text-white">256</span> KB</div>
+                            <div>• Calculation: \(2^{\text{lines}} = \text{Capacity in Bytes}\)</div>
+                            <div class="text-slate-200 font-bold">$$\text{Bytes} = 2^{\text{<span id="solCapPower">8</span>}} \times 2^{10} = 2^{\text{<span id="solLinesText">18</span>}}$$</div>
+                            <div class="text-emerald-400 font-bold border-t border-slate-900/80 pt-1.5">Required Address Lines: <span id="solLinesOutput" class="text-white text-sm">18</span> Lines</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 MPMC EXAM MODULE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit1viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // Part A: Address Calculator Sandbox
+        function solveAddressSandbox() {
+            const segVal = document.getElementById('solveSeg').value || '1020';
+            const offsetVal = document.getElementById('solveOffset').value || '5000';
+
+            let segInt = parseInt(segVal, 16) || 0;
+            let offsetInt = parseInt(offsetVal, 16) || 0;
+
+            let physicalAddr = (segInt * 16) + offsetInt;
+            let physicalAddrHex = physicalAddr.toString(16).toUpperCase();
+
+            document.getElementById('solPAddr').textContent = physicalAddrHex + "H";
+        }
+
+        // Part B: Lines Calculator Sandbox
+        function solveLinesSandbox() {
+            const selectEl = document.getElementById('solveMemSize');
+            let kbVal = parseInt(selectEl.value);
+
+            // Calculate address lines
+            let powerOf2 = Math.round(Math.log2(kbVal));
+            let totalLines = powerOf2 + 10; // Since 1 KB = 2^10 bytes
+
+            document.getElementById('solCapText').textContent = kbVal;
+            document.getElementById('solCapPower').textContent = powerOf2;
+            document.getElementById('solLinesText').textContent = totalLines;
+            document.getElementById('solLinesOutput').textContent = totalLines;
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            solveAddressSandbox();
+            solveLinesSandbox();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Write down the key features of the 8086 microprocessor, and explain the roles of its Address and Data buses.", "start_ms": 0, "end_ms": 8208}, {"element_id": "a1", "text": "Answer: 1. Key Features of Intel 8086: It is a 16 minus bit microprocessor with a 16 minus bit ALU, 16 minus bit internal registers, and a 16 minus bit external data bus. It features a 20 minus bit address bus, allowing it to directly address up to 2 raised to the power of 20 equals 1 Megabyte of physical memory space. It contains an internal 6 minus Byte instruction pre minus fetch queue, enabling instruction pipelining. It operates in two distinct hardware modes: Minimum Mode (single minus CPU) and Maximum Mode (multi minus CPU). It can address up to 2 raised to the power of 16 equals 65,536 separate 8 minus bit Input over Output ports. 2. Role of the Address and Data Bus: • 20 minus Bit Address Bus (A 0 minus A 19): Used by the BIU to transmit the 20 minus bit physical address to external memory or I over O devices. Since it has 20 lines, the addressable memory space is 1 MB . Address lines A 0 minus A 15 are multiplexed with data lines as AD 0 minus AD 15, and lines A 16 minus A 19 are multiplexed with status signals as A 16 over S 3 minus A 19 over S 6. • 16 minus Bit Data Bus (D 0 minus D 15): Used to transfer data bidirectional between the CPU and memory over I over O. Having a 16 minus bit data bus means the CPU can read or write 16 bits (one word) of data in a single machine cycle, significantly boosting processing speeds compared to 8 minus bit processors. • Demultiplexing via ALE: During clock cycle T 1, the address is latched onto the address bus using the **Address Latch Enable (ALE)** signal. During T 2, T 3, T 4, these same lines are freed up to act as the bidirectional data bus. Hinglish Concept: 8086 ek 16 minus bit ka processor hai jiske paas 20 address lines hain (jiski wajah se yeh 1MB tak memory control kar sakta hai) aur 16 data lines hain. Pin ki sankhya bachane ke liye, Intel ne address aur data lines ko mix kar diya (AD 0 minus AD 15). Pehle clock cycle (T 1) mein ALE equals 1 karke latch address save kar leta hai, aur baaki cycles mein usi raste se data transfer (read over write) hota hai.", "start_ms": 9208, "end_ms": 169720}, {"element_id": "q2", "text": "Question 2: Explain the functions of the Bus Interface Unit (BIU) and Execution Unit (EU) in the 8086 microprocessor. How do they enable pipelining?", "start_ms": 171220, "end_ms": 182860}, {"element_id": "a2", "text": "Answer: To optimize execution speeds, the 8086 architecture is split internally into two independent, concurrently operating functional units: the **Bus Interface Unit (BIU)** and the **Execution Unit (EU)**. 1. Bus Interface Unit (BIU) Functions: The BIU is the CPU's link to the outside world. It handles all data and instruction transfers over the system buses. Its main functions include: Instruction Fetching: Fetches instruction bytes from memory. Address Generation: Uses the 20 minus bit adder to calculate physical addresses for memory accesses. Data Transfer: Reads and writes data from over to memory and I over O ports. Instruction Queue Management: Pre minus fetches up to 6 bytes of upcoming instructions and stores them in a First minus In minus First minus Out (FIFO) queue. 2. Execution Unit (EU) Functions: The EU is responsible for executing instructions. It does not connect directly to the system buses; instead, it works entirely with data inside the CPU. Its main functions include: Instruction Decoding: Takes instruction bytes from the BIU queue and translates them into control signals. Data Processing: Performs arithmetic (ADD, SUB, MUL, DIV) and logical (AND, OR, XOR) operations using its 16 minus bit ALU. Register & Flag Management: Manipulates general minus purpose registers and updates status flags based on ALU results. 3. How they enable Pipelining: In older processors (like the 8085), the CPU has to wait for a fetch cycle to finish before starting execution, leaving execution hardware idle. In the 8086, because the BIU and EU operate independently, the BIU can **pre minus fetch** the next instructions from memory and store them in the 6 minus byte queue while the EU is busy executing the current instruction. This overlapping of fetch and execute cycles is called **Pipelining**, and it significantly speeds up program execution. Hinglish Concept: 8086 ne execution speed badhane ke liye kaam ko do hisson mein baant diya. BIU (Waiter) ka kaam hai memory se instructions lana, segment address calculate karna, aur unhe 6 minus byte ki queue mein saja kar rakhna. EU (Chef) ka kaam hai queue se instructions lena, unhe decode karna, aur ALU registers ke help se execute karna. Jab dono parallel kaam karte hain, toh use hum Pipelining kehte hain.", "start_ms": 183860, "end_ms": 350948}, {"element_id": "q3", "text": "Question 3: Describe the purpose of segmentation in 8086 memory management in detail. What are its primary advantages?", "start_ms": 352448, "end_ms": 360680}, {"element_id": "a3", "text": "Answer: The 8086 has a 20 minus bit address bus but only 16 minus bit internal registers. A 16 minus bit register can only address up to 2 raised to the power of 16 equals 64 KB of memory. To address the full 1 MB of physical memory space, the CPU uses **Memory Segmentation** to divide the memory into multiple logical segments of up to 64KB each. PRIMARY ADVANTAGES OF MEMORY SEGMENTATION: Addressing 1MB with 16 minus Bit Registers: This is the primary physical reason. By shifting a 16 minus bit segment base address left by 4 bits (multiplying by 16 or 10 H ) and adding a 16 minus bit offset, the CPU easily generates a full 20 minus bit physical address. Relocatable Code capability: Segmentation separates code, data, and stack segments. This allows programs to be easily relocated to different physical locations in memory simply by changing the segment base values, without needing to rewrite offset references. Multi minus tasking & Program Protection: By isolating Code, Data, and Stack segments into distinct regions, the operating system can prevent different tasks from overlapping, corrupting, or overwriting each other's data blocks, providing memory protection. Dynamic Segment Allocation: The 1MB memory is divided into four active logical segments at any instant: Code Segment (CS), Data Segment (DS), Stack Segment (SS), and Extra Segment (ES), each pointing to specific functions. Hinglish Concept: 8086 ke internal registers sirf 16 minus bit ke hain (max boundary 64KB), par external address bus 20 minus bit ki hai (max boundary 1MB). Is discrepancy ko solve karne ke liye hum 1MB memory ko 64KB ke logical blocks (segments) mein baat dete hain. Har segment ka base address alag register me save hota hai. Isse code relocatable ban jata hai (segment register badlo toh poora code memory me shift ho jata hai) aur memory overlapping se surakshit rehti hai!", "start_ms": 361680, "end_ms": 503208}, {"element_id": "q4", "text": "Question 4: Calculate the number of address lines required for a memory size of 256KB with a data word size of 8 bits.", "start_ms": 504708, "end_ms": 514428}, {"element_id": "a4", "text": "Answer: Full Step minus by minus Step Mathematical Solution: 1. Understand the parameters: Memory Capacity equals 256 KB Word Size equals 8 bits equals 1 byte This means the memory contains 256 K unique addressable locations, with each location storing exactly 1 byte (8 bits) of data. 2. Convert capacity to binary power of 2: We know that 1 KB equals 1024 bytes equals 2 raised to the power of 10 bytes . And 256 equals 2 raised to the power of 8. Therefore, we calculate the total number of locations as: Total Locations equals 256 times 1 KB equals 2 raised to the power of 8 times 2 raised to the power of 10 equals 2 raised to the power of 18 locations 3. Solve for required Address Lines (x): The relationship between the number of address lines (x) and addressable memory locations is: Total Locations equals 2 raised to the power of x Substituting our value: 2 raised to the power of x equals 2 raised to the power of 18 \\implies x equals 18 lines Conclusion: Exactly **18 address lines** are required to address a 256KB memory space with 8 minus bit word organization. Hinglish Concept: Yeh MST minus 1 ka numerical hai. Kisi bhi memory size ke liye address lines nikalni ho, toh size ko 2 ki power mein badal do. Jaise 256 KB me 256 equals 2 raised to the power of 8 aur KB equals 2 raised to the power of 10 hota hai. Dono ko multiply karne par base same rehne se powers add ho jayengi: 8 plus 10 equals 18. Isliye answer seedhe 18 lines aa jata hai!", "start_ms": 515428, "end_ms": 633628}, {"element_id": "q5", "text": "Question 5: Calculate the 20 minus bit physical address if the segment address and effective offset address are 1020H and 5000H respectively.", "start_ms": 635128, "end_ms": 645664}, {"element_id": "a5", "text": "Answer: Full Step minus by minus Step Hexadecimal Solution: 1. State the Address calculation formula: The 20 minus bit physical address is calculated by shifting the segment address left by 4 bits (multiplying by 10 H in hex) and adding the 16 minus bit offset address: Physical Address equals ( Segment Address times 10 H ) plus Offset Address 2. Substitute the given values: Segment Base Address equals 1020 H Offset over Effective Address equals 5000 H Multiply Segment Address by 10 H : Segment Address times 10 H equals 1020 H times 10 H equals 10200 H 3. Add the Offset Address (in Hexadecimal): Physical Address equals 10200 H plus 5000 H Performing hex addition: 1 0 2 0 0 H plus 0 5 0 0 0 H minus minus minus minus minus minus minus minus minus minus minus minus minus 1 5 2 0 0 H minus minus minus minus minus minus minus minus minus minus minus minus minus Physical Address equals 15200 H Hinglish Concept: Yeh numerical SVVV exams ka sabse bada scorer hai. Segment address ke aage hamesha ek chota zero lagao (yaani 1020 H \\to 10200 H ), jise hum left shift bolte hain. Phir usme offset address ko seedhe niche rakh kar hexadecimal rule se add kar do. 10200 H plus 5000 H ka answer bina kisi decimal mistake ke 15200 H mil jayega!", "start_ms": 646664, "end_ms": 753176}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

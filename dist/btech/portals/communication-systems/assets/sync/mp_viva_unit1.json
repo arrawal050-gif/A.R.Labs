@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Why are the Address and Data buses multiplexed in the 8086? How does the processor separate them?",
+    "start_ms": 0,
+    "end_ms": 7704
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The 8086 features a 20 minus bit address bus and a 16 minus bit data bus. If independent physical pins were used for each, the CPU's pin count would exceed 56 pins (including control, power, and clock), requiring a massive, expensive IC package. To reduce the pin count, Intel multiplexed the address and data lines onto the same physical pins (AD 0 minus AD 15). They are separated using the **Address Latch Enable (ALE)** signal and external latches (e.g., 74LS373): During the first clock state (T 1), the CPU sets ALE equals 1. This instructs the external latches to capture and lock the 16 minus bit address on the bus. During subsequent clock cycles (T 2, T 3, T 4), the CPU drops ALE equals 0. The address is now held stable by the latches, and the CPU's pins are freed up to act as a bidirectional data bus. Hinglish Concept: Isko ek \"Double minus Decker Bus\" ki tarah samjho jo din me do alag minus alag shift me chalti hai. Agar hum address aur data ke liye alag wires lagate, toh chip par pins ki bheed ho jati. Intel ne dimaag lagaya: pin ko ek banaya (AD 0 minus AD 15). Pehle cycle (T 1) mein ALE equals 1 (Green light) bhej kar dynamic address ko external memory locker (latch) mein lock karwa diya, aur bache hue cycles me usi wire se data transfer karwa diya!",
+    "start_ms": 8704,
+    "end_ms": 108376
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the purpose of the 6 minus Byte Instruction Queue in the BIU? What happens to it during a branch instruction?",
+    "start_ms": 109876,
+    "end_ms": 117628
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The 6 minus byte instruction queue is a First minus In minus First minus Out (FIFO) buffer inside the Bus Interface Unit (BIU). Its primary purpose is to implement **Instruction Pipelining**: Whenever the queue has an empty space of at least 2 bytes (for 8086) and the Execution Unit (EU) is busy executing an instruction, the BIU automatically pre minus fetches the next instruction bytes from memory. This overlaps the fetching and executing phases, ensuring the EU almost never has to wait for a fetch cycle. During Branch Instructions (Jump, Call, Loop): The pre minus fetched instructions currently sitting in the queue are no longer the ones to be executed. The CPU must perform a **Pipeline Flush**: 1. The 6 minus byte queue is completely cleared (flushed). 2. The BIU fetches the new target instruction from the branch destination address, which causes the pipeline to pause momentarily (Branch Penalty). Hinglish Concept: Yeh queue bilkul ek hotel ke buffer system jaisa hai. Chef (EU) jab tak kitchen mein plate saja raha hai, tab tak waiter (BIU) fridge se agle 6 ingredients nikal kar shelf par rakh deta hai. Lekin agar customer achanak order badal de (Branch over JMP instruction), toh waiter ko saara purana samaan phekna padega (Pipeline Flush) aur bilkul naya raw material target address se fetch karna padega, jiski wajah se delay (Branch Penalty) hota hai.",
+    "start_ms": 118628,
+    "end_ms": 213332
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What is the primary physical reason for dividing the 8086's 1MB memory into segments?",
+    "start_ms": 214832,
+    "end_ms": 223064
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: The 8086 has a 20 minus bit address bus, enabling it to access a 1MB physical memory space. However, all internal registers (including IP and pointers) are only 16 minus bit. A 16 minus bit register can only address up to 2 raised to the power of 16 equals 64 KB of memory. To bridge this gap and address a full 1MB space using 16 minus bit registers, Intel introduced **Memory Segmentation**: The 1MB space is divided into logical segments of 64KB each. The base address of a segment is stored in a 16 minus bit **Segment Register** (CS, DS, SS, or ES), and the local address within that segment is tracked by a 16 minus bit **Offset Register** (IP, SP, BP, SI, or DI). The BIU shifts the segment address left by 4 bits and adds the offset to generate the 20 minus bit physical address, as shown below: Physical Address equals ( Segment times 10 H ) plus Offset Hinglish Concept: registers ke haath chote hain (16 minus bit), woh sirf 64KB tak hi reach kar sakte hain. Par physical memory bohot badi hai (1MB). Agar poori memory ko flat rakhte, toh address ke liye 20 minus bit ke bade registers lagate, jisse CPU complex aur costly ho jata. Intel ne smart partition kiya: memory ko 64KB ke drawers (segments) mein baant diya. Ab bas drawer number (Segment) aur uske andar ka index (Offset) dalke physical point tak pahunch jate hain.",
+    "start_ms": 224064,
+    "end_ms": 329616
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What are the default offset registers paired with Code, Data, Stack, and Extra segments?",
+    "start_ms": 331116,
+    "end_ms": 338508
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The 8086 BIU uses default segment minus offset pairings to calculate physical memory addresses during operations, though some can be overridden using a segment override prefix: Segment Register Default Offset Register Purpose CS (Code Segment) IP (Instruction Pointer) Points to the next instruction opcode to fetch. DS (Data Segment) BX, SI, DI, Direct Address Points to memory variables and data arrays. SS (Stack Segment) SP (Stack Pointer), BP (Base Pointer) Points to stack operations and local variables. ES (Extra Segment) DI (Destination Index) Used as the target block during string instructions. Hinglish Concept: Har segment ka apna ek default parikshak (partner register) hai. CS humesha IP ke sath dosti rakhta hai taaki agla code step read ho sake. SS stack operations ke liye SP ya BP ke sath pair hota hai. Data segment BX over SI ko default partner manta hai, aur Extra segment string copy operations me DI ke sath locked rehta hai.",
+    "start_ms": 339508,
+    "end_ms": 409852
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: How is the 16 minus Bit Flag Register structured? Differentiate between Status and Control flags.",
+    "start_ms": 411352,
+    "end_ms": 419752
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The 8086 contains a 16 minus bit flag register, of which only **9 bits are active**. These are divided into two distinct categories: 6 Status Flags (CF, PF, AF, ZF, SF, OF): These are automatically set or cleared by the ALU to reflect the results of the most recently executed arithmetic or logical operation. For example, if a calculation results in zero, the Zero Flag (ZF) is set to 1. 3 Control Flags (TF, IF, DF): These are set or cleared by the programmer to control the operational behavior of the CPU: • TF (Trap Flag): Enables single minus step debugging when set to 1. • IF (Interrupt Flag): Enables hardware interrupts on the INTR pin when set to 1. • DF (Direction Flag): Determines the scanning direction (left minus to minus right if 0, right minus to minus left if 1) for string instructions. Hinglish Concept: Flag register ko ek dashboard ki tarah samjho. Status Flags automatic indicator lights hain jo batati hain ki pichli gadi chalaane (ALU operation) me kya hua—jaise carry aaya (CF equals 1), result zero hua (ZF equals 1), ya sign negative hua (SF equals 1). Control Flags manually switches hain jise driver (programmer) daba kar gadi ka mode set karta hai—jaise single minus step debug (TF), interrupt enable (IF), ya string direction (DF).",
+    "start_ms": 420752,
+    "end_ms": 516176
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How does the 8086 switch between Minimum and Maximum modes? What is the role of the 8288 Bus Controller in Max mode?",
+    "start_ms": 517676,
+    "end_ms": 527204
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: The operating mode is determined by the hardware wiring of the **MN over \\overline MX ** pin (Pin 33): Minimum Mode (MN over \\overline MX equals 1): The pin is tied to plus 5V. Designed for simple, single minus processor systems. The CPU directly generates all control signals (like \\overline RD , \\overline WR , M over \\overline IO , ALE) on pins 24 to 31. Maximum Mode (MN over \\overline MX equals 0): The pin is tied to Ground (0V). Designed for complex, multi minus processor systems containing co minus processors like the 8087 numeric coprocessor. Pins 24 to 31 are redefined to output status signals (\\overline S 0 , \\overline S 1 , \\overline S 2 ). Role of 8288 Bus Controller: In Maximum Mode, the CPU cannot generate write, read, or latch signals on its own. An external **8288 Bus Controller IC** is connected to monitor the CPU's status pins (\\overline S 0 , \\overline S 1 , \\overline S 2 ), decode the active bus cycle, and generate all control bus signals (such as MRDC', MWTC', IORC', IOWC', and ALE) for the rest of the system. Hinglish Concept: Minimum mode ek choti dukaan (single minus chip system) hai jahan dukaan ka malik (8086 CPU) khud hi saare control bill generate karta hai. Maximum mode ek badi corporate company (multi minus processor) hai jahan CEO (CPU) sirf internal status updates deta hai. CEO har chote kaam ke liye khud sign nahi karta; un status signals (\\overline S 0 , \\overline S 1 , \\overline S 2 ) ko use karke saare physical bills aur execution orders generate karne ke liye hum ek external manager 8288 Bus Controller IC appoint kar dete hain.",
+    "start_ms": 528204,
+    "end_ms": 671364
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is the significance of the \\overline BHE and A 0 signals? How do they handle even and odd memory banks?",
+    "start_ms": 672864,
+    "end_ms": 682080
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: The 8086 physical memory space is divided into two 512KB banks to allow both 8 minus bit and 16 minus bit operations: Even Bank (Lower Bank): Connected to data lines D 0 minus D 7. Activated when address bit A 0 equals 0. Odd Bank (Upper Bank): Connected to data lines D 8 minus D 15. Activated when **Bus High Enable** \\overline BHE equals 0. They control byte and word transfers using this logical selection table: \\overline BHE A 0 Type of Transfer Bus Lines Active 0016 minus Bit Word Transfer (Aligned)D 0 minus D 15 (Single cycle) 108 minus Bit Byte Transfer from Even BankD 0 minus D 7 (Lower byte) 018 minus Bit Byte Transfer from Odd BankD 8 minus D 15 (Upper byte) 0116 minus Bit Word Transfer (Misaligned)Requires 2 separate bus cycles! Hinglish Concept: 8086 ki 1MB memory do parts me divided hoti hai: Even Bank (0, 2, 4...) aur Odd Bank (1, 3, 5...). Even bank ko access karne ke liye address bit A 0 equals 0 chahiye, aur Odd bank se data nikalne ke liye chip select signal \\overline BHE equals 0 chahiye. Agar humein ek sath poora 16 minus bit word aligned address par read karna ho, toh hum dono banks ko ek sath chalu kar dete hain (\\overline BHE equals 0, A 0 equals 0). Lekin agar data misaligned hai (odd address par), toh CPU ko double mehnat (2 separate bus cycles) karni padti hai!",
+    "start_ms": 683080,
+    "end_ms": 797704
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: How do we mathematically calculate the number of address lines needed for any memory size? Give an example of a 512KB chip.",
+    "start_ms": 799204,
+    "end_ms": 809260
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: To find the number of address lines (x) required to access a memory space of capacity C with 8 minus bit byte organization, we convert the memory size into bytes and express it as a power of 2: Capacity in Bytes equals 2 raised to the power of x \\implies x equals \\log 2( Capacity in Bytes ) Example: Calculating for 512KB chip: 1. Convert 512KB to bytes: 512 KB equals 512 times 1024 bytes 2. Convert both factors to base 2: 512 equals 2 raised to the power of 9 and 1 KB equals 2 raised to the power of 10 3. Combine powers: 2 raised to the power of 9 times 2 raised to the power of 10 equals 2 raised to the power of 19 bytes Therefore, 2 raised to the power of x equals 2 raised to the power of 19 \\implies x equals 19 address lines. Hinglish Concept: Kisi bhi chip ki memory lines nikalne ka rule bohot direct hai—poure size ko base minus 2 ki power mein change kar do. Jaise 512 KB me 512 equals 2 raised to the power of 9 hota hai aur KB humesha 2 raised to the power of 10 hota hai. Multiplication me exponents add ho jate hain, toh 9 plus 10 equals 19. Iska matlab humein physical selection ke liye exact 19 address lines ki zaroorat padegi.",
+    "start_ms": 810260,
+    "end_ms": 906356
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is the purpose of the Stack memory in the 8086? How do SP and BP registers manage it?",
+    "start_ms": 907856,
+    "end_ms": 915632
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: The **Stack** is a dedicated LIFO (Last minus In minus First minus Out) memory segment used to temporarily store data and return addresses during subroutines (`CALL`), interrupt service routines (ISRs), or when registers need to be preserved (`PUSH` over `POP`). Stack Pointer (SP): A 16 minus bit register inside the EU that holds the offset address of the current top of the stack. During a `PUSH` operation, SP is decremented by 2, and the 16 minus bit data is written to address SS:SP. During a `POP` operation, the data is read, and SP is incremented by 2. Base Pointer (BP): Used primarily to access local variables or parameters passed to subroutines on the stack. Unlike SP, which points strictly to the top, BP can be used for relative stack offsets (e.g., `MOV AX, [ BP plus 4 ] `). Hinglish Concept: Stack ek temporary \"plate minus rack\" jaisa hai. Jab bhi hum kisi subroutine par jate hain, hum current register ka data stack par rakh dete hain (`PUSH`). Kaam khatam hone par wapas nikal lete hain (`POP`). SP (Stack Pointer) humesha rack ki sabse upar wali plate (top of stack) ko track karta hai. BP (Base Pointer) ek helper hai jo stack ke andar ki plates ko scale karne me madad karta hai.",
+    "start_ms": 916632,
+    "end_ms": 1002600
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: What is the difference between maskable (INTR) and non minus maskable (NMI) hardware interrupts in the 8086?",
+    "start_ms": 1004100,
+    "end_ms": 1014300
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: The 8086 has two dedicated pins for handling hardware interrupts: 1. INTR (Interrupt Request) minus Pin 18 (Maskable): This is a level minus triggered input. The CPU can choose to ignore (mask) this interrupt by clearing the Interrupt Enable Flag to 0 (IF equals 0 using the `CLI` instruction). If IF equals 1, the CPU will respond, initiate an interrupt acknowledge cycle (\\overline INTA ), and read the interrupt vector type from the external data bus. 2. NMI (Non minus Maskable Interrupt) minus Pin 17 (Non minus Maskable): This is an edge minus triggered input (positive minus going transition). The CPU cannot ignore this interrupt, regardless of the state of the IF flag. It does not perform an \\overline INTA cycle; instead, it immediately executes the Type 2 interrupt handler routine. It is reserved for critical hardware failures like power minus loss warnings or memory parity errors. Hinglish Concept: INTR ek normal call bell hai. Agar aap busy ho aur padhai kar rahe ho, toh aap dnd mode (IF equals 0) laga kar interrupts ko block kar sakte ho. Lekin NMI fire minus alarm (critical hardware issue) ki tarah hai! Aap use block nahi kar sakte; chahe aap kitne bhi busy ho, aapko turant saara kaam chhod kar Type minus 2 interrupt function par jana hi padega.",
+    "start_ms": 1015300,
+    "end_ms": 1112740
+  }
+]

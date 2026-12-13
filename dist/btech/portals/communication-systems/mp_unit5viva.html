@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 MPMC Viva - Oral Q&A Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.12) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div
+        class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+
+        <!-- Navigation Breadcrumbs Header -->
+        <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1
+                    class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">
+                    Unit V: 8051 C & Interfacing Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit5detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+                    STUDY</a>
+                <a href="index.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all">BACK
+                    TO HUB</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div
+                class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div
+                    class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-cyan-950 border-2 border-cyan-500 text-cyan-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span
+                        class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-cyan-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome to your Unit V oral assessment. I will be evaluating your conceptual understanding of
+                        8051 C programming data sizes, Keil compiler data mappings, logic masking, code ROM pointer
+                        registers, and external interfaces (LED, LCD, ADC, DAC). Expand the cards below to see expected
+                        answers and simple Hinglish guides."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all"
+                class="px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('basics')" id="tab-basics"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">C
+                Basics & Memory</button>
+            <button onclick="filterViva('ops')" id="tab-ops"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Logical
+                & Conversion</button>
+            <button onclick="filterViva('interfacing')" id="tab-interfacing"
+                class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Peripheral
+                Interfacing</button>
+        </section>
+
+        <!-- DYNAMIC VIVA SCORE TELEMETRY DISPLAY -->
+        <section class="mb-8">
+            <div
+                class="bg-slate-950/80 border border-slate-800/80 p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-white font-mono-tech">VIVA PERFORMANCE SCORECARD</h4>
+                    <p class="text-[11px] text-slate-500">Toggle "I Answered Correctly!" on card nodes to dynamically
+                        update your grade.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-slate-900 border-2 border-cyan-500 text-cyan-400 font-mono-tech text-xs font-bold"
+                        id="txtScore">
+                        0 / 11
+                    </div>
+                    <div class="text-left font-mono-tech">
+                        <span class="text-[9px] text-slate-500 block">ESTIMATED SCORE</span>
+                        <span id="txtGradeLabel" class="text-xs font-bold text-red-400 animate-pulse">UNPREPARED</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+
+            <!-- Q1: Unsigned Char vs Int -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(1)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">unsigned char</code>
+                            preferred over <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">int</code> for
+                            variables in 8051 C?</h4>
+                    </div>
+                    <span id="arrow-1"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-1"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 is an 8-bit microcontroller with an 8-bit data bus and ALU. An <strong
+                                class="text-white">`unsigned char`</strong> occupies exactly 1 byte (8 bits) of memory,
+                            which can be loaded and processed in a single machine instruction.
+                            In contrast, an <strong class="text-white">`int`</strong> in Keil C51 is a 16-bit (2 bytes)
+                            data type. The compiler must emit multiple instructions to handle byte-swapping, carries,
+                            and multi-register math for 16-bit numbers, resulting in slower execution speed and larger
+                            program hex file sizes.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 ek 8-bit chip hai. Uske pass registers aur buses
+                        1 byte ke hain. Agar hum `int` use karte hain toh compiler ko 16-bit data handle karne ke liye
+                        bohot saare registers aur instructions lagane padenge, jisse code heavy aur slow ho jayega.
+                        Isliye `unsigned char` use karte hain, jo sidhe 1 byte leta hai aur CPU use fatfat single cycle
+                        me run kar deta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(1, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: Time delay calculations -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(2)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is a software time delay generated in 8051 C?
+                            Why do crystal frequencies affect it?</h4>
+                    </div>
+                    <span id="arrow-2"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-2"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Software delays are generated using nested `for` loops that execute empty iterations to
+                            consume machine cycles. Since 1 Machine Cycle (MC) requires 12 oscillator clock cycles:</p>
+                        <p class="text-center font-bold text-slate-200">$$T_{\text{mc}} = \frac{12}{f_{\text{osc}}}$$
+                        </p>
+                        <p>For an \(11.0592\text{ MHz}\) crystal, \(T_{\text{mc}} = 1.085\,\mu\text{s}\). A nested loop
+                            calibrated to run 112 times generates an approximate 1ms delay. If using a \(12\text{ MHz}\)
+                            crystal, \(T_{\text{mc}} = 1.000\,\mu\text{s}\), which requires a loop constant of about 120
+                            iterations. Because the C compiler modifies loop instructions based on optimization levels,
+                            these constants must be calibrated experimentally.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Nested `for` loop se MCU ko empty iteration chalane
+                        par majboor kiya jata hai jisse time consume ho. Kyunki different crystals (11.0592 MHz vs 12
+                        MHz) alag-alag speed ke ticks generate karti hain ($1.085\,\mu\text{s}$ vs $1\,\mu\text{s}$ per
+                        Machine Cycle), isliye 1ms delay ke liye loop counter constants (jaise 112 ya 120) badalna padta
+                        hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(2, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: sbit vs sfr -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(3)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the difference and use cases of Keil
+                            keywords <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">sfr</code> and
+                            <code class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">sbit</code>.
+                        </h4>
+                    </div>
+                    <span id="arrow-3"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-3"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Both are Keil C51 extension keywords used to declare hardware registers and pins directly in
+                            C code:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">sfr (Special Function Register):</strong> Used to define an
+                                8-bit SFR register by linking it to its physical byte address (e.g., `sfr P1 = 0x90;`).
+                            </li>
+                            <li><strong class="text-white">sbit (Single Bit):</strong> Used to define a single
+                                bit-addressable pin inside an SFR or port register (e.g., `sbit MY_LED = P1^5;` or `sbit
+                                OV = 0xD0^2;`). They do not consume standard internal RAM variables, but act as hardware
+                                pin mappings.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Standard C compiler ko 8051 ke unique hardware
+                        compartments ke baare me nahi pata hota. `sfr` se hum pure register latch address (jaise Port 1
+                        at `0x90`) ko define karte hain. Aur `sbit` se us register ki single pin (jaise Pin 5 using
+                        `P1^5`) ko map karte hain taaki code me directly pin control kar sakein.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(3, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: code keyword ROM -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="basics">
+                <div onclick="toggleAnswer(4)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the purpose of the <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">code</code>
+                            keyword in Keil C51?</h4>
+                    </div>
+                    <span id="arrow-4"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-4"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>By default, the Keil C51 compiler allocates variables and array tables inside the internal
+                            data RAM space. Since 8051 internal RAM is extremely small (only 128 or 256 bytes), large
+                            constant lookup tables (like 7-segment segment codes or LCD message strings) can easily
+                            saturate the RAM.</p>
+                        <p>The <strong class="text-white">`code`</strong> keyword directs the compiler to store the
+                            variable array strictly in the **Program Code Flash ROM space** (up to 64KB). This consumes
+                            **zero bytes** of active execution RAM, leaving it free for program stack variables.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 ke paas sirf 128/256 bytes ki choti RAM hoti hai
+                        par 64KB ki badi ROM (Flash) hoti hai. Agar hum large constant tables ko direct declare karenge
+                        to RAM turant full ho jayegi. `code` keyword lagane se hum tables ko permanent library book
+                        (ROM) me save karte hain, jisse desktop-like RAM bilkul safe rehti hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(4, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: Port Pin Input configuration -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="ops">
+                <div onclick="toggleAnswer(5)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why must we write a <code
+                                class="bg-slate-900 text-cyan-400 px-1 rounded font-mono-tech text-xs">1</code> to a
+                            port pin before reading from it?</h4>
+                    </div>
+                    <span id="arrow-5"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-5"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051 port pins use quasi-bidirectional internal pull-ups. When the port latch is loaded
+                            with `0`, the internal driver MOSFET transistor is turned ON, shorting the pin directly to
+                            Ground (0V).</p>
+                        <p>To use the pin as an input, we must write a <strong class="text-white">`1`</strong> to the
+                            latch. This turns OFF the internal driver MOSFET, putting the pin in a high-impedance state.
+                            Now, the pin is pulled high internally but can be easily pulled low (0) or high (1) by any
+                            external device or sensor, allowing correct reading.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Ports bidirectional behave karte hain. Agar hume
+                        sensor se input lena hai, to pehle latch switch ko open (`1` write karke) karna hoga taaki pin
+                        high-impedance mode me chali jaye. Tabhi bahar se aane wala signal 0 ya 1 correctly sense ho
+                        sake. Agar latch `0` reh gaya, to pin internally shorted to ground rahegi aur data hamesha 0 hi
+                        milega.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(5, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: Read modify write -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="ops">
+                <div onclick="toggleAnswer(6)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is a Read-Modify-Write (RMW) instruction? Why
+                            is it important in port programming?</h4>
+                    </div>
+                    <span id="arrow-6"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-6"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Read-Modify-Write instructions (such as `ORL`, `ANL`, `XRL`, or C bitwise operations like `P1
+                            |= 0x01`) read the value stored in the **port output latch register** instead of the
+                            physical status of the pin. They modify the value and write it back to the latch.</p>
+                        <p>This avoids errors: if a pin is connected to an external transistor base, the physical pin
+                            voltage might drop to 0.7V (logic 0). If the CPU read the physical pin, it would read '0'
+                            instead of the '1' we wrote. Reading the latch instead of the pin prevents overwriting the
+                            output state accidentally.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Jab hum pin state badalte hain (jaise `P1 ^= 0x01`),
+                        to CPU physical wire ki value check nahi karta (kyuki hardware load ke chalte signal drop ho
+                        sakte hain), balki internal latch memory se read karta hai, modify karta hai, fir write karta
+                        hai. Isse hardware glitches se bachav hota hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(6, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7: BCD to ASCII logic -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="ops">
+                <div onclick="toggleAnswer(7)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q7</span>
+                        <h4 class="text-sm font-bold text-slate-200">How do you convert a packed BCD byte to two ASCII
+                            characters? Write the C logic.</h4>
+                    </div>
+                    <span id="arrow-7"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-7"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Packed BCD stores two decimal digits per byte (e.g. `0x45` represents 45). To convert them to
+                            displayable ASCII characters, we must isolate each 4-bit nibble using bitwise masking, shift
+                            the upper nibble, and add the ASCII offset of `0x30` (48 decimal):</p>
+                        <div class="bg-slate-900 p-3 rounded font-mono-tech text-[11px] text-emerald-400">
+                            unsigned char bcd = 0x45;<br>
+                            unsigned char low = (bcd & 0x0F) | 0x30; // Mask lower nibble, result: 0x35 ('5')<br>
+                            unsigned char high = ((bcd & 0xF0) >> 4) | 0x30; // Mask & shift upper, result: 0x34 ('4')
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Packed BCD me single byte me do numbers packed hote
+                        hain. Unhe alag karne ke liye hum mask (`& 0x0F` aur `& 0xF0`) lagate hain. Left side vale
+                        number ko 4 baar shift (`>> 4`) karke aage late hain. ASCII character screen par print karne ke
+                        liye dono digits me character offset code `0x30` (48 decimal) add kar dete hain.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(7, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8: LED Active-Low -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="interfacing">
+                <div onclick="toggleAnswer(8)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q8</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is the Active-Low configuration preferred when
+                            driving LEDs from 8051 Port pins?</h4>
+                    </div>
+                    <span id="arrow-8"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-8"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The 8051's internal pull-up structures have very weak current sourcing capabilities (only a
+                            few micro-amperes for logic 1 outputs). However, the port pins have strong current sinking
+                            capabilities (up to 10-15mA when logic 0 is written, pulling the pin to Ground).</p>
+                        <p>Therefore, we connect the LED anode to +5V and cathode to the Port pin (Active-Low
+                            configuration). Writing `0` to the pin lights the LED by sinking the current safely into the
+                            chip. Driving the LED in Active-High mode directly from weak pull-ups would result in
+                            extremely dim or unlit LEDs.</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> 8051 pins ki current nikalne ki power (source
+                        capability) bohot weak hoti hai, lekin current hazard ko apne andar absorb karne ki capacity
+                        (sink capability) strong hoti hai. Isiliye hum LEDs ko +5V se connect karke pin par `0` output
+                        bhejte hain (Active-Low) taaki current pin ke andar sink ho aur LED properly bright jale.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(8, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9: LCD RS RW EN -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="interfacing">
+                <div onclick="toggleAnswer(9)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q9</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the functions of control pins RS, R/W, and
+                            EN during LCD 16x2 interfacing.</h4>
+                    </div>
+                    <span id="arrow-9"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-9"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>These 3 control pins are essential for managing data transfers to the LCD's HD44780
+                            controller:</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong class="text-white">RS (Register Select):</strong> Selects internal registers.
+                                `RS = 0` selects the Command Register (to clear screen, change cursor settings). `RS =
+                                1` selects the Data Register (to display characters).</li>
+                            <li><strong class="text-white">R/W (Read/Write):</strong> Selects operation direction. `R/W
+                                = 0` for Write mode (sending commands/data to LCD). `R/W = 1` for Read mode (reading
+                                busy flag). It is usually grounded.</li>
+                            <li><strong class="text-white">EN (Enable):</strong> Acts as a strobe pulse. The LCD latches
+                                data from the bus on the **High-to-Low transition** of this pin.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> RS pin register decide karta hai: RS = 0 matlab
+                        commands (screenclear, settings), RS = 1 matlab characters print karna. R/W writing ke liye
+                        hamesha `0` rehta hai. Aur EN (Enable) pin par High-to-Low pulse dene se data bus se read hokar
+                        LCD memory block me lock ho jata hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(9, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10: ADC WR RD INTR -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="interfacing">
+                <div onclick="toggleAnswer(10)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q10</span>
+                        <h4 class="text-sm font-bold text-slate-200">Explain the sequence of handshaking signals
+                            (\(\overline{WR}\), \(\overline{RD}\), and \(\overline{INTR}\)) when reading from ADC0804.
+                        </h4>
+                    </div>
+                    <span id="arrow-10"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-10"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>To read analog values using the successive-approximation ADC0804, the 8051 executes the
+                            following control sequence:</p>
+                        <ol class="list-decimal list-inside space-y-1.5 text-slate-400 pl-1">
+                            <li>Apply a High-to-Low pulse to the **\(\overline{\text{WR}}\)** pin. This resets internal
+                                registers and triggers the start of analog-to-digital conversion.</li>
+                            <li>The ADC sets its **\(\overline{\text{INTR}}\)** pin high. When the 8-bit conversion is
+                                complete, the ADC pulls **\(\overline{\text{INTR}}\)** low to indicate End of Conversion
+                                (EOC).</li>
+                            <li>The 8051 polls this pin or uses an interrupt. Once detected low, the 8051 pulls the
+                                **\(\overline{\text{RD}}\)** pin low. This enables the ADC's digital output buffers.
+                            </li>
+                            <li>The 8051 reads the 8-bit digital byte from Port 1 and sets **\(\overline{\text{RD}}\)**
+                                back to high.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Conversion start karne ke liye MCU pehle WR pin ko
+                        high-to-low pulse deta hai. Jab ADC conversion poora kar leta hai, to woh INTR pin ko low karke
+                        processor ko message bhejta hai 'Conversion Done!'. Phir MCU output buffers ko open karne ke
+                        liye RD pin ko low karta hai aur data line se digital values read kar leta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(10, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q11: DAC LM741 -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-cyan-500/20"
+                data-category="interfacing">
+                <div onclick="toggleAnswer(11)"
+                    class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="font-mono-tech text-xs text-cyan-400 font-bold bg-cyan-950/50 border border-cyan-800/40 px-2 py-1 rounded">Q11</span>
+                        <h4 class="text-sm font-bold text-slate-200">How is DAC0808 interfaced to the 8051? Why is an
+                            Op-Amp (LM741) required at its output?</h4>
+                    </div>
+                    <span id="arrow-11"
+                        class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+
+                <div id="ans-11"
+                    class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The DAC0808 is an 8-bit R-2R ladder DAC. Its 8 digital input pins (A1-A8) are connected to an
+                            8051 Port (e.g. Port 1). The DAC0808's output is an analog current (\(I_{\text{out}}\))
+                            proportional to the binary input value: </p>
+                        <p class="text-center font-bold text-slate-200">$$I_{\text{out}} = I_{\text{ref}} \left(
+                            \frac{D_7}{2} + \frac{D_6}{4} + \dots + \frac{D_0}{256} \right)$$</p>
+                        <p>Since most display and control equipment require voltage signals rather than current, an
+                            **Op-Amp (LM741)** is connected in an **inverting transimpedance amplifier** configuration.
+                            This Op-Amp converts the output current into a stable analog voltage: \(V_{\text{out}} =
+                            I_{\text{out}} \times R_{\text{f}}\).</p>
+                    </div>
+
+                    <!-- Hinglish Box -->
+                    <div
+                        class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-cyan-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> DAC0808 direct analog voltage nahi, balki analog
+                        *current* ($I_{out}$) generate karta hai. Is current ko standard readable voltage output me
+                        badalne ke liye hum inverting amplifier mode me LM741 Op-Amp lagate hain, jo current ko
+                        proportional voltage output ($V_{out}$) me translate kar deta hai.
+                    </div>
+
+                    <div class="flex justify-end pt-2 border-t border-slate-850">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" onchange="markChecked(11, this)"
+                                class="w-4 h-4 rounded border-slate-800 bg-slate-900 text-cyan-500 focus:ring-0">
+                            <span
+                                class="font-mono-tech text-[10px] text-slate-400 font-bold uppercase hover:text-white transition-colors">I
+                                Answered Correctly!</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer
+            class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 5 MPMC VIVA PRACTICE ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit5detailed.html" class="hover:underline text-rose-400 font-bold">NEXT: DETAILED LAB STUDY
+                    &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection filtering and scorecard logic -->
+    <script>
+        function toggleAnswer(id) {
+            const answerEl = document.getElementById(`ans-${id}`);
+            const arrowEl = document.getElementById(`arrow-${id}`);
+
+            if (answerEl.classList.contains('hidden')) {
+                answerEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                arrowEl.style.color = '#06b6d4'; // Active cyan state color
+            } else {
+                answerEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+                arrowEl.style.color = '#64748b'; // Reset slate gray
+            }
+        }
+
+        function filterViva(category) {
+            // Update active state styling on tabs
+            const tabs = ['all', 'basics', 'ops', 'interfacing'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-cyan-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Performance Scorecard grading math
+        const checkedList = {};
+        function markChecked(id, checkboxEl) {
+            checkedList[id] = checkboxEl.checked;
+            calculateScore();
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            for (let i = 1; i <= 11; i++) {
+                if (checkedList[i] === true) correctCount++;
+            }
+
+            document.getElementById('txtScore').textContent = correctCount + " / 11";
+            const gradeLabel = document.getElementById('txtGradeLabel');
+
+            if (correctCount < 4) {
+                gradeLabel.textContent = "UNPREPARED ⚠️";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-red-500 animate-pulse";
+            } else if (correctCount < 8) {
+                gradeLabel.textContent = "MARGINAL PASS ⚡";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-amber-500";
+            } else {
+                gradeLabel.textContent = "HONORS CANDIDATE 🚀";
+                gradeLabel.className = "text-xs font-bold font-mono-tech text-cyan-400";
+            }
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Why is unsigned char preferred over int for variables in 8051 C?", "start_ms": 0, "end_ms": 5904}, {"element_id": "a1", "text": "Answer: The 8051 is an 8 minus bit microcontroller with an 8 minus bit data bus and ALU. An `unsigned char` occupies exactly 1 byte (8 bits) of memory, which can be loaded and processed in a single machine instruction. In contrast, an `int` in Keil C51 is a 16 minus bit (2 bytes) data type. The compiler must emit multiple instructions to handle byte minus swapping, carries, and multi minus register math for 16 minus bit numbers, resulting in slower execution speed and larger program hex file sizes. Hinglish Concept: 8051 ek 8 minus bit chip hai. Uske pass registers aur buses 1 byte ke hain. Agar hum `int` use karte hain toh compiler ko 16 minus bit data handle karne ke liye bohot saare registers aur instructions lagane padenge, jisse code heavy aur slow ho jayega. Isliye `unsigned char` use karte hain, jo sidhe 1 byte leta hai aur CPU use fatfat single cycle me run kar deta hai.", "start_ms": 6904, "end_ms": 72496}, {"element_id": "q2", "text": "Question 2: How is a software time delay generated in 8051 C? Why do crystal frequencies affect it?", "start_ms": 73996, "end_ms": 81508}, {"element_id": "a2", "text": "Answer: Software delays are generated using nested `for` loops that execute empty iterations to consume machine cycles. Since 1 Machine Cycle (MC) requires 12 oscillator clock cycles: T_ mc equals \\frac 12 f_ osc For an 11.0592 MHz crystal, T_ mc equals 1.085\\,mu s . A nested loop calibrated to run 112 times generates an approximate 1ms delay. If using a 12 MHz crystal, T_ mc equals 1.000\\,mu s , which requires a loop constant of about 120 iterations. Because the C compiler modifies loop instructions based on optimization levels, these constants must be calibrated experimentally. Hinglish Concept: Nested `for` loop se MCU ko empty iteration chalane par majboor kiya jata hai jisse time consume ho. Kyunki different crystals (11.0592 MHz vs 12 MHz) alag minus alag speed ke ticks generate karti hain ( 1.085\\,mu s vs 1\\,mu s per Machine Cycle), isliye 1ms delay ke liye loop counter constants (jaise 112 ya 120) badalna padta hai.", "start_ms": 82508, "end_ms": 170612}, {"element_id": "q3", "text": "Question 3: Explain the difference and use cases of Keil keywords sfr and sbit.", "start_ms": 172112, "end_ms": 178352}, {"element_id": "a3", "text": "Answer: Both are Keil C51 extension keywords used to declare hardware registers and pins directly in C code: sfr (Special Function Register): Used to define an 8 minus bit SFR register by linking it to its physical byte address (e.g., `sfr P1 equals 0x90;`). sbit (Single Bit): Used to define a single bit minus addressable pin inside an SFR or port register (e.g., `sbit MY LED equals P1 raised to the power of 5;` or `sbit OV equals 0xD0 raised to the power of 2;`). They do not consume standard internal RAM variables, but act as hardware pin mappings. Hinglish Concept: Standard C compiler ko 8051 ke unique hardware compartments ke baare me nahi pata hota. `sfr` se hum pure register latch address (jaise Port 1 at `0x90`) ko define karte hain. Aur `sbit` se us register ki single pin (jaise Pin 5 using `P1 raised to the power of 5`) ko map karte hain taaki code me directly pin control kar sakein.", "start_ms": 179352, "end_ms": 248520}, {"element_id": "q4", "text": "Question 4: What is the purpose of the code keyword in Keil C51?", "start_ms": 250020, "end_ms": 254820}, {"element_id": "a4", "text": "Answer: By default, the Keil C51 compiler allocates variables and array tables inside the internal data RAM space. Since 8051 internal RAM is extremely small (only 128 or 256 bytes), large constant lookup tables (like 7 minus segment segment codes or LCD message strings) can easily saturate the RAM. The `code` keyword directs the compiler to store the variable array strictly in the **Program Code Flash ROM space** (up to 64KB). This consumes **zero bytes** of active execution RAM, leaving it free for program stack variables. Hinglish Concept: 8051 ke paas sirf 128 over 256 bytes ki choti RAM hoti hai par 64KB ki badi ROM (Flash) hoti hai. Agar hum large constant tables ko direct declare karenge to RAM turant full ho jayegi. `code` keyword lagane se hum tables ko permanent library book (ROM) me save karte hain, jisse desktop minus like RAM bilkul safe rehti hai.", "start_ms": 255820, "end_ms": 325276}, {"element_id": "q5", "text": "Question 5: Why must we write a 1 to a port pin before reading from it?", "start_ms": 326776, "end_ms": 331528}, {"element_id": "a5", "text": "Answer: The 8051 port pins use quasi minus bidirectional internal pull minus ups. When the port latch is loaded with `0`, the internal driver MOSFET transistor is turned ON, shorting the pin directly to Ground (0V). To use the pin as an input, we must write a `1` to the latch. This turns OFF the internal driver MOSFET, putting the pin in a high minus impedance state. Now, the pin is pulled high internally but can be easily pulled low (0) or high (1) by any external device or sensor, allowing correct reading. Hinglish Concept: Ports bidirectional behave karte hain. Agar hume sensor se input lena hai, to pehle latch switch ko open (`1` write karke) karna hoga taaki pin high minus impedance mode me chali jaye. Tabhi bahar se aane wala signal 0 ya 1 correctly sense ho sake. Agar latch `0` reh gaya, to pin internally shorted to ground rahegi aur data hamesha 0 hi milega.", "start_ms": 332528, "end_ms": 395480}, {"element_id": "q6", "text": "Question 6: What is a Read minus Modify minus Write (RMW) instruction? Why is it important in port programming?", "start_ms": 396980, "end_ms": 405428}, {"element_id": "a6", "text": "Answer: Read minus Modify minus Write instructions (such as `ORL`, `ANL`, `XRL`, or C bitwise operations like `P1 | equals 0x01`) read the value stored in the **port output latch register** instead of the physical status of the pin. They modify the value and write it back to the latch. This avoids errors: if a pin is connected to an external transistor base, the physical pin voltage might drop to 0.7V (logic 0). If the CPU read the physical pin, it would read '0' instead of the '1' we wrote. Reading the latch instead of the pin prevents overwriting the output state accidentally. Hinglish Concept: Jab hum pin state badalte hain (jaise `P1 ^ equals 0x01`), to CPU physical wire ki value check nahi karta (kyuki hardware load ke chalte signal drop ho sakte hain), balki internal latch memory se read karta hai, modify karta hai, fir write karta hai. Isse hardware glitches se bachav hota hai.", "start_ms": 406428, "end_ms": 470700}, {"element_id": "q7", "text": "Question 7: How do you convert a packed BCD byte to two ASCII characters? Write the C logic.", "start_ms": 472200, "end_ms": 479040}, {"element_id": "a7", "text": "Answer: Packed BCD stores two decimal digits per byte (e.g. `0x45` represents 45). To convert them to displayable ASCII characters, we must isolate each 4 minus bit nibble using bitwise masking, shift the upper nibble, and add the ASCII offset of `0x30` (48 decimal): unsigned char bcd equals 0x45; unsigned char low equals (bcd & 0x0F) | 0x30; over over Mask lower nibble, result: 0x35 ('5') unsigned char high equals ((bcd & 0xF0) >> 4) | 0x30; over over Mask & shift upper, result: 0x34 ('4') Hinglish Concept: Packed BCD me single byte me do numbers packed hote hain. Unhe alag karne ke liye hum mask (`& 0x0F` aur `& 0xF0`) lagate hain. Left side vale number ko 4 baar shift (`>> 4`) karke aage late hain. ASCII character screen par print karne ke liye dono digits me character offset code `0x30` (48 decimal) add kar dete hain.", "start_ms": 480040, "end_ms": 554224}, {"element_id": "q8", "text": "Question 8: Why is the Active minus Low configuration preferred when driving LEDs from 8051 Port pins?", "start_ms": 555724, "end_ms": 563764}, {"element_id": "a8", "text": "Answer: The 8051's internal pull minus up structures have very weak current sourcing capabilities (only a few micro minus amperes for logic 1 outputs). However, the port pins have strong current sinking capabilities (up to 10 minus 15mA when logic 0 is written, pulling the pin to Ground). Therefore, we connect the LED anode to plus 5V and cathode to the Port pin (Active minus Low configuration). Writing `0` to the pin lights the LED by sinking the current safely into the chip. Driving the LED in Active minus High mode directly from weak pull minus ups would result in extremely dim or unlit LEDs. Hinglish Concept: 8051 pins ki current nikalne ki power (source capability) bohot weak hoti hai, lekin current hazard ko apne andar absorb karne ki capacity (sink capability) strong hoti hai. Isiliye hum LEDs ko plus 5V se connect karke pin par `0` output bhejte hain (Active minus Low) taaki current pin ke andar sink ho aur LED properly bright jale.", "start_ms": 564764, "end_ms": 636068}, {"element_id": "q9", "text": "Question 9: Explain the functions of control pins RS, R over W, and EN during LCD 16x2 interfacing.", "start_ms": 637568, "end_ms": 646352}, {"element_id": "a9", "text": "Answer: These 3 control pins are essential for managing data transfers to the LCD's HD44780 controller: RS (Register Select): Selects internal registers. `RS equals 0` selects the Command Register (to clear screen, change cursor settings). `RS equals 1` selects the Data Register (to display characters). R over W (Read over Write): Selects operation direction. `R over W equals 0` for Write mode (sending commands over data to LCD). `R over W equals 1` for Read mode (reading busy flag). It is usually grounded. EN (Enable): Acts as a strobe pulse. The LCD latches data from the bus on the **High minus to minus Low transition** of this pin. Hinglish Concept: RS pin register decide karta hai: RS equals 0 matlab commands (screenclear, settings), RS equals 1 matlab characters print karna. R over W writing ke liye hamesha `0` rehta hai. Aur EN (Enable) pin par High minus to minus Low pulse dene se data bus se read hokar LCD memory block me lock ho jata hai.", "start_ms": 647352, "end_ms": 720720}, {"element_id": "q10", "text": "Question 10: Explain the sequence of handshaking signals (\\overline WR , \\overline RD , and \\overline INTR ) when reading from ADC0804.", "start_ms": 722220, "end_ms": 736884}, {"element_id": "a10", "text": "Answer: To read analog values using the successive minus approximation ADC0804, the 8051 executes the following control sequence: Apply a High minus to minus Low pulse to the **\\overline WR ** pin. This resets internal registers and triggers the start of analog minus to minus digital conversion. The ADC sets its **\\overline INTR ** pin high. When the 8 minus bit conversion is complete, the ADC pulls **\\overline INTR ** low to indicate End of Conversion (EOC). The 8051 polls this pin or uses an interrupt. Once detected low, the 8051 pulls the **\\overline RD ** pin low. This enables the ADC's digital output buffers. The 8051 reads the 8 minus bit digital byte from Port 1 and sets **\\overline RD ** back to high. Hinglish Concept: Conversion start karne ke liye MCU pehle WR pin ko high minus to minus low pulse deta hai. Jab ADC conversion poora kar leta hai, to woh INTR pin ko low karke processor ko message bhejta hai 'Conversion Done!'. Phir MCU output buffers ko open karne ke liye RD pin ko low karta hai aur data line se digital values read kar leta hai.", "start_ms": 737884, "end_ms": 820588}, {"element_id": "q11", "text": "Question 11: How is DAC0808 interfaced to the 8051? Why is an Op minus Amp (LM741) required at its output?", "start_ms": 822088, "end_ms": 832600}, {"element_id": "a11", "text": "Answer: The DAC0808 is an 8 minus bit R minus 2R ladder DAC. Its 8 digital input pins (A1 minus A8) are connected to an 8051 Port (e.g. Port 1). The DAC0808's output is an analog current (I_ out ) proportional to the binary input value: I_ out equals I_ ref less than or equal to ft( D 7 over 2 plus D 6 over 4 plus and so on plus D 0 over 256 \\right) Since most display and control equipment require voltage signals rather than current, an **Op minus Amp (LM741)** is connected in an **inverting transimpedance amplifier** configuration. This Op minus Amp converts the output current into a stable analog voltage: V_ out equals I_ out times R_ f . Hinglish Concept: DAC0808 direct analog voltage nahi, balki analog *current* ( I out ) generate karta hai. Is current ko standard readable voltage output me badalne ke liye hum inverting amplifier mode me LM741 Op minus Amp lagate hain, jo current ko proportional voltage output ( V out ) me translate kar deta hai.", "start_ms": 833600, "end_ms": 914504}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+
+</html>

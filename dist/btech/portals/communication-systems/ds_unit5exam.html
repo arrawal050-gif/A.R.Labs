@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Hide default range styles for modern cyan look */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #020617;
+            border-radius: 9999px;
+            height: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #06b6d4;
+            border-radius: 9999px;
+            height: 16px;
+            width: 16px;
+            box-shadow: 0 0 8px #06b6d4;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit V: Searching & Sorting Exam Console
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank, Heap Proofs, & Complexity Analysis.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit5detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">EXAM READY</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Searching Precondition Errors:</strong> Writing that Binary Search can run on any array. Always state that **Binary Search strictly requires a sorted array** as a pre-condition. Running it on unsorted lists yields invalid search paths.</li>
+                    <li><strong class="text-rose-300">Heap Index Mapping Offsets:</strong> When mapping a binary heap to a 1D array in C++, remember the index offsets: if root is at index \(0\), the left child is at \(2i+1\) and the right child is at \(2i+2\). Writing \(2i\) and \(2i+1\) (which is 1-indexed mapping) in a 0-indexed C++ code block is a common scoring penalty.</li>
+                    <li><strong class="text-rose-300">Ignoring Quick Sort Worst-case:</strong> Assuming Quick Sort is always \(O(N \log N)\). If the array is already sorted and we pick the first or last element as pivot, the recursion depth collapses to \(O(N)\), making time complexity quadratic: \(O(N^2)\). Always explain **Median-of-Three** or randomized pivot selection as the defense.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Stable vs Unstable Sorting (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Distinguish between Stable and Unstable sorting algorithms. List examples of each.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>The stability of a sorting algorithm is determined by its behavior toward elements with duplicate/equal keys:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <ul class="space-y-2 list-decimal list-inside">
+                            <li><strong class="text-white">Stable Sorting:</strong> Preserves the relative input order of records with equal keys after sorting. If \(Key(A) == Key(B)\) and \(A\) appeared before \(B\) originally, \(A\) is guaranteed to remain before \(B\) post-sort.
+                                <br><span class="text-cyan-400">Examples:</span> Bubble Sort, Insertion Sort, Merge Sort.
+                            </li>
+                            <li><strong class="text-white">Unstable Sorting:</strong> May swap the relative input order of records with equal keys during the swapping process.
+                                <br><span class="text-cyan-400">Examples:</span> Selection Sort, Quick Sort, Heap Sort, Shell Sort.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Stability ka matlab hai purana order maintain rakhna. Socho do students hain jinke marks equal hain (say 85), par roll number ke hisab se roll-2 pehle aata hai aur roll-5 baad me. Agar sort karne ke baad bhi roll-2 pehle hi khada rahe, toh woh <strong class="text-white">Stable Sort</strong> hai (Jaise Insertion/Merge). Agar unka order swap ho jaye, toh woh <strong class="text-white">Unstable Sort</strong> hai (Jaise Quick/Heap/Selection).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: Linear vs Binary Search (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Compare Linear Search and Binary Search in terms of preconditions, search space reduction, and time complexities.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-3">PARAMETER</th>
+                                    <th class="p-3 text-cyan-400">LINEAR SEARCH</th>
+                                    <th class="p-3 text-purple-400">BINARY SEARCH</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Precondition</td>
+                                    <td class="p-3 text-cyan-300">None. Can be performed on unsorted arrays or linked lists.</td>
+                                    <td class="p-3 text-purple-300">**Strictly requires a sorted array** (ascending/descending).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Search Strategy</td>
+                                    <td class="p-3 text-cyan-300">Sequential scan from index 0 to \(N-1\), checking elements one-by-one.</td>
+                                    <td class="p-3 text-purple-300">Divide & conquer. Divides search space in half at each step.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Time Complexity</td>
+                                    <td class="p-3 text-cyan-300">Best: \(O(1)\) | Average: \(O(N)\) | Worst: \(O(N)\)</td>
+                                    <td class="p-3 text-purple-300">Best: \(O(1)\) | Average: \(O(\log N)\) | Worst: \(O(\log N)\)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Data Structure Compatibility</td>
+                                    <td class="p-3 text-cyan-300">Compatible with Arrays, Singly/Doubly Linked Lists.</td>
+                                    <td class="p-3 text-purple-300">Compatible only with random-access arrays (due to index divisions).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Dictionary me word dhoondhne ke do tareeqe hain. <strong class="text-white">Linear Search</strong> ka matlab hai pehle page se shuru karke ek-ek page check karna (bohot slow, \(O(N)\) cost). <strong class="text-white">Binary Search</strong> ka matlab hai dictionary ko seedhe beech se kholna, check karna ki word kis side aayega, aur har step par bache adhe pages ko skip kar dena (super fast, \(O(\log N)\) cost). Lekin iske liye array ka sorted hona zaroori hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: Quick Sort worst-case & Optimization (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Describe the Quick Sort algorithm. Discuss its worst-case time complexity, the conditions under which it occurs, and how it can be optimized.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Quick Sort Algorithm:</strong> Quick Sort is an in-place, divide-and-conquer sorting algorithm. It selects a "pivot" element and partitions the array such that:
+                        $$\text{Elements} \le \text{Pivot} \quad \text{are on the Left Partition}$$
+                        $$\text{Elements} > \text{Pivot} \quad \text{are on the Right Partition}$$
+                        It then recursively partitions and sorts the sub-arrays.
+                    </p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white block mb-1">2. Worst-Case Complexity Analysis:</strong>
+                            <p>The average time complexity of Quick Sort is \(O(N \log N)\). However, the worst-case time complexity degrades to **\(O(N^2)\)**.</p>
+                            <p class="text-rose-400 mt-1">&bull; Under what condition it occurs:</p>
+                            <p class="pl-4">This worst-case occurs when the input array is **already sorted** (either in ascending or descending order) and the pivot is chosen as the **first or last element**. </p>
+                            <p class="pl-4">This choice results in extremely unbalanced partitions: one partition contains \(0\) elements, while the other contains \(N-1\) elements. The recursion tree depth collapses to \(N\), yielding total operations count:</p>
+                            <p class="text-center font-bold">$$T(N) = T(N-1) + O(N) \implies O(N^2)$$</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">3. Optimization Strategies:</strong>
+                            <p>To prevent this degradation and guarantee close to \(O(N \log N)\) performance, we implement pivot optimizations:</p>
+                            <ul class="list-disc list-inside pl-2 space-y-1">
+                                <li><strong class="text-white">Randomized Pivot:</strong> Choose a pivot index randomly. This breaks any pre-sorted correlation patterns, making the worst-case probability statistically negligible.</li>
+                                <li><strong class="text-white">Median-of-Three:</strong> Compare the first, middle, and last elements of the array, and select their **median** as the pivot. This ensures well-balanced partitions even for pre-sorted arrays.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Quick Sort divide-and-conquer ka upaye hai. Isme hum ek pivot chunte hain, chote kids ko left bench par aur bade kids ko right bench par bhejte hain (partitioning). Lekin agar class pehle se hi height-wise khadi ho (sorted array) aur hum pehle bacche ko hi monitor (pivot) chun lein, toh partition unbalanced ho jayega, jisse loop depth badh jayegi aur time complexity <strong class="text-white">\(O(N^2)\) worst case</strong> ban jayegi. Isse bachne ke liye hum random pivot ya **Median-of-Three** select karte hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Heap Sort Construction & Proof (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Define a Binary Heap. Insert the keys {40, 80, 35, 90, 45, 12, 70} step-by-step to construct a Max-Heap, and demonstrate Heap Sort on it.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>Binary Heap:</strong> A Binary Heap is a complete binary tree stored inside a contiguous 1D array. A **Max-Heap** satisfies the heap property at every node: \(\text{Key}(\text{Parent}) \ge \text{Keys}(\text{Children})\).</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">1. Step-by-Step Max-Heap Insertion Trace:</strong>
+                            <ul class="space-y-2 list-disc list-inside">
+                                <li>Insert 40: Array is \([40]\).</li>
+                                <li>Insert 80: Insert at end \([40, 80]\). Since \(80 > 40\), swap with parent \(\implies [80, 40]\).</li>
+                                <li>Insert 35: Insert at end \([80, 40, 35]\). No violation.</li>
+                                <li>Insert 90: Insert at end \([80, 40, 35, 90]\). Swap \(90\) with parent \(40 \implies [80, 90, 35, 40]\). Swap \(90\) with parent \(80 \implies [90, 80, 35, 40]\).</li>
+                                <li>Insert 45: Insert at end \([90, 80, 35, 40, 45]\). Since \(45 > 80\) is false, no violation.</li>
+                                <li>Insert 12: Insert at end \([90, 80, 35, 40, 45, 12]\). No violation.</li>
+                                <li>Insert 70: Insert at end \([90, 80, 35, 40, 45, 12, 70]\). Swap \(70\) with parent \(35 \implies\) <span class="text-white font-bold">[90, 80, 70, 40, 45, 12, 35]</span>.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-purple-400 block mb-1">2. Heap Sort Extraction Trace:</strong>
+                            <p>To sort, we repeatedly swap the root (max) with the last leaf element, reduce the active array boundary, and call heapify on the root:</p>
+                            <ul class="space-y-1.5 pl-2 list-decimal list-inside">
+                                <li>Swap 90 & 35 \(\implies [35, 80, 70, 40, 45, 12 \mid \mathbf{90}]\). Heapify on 35 \(\implies [80, 45, 70, 40, 35, 12 \mid \mathbf{90}]\).</li>
+                                <li>Swap 80 & 12 \(\implies [12, 45, 70, 40, 35 \mid \mathbf{80, 90}]\). Heapify on 12 \(\implies [70, 45, 12, 40, 35 \mid \mathbf{80, 90}]\).</li>
+                                <li>Swap 70 & 35 \(\implies [35, 45, 12, 40 \mid \mathbf{70, 80, 90}]\). Heapify on 35 \(\implies [45, 40, 12, 35 \mid \mathbf{70, 80, 90}]\).</li>
+                                <li>Swap 45 & 35 \(\implies [35, 40, 12 \mid \mathbf{45, 70, 80, 90}]\). Heapify on 35 \(\implies [40, 35, 12 \mid \mathbf{45, 70, 80, 90}]\).</li>
+                                <li>Swap 40 & 12 \(\implies [12, 35 \mid \mathbf{40, 45, 70, 80, 90}]\). Heapify \(\implies [35, 12 \mid \mathbf{40, 45, 70, 80, 90}]\).</li>
+                                <li>Swap 35 & 12 \(\implies [12 \mid \mathbf{35, 40, 45, 70, 80, 90}]\). Finished.</li>
+                            </ul>
+                            <p class="text-emerald-400 font-bold mt-2">Sorted Array: [12, 35, 40, 45, 70, 80, 90]</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Max-Heap ko ek corporate hierarchy ke tarah samjho jahan Boss (highest value) sabse top par hota hai aur managers humesha executives se bade hote hain. Naya element humesha queue ke aakhiri mein insert hota hai, aur fir use upar badhane (up-heap) ke liye compare karke swap karte hain jab tak hierarchy maintain na ho jaye. Sort karne ke liye hum top root (Boss) ko aakhiri element se badal dete hain, use array se bahar kar dete hain, aur bache elements ko dubara adjust (heapify) karte hain.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Merge Sort Recurrence & Master Theorem (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Formulate the recurrence relation for Merge Sort. Solve it using the Master Theorem to prove its time complexity.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Recurrence Relation Formulation:</strong> Merge Sort divides an array of size \(N\) into two equal halves of size \(N/2\), recursively sorts them, and then merges the two sorted halves. 
+                        <br>&bull; Splitting and recursive calls take: \(2 \cdot T(N/2)\)
+                        <br>&bull; Merging step takes: \(O(N)\) linear comparisons.
+                        <br>Thus, the recurrence relation is defined as:
+                    </p>
+                    <p class="text-center font-bold">$$T(N) = 2T(N/2) + \Theta(N)$$</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-cyan-400 font-bold block uppercase">2. Solving via Master Theorem:</span>
+                        <p>The standard Master Theorem form is:</p>
+                        <p class="text-center">$$T(N) = a T(N/b) + f(N)$$</p>
+                        <p>Comparing our recurrence \(T(N) = 2T(N/2) + \Theta(N)\), we get:</p>
+                        <p class="text-center font-bold">$$a = 2, \quad b = 2, \quad f(N) = \Theta(N^k) \implies k = 1$$</p>
+                        
+                        <p class="border-t border-slate-900/80 pt-3">Now calculate \(\log_b(a)\):</p>
+                        <p class="text-center font-bold text-slate-200">$$\log_b(a) = \log_2(2) = 1$$</p>
+                        
+                        <p class="border-t border-slate-900/80 pt-3">Since \(\log_b(a) == k\) (Case 2 of the Master Theorem), the time complexity evaluates tightly to:</p>
+                        <p class="text-center font-bold text-cyan-300 text-sm bg-slate-900 p-2.5 rounded">
+                            $$T(N) = \Theta(N^{\log_b a} \log N) = \Theta(N^1 \log N) \implies \Theta(N \log N)$$
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Merge Sort ka logic "divide and conquer" hai. Har step par task ko do barabar hisso me todne ke karan \(2T(N/2)\) likha jata hai, aur dono aapas me sorted arrays ko merge karne mein \(O(N)\) comparisons lagte hain. Jab hum is standard equation ko Master Theorem ke rules me dhalte hain, toh dono side powers barabar (\(\log_2 2 = 1\) and \(k=1\)) hone ki wajah se direct answer <strong class="text-white">\(O(N \log N)\)</strong> milta hai.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE BINARY MAX-HEAP TREE COMPILER & SORTER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Binary Max-Heap Compiler & Sorter</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6 font-mono-tech">
+                    Syllabus: "Heap & Heap Sort". Input a comma-separated list of up to 15 numbers (e.g. `40, 80, 35, 90, 45, 12, 70`) to dynamically build a complete binary max-heap. It renders a clean real-time SVG tree diagram and step-by-step heapify logs.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="sm:col-span-3 space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">COMMA-SEPARATED HEAP KEYS (Max 15 elements)</label>
+                        <input id="inputHeapKeys" type="text" value="40, 80, 35, 90, 45, 12, 70" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 font-bold">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="compileMaxHeap()" class="w-full py-2 bg-cyan-500 hover:bg-cyan-600 text-black font-bold font-mono-tech text-xs rounded-lg shadow-lg transition-all">
+                            COMPILE & DRAW HEAP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display area split grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Left: Dynamic SVG Tree graph (7 cols) -->
+                    <div class="lg:col-span-7 bg-[#040914] p-4 rounded-2xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                        <span class="text-[9px] font-mono-tech text-slate-500 block uppercase mb-4">MAX-HEAP GRAPHICAL visualizer</span>
+                        <div class="flex-grow flex items-center justify-center">
+                            <svg id="heapSvg" class="w-full h-64 block" viewBox="0 0 500 240"></svg>
+                        </div>
+                    </div>
+
+                    <!-- Right: Compiler Outputs (5 cols) -->
+                    <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850 flex flex-col justify-between font-mono-tech text-xs text-slate-300">
+                        <div class="space-y-4">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">STAIRCASE ARRAY REPRESENTATIONS:</span>
+                            <div class="space-y-3">
+                                <div class="p-2.5 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold block mb-1">Max-Heap Array (Indices 0 to N-1)</span>
+                                    <span id="outHeapArr" class="text-white font-bold"></span>
+                                </div>
+                                <div class="p-2.5 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-emerald-400 font-bold block mb-1">Sorted Output Array</span>
+                                    <span id="outSortedArr" class="text-white font-bold"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE SEARCHING COMPARISON VISUALIZER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Linear vs. Binary Search Step-by-Step Tracer</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6 font-mono-tech">
+                    Syllabus: "Algorithms and performance of Search methods". Input a custom search key. Run both search methods simultaneously to observe index scans, boundary splits, and compare total lookup steps.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SEARCH TARGET KEY</label>
+                        <input id="searchTargetKey" type="number" value="70" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-purple-400 text-center font-bold">
+                    </div>
+                    <div class="flex items-end gap-2 sm:col-span-2">
+                        <button onclick="runSearchSimulator()" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-black font-bold font-mono-tech text-xs rounded-lg shadow-md transition-all">
+                            RUN SEARCH TRACE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Array Grid display -->
+                <div class="mb-6">
+                    <span class="text-[9px] font-bold text-slate-500 block uppercase font-mono-tech mb-3">ACTIVE ARRAY MAP (Auto-sorted for Binary search)</span>
+                    <div id="searchArrayVisualRow" class="flex flex-wrap gap-4 font-mono-tech text-xs justify-center">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Solver Output display card -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs">
+                    <!-- Left: Linear search log -->
+                    <div>
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider mb-2">Linear Search (Complexity: \(O(N)\)):</span>
+                        <div id="linearSearchTrace" class="text-slate-400 space-y-1.5 leading-relaxed pl-2 border-l border-slate-900">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Binary search log -->
+                    <div>
+                        <span class="text-purple-400 font-bold block uppercase text-[10px] tracking-wider mb-2">Binary Search (Complexity: \(O(\log N)\)):</span>
+                        <div id="binarySearchTrace" class="text-slate-400 space-y-1.5 leading-relaxed pl-2 border-l border-slate-900">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 5 DATA STRUCTURES EXAM SUITE COMPLETE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-emerald-400 font-bold">ALL REVISIONS ACTIVE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // --- BINARY MAX-HEAP COMPILER ENGINE ---
+        let currentHeapArr = [];
+
+        function compileMaxHeap() {
+            const keysInput = document.getElementById('inputHeapKeys').value || "40, 80, 35, 90, 45, 12, 70";
+            let keys = keysInput.split(',').map(k => parseInt(k.trim())).filter(k => !isNaN(k));
+
+            if (keys.length === 0) return;
+            // Cap at 15 elements to prevent SVG overlaps
+            keys = keys.slice(0, 15);
+
+            // Construct Max Heap step-by-step
+            let heap = [];
+            keys.forEach(val => {
+                heap.push(val);
+                upHeapify(heap, heap.length - 1);
+            });
+
+            currentHeapArr = [...heap];
+
+            // Print Heap Array
+            document.getElementById('outHeapArr').textContent = "[" + heap.join(', ') + "]";
+
+            // Generate Sorted Array using Heap Sort Extraction
+            let sorted = [];
+            let tempHeap = [...heap];
+            while (tempHeap.length > 0) {
+                // Swap root with last leaf
+                let maxVal = tempHeap[0];
+                sorted.unshift(maxVal); // add to front
+                if (tempHeap.length > 1) {
+                    tempHeap[0] = tempHeap.pop();
+                    downHeapify(tempHeap, 0);
+                } else {
+                    tempHeap.pop();
+                }
+            }
+            document.getElementById('outSortedArr').textContent = "[" + sorted.join(', ') + "]";
+
+            // Draw SVG Tree
+            drawHeapSvg(heap);
+        }
+
+        function upHeapify(arr, idx) {
+            if (idx === 0) return;
+            let parentIdx = Math.floor((idx - 1) / 2);
+            if (arr[idx] > arr[parentIdx]) {
+                // Swap
+                let temp = arr[idx];
+                arr[idx] = arr[parentIdx];
+                arr[parentIdx] = temp;
+                upHeapify(arr, parentIdx);
+            }
+        }
+
+        function downHeapify(arr, idx) {
+            let left = 2 * idx + 1;
+            let right = 2 * idx + 2;
+            let largest = idx;
+
+            if (left < arr.length && arr[left] > arr[largest]) largest = left;
+            if (right < arr.length && arr[right] > arr[largest]) largest = right;
+
+            if (largest !== idx) {
+                let temp = arr[idx];
+                arr[idx] = arr[largest];
+                arr[largest] = temp;
+                downHeapify(arr, largest);
+            }
+        }
+
+        function getHeapNodeCoords(index, size, width = 500) {
+            let level = Math.floor(Math.log2(index + 1));
+            let numNodesOnLevel = Math.pow(2, level);
+            let indexOnLevel = index - (numNodesOnLevel - 1);
+            
+            let y = level * 50 + 35;
+            
+            let segmentWidth = width / numNodesOnLevel;
+            let x = segmentWidth * indexOnLevel + segmentWidth / 2;
+            return { x: x, y: y };
+        }
+
+        function drawHeapSvg(heap) {
+            const svg = document.getElementById('heapSvg');
+            svg.innerHTML = '';
+
+            let n = heap.length;
+
+            // Draw lines first
+            for (let i = 0; i < n; i++) {
+                let left = 2 * i + 1;
+                let right = 2 * i + 2;
+
+                let pCoords = getHeapNodeCoords(i, n);
+
+                if (left < n) {
+                    let cCoords = getHeapNodeCoords(left, n);
+                    svg.innerHTML += `<line x1="${pCoords.x}" y1="${pCoords.y}" x2="${cCoords.x}" y2="${cCoords.y}" stroke="#334155" stroke-width="1.5"/>`;
+                }
+                if (right < n) {
+                    let cCoords = getHeapNodeCoords(right, n);
+                    svg.innerHTML += `<line x1="${pCoords.x}" y1="${pCoords.y}" x2="${cCoords.x}" y2="${cCoords.y}" stroke="#334155" stroke-width="1.5"/>`;
+                }
+            }
+
+            // Draw node circles
+            for (let i = 0; i < n; i++) {
+                let coords = getHeapNodeCoords(i, n);
+                svg.innerHTML += `
+                    <circle cx="${coords.x}" cy="${coords.y}" r="14" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                    <text x="${coords.x}" y="${coords.y + 3}" fill="#cbd5e1" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">${heap[i]}</text>
+                    <text x="${coords.x}" y="${coords.y - 18}" fill="#64748b" font-size="7" font-family="monospace" text-anchor="middle">i:${i}</text>
+                `;
+            }
+        }
+
+        // --- SEARCH SIMULATOR ENGINE ---
+        // Pre-loaded array matching the Heap Sort data
+        let searchArray = [12, 35, 40, 45, 70, 80, 90]; 
+
+        function runSearchSimulator() {
+            const targetKey = parseInt(document.getElementById('searchTargetKey').value) || 70;
+
+            const linearTraceBox = document.getElementById('linearSearchTrace');
+            const binaryTraceBox = document.getElementById('binarySearchTrace');
+
+            linearTraceBox.innerHTML = '';
+            binaryTraceBox.innerHTML = '';
+
+            // 1. Linear Search Trace
+            let linearComp = 0;
+            let linearFoundIdx = -1;
+            let linearLogs = [];
+
+            for (let i = 0; i < searchArray.length; i++) {
+                linearComp++;
+                let msg = `&bull; Step ${linearComp}: Compare A[${i}] (${searchArray[i]}) == ${targetKey}? `;
+                if (searchArray[i] === targetKey) {
+                    linearFoundIdx = i;
+                    linearLogs.push(msg + `<span class="text-emerald-400 font-bold">MATCH!</span>`);
+                    break;
+                } else {
+                    linearLogs.push(msg + `<span class="text-rose-400 font-bold">NO MATCH</span>`);
+                }
+            }
+
+            if (linearFoundIdx !== -1) {
+                linearLogs.push(`<div class="text-emerald-400 font-bold mt-2">&bull; Key found at Index ${linearFoundIdx}! Total comparisons: ${linearComp}.</div>`);
+            } else {
+                linearLogs.push(`<div class="text-rose-500 font-bold mt-2">&bull; Key not found. Checked all ${searchArray.length} elements.</div>`);
+            }
+
+            linearLogs.forEach(log => {
+                linearTraceBox.innerHTML += `<div>${log}</div>`;
+            });
+
+            // 2. Binary Search Trace
+            let binaryComp = 0;
+            let binaryFoundIdx = -1;
+            let binaryLogs = [];
+
+            let low = 0;
+            let high = searchArray.length - 1;
+
+            while (low <= high) {
+                binaryComp++;
+                let mid = Math.floor((low + high) / 2);
+                let midValue = searchArray[mid];
+
+                let msg = `&bull; Step ${binaryComp}: low=${low}, high=${high}. Mid Index=${mid} (value=${midValue}). Compare ${midValue} == ${targetKey}? `;
+
+                if (midValue === targetKey) {
+                    binaryFoundIdx = mid;
+                    binaryLogs.push(msg + `<span class="text-emerald-400 font-bold">MATCH!</span>`);
+                    break;
+                } else if (midValue < targetKey) {
+                    binaryLogs.push(msg + `<span class="text-amber-400 font-bold">LOW</span>. Set low = mid + 1 = ${mid + 1}.`);
+                    low = mid + 1;
+                } else {
+                    binaryLogs.push(msg + `<span class="text-amber-400 font-bold">HIGH</span>. Set high = mid - 1 = ${mid - 1}.`);
+                    high = mid - 1;
+                }
+            }
+
+            if (binaryFoundIdx !== -1) {
+                binaryLogs.push(`<div class="text-emerald-400 font-bold mt-2">&bull; Key found at Index ${binaryFoundIdx}! Total comparisons: ${binaryComp}.</div>`);
+            } else {
+                binaryLogs.push(`<div class="text-rose-500 font-bold mt-2">&bull; Key not found in sorted array.</div>`);
+            }
+
+            binaryLogs.forEach(log => {
+                binaryTraceBox.innerHTML += `<div>${log}</div>`;
+            });
+
+            // Draw visual array cards with colors
+            renderSearchArrayUI(linearFoundIdx, binaryFoundIdx);
+        }
+
+        function renderSearchArrayUI(lIdx, bIdx) {
+            const row = document.getElementById('searchArrayVisualRow');
+            row.innerHTML = '';
+
+            searchArray.forEach((val, idx) => {
+                let borderStyle = "border-slate-800 bg-slate-900/60";
+                let badgeStyle = "hidden";
+                let textStyle = "text-slate-400";
+
+                if (idx === lIdx && idx === bIdx) {
+                    borderStyle = "border-emerald-500 bg-emerald-950/20 shadow-[0_0_15px_rgba(16,185,129,0.15)]";
+                    textStyle = "text-emerald-400 font-bold";
+                    badgeStyle = "block bg-emerald-500/20 text-emerald-400";
+                } else if (idx === lIdx) {
+                    borderStyle = "border-cyan-500 bg-cyan-950/20";
+                    textStyle = "text-cyan-400 font-bold";
+                    badgeStyle = "block bg-cyan-500/20 text-cyan-400";
+                } else if (idx === bIdx) {
+                    borderStyle = "border-purple-500 bg-purple-950/20";
+                    textStyle = "text-purple-400 font-bold";
+                    badgeStyle = "block bg-purple-500/20 text-purple-400";
+                }
+
+                row.innerHTML += `
+                    <div class="p-3 rounded-xl border flex flex-col items-center w-20 text-center transition-all ${borderStyle}">
+                        <span class="text-[8px] text-slate-600">INDEX ${idx}</span>
+                        <span class="text-sm ${textStyle} mt-1">${val}</span>
+                        <span class="text-[7px] px-1 rounded-sm mt-1 uppercase font-bold ${badgeStyle}">Matched</span>
+                    </div>
+                `;
+            });
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            compileMaxHeap();
+            runSearchSimulator();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Distinguish between Stable and Unstable sorting algorithms. List examples of each.", "start_ms": 0, "end_ms": 7176}, {"element_id": "a1", "text": "Answer: The stability of a sorting algorithm is determined by its behavior toward elements with duplicate over equal keys: Stable Sorting: Preserves the relative input order of records with equal keys after sorting. If Key(A) equals equals Key(B) and A appeared before B originally, A is guaranteed to remain before B post minus sort. Examples: Bubble Sort, Insertion Sort, Merge Sort. Unstable Sorting: May swap the relative input order of records with equal keys during the swapping process. Examples: Selection Sort, Quick Sort, Heap Sort, Shell Sort. Hinglish Concept: Stability ka matlab hai purana order maintain rakhna. Socho do students hain jinke marks equal hain (say 85), par roll number ke hisab se roll minus 2 pehle aata hai aur roll minus 5 baad me. Agar sort karne ke baad bhi roll minus 2 pehle hi khada rahe, toh woh Stable Sort hai (Jaise Insertion over Merge). Agar unka order swap ho jaye, toh woh Unstable Sort hai (Jaise Quick over Heap over Selection).", "start_ms": 8176, "end_ms": 77560}, {"element_id": "q2", "text": "Question 2: Compare Linear Search and Binary Search in terms of preconditions, search space reduction, and time complexities.", "start_ms": 79060, "end_ms": 87748}, {"element_id": "a2", "text": "Answer: PARAMETER LINEAR SEARCH BINARY SEARCH Precondition None. Can be performed on unsorted arrays or linked lists. **Strictly requires a sorted array** (ascending over descending). Search Strategy Sequential scan from index 0 to N minus 1, checking elements one minus by minus one. Divide & conquer. Divides search space in half at each step. Time Complexity Best: O(1) | Average: O(N) | Worst: O(N) Best: O(1) | Average: O(\\log N) | Worst: O(\\log N) Data Structure Compatibility Compatible with Arrays, Singly over Doubly Linked Lists. Compatible only with random minus access arrays (due to index divisions). Hinglish Concept: Dictionary me word dhoondhne ke do tareeqe hain. Linear Search ka matlab hai pehle page se shuru karke ek minus ek page check karna (bohot slow, O(N) cost). Binary Search ka matlab hai dictionary ko seedhe beech se kholna, check karna ki word kis side aayega, aur har step par bache adhe pages ko skip kar dena (super fast, O(\\log N) cost). Lekin iske liye array ka sorted hona zaroori hai!", "start_ms": 88748, "end_ms": 167396}, {"element_id": "q3", "text": "Question 3: Describe the Quick Sort algorithm. Discuss its worst minus case time complexity, the conditions under which it occurs, and how it can be optimized.", "start_ms": 168896, "end_ms": 179864}, {"element_id": "a3", "text": "Answer: 1. Quick Sort Algorithm: Quick Sort is an in minus place, divide minus and minus conquer sorting algorithm. It selects a \"pivot\" element and partitions the array such that: Elements less than or equal to Pivot are on the Left Partition Elements > Pivot are on the Right Partition It then recursively partitions and sorts the sub minus arrays. 2. Worst minus Case Complexity Analysis: The average time complexity of Quick Sort is O(N \\log N). However, the worst minus case time complexity degrades to **O(N raised to the power of 2)**. • Under what condition it occurs: This worst minus case occurs when the input array is **already sorted** (either in ascending or descending order) and the pivot is chosen as the **first or last element**. This choice results in extremely unbalanced partitions: one partition contains 0 elements, while the other contains N minus 1 elements. The recursion tree depth collapses to N, yielding total operations count: T(N) equals T(N minus 1) plus O(N) \\implies O(N raised to the power of 2) 3. Optimization Strategies: To prevent this degradation and guarantee close to O(N \\log N) performance, we implement pivot optimizations: Randomized Pivot: Choose a pivot index randomly. This breaks any pre minus sorted correlation patterns, making the worst minus case probability statistically negligible. Median minus of minus Three: Compare the first, middle, and last elements of the array, and select their **median** as the pivot. This ensures well minus balanced partitions even for pre minus sorted arrays. Hinglish Concept: Quick Sort divide minus and minus conquer ka upaye hai. Isme hum ek pivot chunte hain, chote kids ko left bench par aur bade kids ko right bench par bhejte hain (partitioning). Lekin agar class pehle se hi height minus wise khadi ho (sorted array) aur hum pehle bacche ko hi monitor (pivot) chun lein, toh partition unbalanced ho jayega, jisse loop depth badh jayegi aur time complexity O(N raised to the power of 2) worst case ban jayegi. Isse bachne ke liye hum random pivot ya **Median minus of minus Three** select karte hain.", "start_ms": 180864, "end_ms": 327792}, {"element_id": "q4", "text": "Question 4: Define a Binary Heap. Insert the keys 40, 80, 35, 90, 45, 12, 70 step minus by minus step to construct a Max minus Heap, and demonstrate Heap Sort on it.", "start_ms": 329292, "end_ms": 345084}, {"element_id": "a4", "text": "Answer: Binary Heap: A Binary Heap is a complete binary tree stored inside a contiguous 1D array. A **Max minus Heap** satisfies the heap property at every node: Key ( Parent ) greater than or equal to Keys ( Children ). 1. Step minus by minus Step Max minus Heap Insertion Trace: Insert 40: Array is [ 40 ] . Insert 80: Insert at end [ 40, 80 ] . Since 80 > 40, swap with parent \\implies [ 80, 40 ] . Insert 35: Insert at end [ 80, 40, 35 ] . No violation. Insert 90: Insert at end [ 80, 40, 35, 90 ] . Swap 90 with parent 40 \\implies [ 80, 90, 35, 40 ] . Swap 90 with parent 80 \\implies [ 90, 80, 35, 40 ] . Insert 45: Insert at end [ 90, 80, 35, 40, 45 ] . Since 45 > 80 is false, no violation. Insert 12: Insert at end [ 90, 80, 35, 40, 45, 12 ] . No violation. Insert 70: Insert at end [ 90, 80, 35, 40, 45, 12, 70 ] . Swap 70 with parent 35 \\implies [ 90, 80, 70, 40, 45, 12, 35 ] . 2. Heap Sort Extraction Trace: To sort, we repeatedly swap the root (max) with the last leaf element, reduce the active array boundary, and call heapify on the root: Swap 90 & 35 \\implies [ 35, 80, 70, 40, 45, 12 \\mid \\mathbf 90 ] . Heapify on 35 \\implies [ 80, 45, 70, 40, 35, 12 \\mid \\mathbf 90 ] . Swap 80 & 12 \\implies [ 12, 45, 70, 40, 35 \\mid \\mathbf 80, 90 ] . Heapify on 12 \\implies [ 70, 45, 12, 40, 35 \\mid \\mathbf 80, 90 ] . Swap 70 & 35 \\implies [ 35, 45, 12, 40 \\mid \\mathbf 70, 80, 90 ] . Heapify on 35 \\implies [ 45, 40, 12, 35 \\mid \\mathbf 70, 80, 90 ] . Swap 45 & 35 \\implies [ 35, 40, 12 \\mid \\mathbf 45, 70, 80, 90 ] . Heapify on 35 \\implies [ 40, 35, 12 \\mid \\mathbf 45, 70, 80, 90 ] . Swap 40 & 12 \\implies [ 12, 35 \\mid \\mathbf 40, 45, 70, 80, 90 ] . Heapify \\implies [ 35, 12 \\mid \\mathbf 40, 45, 70, 80, 90 ] . Swap 35 & 12 \\implies [ 12 \\mid \\mathbf 35, 40, 45, 70, 80, 90 ] . Finished. Sorted Array: [ 12, 35, 40, 45, 70, 80, 90 ] Hinglish Concept: Max minus Heap ko ek corporate hierarchy ke tarah samjho jahan Boss (highest value) sabse top par hota hai aur managers humesha executives se bade hote hain. Naya element humesha queue ke aakhiri mein insert hota hai, aur fir use upar badhane (up minus heap) ke liye compare karke swap karte hain jab tak hierarchy maintain na ho jaye. Sort karne ke liye hum top root (Boss) ko aakhiri element se badal dete hain, use array se bahar kar dete hain, aur bache elements ko dubara adjust (heapify) karte hain.", "start_ms": 346084, "end_ms": 610492}, {"element_id": "q5", "text": "Question 5: Formulate the recurrence relation for Merge Sort. Solve it using the Master Theorem to prove its time complexity.", "start_ms": 611992, "end_ms": 620248}, {"element_id": "a5", "text": "Answer: 1. Recurrence Relation Formulation: Merge Sort divides an array of size N into two equal halves of size N over 2, recursively sorts them, and then merges the two sorted halves. • Splitting and recursive calls take: 2 times T(N over 2) • Merging step takes: O(N) linear comparisons. Thus, the recurrence relation is defined as: T(N) equals 2T(N over 2) plus Big Theta(N) 2. Solving via Master Theorem: The standard Master Theorem form is: T(N) equals a T(N over b) plus f(N) Comparing our recurrence T(N) equals 2T(N over 2) plus Big Theta(N), we get: a equals 2, b equals 2, f(N) equals Big Theta(N raised to the power of k) \\implies k equals 1 Now calculate \\log b(a): \\log b(a) equals \\log 2(2) equals 1 Since \\log b(a) equals equals k (Case 2 of the Master Theorem), the time complexity evaluates tightly to: T(N) equals Big Theta(N raised to the power of \\log b a \\log N) equals Big Theta(N raised to the power of 1 \\log N) \\implies Big Theta(N \\log N) Hinglish Concept: Merge Sort ka logic \"divide and conquer\" hai. Har step par task ko do barabar hisso me todne ke karan 2T(N over 2) likha jata hai, aur dono aapas me sorted arrays ko merge karne mein O(N) comparisons lagte hain. Jab hum is standard equation ko Master Theorem ke rules me dhalte hain, toh dono side powers barabar (\\log 2 2 equals 1 and k equals 1) hone ki wajah se direct answer O(N \\log N) milta hai.", "start_ms": 621248, "end_ms": 743504}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

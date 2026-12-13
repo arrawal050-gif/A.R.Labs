@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Viva - Angle Modulation Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-emerald-400 mb-1">
+                    <a href="index.html" class="hover:text-emerald-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">VIVA PREPARATION ARENA</span>
+                </div>
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-500">
+                    Unit II: Interactive Angle Modulation Viva
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit2detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit2exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="unit2experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- VIRTUAL EXAMINER INTERFACE -->
+        <section class="mb-8">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-850 bg-slate-950/40 flex flex-col sm:flex-row items-start gap-4">
+                <div class="relative shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500 text-emerald-400 font-bold text-lg">
+                    <span>Prof</span>
+                    <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full animate-pulse"></span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-slate-200 font-mono-tech">Internal Examiner: </h3>
+                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        "Welcome back to the Oral Examination Bench. Today, we will explore Unit 2: Angle Modulation. I will test your fundamental understanding of PM, FM, Carson's Rule, Bessel frequencies, frequency multipliers, and pre/de-emphasis filters. Click any card to expand its core academic proof alongside my custom bilingual concept guides."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CATEGORY FILTER CONTROL -->
+        <section class="mb-8 flex flex-wrap gap-2 justify-center font-mono-tech text-[10px] uppercase font-bold">
+            <button onclick="filterViva('all')" id="tab-all" class="px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg">Show All</button>
+            <button onclick="filterViva('basics')" id="tab-basics" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">FM & PM Basics</button>
+            <button onclick="filterViva('bandwidth')" id="tab-bandwidth" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Bessel & Bandwidth</button>
+            <button onclick="filterViva('circuits')" id="tab-circuits" class="px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Multipliers & Filters</button>
+        </section>
+
+        <!-- DYNAMIC QUESTION-ANSWER ARENA -->
+        <main class="space-y-4" id="vivaContainer">
+            
+            <!-- Q1: PM vs FM core difference -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="basics">
+                <div onclick="toggleAnswer(1)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q1</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the core distinction between Phase Modulation (PM) and Frequency Modulation (FM)?</h4>
+                    </div>
+                    <span id="arrow-1" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-1" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>Both are forms of angle modulation where carrier amplitude \(A_c\) is constant. The exact equations show:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Phase Modulation (PM):</strong> The instantaneous phase deviation of the carrier varies linearly with message amplitude: \(\theta_i(t) = \omega_c t + k_p m(t)\). Therefore, instantaneous frequency is: \(f_i(t) = f_c + \frac{k_p}{2\pi} \frac{dm(t)}{dt}\).</li>
+                            <li><strong>Frequency Modulation (FM):</strong> The instantaneous frequency deviation of the carrier varies linearly with message amplitude: \(f_i(t) = f_c + k_f m(t)\). Therefore, total phase angle is: \(\theta_i(t) = \omega_c t + 2\pi k_f \int m(\tau) d\tau\).</li>
+                        </ul>
+                        <p>Hence, PM varies phase directly with \(m(t)\), while FM varies phase with the integral of \(m(t)\).</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Phasor diagram se samjho. Phasor vector ek speed par ghoom raha hai. PM mein hum vector ko direct pakad kar thoda aage-piche shift (<strong class="text-white">phase offset</strong>) kar dete hain based on audio signal. FM mein hum vector ke ghoomne ki speed (<strong class="text-white">frequency speed</strong>) ko message ke amplitude ke hisab se slow ya fast karte hain. FM phase ka integration hota hai!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2: Bessel function & infinite sidebands -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="bandwidth">
+                <div onclick="toggleAnswer(2)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q2</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why does Wideband FM mathematically contain infinite sidebands, and how do we calculate its bandwidth?</h4>
+                    </div>
+                    <span id="arrow-2" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-2" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>When the single-tone FM equation \(s(t) = A_c \cos[\omega_c t + \beta \sin(\omega_m t)]\) is mathematically expanded, it results in complex trigonometric combinations that can only be resolved using <strong>Bessel Functions of the First Kind</strong>, \(J_n(\beta)\):</p>
+                        <p class="text-center font-bold text-slate-100">$$s(t) = A_c \sum_{n=-\infty}^{\infty} J_n(\beta) \cos[(\omega_c + n\omega_m)t]$$</p>
+                        <p>Since \(n\) ranges from \(-\infty\) to \(\infty\), there are infinite sideband pairs. Practically, to transmit this wave, we use <strong>Carson's Rule</strong> to determine the bandwidth containing 98% of total power:</p>
+                        <p class="text-center font-bold text-cyan-400">$$BW = 2(\Delta f + f_m) = 2f_m(1 + \beta)$$</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> WBFM ke trigonometric equation ko jab open kiya jata hai, toh usme harmonic terms bante chale jate hain jo infinite tak jaate hain. Lekin unka amplitude (\(J_n(\beta)\)) dheere-dheere kam hota jata hai. Carson baba ne ek shortcut standard nikal diya ki agar hum starting ke crucial peaks transmit kar dein jisme total wave ki 98% power aa jaye, toh humara signal safe rahega. Isliye practical bandwidth \(2(\Delta f + f_m)\) hoti hai!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3: PM index independence vs FM dependence -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="basics">
+                <div onclick="toggleAnswer(3)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q3</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why is the modulation index of PM independent of message frequency, while FM is inversely proportional?</h4>
+                    </div>
+                    <span id="arrow-3" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-3" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>This is directly explained by the mathematical definitions of their modulation indices:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Phase Modulation:</strong> The modulation index is defined as the maximum phase deviation, which is directly proportional to message peak amplitude: \(\beta_p = m_p = k_p A_m\). There is no frequency term \(f_m\) here.</li>
+                            <li><strong>Frequency Modulation:</strong> The modulation index is the ratio of frequency deviation to modulating frequency: \(\beta_f = \frac{\Delta f}{f_m} = \frac{k_f A_m}{f_m}\).</li>
+                        </ul>
+                        <p>Hence, if you double the message frequency \(f_m\) while keeping amplitude constant, the PM index remains unchanged, whereas the FM index is halved.</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> PM mein hum direct phase vector ko shift karte hain message amplitude ke mutabik, frequency se use koi matlab nahi hota. Par FM mein, phase phase-integral ke proportional hota hai. Jab integration solve hota hai, tab math ke rules ke mutabik frequency ka term (\(2\pi f_m\)) denominator mein chala jata hai! Isiliye FM ka modulation index high frequency par kam ho jata hai.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: FM Multiplier fm Trap -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="circuits">
+                <div onclick="toggleAnswer(4)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q4</span>
+                        <h4 class="text-sm font-bold text-slate-200">Why does modulating frequency \(f_m\) remain unchanged in a frequency multiplier circuit?</h4>
+                    </div>
+                    <span id="arrow-4" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-4" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>A frequency multiplier is a non-linear active circuit (like a Class C amplifier followed by a tank filter) that multiplies the instantaneous frequency of the input signal by a factor of \(N\):</p>
+                        <p class="text-center font-bold text-slate-100">$$f_{i,\text{out}}(t) = N \cdot f_i(t) = N [f_c + \Delta f \cos(2\pi f_m t)] = N f_c + N \Delta f \cos(2\pi f_m t)$$</p>
+                        <p>From this equation, we see that the new carrier frequency becomes \(N f_c\) and the deviation becomes \(N \Delta f\). However, the rate at which the frequency fluctuates is still governed by the cosine parameter, which remains \(\cos(2\pi f_m t)\). Thus, the message rate \(f_m\) is unaffected.</p>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> Yeh viva ka sabse bada trap hai! Multiplier circuit waves ke cycles ko close/tight (compress) karta hai. Isse carrier frequency (\(f_c\)) and deviation (\(\Delta f\)) badh jate hain. Par un cycles ke expand aur contract hone ka rate (speed) abhi bhi audio frequency (\(f_m\)) ke cyclic rate par hi chal raha hota hai. Isliye patthar chota bada ho sakta hai par dharne ki wave speed (\(f_m\)) nahi badal sakti!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5: Parabolic Noise and Pre/De emphasis -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="circuits">
+                <div onclick="toggleAnswer(5)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q5</span>
+                        <h4 class="text-sm font-bold text-slate-200">What is the parabolic noise spectrum in FM, and how does Pre-emphasis/De-emphasis resolve it?</h4>
+                    </div>
+                    <span id="arrow-5" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-5" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The noise power spectral density at the output of an FM demodulator increases quadratically with frequency (parabolic behavior: \(S_n(f) \propto f^2\)). Consequently, high-frequency message components suffer from a much lower SNR compared to low-frequency components.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Pre-emphasis:</strong> Applied at the transmitter. It uses a high-pass RC filter circuit to boost high-frequency components before they are transmitted through the noisy channel. It starts boosting after a cutoff frequency: \(f_1 = \frac{1}{2\pi RC} \approx 2.12\text{ kHz}\).</li>
+                            <li><strong>De-emphasis:</strong> Applied at the receiver. It uses a low-pass RC filter circuit to attenuate those same high-frequency components back to their original levels, which simultaneously suppresses the channel noise, restoring a flat noise floor and a high SNR.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> FM detector se jab output nikalta hai, toh higher audio frequencies (jaise treble, hi-hats, female vocals) par shor (noise) ka dabdaba bohot bhayanak hota hai (Parabolic Noise curve). Hum kya karte hain? Gaana bhejte waqt transmitter par high-pass filter se treble ko jaanbujhkar bohot tezz kar dete hain (<strong class="text-white">Pre-emphasis</strong>). Phir receiver par gaane ko wapas normal balanced karne ke liye hum utna hi low-pass filter laga kar treble daba dete hain (<strong class="text-white">De-emphasis</strong>). Is dabaney ke process mein jo raste mein noise chadhi thi, woh bhi dab jati hai!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6: NBFM vs AM phasor differences -->
+            <div class="viva-card glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-300 hover:border-emerald-500/20" data-category="basics">
+                <div onclick="toggleAnswer(6)" class="w-full text-left px-6 py-5 flex justify-between items-center cursor-pointer select-none">
+                    <div class="flex items-center gap-4">
+                        <span class="font-mono-tech text-xs text-emerald-400 font-bold bg-emerald-950/50 border border-emerald-800/40 px-2 py-1 rounded">Q6</span>
+                        <h4 class="text-sm font-bold text-slate-200">Since both AM and NBFM have a bandwidth of \(2f_m\), what is the key difference between their signal structures?</h4>
+                    </div>
+                    <span id="arrow-6" class="text-slate-500 font-bold text-sm transform transition-transform duration-200">&darr;</span>
+                </div>
+                
+                <div id="ans-6" class="hidden px-6 pb-6 space-y-4 border-t border-slate-850/60 pt-4 bg-slate-950/30 text-xs leading-relaxed text-slate-300">
+                    <div class="space-y-2">
+                        <span class="font-mono-tech font-bold text-slate-400 block">EXAMINER EXPECTED ANSWER:</span>
+                        <p>The fundamental difference lies in the phase relationship of their sideband components relative to the carrier vector:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Amplitude Modulation (AM):</strong> The upper and lower sideband vectors add constructively in-phase with the carrier. The resultant phasor changes only in length (amplitude) but stays constant in direction (phase).</li>
+                            <li><strong>Narrowband FM (NBFM):</strong> The sideband components are shifted such that the lower sideband vector is 180 degrees out of phase compared to its AM state. The sum of the sideband vectors is perpendicular (90-degree phase shift) to the carrier. The resultant phasor has a changing phase angle but an approximately constant amplitude.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 bg-emerald-950/20 rounded-xl border border-emerald-900/40 text-emerald-300 font-mono-tech leading-relaxed">
+                        <strong>Hinglish Concept Samjho:</strong> AM aur NBFM dono ka frequency spectrum dekhne mein bilkul same hota hai—ek center carrier aur do sidebands. Lekin jab hum inka Phasor Diagram banate hain, toh pata chalta hai ki AM mein sidebands carrier ke sath inline (in-phase) hote hain jisse sirf signal ki 'height' (amplitude) badalti hai. NBFM mein hum lower sideband ko phase invert kar dete hain, jisse resultant vector perpendicular ho jata hai aur vector bina height badle sirf aage-piche vibrate (phase angle sweep) karta hai!
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 VIVA EVALUATOR ACTIVE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit2experiment.html" class="hover:underline text-purple-400 font-bold">NEXT: VIRTUAL LAB BENCH &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Collapsible Accordion & Category Filter JS -->
+    <script>
+        function toggleAnswer(cardId) {
+            const ansBlock = document.getElementById(`ans-${cardId}`);
+            const arrowIcon = document.getElementById(`arrow-${cardId}`);
+
+            if(ansBlock.classList.contains('hidden')) {
+                ansBlock.classList.remove('hidden');
+                arrowIcon.style.transform = "rotate(180deg)";
+                arrowIcon.style.color = "#10b981"; // Emerald green active state
+            } else {
+                ansBlock.classList.add('hidden');
+                arrowIcon.style.transform = "rotate(0deg)";
+                arrowIcon.style.color = "#64748b"; // Reset slate
+            }
+        }
+
+        function filterViva(category) {
+            // Reset active state styles on tabs
+            const filterTabs = ['all', 'basics', 'bandwidth', 'circuits'];
+            filterTabs.forEach(tab => {
+                const btn = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    btn.className = "px-4 py-2 rounded-lg bg-emerald-500 text-black shadow-lg";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                }
+            });
+
+            // Toggle show/hide on card grids
+            const cards = document.querySelectorAll('.viva-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: What is the core distinction between Phase Modulation (PM) and Frequency Modulation (FM)?", "start_ms": 0, "end_ms": 8184}, {"element_id": "a1", "text": "Answer: Both are forms of angle modulation where carrier amplitude A c is constant. The exact equations show: Phase Modulation (PM): The instantaneous phase deviation of the carrier varies linearly with message amplitude: theta i(t) equals omega c t plus k p m(t). Therefore, instantaneous frequency is: f i(t) equals f c plus k p over 2pi dm(t) over dt. Frequency Modulation (FM): The instantaneous frequency deviation of the carrier varies linearly with message amplitude: f i(t) equals f c plus k f m(t). Therefore, total phase angle is: theta i(t) equals omega c t plus 2pi k f in t m(tau) dtau. Hence, PM varies phase directly with m(t), while FM varies phase with the integral of m(t). Hinglish Concept: Phasor diagram se samjho. Phasor vector ek speed par ghoom raha hai. PM mein hum vector ko direct pakad kar thoda aage minus piche shift (phase offset) kar dete hain based on audio signal. FM mein hum vector ke ghoomne ki speed (frequency speed) ko message ke amplitude ke hisab se slow ya fast karte hain. FM phase ka integration hota hai!", "start_ms": 9184, "end_ms": 93328}, {"element_id": "q2", "text": "Question 2: Why does Wideband FM mathematically contain infinite sidebands, and how do we calculate its bandwidth?", "start_ms": 94828, "end_ms": 102844}, {"element_id": "a2", "text": "Answer: When the single minus tone FM equation s(t) equals A c \\cos [ omega c t plus \\beta \\sin(omega m t) ] is mathematically expanded, it results in complex trigonometric combinations that can only be resolved using Bessel Functions of the First Kind, J n(\\beta): s(t) equals A c \\sum n equals minus in fty raised to the power of in fty J n(\\beta) \\cos [ (omega c plus nomega m)t ] Since n ranges from minus in fty to in fty, there are infinite sideband pairs. Practically, to transmit this wave, we use Carson's Rule to determine the bandwidth containing 98% of total power: BW equals 2(delta f plus f m) equals 2f m(1 plus \\beta) Hinglish Concept: WBFM ke trigonometric equation ko jab open kiya jata hai, toh usme harmonic terms bante chale jate hain jo infinite tak jaate hain. Lekin unka amplitude (J n(\\beta)) dheere minus dheere kam hota jata hai. Carson baba ne ek shortcut standard nikal diya ki agar hum starting ke crucial peaks transmit kar dein jisme total wave ki 98% power aa jaye, toh humara signal safe rahega. Isliye practical bandwidth 2(delta f plus f m) hoti hai!", "start_ms": 103844, "end_ms": 195956}, {"element_id": "q3", "text": "Question 3: Why is the modulation index of PM independent of message frequency, while FM is inversely proportional?", "start_ms": 197456, "end_ms": 205832}, {"element_id": "a3", "text": "Answer: This is directly explained by the mathematical definitions of their modulation indices: Phase Modulation: The modulation index is defined as the maximum phase deviation, which is directly proportional to message peak amplitude: \\beta p equals m p equals k p A m. There is no frequency term f m here. Frequency Modulation: The modulation index is the ratio of frequency deviation to modulating frequency: \\beta f equals delta f over f m equals k f A m over f m. Hence, if you double the message frequency f m while keeping amplitude constant, the PM index remains unchanged, whereas the FM index is halved. Hinglish Concept: PM mein hum direct phase vector ko shift karte hain message amplitude ke mutabik, frequency se use koi matlab nahi hota. Par FM mein, phase phase minus integral ke proportional hota hai. Jab integration solve hota hai, tab math ke rules ke mutabik frequency ka term (2pi f m) denominator mein chala jata hai! Isiliye FM ka modulation index high frequency par kam ho jata hai.", "start_ms": 206832, "end_ms": 282576}, {"element_id": "q4", "text": "Question 4: Why does modulating frequency f m remain unchanged in a frequency multiplier circuit?", "start_ms": 284076, "end_ms": 291156}, {"element_id": "a4", "text": "Answer: A frequency multiplier is a non minus linear active circuit (like a Class C amplifier followed by a tank filter) that multiplies the instantaneous frequency of the input signal by a factor of N: f_ i, out (t) equals N times f i(t) equals N [ f c plus delta f \\cos(2pi f m t) ] equals N f c plus N delta f \\cos(2pi f m t) From this equation, we see that the new carrier frequency becomes N f c and the deviation becomes N delta f. However, the rate at which the frequency fluctuates is still governed by the cosine parameter, which remains \\cos(2pi f m t). Thus, the message rate f m is unaffected. Hinglish Concept: Yeh viva ka sabse bada trap hai! Multiplier circuit waves ke cycles ko close over tight (compress) karta hai. Isse carrier frequency (f c) and deviation (delta f) badh jate hain. Par un cycles ke expand aur contract hone ka rate (speed) abhi bhi audio frequency (f m) ke cyclic rate par hi chal raha hota hai. Isliye patthar chota bada ho sakta hai par dharne ki wave speed (f m) nahi badal sakti!", "start_ms": 292156, "end_ms": 373084}, {"element_id": "q5", "text": "Question 5: What is the parabolic noise spectrum in FM, and how does Pre minus emphasis over De minus emphasis resolve it?", "start_ms": 374584, "end_ms": 382888}, {"element_id": "a5", "text": "Answer: The noise power spectral density at the output of an FM demodulator increases quadratically with frequency (parabolic behavior: S n(f) is proportional to f raised to the power of 2). Consequently, high minus frequency message components suffer from a much lower SNR compared to low minus frequency components. Pre minus emphasis: Applied at the transmitter. It uses a high minus pass RC filter circuit to boost high minus frequency components before they are transmitted through the noisy channel. It starts boosting after a cutoff frequency: f 1 equals 1 over 2pi RC is approximately 2.12 kHz . De minus emphasis: Applied at the receiver. It uses a low minus pass RC filter circuit to attenuate those same high minus frequency components back to their original levels, which simultaneously suppresses the channel noise, restoring a flat noise floor and a high SNR. Hinglish Concept: FM detector se jab output nikalta hai, toh higher audio frequencies (jaise treble, hi minus hats, female vocals) par shor (noise) ka dabdaba bohot bhayanak hota hai (Parabolic Noise curve). Hum kya karte hain? Gaana bhejte waqt transmitter par high minus pass filter se treble ko jaanbujhkar bohot tezz kar dete hain (Pre minus emphasis). Phir receiver par gaane ko wapas normal balanced karne ke liye hum utna hi low minus pass filter laga kar treble daba dete hain (De minus emphasis). Is dabaney ke process mein jo raste mein noise chadhi thi, woh bhi dab jati hai!", "start_ms": 383888, "end_ms": 487568}, {"element_id": "q6", "text": "Question 6: Since both AM and NBFM have a bandwidth of 2f m, what is the key difference between their signal structures?", "start_ms": 489068, "end_ms": 497540}, {"element_id": "a6", "text": "Answer: The fundamental difference lies in the phase relationship of their sideband components relative to the carrier vector: Amplitude Modulation (AM): The upper and lower sideband vectors add constructively in minus phase with the carrier. The resultant phasor changes only in length (amplitude) but stays constant in direction (phase). Narrowband FM (NBFM): The sideband components are shifted such that the lower sideband vector is 180 degrees out of phase compared to its AM state. The sum of the sideband vectors is perpendicular (90 minus degree phase shift) to the carrier. The resultant phasor has a changing phase angle but an approximately constant amplitude. Hinglish Concept: AM aur NBFM dono ka frequency spectrum dekhne mein bilkul same hota hai—ek center carrier aur do sidebands. Lekin jab hum inka Phasor Diagram banate hain, toh pata chalta hai ki AM mein sidebands carrier ke sath inline (in minus phase) hote hain jisse sirf signal ki 'height' (amplitude) badalti hai. NBFM mein hum lower sideband ko phase invert kar dete hain, jisse resultant vector perpendicular ho jata hai aur vector bina height badle sirf aage minus piche vibrate (phase angle sweep) karta hai!", "start_ms": 498540, "end_ms": 580644}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

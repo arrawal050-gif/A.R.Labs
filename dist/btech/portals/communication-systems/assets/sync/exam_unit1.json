@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Q1(A): Explain the need for Amplitude Modulation (AM) in communication systems.",
+    "start_ms": 0,
+    "end_ms": 7416
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Direct transmission of raw analog baseband signals (such as human voice, 20 Hz to 20 kHz ) is highly impractical. Modulation is essential due to the following three physical requirements: Practicability of Antenna Height (L): Efficient radiation requires antenna height L is approximately lambda over 4 equals c over 4f. For a 3 kHz signal, L equals 25 km (absurd). Shifting to a 1 MHz carrier reduces L to 75 meters (buildable). Multiplexing capabilities (Avoiding Signal Mixing): If multiple stations transmit baseband signals directly over the air, they will occupy the same audio spectrum, causing severe interference and crosstalk. Modulation translates different channels to distinct high minus frequency carrier bands (Frequency Division Multiplexing). Effective Power Radiation: The power radiated by an antenna increases dramatically with decreasing wavelength: P is proportional to (l over lambda) raised to the power of 2. Higher carrier frequencies correspond to shorter wavelengths, maximizing radiation power efficiency. Hinglish Concept: Seedha baseband audio signal hawa mein door tak nahi ja sakta kyunki uski frequency bohot low hai. Agar bina modulation ke bhejenge toh antenna 25 km lamba banana padega (jo ki impossible hai). Aur saare stations ki frequencies aapas mein takra kar mix ho jayengi. Modulation se har signal ko apna ek unique high minus frequency address (carrier band) mil jata hai!",
+    "start_ms": 8416,
+    "end_ms": 110848
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Q1(B): Define modulation index and discuss its significance in AM.",
+    "start_ms": 112348,
+    "end_ms": 118948
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Definition: The modulation index (m or mu) of an amplitude minus modulated wave is defined as the ratio of the peak amplitude of the modulating message signal (A m) to the peak amplitude of the unmodulated carrier wave (A c): m equals A m over A c Significance and Boundaries: It dictates the depth of modulation and determines the envelope integrity of the modulated wave: 1. Under minus modulation (m < 1): The envelope of the modulated carrier stays strictly above the zero reference axis at all times. Signal detection is perfectly linear, and a simple envelope detector (diode) can recover the message without distortion. 2. Critical modulation (m equals 1): The envelope's minimum value reaches exactly zero. This represents the maximum permissible modulation depth, yielding the highest possible sideband power and transmission efficiency (eta \\max equals 33.3\\%) without causing distortion. 3. Over minus modulation (m > 1): The envelope crosses the zero axis, causing 180 minus degree phase reversals in the carrier wave. The envelope is clipped and distorted, making standard non minus coherent diode envelope detectors recover a highly distorted audio signal. Hinglish Concept: Modulation index humein batata hai ki wave kitni gehri modulated hui hai. Agar m > 1 ho gaya, toh message signal carrier ko over minus modulate karke zero line ke par duba dega (envelope collapse). Receiver par diode lagane par audio cut minus cut ke aayegi aur distorted sound milega. Isiliye humesha under minus modulation (m < 1) hi use kiya jata hai.",
+    "start_ms": 119948,
+    "end_ms": 234524
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Q1(C): An amplitude modulated wave equation is given by: S(t) equals 20 [ 1 plus 0.8 \\cos(2pi times 10 raised to the power of 3 t) ] \\cos(4pi times 10 raised to the power of 5 t) Find the carrier power, total sideband power, and bandwidth of the AM wave (assume R equals 1\\ Big Omega).",
+    "start_ms": 236024,
+    "end_ms": 262376
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Full Step minus by minus Step Numerical Solution: 1. STEP 1: Compare with the standard single minus tone AM wave equation: The standard single minus tone AM equation is: S(t) equals A c [ 1 plus m \\cos(2pi f m t) ] \\cos(2pi f c t) Our given equation is: S(t) equals 20 [ 1 plus 0.8 \\cos(2pi times 10 raised to the power of 3 t) ] \\cos(4pi times 10 raised to the power of 5 t) By comparison, we extract the parameters: Carrier amplitude: A c equals 20 V Modulation index: m equals 0.8 Modulating frequency term: 2pi f m t equals 2pi times 10 raised to the power of 3 t \\implies f m equals 10 raised to the power of 3 Hz equals 1 kHz Carrier frequency term: 2pi f c t equals 4pi times 10 raised to the power of 5 t \\implies f c equals 2 times 10 raised to the power of 5 Hz equals 200 kHz 2. STEP 2: Calculate the Carrier Power (P c): Assuming load resistance R equals 1\\ Big Omega: P c equals A c raised to the power of 2 over 2R equals 20 raised to the power of 2 over 2 times 1 equals 400 over 2 equals 200 Watts 3. STEP 3: Calculate the Total Sideband Power (P_ sb ): The combined power of Upper and Lower Sidebands is: P_ sb equals P c times m raised to the power of 2 over 2 P_ sb equals 200 times (0.8) raised to the power of 2 over 2 equals 200 times 0.64 over 2 equals 100 times 0.64 equals 64 Watts (Individual sidebands USB & LSB each consume: P_ USB equals P_ LSB equals \\frac P_ sb 2 equals 32 W ) 4. STEP 4: Calculate the Bandwidth (BW): The bandwidth of standard AM is twice the modulating frequency: BW equals 2 f m equals 2 times 1 kHz equals 2 kHz ( or 2000 Hz ) Additional check: Total Power (P t) is: P t equals P c plus P_ sb equals 200 plus 64 equals 264 W Hinglish Concept: Yeh exact question paper ka numerical hai. Isme 2pi f c t ko 4pi times 10 raised to the power of 5 t se compare karte waqt galti se f c equals 400 kHz mat likhna, 2pi factor se divide karke f c equals 200 kHz hi aana chahiye. Step size calculations aur powers ko paper mein clearly steps me box karna.",
+    "start_ms": 263376,
+    "end_ms": 448320
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q1(C) OR: Describe the process of generating a Double Sideband Suppressed Carrier (DSB minus SC) signal and discuss a method for its detection.",
+    "start_ms": 449820,
+    "end_ms": 462036
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Answer Plan: Explain generation via Ring Modulator, show its active diode minus switching states, and describe Coherent Detection along with synchronization using a Costas Loop. PART 1: GENERATION OF DSB minus SC (RING MODULATOR) A Ring Modulator uses four matched diodes configured in a closed loop (ring) tied between two center minus tapped transformers. • Positive Carrier Half minus Cycle: Outer diodes conduct while inner ones are cut off, passing the message m(t) with positive polarity. • Negative Carrier Half minus Cycle: Outer diodes are cut off while inner ones conduct, passing m(t) with reversed polarity. This acts as a multiplier: s(t) equals m(t) times sgn (\\cos(omega c t)). Filtering out the higher harmonics leaves the pure DSB minus SC signal: s(t) equals A c m(t) \\cos(omega c t). PART 2: DETECTION METHOD (COHERENT DETECTOR) Standard envelope detectors fail on DSB minus SC because the phase reverses whenever m(t) crosses zero. We must use a Coherent Detector: 1. Multiply the received signal s(t) by a locally generated carrier synchronized in phase and frequency: v(t) equals \\cos(omega c t). 2. Product output is: e(t) equals s(t) times \\cos(omega c t) equals A c m(t) \\cos raised to the power of 2(omega c t) equals A c m(t) over 2 [ 1 plus \\cos(2omega c t) ] 3. Passing this through a Low Pass Filter removes the high minus frequency 2omega c components, recovering the clean message signal: v_ out (t) equals A c m(t) over 2 PART 3: COSTAS LOOP FOR LOCAL SYNCHRONIZATION If the local oscillator has a phase error phi, the demodulated output is scaled by \\cos(phi). If phi equals pi over 2, the signal drops to zero (null effect). To prevent this, a Costas Loop uses two parallel branches (In minus phase & Quadrature) with phase detectors. The error voltage from multiplying the outputs is fed back into a VCO to lock the phase, ensuring perfect local carrier synchronization. Hinglish Concept: DSB minus SC generation ke liye Ring Modulator ka diagram zaroor banana (diode bridge ring). Detection ke liye explain karna ki diode detector bina carrier ke fail ho jata hai. Isliye humein Coherent Detector chahiye jisme local carrier transmitter ke exact sync mein ghoome. Sync error ko lock karne ke liye hum **Costas Loop** use karte hain!",
+    "start_ms": 463036,
+    "end_ms": 640468
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain the generation of Single Sideband (SSB minus SC) signal using the Phase minus Shift Method.",
+    "start_ms": 641968,
+    "end_ms": 650824
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: Answer Plan: Explain the architecture of the Phase minus Shift Method, write the mathematical equations for the dual multiplier branches, and show how addition over subtraction selects the USB or LSB component. PHASE minus SHIFT MATHEMATICAL SYSTEM FORMULATION: The phase minus shift modulator uses two parallel DSB minus SC product modulators. One path is fed with direct signals, while the other is phase minus shifted by 90 degrees using Hilbert transform networks: 1. Let the message signal be m(t) equals A m \\cos(omega m t) and its 90 minus degree phase minus shifted version be \\hat m (t) equals A m \\sin(omega m t). 2. Let the carrier be c(t) equals A c \\cos(omega c t) and its 90 minus degree phase minus shifted version be \\hat c (t) equals A c \\sin(omega c t). 3. Upper Path Product: v 1(t) equals m(t) times c(t) equals A c A m \\cos(omega m t) \\cos(omega c t) 4. Lower Path Product: v 2(t) equals \\hat m (t) times \\hat c (t) equals A c A m \\sin(omega m t) \\sin(omega c t) 5. Adding or subtracting the two branch outputs yields: s(t) equals v 1(t) \\mp v 2(t) equals A c A m [ \\cos(omega m t) \\cos(omega c t) \\mp \\sin(omega m t) \\sin(omega c t) ] 6. Applying trigonometric identities, we get the final SSB minus SC equations: s(t) equals A c A m \\cos [ (omega c plus or minus omega m)t ] where subtraction ( minus ) yields the Upper Sideband (USB) and addition ( plus ) yields the Lower Sideband (LSB). Hinglish Concept: SSB generation ke liye Phase minus shift method ka block diagram zaroor banana. Do balanced modulators hote hain aur dono mein message aur carrier ko 90 minus degree phase shift (\\hat m aur \\hat c ) karke bheja jata hai. Dono ke multipliers outputs ko add ya subtract karne par ek sideband cancel ho jata hai aur humein bandwidth save karne wala raw SSB signal mil jata hai!",
+    "start_ms": 651824,
+    "end_ms": 817400
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Q2(A): Differentiate clearly between Narrowband FM (NBFM) and Wideband FM (WBFM).",
+    "start_ms": 0,
+    "end_ms": 9288
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Expected Exam Answer Matrix: To secure full marks on comparative questions, present your answer in a clear tabular structure covering mathematical, spectral, and architectural parameters: PARAMETER NARROWBAND FM (NBFM) WIDEBAND FM (WBFM) Modulation Index (\\beta) \\beta is small (\\beta less than or equal to 1, practically less than or equal to 0.3) \\beta is large (\\beta > 1, typically up to hundreds) Transmission Bandwidth BW is approximately 2f m (Identical to Standard AM) BW equals 2(delta f plus f m) (Governed by Carson's Rule) Number of Sidebands Only two sidebands (single sideband pair) Infinite sidebands spaced at plus or minus n f m (Bessel values) Phasor Properties Sum of sidebands is perpendicular to carrier Highly complex sum of Bessel phasor combinations Primary Applications Mobile voice communication (Police bands, VHF) High minus Fidelity (Hi minus Fi) entertainment FM radio Hinglish Concept: NBFM aur WBFM ka major difference unke modulation depth (\\beta) par depend karta hai. NBFM ek tarah se humare standard AM jaisa hi hota hai—isme bandwidth sirf 2f m banti hai aur sidebands sirf ek pair hi bante hain. WBFM mein sidebands infinite hote hain jinki values Bessel curves se aati hain aur bandwidth humesha Carson's Rule se measure hoti hai.",
+    "start_ms": 10288,
+    "end_ms": 112528
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Q2(B): Explain why Frequency Modulation is called a non minus linear modulation process, and discuss its advantages over AM.",
+    "start_ms": 114028,
+    "end_ms": 124396
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: 1. Why FM is Non minus Linear: In Amplitude Modulation, the frequency spectrum of the modulated wave contains only the linear frequency translations of the message signal (i.e., f c, f c plus f m, f c minus f m). There are no new harmonics or complex combinations, meaning the superposition principle holds. In contrast, the mathematical expansion of a single minus tone FM wave produces an infinite series of Bessel functions: s(t) equals A c \\sum n equals minus in fty raised to the power of in fty J n(\\beta) \\cos [ (omega c plus nomega m)t ] This equation contains an infinite number of harmonic sideband frequencies at spacing plus or minus n f m, whose amplitudes are governed by the non minus linear Bessel coefficients J n(\\beta). Since the relationship between the input message amplitude and the resulting sidebands is highly non minus linear, the superposition principle is violated, classifying FM as a Non minus Linear Modulation process. 2. Advantages of FM over AM: • High Noise Immunity: Most environmental noise corrupts amplitude levels. Since FM keeps amplitude constant, receivers use amplitude limiters to completely clip off amplitude noise without destroying the underlying frequency minus encoded information. • Constant Transmitter Power: The total power of an FM signal is independent of the modulation index and is strictly constant (P t equals A c raised to the power of 2 over 2R), preventing power surges in transmitter amplifiers. • Guard Bands: Allocation of frequency spacing (Guard bands) in WBFM prevents inter minus station interference, yielding high minus fidelity sound. Hinglish Concept: AM mein signal linear rehta hai—ek message frequency bhejoge toh spectrum mein sirf do sidebands hi milenge. Par FM mein angle (sine ke andar sine) modulate hone se infinite sidebands bante hain jo message frequency ke multiples hote hain. Is complex mathematical expansion ki wajah se isko Non minus Linear Modulation bolte hain. FM ka main fayda noise clipping aur constant power ka hai!",
+    "start_ms": 125396,
+    "end_ms": 273932
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Q2(C): Derive the general mathematical equation for a single minus tone Frequency Modulated (FM) wave, and define its modulation index.",
+    "start_ms": 275432,
+    "end_ms": 287768
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Full Step minus by minus Step Derivation Proof: 1. STEP 1: Basic phasor definitions: Let the continuous message signal and unmodulated carrier be: m(t) equals A m \\cos(2pi f m t) c(t) equals A c \\cos(theta i(t)) Where theta i(t) is the instantaneous total phase angle. 2. STEP 2: Instantaneous Frequency variation: In FM, the instantaneous frequency f i(t) varies linearly with message amplitude m(t): f i(t) equals f c plus k f m(t) equals f c plus k f A m \\cos(2pi f m t) Where k f is the frequency sensitivity constant (Hz over Volt). The maximum frequency deviation delta f is defined as: delta f equals k f A m 3. STEP 3: Integrating frequency to find total phase: We know that instantaneous frequency is the rate of change of phase: omega i(t) equals dtheta i(t) over dt. Thus, we integrate: theta i(t) equals in t omega i(t) dt equals 2pi in t f i(t) dt theta i(t) equals 2pi in t [ f c plus delta f \\cos(2pi f m t) ] dt theta i(t) equals 2pi f c t plus 2pi delta f \\sin(2pi f m t) over 2pi f m equals 2pi f c t plus delta f over f m \\sin(2pi f m t) 4. STEP 4: Substituting the Modulation Index (\\beta): The ratio of maximum frequency deviation to the modulating frequency is defined as the modulation index \\beta: \\beta equals delta f over f m Substituting \\beta back into phase equation and finalizing the modulated wave s(t): s(t) equals A c \\cos [ 2pi f c t plus \\beta \\sin(2pi f m t) ] Hinglish Concept: FM ki derivation paper mein pakka aati hai. Integration ka step dhyan se dikhana: jab \\cos(2pi f m t) ka integration hoga, toh denominator mein 2pi f m aayega jo upar wale 2pi delta f se cancel hokar humein \\beta equals delta f over f m dega. Final wave equation ko boxed karke present karna!",
+    "start_ms": 288768,
+    "end_ms": 451944
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Q2(C) OR: Describe the generation of Wideband FM using the Armstrong Indirect Method with a detailed block diagram.",
+    "start_ms": 453444,
+    "end_ms": 463524
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Answer Plan: Explain why indirect generation is preferred over direct VC oscillators (crystal oscillator stability), draw the Armstrong block diagram, and explain the role of frequency multipliers. PART 1: Why we use the Armstrong Method Direct FM generators (like Varactor or Reactance modulators) vary the frequency of a standard LC oscillator. However, LC oscillators have poor frequency stability, making them drift over time. The **Armstrong Method** generates Wideband FM indirectly. It uses a highly stable **Crystal Oscillator** to generate a Narrowband FM signal first, and then uses a chain of **Frequency Multipliers** (and mixers) to scale up both the carrier frequency and the frequency deviation to Wideband FM requirements. ARMSTRONG INDIRECT GENERATION PIPELINE Crystal Osc NBFM Gen Multiplier N1 Mixer Multiplier N2 WBFM Out PART 2: Multiplication Laws When the NBFM signal of frequency f c1 and deviation delta f 1 passes through a multiplier of factor N, the outputs are: • New Carrier: f c2 equals N times f c1 • New Deviation: delta f 2 equals N times delta f 1 • Message Rate: f m (stays strictly unchanged!) Hinglish Concept: Armstrong method isiliye use hota hai taaki carrier frequency stable rahe (Crystal oscillator ki madad se). Pehle hum stable NBFM banate hain aur phir multipliers laga kar frequency deviation delta f ko bada karke Wideband FM mein convert karte hain. Isme sabse zaroori baat yaad rakhna ki audio frequency f m kabhi badalti nahi hai!",
+    "start_ms": 464524,
+    "end_ms": 570964
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain the operation and need of Pre minus emphasis and De minus emphasis networks in FM systems.",
+    "start_ms": 572464,
+    "end_ms": 580552
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: In FM receivers, the output noise power spectral density increases quadratically with frequency (parabolic noise spectrum). Consequently, high minus frequency audio components (treble, vocals) suffer from severe noise interference compared to lower frequencies. 1. Pre minus emphasis: Applied at the transmitter before modulation. It uses a high minus pass RC filter circuit to boost high minus frequency audio components before noise can corrupt them. The cutoff frequency f 1 is: f 1 equals 1 over 2pi R 1 C 1 equals 2.12 kHz ( For standard 75\\,mu s time constant ) 2. De minus emphasis: Applied at the receiver after demodulation. It uses a low minus pass RC filter circuit to attenuate those same high minus frequency components back to their original levels, which simultaneously suppresses the high minus frequency noise, restoring a high SNR. f 2 equals 1 over 2pi R 2 C 2 equals 2.12 kHz Hinglish Concept: FM channel mein higher frequencies par noise bohot zyada lagti hai (Parabolic Noise curve). Isliye hum transmitter par gaane ke high minus notes (treble) ko boost karte hain (Pre minus emphasis). Aur receiver par utna hi attenuating down curve chalate hain (De minus emphasis). Is process mein raste mein chadhi noise bhi dab jati hai aur humein flat clean sound milti hai.",
+    "start_ms": 581552,
+    "end_ms": 678128
+  }
+]

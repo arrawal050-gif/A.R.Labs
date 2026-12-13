@@ -1,0 +1,74 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the core distinction between Phase Modulation (PM) and Frequency Modulation (FM)?",
+    "start_ms": 0,
+    "end_ms": 8184
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Both are forms of angle modulation where carrier amplitude A c is constant. The exact equations show: Phase Modulation (PM): The instantaneous phase deviation of the carrier varies linearly with message amplitude: theta i(t) equals omega c t plus k p m(t). Therefore, instantaneous frequency is: f i(t) equals f c plus k p over 2pi dm(t) over dt. Frequency Modulation (FM): The instantaneous frequency deviation of the carrier varies linearly with message amplitude: f i(t) equals f c plus k f m(t). Therefore, total phase angle is: theta i(t) equals omega c t plus 2pi k f in t m(tau) dtau. Hence, PM varies phase directly with m(t), while FM varies phase with the integral of m(t). Hinglish Concept: Phasor diagram se samjho. Phasor vector ek speed par ghoom raha hai. PM mein hum vector ko direct pakad kar thoda aage minus piche shift (phase offset) kar dete hain based on audio signal. FM mein hum vector ke ghoomne ki speed (frequency speed) ko message ke amplitude ke hisab se slow ya fast karte hain. FM phase ka integration hota hai!",
+    "start_ms": 9184,
+    "end_ms": 93328
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Why does Wideband FM mathematically contain infinite sidebands, and how do we calculate its bandwidth?",
+    "start_ms": 94828,
+    "end_ms": 102844
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: When the single minus tone FM equation s(t) equals A c \\cos [ omega c t plus \\beta \\sin(omega m t) ] is mathematically expanded, it results in complex trigonometric combinations that can only be resolved using Bessel Functions of the First Kind, J n(\\beta): s(t) equals A c \\sum n equals minus in fty raised to the power of in fty J n(\\beta) \\cos [ (omega c plus nomega m)t ] Since n ranges from minus in fty to in fty, there are infinite sideband pairs. Practically, to transmit this wave, we use Carson's Rule to determine the bandwidth containing 98% of total power: BW equals 2(delta f plus f m) equals 2f m(1 plus \\beta) Hinglish Concept: WBFM ke trigonometric equation ko jab open kiya jata hai, toh usme harmonic terms bante chale jate hain jo infinite tak jaate hain. Lekin unka amplitude (J n(\\beta)) dheere minus dheere kam hota jata hai. Carson baba ne ek shortcut standard nikal diya ki agar hum starting ke crucial peaks transmit kar dein jisme total wave ki 98% power aa jaye, toh humara signal safe rahega. Isliye practical bandwidth 2(delta f plus f m) hoti hai!",
+    "start_ms": 103844,
+    "end_ms": 195956
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Why is the modulation index of PM independent of message frequency, while FM is inversely proportional?",
+    "start_ms": 197456,
+    "end_ms": 205832
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: This is directly explained by the mathematical definitions of their modulation indices: Phase Modulation: The modulation index is defined as the maximum phase deviation, which is directly proportional to message peak amplitude: \\beta p equals m p equals k p A m. There is no frequency term f m here. Frequency Modulation: The modulation index is the ratio of frequency deviation to modulating frequency: \\beta f equals delta f over f m equals k f A m over f m. Hence, if you double the message frequency f m while keeping amplitude constant, the PM index remains unchanged, whereas the FM index is halved. Hinglish Concept: PM mein hum direct phase vector ko shift karte hain message amplitude ke mutabik, frequency se use koi matlab nahi hota. Par FM mein, phase phase minus integral ke proportional hota hai. Jab integration solve hota hai, tab math ke rules ke mutabik frequency ka term (2pi f m) denominator mein chala jata hai! Isiliye FM ka modulation index high frequency par kam ho jata hai.",
+    "start_ms": 206832,
+    "end_ms": 282576
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Why does modulating frequency f m remain unchanged in a frequency multiplier circuit?",
+    "start_ms": 284076,
+    "end_ms": 291156
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: A frequency multiplier is a non minus linear active circuit (like a Class C amplifier followed by a tank filter) that multiplies the instantaneous frequency of the input signal by a factor of N: f_ i, out (t) equals N times f i(t) equals N [ f c plus delta f \\cos(2pi f m t) ] equals N f c plus N delta f \\cos(2pi f m t) From this equation, we see that the new carrier frequency becomes N f c and the deviation becomes N delta f. However, the rate at which the frequency fluctuates is still governed by the cosine parameter, which remains \\cos(2pi f m t). Thus, the message rate f m is unaffected. Hinglish Concept: Yeh viva ka sabse bada trap hai! Multiplier circuit waves ke cycles ko close over tight (compress) karta hai. Isse carrier frequency (f c) and deviation (delta f) badh jate hain. Par un cycles ke expand aur contract hone ka rate (speed) abhi bhi audio frequency (f m) ke cyclic rate par hi chal raha hota hai. Isliye patthar chota bada ho sakta hai par dharne ki wave speed (f m) nahi badal sakti!",
+    "start_ms": 292156,
+    "end_ms": 373084
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is the parabolic noise spectrum in FM, and how does Pre minus emphasis over De minus emphasis resolve it?",
+    "start_ms": 374584,
+    "end_ms": 382888
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: The noise power spectral density at the output of an FM demodulator increases quadratically with frequency (parabolic behavior: S n(f) is proportional to f raised to the power of 2). Consequently, high minus frequency message components suffer from a much lower SNR compared to low minus frequency components. Pre minus emphasis: Applied at the transmitter. It uses a high minus pass RC filter circuit to boost high minus frequency components before they are transmitted through the noisy channel. It starts boosting after a cutoff frequency: f 1 equals 1 over 2pi RC is approximately 2.12 kHz . De minus emphasis: Applied at the receiver. It uses a low minus pass RC filter circuit to attenuate those same high minus frequency components back to their original levels, which simultaneously suppresses the channel noise, restoring a flat noise floor and a high SNR. Hinglish Concept: FM detector se jab output nikalta hai, toh higher audio frequencies (jaise treble, hi minus hats, female vocals) par shor (noise) ka dabdaba bohot bhayanak hota hai (Parabolic Noise curve). Hum kya karte hain? Gaana bhejte waqt transmitter par high minus pass filter se treble ko jaanbujhkar bohot tezz kar dete hain (Pre minus emphasis). Phir receiver par gaane ko wapas normal balanced karne ke liye hum utna hi low minus pass filter laga kar treble daba dete hain (De minus emphasis). Is dabaney ke process mein jo raste mein noise chadhi thi, woh bhi dab jati hai!",
+    "start_ms": 383888,
+    "end_ms": 487568
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: Since both AM and NBFM have a bandwidth of 2f m, what is the key difference between their signal structures?",
+    "start_ms": 489068,
+    "end_ms": 497540
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: The fundamental difference lies in the phase relationship of their sideband components relative to the carrier vector: Amplitude Modulation (AM): The upper and lower sideband vectors add constructively in minus phase with the carrier. The resultant phasor changes only in length (amplitude) but stays constant in direction (phase). Narrowband FM (NBFM): The sideband components are shifted such that the lower sideband vector is 180 degrees out of phase compared to its AM state. The sum of the sideband vectors is perpendicular (90 minus degree phase shift) to the carrier. The resultant phasor has a changing phase angle but an approximately constant amplitude. Hinglish Concept: AM aur NBFM dono ka frequency spectrum dekhne mein bilkul same hota hai—ek center carrier aur do sidebands. Lekin jab hum inka Phasor Diagram banate hain, toh pata chalta hai ki AM mein sidebands carrier ke sath inline (in minus phase) hote hain jisse sirf signal ki 'height' (amplitude) badalti hai. NBFM mein hum lower sideband ko phase invert kar dete hain, jisse resultant vector perpendicular ho jata hai aur vector bina height badle sirf aage minus piche vibrate (phase angle sweep) karta hai!",
+    "start_ms": 498540,
+    "end_ms": 580644
+  }
+]

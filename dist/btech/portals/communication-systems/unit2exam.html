@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit II: Angle Modulation Exam Companion
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit2detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit2viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="unit2experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">The Modulating Frequency (\(f_m\)) Multiplier Trap:</strong> In numericals involving frequency multipliers (like Armstrong systems), students often multiply \(f_m\) along with \(f_c\) and \(\Delta f\) by the factor \(N\). <strong>Never do this!</strong> Modulating message frequency \(f_m\) represents the physical baseband information rate and is completely independent of multiplier blocks. Only carrier frequency \(f_c\) and frequency deviation \(\Delta f\) scale.</li>
+                    <li><strong class="text-rose-300">Confusing FM and PM Modulation Indices:</strong> Do not write \(\beta = \Delta f / f_m\) when a question asks for Phase Modulation (PM). The PM modulation index is strictly independent of message frequency: \(\beta_{p} = m_p = k_p A_m\).</li>
+                    <li><strong class="text-rose-300">Greek LaTeX clashes:</strong> Do not write raw code strings like <code class="bg-slate-900 px-1 py-0.5 rounded text-rose-400">\Delta f = \beta \cdot f_m</code> in written papers. Draw formulas cleanly as presented in these notes.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: NBFM vs WBFM (Q2A from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2(A): Differentiate clearly between Narrowband FM (NBFM) and Wideband FM (WBFM).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer Matrix:</p>
+                    <p>To secure full marks on comparative questions, present your answer in a clear tabular structure covering mathematical, spectral, and architectural parameters:</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-3">PARAMETER</th>
+                                    <th class="p-3 text-cyan-400">NARROWBAND FM (NBFM)</th>
+                                    <th class="p-3 text-purple-400">WIDEBAND FM (WBFM)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Modulation Index (\(\beta\))</td>
+                                    <td class="p-3 text-cyan-300">\(\beta\) is small (\(\beta \le 1\), practically \(\le 0.3\))</td>
+                                    <td class="p-3 text-purple-300">\(\beta\) is large (\(\beta > 1\), typically up to hundreds)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Transmission Bandwidth</td>
+                                    <td class="p-3 text-cyan-300 font-bold">\(BW \approx 2f_m\) (Identical to Standard AM)</td>
+                                    <td class="p-3 text-purple-300 font-bold">\(BW = 2(\Delta f + f_m)\) (Governed by Carson's Rule)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Number of Sidebands</td>
+                                    <td class="p-3 text-cyan-300">Only two sidebands (single sideband pair)</td>
+                                    <td class="p-3 text-purple-300">Infinite sidebands spaced at \(\pm n f_m\) (Bessel values)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Phasor Properties</td>
+                                    <td class="p-3 text-cyan-300">Sum of sidebands is perpendicular to carrier</td>
+                                    <td class="p-3 text-purple-300">Highly complex sum of Bessel phasor combinations</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Primary Applications</td>
+                                    <td class="p-3 text-cyan-300">Mobile voice communication (Police bands, VHF)</td>
+                                    <td class="p-3 text-purple-300">High-Fidelity (Hi-Fi) entertainment FM radio</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> NBFM aur WBFM ka major difference unke modulation depth (\(\beta\)) par depend karta hai. NBFM ek tarah se humare standard AM jaisa hi hota hai—isme bandwidth sirf \(2f_m\) banti hai aur sidebands sirf ek pair hi bante hain. WBFM mein sidebands infinite hote hain jinki values Bessel curves se aati hain aur bandwidth humesha Carson's Rule se measure hoti hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: Why FM is Non-Linear & Advantages over AM (SVVV MST Question) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2(B): Explain why Frequency Modulation is called a non-linear modulation process, and discuss its advantages over AM.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Why FM is Non-Linear:</strong> In Amplitude Modulation, the frequency spectrum of the modulated wave contains only the linear frequency translations of the message signal (i.e., \(f_c, f_c+f_m, f_c-f_m\)). There are no new harmonics or complex combinations, meaning the superposition principle holds. </p>
+                    <p>In contrast, the mathematical expansion of a single-tone FM wave produces an infinite series of Bessel functions:</p>
+                    <p class="text-center font-bold text-slate-100">$$s(t) = A_c \sum_{n=-\infty}^{\infty} J_n(\beta) \cos[(\omega_c + n\omega_m)t]$$</p>
+                    <p>This equation contains an infinite number of harmonic sideband frequencies at spacing \(\pm n f_m\), whose amplitudes are governed by the non-linear Bessel coefficients \(J_n(\beta)\). Since the relationship between the input message amplitude and the resulting sidebands is highly non-linear, the superposition principle is violated, classifying FM as a <strong>Non-Linear Modulation process</strong>.</p>
+                    
+                    <p><strong>2. Advantages of FM over AM:</strong></p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <ul class="space-y-2">
+                            <li><strong class="text-white">• High Noise Immunity:</strong> Most environmental noise corrupts amplitude levels. Since FM keeps amplitude constant, receivers use amplitude limiters to completely clip off amplitude noise without destroying the underlying frequency-encoded information.</li>
+                            <li><strong class="text-white">• Constant Transmitter Power:</strong> The total power of an FM signal is independent of the modulation index and is strictly constant (\(P_t = A_c^2/2R\)), preventing power surges in transmitter amplifiers.</li>
+                            <li><strong class="text-white">• Guard Bands:</strong> Allocation of frequency spacing (Guard bands) in WBFM prevents inter-station interference, yielding high-fidelity sound.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> AM mein signal linear rehta hai—ek message frequency bhejoge toh spectrum mein sirf do sidebands hi milenge. Par FM mein angle (sine ke andar sine) modulate hone se infinite sidebands bante hain jo message frequency ke multiples hote hain. Is complex mathematical expansion ki wajah se isko <strong class="text-white">Non-Linear Modulation</strong> bolte hain. FM ka main fayda noise clipping aur constant power ka hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: SVVV Dec 2024 Angle Modulation Wave Derivation (Q2C from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2(C): Derive the general mathematical equation for a single-tone Frequency Modulated (FM) wave, and define its modulation index.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Derivation Proof:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs">
+                        <span class="text-rose-400 font-bold block uppercase">1. STEP 1: Basic phasor definitions:</span>
+                        <p class="text-slate-450">Let the continuous message signal and unmodulated carrier be:</p>
+                        <p class="text-center font-bold">$$m(t) = A_m \cos(2\pi f_m t)$$</p>
+                        <p class="text-center font-bold">$$c(t) = A_c \cos(\theta_i(t))$$</p>
+                        <p class="text-slate-450">Where \(\theta_i(t)\) is the instantaneous total phase angle.</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">2. STEP 2: Instantaneous Frequency variation:</span>
+                        <p class="text-slate-450">In FM, the instantaneous frequency \(f_i(t)\) varies linearly with message amplitude \(m(t)\):</p>
+                        <p class="text-center font-bold">$$f_i(t) = f_c + k_f m(t) = f_c + k_f A_m \cos(2\pi f_m t)$$</p>
+                        <p class="text-slate-450">Where \(k_f\) is the frequency sensitivity constant (Hz/Volt). The maximum frequency deviation \(\Delta f\) is defined as:</p>
+                        <p class="text-center font-bold text-slate-200">$$\Delta f = k_f A_m$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">3. STEP 3: Integrating frequency to find total phase:</span>
+                        <p class="text-slate-450">We know that instantaneous frequency is the rate of change of phase: \(\omega_i(t) = \frac{d\theta_i(t)}{dt}\). Thus, we integrate:</p>
+                        <p class="text-center font-bold">$$\theta_i(t) = \int \omega_i(t) dt = 2\pi \int f_i(t) dt$$</p>
+                        <p class="text-center font-bold">$$\theta_i(t) = 2\pi \int [f_c + \Delta f \cos(2\pi f_m t)] dt$$</p>
+                        <p class="text-center font-bold">$$\theta_i(t) = 2\pi f_c t + 2\pi \Delta f \frac{\sin(2\pi f_m t)}{2\pi f_m} = 2\pi f_c t + \frac{\Delta f}{f_m} \sin(2\pi f_m t)$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">4. STEP 4: Substituting the Modulation Index (\(\beta\)):</span>
+                        <p class="text-slate-450">The ratio of maximum frequency deviation to the modulating frequency is defined as the modulation index \(\beta\):</p>
+                        <p class="text-center font-bold text-cyan-400">$$\beta = \frac{\Delta f}{f_m}$$</p>
+                        <p class="text-slate-450">Substituting \(\beta\) back into phase equation and finalizing the modulated wave \(s(t)\):</p>
+                        <p class="text-center font-bold text-cyan-400 text-sm bg-slate-900 p-3 rounded-lg border border-slate-850">
+                            $$s(t) = A_c \cos[2\pi f_c t + \beta \sin(2\pi f_m t)]$$
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> FM ki derivation paper mein pakka aati hai. Integration ka step dhyan se dikhana: jab \(\cos(2\pi f_m t)\) ka integration hoga, toh denominator mein \(2\pi f_m\) aayega jo upar wale \(2\pi \Delta f\) se cancel hokar humein \(\beta = \Delta f / f_m\) dega. Final wave equation ko boxed karke present karna!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Armstrong Indirect FM Generation (Q2C OR from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q2(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2(C) OR: Describe the generation of Wideband FM using the Armstrong Indirect Method with a detailed block diagram.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Answer Plan:</p>
+                    <p>Explain why indirect generation is preferred over direct VC oscillators (crystal oscillator stability), draw the Armstrong block diagram, and explain the role of frequency multipliers.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <span class="text-cyan-400 font-bold block mb-1">PART 1: Why we use the Armstrong Method</span>
+                            <p>
+                                Direct FM generators (like Varactor or Reactance modulators) vary the frequency of a standard LC oscillator. However, LC oscillators have poor frequency stability, making them drift over time. 
+                                <br>
+                                The **Armstrong Method** generates Wideband FM indirectly. It uses a highly stable **Crystal Oscillator** to generate a Narrowband FM signal first, and then uses a chain of **Frequency Multipliers** (and mixers) to scale up both the carrier frequency and the frequency deviation to Wideband FM requirements.
+                            </p>
+                        </div>
+
+                        <!-- Armstrong Block diagram SVG -->
+                        <div class="border border-slate-800 p-4 rounded-xl bg-slate-900/40">
+                            <span class="text-slate-500 font-bold block text-[10px] text-center mb-3">ARMSTRONG INDIRECT GENERATION PIPELINE</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="90" viewBox="0 0 550 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Blocks -->
+                                    <rect x="10" y="25" width="80" height="35" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="120" y="25" width="90" height="35" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="1.5"/>
+                                    <rect x="240" y="25" width="80" height="35" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="350" y="25" width="70" height="35" rx="4" fill="#090d1a" stroke="#334155"/>
+                                    <rect x="450" y="25" width="90" height="35" rx="4" fill="#090d1a" stroke="#10b981" stroke-width="1.5"/>
+                                    
+                                    <!-- Paths -->
+                                    <path d="M 90 42 H 120" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 210 42 H 240" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 320 42 H 350" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+                                    <path d="M 420 42 H 450" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+                                    <!-- Labels -->
+                                    <text x="50" y="46" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Crystal Osc</text>
+                                    <text x="165" y="46" fill="#06b6d4" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">NBFM Gen</text>
+                                    <text x="280" y="46" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Multiplier N1</text>
+                                    <text x="385" y="46" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Mixer</text>
+                                    <text x="495" y="46" fill="#10b981" font-size="8" font-family="monospace" font-weight="bold" text-anchor="middle">Multiplier N2</text>
+                                    <text x="500" y="15" fill="#10b981" font-size="8" font-family="monospace">WBFM Out</text>
+                                    
+                                    <defs>
+                                        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-3">
+                            <span class="text-cyan-400 font-bold block mb-1">PART 2: Multiplication Laws</span>
+                            <p>
+                                When the NBFM signal of frequency \(f_{c1}\) and deviation \(\Delta f_1\) passes through a multiplier of factor \(N\), the outputs are:
+                                <br>
+                                • New Carrier: \(f_{c2} = N \cdot f_{c1}\)
+                                <br>
+                                • New Deviation: \(\Delta f_2 = N \cdot \Delta f_1\)
+                                <br>
+                                • Message Rate: \(f_m\) (stays strictly unchanged!)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Armstrong method isiliye use hota hai taaki carrier frequency stable rahe (Crystal oscillator ki madad se). Pehle hum stable NBFM banate hain aur phir multipliers laga kar frequency deviation \(\Delta f\) ko bada karke Wideband FM mein convert karte hain. Isme sabse zaroori baat yaad rakhna ki audio frequency \(f_m\) kabhi badalti nahi hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Pre-emphasis and De-emphasis (MST / Experiment Aligned) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">MID-SEM HIGH YIELD</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain the operation and need of Pre-emphasis and De-emphasis networks in FM systems.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>In FM receivers, the output noise power spectral density increases quadratically with frequency (parabolic noise spectrum). Consequently, high-frequency audio components (treble, vocals) suffer from severe noise interference compared to lower frequencies.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white">1. Pre-emphasis:</strong>
+                            <p class="mt-1">Applied at the transmitter before modulation. It uses a high-pass RC filter circuit to boost high-frequency audio components before noise can corrupt them. The cutoff frequency \(f_1\) is:</p>
+                            <p class="text-center font-bold text-slate-200">$$f_1 = \frac{1}{2\pi R_1 C_1} = 2.12\text{ kHz} \quad (\text{For standard } 75\,\mu\text{s time constant})$$</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white">2. De-emphasis:</strong>
+                            <p class="mt-1">Applied at the receiver after demodulation. It uses a low-pass RC filter circuit to attenuate those same high-frequency components back to their original levels, which simultaneously suppresses the high-frequency noise, restoring a high SNR.</p>
+                            <p class="text-center font-bold text-slate-200">$$f_2 = \frac{1}{2\pi R_2 C_2} = 2.12\text{ kHz}$$</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> FM channel mein higher frequencies par noise bohot zyada lagti hai (Parabolic Noise curve). Isliye hum transmitter par gaane ke high-notes (treble) ko boost karte hain (<strong class="text-white">Pre-emphasis</strong>). Aur receiver par utna hi attenuating down curve chalate hain (<strong class="text-white">De-emphasis</strong>). Is process mein raste mein chadhi noise bhi dab jati hai aur humein flat clean sound milti hai.
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE ARMSTRONG MULTIPLIER & CARSON SOLVER TOOL -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Armstrong Indirect FM Multiplier & Carson Solver</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter the unmodulated carrier parameter parameters below to solve the Armstrong multiplier chain with step-by-step math formatted for your university answers sheets.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">CARRIER FREQ (fc) in kHz</label>
+                        <input id="solveFc" type="number" value="200" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">DEVIATION (&Delta;f) in kHz</label>
+                        <input id="solveDf" type="number" value="0.25" step="0.05" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">MODULATING FREQ (fm) in kHz</label>
+                        <input id="solveFm" type="number" value="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">MULTIPLIER FACTOR (N)</label>
+                        <input id="solveN" type="number" value="300" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <!-- Solver Output display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED UNIVERSITY EXAM ANSWERS SHEETS:</span>
+                    <div class="text-slate-400 space-y-2 leading-relaxed">
+                        <div>1. New Carrier Frequency (\(f_{c,\text{new}}\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$f_{c,\text{new}} = N \times f_c = \text{<span id="solNVal1">300</span>} \times \text{<span id="solFcVal">200</span>}\text{ kHz} = \text{<span id="solFcText">60</span>}\text{ MHz}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">2. New Frequency Deviation (\(\Delta f_{\text{new}}\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$\Delta f_{\text{new}} = N \times \Delta f = \text{<span id="solNVal2">300</span>} \times \text{<span id="solDfVal">0.25</span>}\text{ kHz} = \text{<span id="solDfText">75</span>}\text{ kHz}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">3. Modulating Frequency (\(f_m\)) validation check:
+                            <span class="text-amber-400 block font-bold">$$f_{m,\text{new}} = f_m = \text{<span id="solFmVal">2</span>}\text{ kHz} \quad \text{(Strictly Constant!)}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">4. New Modulation Index (\(\beta_{\text{new}}\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$\beta_{\text{new}} = \frac{\Delta f_{\text{new}}}{f_m} = \frac{\text{<span id="solDfRef">75</span>}\text{ kHz}}{\text{<span id="solFmRef">2</span>}\text{ kHz}} = \text{<span id="solBetaText">37.5</span>}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">5. Total Carson's Bandwidth (\(BW\)) calculation:
+                            <span class="text-emerald-400 block font-bold">$$BW = 2(\Delta f_{\text{new}} + f_m) = 2(\text{<span id="solDfRef2">75</span>} + \text{<span id="solFmRef2">2</span>})\text{ kHz} = \text{<span id="solBwText">154</span>}\text{ kHz}$$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 2 EXAM PREP MODULE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit2viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // FM Solver Panel Logic
+        const solveFc = document.getElementById('solveFc');
+        const solveDf = document.getElementById('solveDf');
+        const solveFm = document.getElementById('solveFm');
+        const solveN = document.getElementById('solveN');
+
+        function runFMEquationSolver() {
+            let fcVal = parseFloat(solveFc.value) || 200;
+            let dfVal = parseFloat(solveDf.value) || 0.25;
+            let fmVal = parseFloat(solveFm.value) || 2;
+            let nVal = parseFloat(solveN.value) || 300;
+
+            // Calculations
+            let fcNew = (fcVal * nVal) / 1000; // convert to MHz
+            let dfNew = dfVal * nVal;
+            let beta = dfNew / fmVal;
+            let bw = 2 * (dfNew + fmVal);
+
+            // Render text
+            document.getElementById('solNVal1').textContent = nVal;
+            document.getElementById('solFcVal').textContent = fcVal;
+            document.getElementById('solFcText').textContent = fcNew.toFixed(2);
+            
+            document.getElementById('solNVal2').textContent = nVal;
+            document.getElementById('solDfVal').textContent = dfVal.toFixed(2);
+            document.getElementById('solDfText').textContent = dfNew.toFixed(2);
+
+            document.getElementById('solFmVal').textContent = fmVal;
+
+            document.getElementById('solDfRef').textContent = dfNew.toFixed(2);
+            document.getElementById('solFmRef').textContent = fmVal;
+            document.getElementById('solBetaText').textContent = beta.toFixed(2);
+
+            document.getElementById('solDfRef2').textContent = dfNew.toFixed(2);
+            document.getElementById('solFmRef2').textContent = fmVal;
+            document.getElementById('solBwText').textContent = bw.toFixed(2);
+        }
+
+        // Add event listeners for inputs
+        [solveFc, solveDf, solveFm, solveN].forEach(input => {
+            input.addEventListener('input', runFMEquationSolver);
+        });
+
+        // Initialize progress tracker at load
+        window.onload = function() {
+            calculateProgress();
+            runFMEquationSolver();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Q2(A): Differentiate clearly between Narrowband FM (NBFM) and Wideband FM (WBFM).", "start_ms": 0, "end_ms": 9288}, {"element_id": "a1", "text": "Answer: Expected Exam Answer Matrix: To secure full marks on comparative questions, present your answer in a clear tabular structure covering mathematical, spectral, and architectural parameters: PARAMETER NARROWBAND FM (NBFM) WIDEBAND FM (WBFM) Modulation Index (\\beta) \\beta is small (\\beta less than or equal to 1, practically less than or equal to 0.3) \\beta is large (\\beta > 1, typically up to hundreds) Transmission Bandwidth BW is approximately 2f m (Identical to Standard AM) BW equals 2(delta f plus f m) (Governed by Carson's Rule) Number of Sidebands Only two sidebands (single sideband pair) Infinite sidebands spaced at plus or minus n f m (Bessel values) Phasor Properties Sum of sidebands is perpendicular to carrier Highly complex sum of Bessel phasor combinations Primary Applications Mobile voice communication (Police bands, VHF) High minus Fidelity (Hi minus Fi) entertainment FM radio Hinglish Concept: NBFM aur WBFM ka major difference unke modulation depth (\\beta) par depend karta hai. NBFM ek tarah se humare standard AM jaisa hi hota hai—isme bandwidth sirf 2f m banti hai aur sidebands sirf ek pair hi bante hain. WBFM mein sidebands infinite hote hain jinki values Bessel curves se aati hain aur bandwidth humesha Carson's Rule se measure hoti hai.", "start_ms": 10288, "end_ms": 112528}, {"element_id": "q2", "text": "Question 2: Q2(B): Explain why Frequency Modulation is called a non minus linear modulation process, and discuss its advantages over AM.", "start_ms": 114028, "end_ms": 124396}, {"element_id": "a2", "text": "Answer: 1. Why FM is Non minus Linear: In Amplitude Modulation, the frequency spectrum of the modulated wave contains only the linear frequency translations of the message signal (i.e., f c, f c plus f m, f c minus f m). There are no new harmonics or complex combinations, meaning the superposition principle holds. In contrast, the mathematical expansion of a single minus tone FM wave produces an infinite series of Bessel functions: s(t) equals A c \\sum n equals minus in fty raised to the power of in fty J n(\\beta) \\cos [ (omega c plus nomega m)t ] This equation contains an infinite number of harmonic sideband frequencies at spacing plus or minus n f m, whose amplitudes are governed by the non minus linear Bessel coefficients J n(\\beta). Since the relationship between the input message amplitude and the resulting sidebands is highly non minus linear, the superposition principle is violated, classifying FM as a Non minus Linear Modulation process. 2. Advantages of FM over AM: • High Noise Immunity: Most environmental noise corrupts amplitude levels. Since FM keeps amplitude constant, receivers use amplitude limiters to completely clip off amplitude noise without destroying the underlying frequency minus encoded information. • Constant Transmitter Power: The total power of an FM signal is independent of the modulation index and is strictly constant (P t equals A c raised to the power of 2 over 2R), preventing power surges in transmitter amplifiers. • Guard Bands: Allocation of frequency spacing (Guard bands) in WBFM prevents inter minus station interference, yielding high minus fidelity sound. Hinglish Concept: AM mein signal linear rehta hai—ek message frequency bhejoge toh spectrum mein sirf do sidebands hi milenge. Par FM mein angle (sine ke andar sine) modulate hone se infinite sidebands bante hain jo message frequency ke multiples hote hain. Is complex mathematical expansion ki wajah se isko Non minus Linear Modulation bolte hain. FM ka main fayda noise clipping aur constant power ka hai!", "start_ms": 125396, "end_ms": 273932}, {"element_id": "q3", "text": "Question 3: Q2(C): Derive the general mathematical equation for a single minus tone Frequency Modulated (FM) wave, and define its modulation index.", "start_ms": 275432, "end_ms": 287768}, {"element_id": "a3", "text": "Answer: Full Step minus by minus Step Derivation Proof: 1. STEP 1: Basic phasor definitions: Let the continuous message signal and unmodulated carrier be: m(t) equals A m \\cos(2pi f m t) c(t) equals A c \\cos(theta i(t)) Where theta i(t) is the instantaneous total phase angle. 2. STEP 2: Instantaneous Frequency variation: In FM, the instantaneous frequency f i(t) varies linearly with message amplitude m(t): f i(t) equals f c plus k f m(t) equals f c plus k f A m \\cos(2pi f m t) Where k f is the frequency sensitivity constant (Hz over Volt). The maximum frequency deviation delta f is defined as: delta f equals k f A m 3. STEP 3: Integrating frequency to find total phase: We know that instantaneous frequency is the rate of change of phase: omega i(t) equals dtheta i(t) over dt. Thus, we integrate: theta i(t) equals in t omega i(t) dt equals 2pi in t f i(t) dt theta i(t) equals 2pi in t [ f c plus delta f \\cos(2pi f m t) ] dt theta i(t) equals 2pi f c t plus 2pi delta f \\sin(2pi f m t) over 2pi f m equals 2pi f c t plus delta f over f m \\sin(2pi f m t) 4. STEP 4: Substituting the Modulation Index (\\beta): The ratio of maximum frequency deviation to the modulating frequency is defined as the modulation index \\beta: \\beta equals delta f over f m Substituting \\beta back into phase equation and finalizing the modulated wave s(t): s(t) equals A c \\cos [ 2pi f c t plus \\beta \\sin(2pi f m t) ] Hinglish Concept: FM ki derivation paper mein pakka aati hai. Integration ka step dhyan se dikhana: jab \\cos(2pi f m t) ka integration hoga, toh denominator mein 2pi f m aayega jo upar wale 2pi delta f se cancel hokar humein \\beta equals delta f over f m dega. Final wave equation ko boxed karke present karna!", "start_ms": 288768, "end_ms": 451944}, {"element_id": "q4", "text": "Question 4: Q2(C) OR: Describe the generation of Wideband FM using the Armstrong Indirect Method with a detailed block diagram.", "start_ms": 453444, "end_ms": 463524}, {"element_id": "a4", "text": "Answer: Answer Plan: Explain why indirect generation is preferred over direct VC oscillators (crystal oscillator stability), draw the Armstrong block diagram, and explain the role of frequency multipliers. PART 1: Why we use the Armstrong Method Direct FM generators (like Varactor or Reactance modulators) vary the frequency of a standard LC oscillator. However, LC oscillators have poor frequency stability, making them drift over time. The **Armstrong Method** generates Wideband FM indirectly. It uses a highly stable **Crystal Oscillator** to generate a Narrowband FM signal first, and then uses a chain of **Frequency Multipliers** (and mixers) to scale up both the carrier frequency and the frequency deviation to Wideband FM requirements. ARMSTRONG INDIRECT GENERATION PIPELINE Crystal Osc NBFM Gen Multiplier N1 Mixer Multiplier N2 WBFM Out PART 2: Multiplication Laws When the NBFM signal of frequency f c1 and deviation delta f 1 passes through a multiplier of factor N, the outputs are: • New Carrier: f c2 equals N times f c1 • New Deviation: delta f 2 equals N times delta f 1 • Message Rate: f m (stays strictly unchanged!) Hinglish Concept: Armstrong method isiliye use hota hai taaki carrier frequency stable rahe (Crystal oscillator ki madad se). Pehle hum stable NBFM banate hain aur phir multipliers laga kar frequency deviation delta f ko bada karke Wideband FM mein convert karte hain. Isme sabse zaroori baat yaad rakhna ki audio frequency f m kabhi badalti nahi hai!", "start_ms": 464524, "end_ms": 570964}, {"element_id": "q5", "text": "Question 5: Explain the operation and need of Pre minus emphasis and De minus emphasis networks in FM systems.", "start_ms": 572464, "end_ms": 580552}, {"element_id": "a5", "text": "Answer: In FM receivers, the output noise power spectral density increases quadratically with frequency (parabolic noise spectrum). Consequently, high minus frequency audio components (treble, vocals) suffer from severe noise interference compared to lower frequencies. 1. Pre minus emphasis: Applied at the transmitter before modulation. It uses a high minus pass RC filter circuit to boost high minus frequency audio components before noise can corrupt them. The cutoff frequency f 1 is: f 1 equals 1 over 2pi R 1 C 1 equals 2.12 kHz ( For standard 75\\,mu s time constant ) 2. De minus emphasis: Applied at the receiver after demodulation. It uses a low minus pass RC filter circuit to attenuate those same high minus frequency components back to their original levels, which simultaneously suppresses the high minus frequency noise, restoring a high SNR. f 2 equals 1 over 2pi R 2 C 2 equals 2.12 kHz Hinglish Concept: FM channel mein higher frequencies par noise bohot zyada lagti hai (Parabolic Noise curve). Isliye hum transmitter par gaane ke high minus notes (treble) ko boost karte hain (Pre minus emphasis). Aur receiver par utna hi attenuating down curve chalate hain (De minus emphasis). Is process mein raste mein chadhi noise bhi dab jati hai aur humein flat clean sound milti hai.", "start_ms": 581552, "end_ms": 678128}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

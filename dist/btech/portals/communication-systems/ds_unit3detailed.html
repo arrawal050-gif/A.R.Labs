@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Detailed - Stacks & Queues</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300 font-bold">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit III: Stacks, Queues & Recursion Math
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">LIFO & FIFO ADTs, array and linked list representations, Polish notations, and circular/double-ended queue systems.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit3exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="ds_unit3viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-stack" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 Stack ADT</a>
+            <a href="#sec-stack-apps" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Stack Apps</a>
+            <a href="#sec-queue" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Queue ADT</a>
+            <a href="#sec-queue-types" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Queue Types</a>
+            <a href="#sec-sandbox" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Interactive Sandbox</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-stack" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 The Stack as an ADT</a>
+                            <a href="#sec-stack-apps" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Applications of Stack</a>
+                            <a href="#sec-queue" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 The Queue as an ADT</a>
+                            <a href="#sec-queue-types" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Advanced Queue Types</a>
+                            <a href="#sec-sandbox" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Interactive ADT Sandbox</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTCS306M<br>
+                        Department: CSE/IT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: THE STACK AS AN ADT -->
+                <section id="sec-stack" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 The Stack as an Abstract Data Type (ADT)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A **Stack** is a linear data structure that operates strictly on the **LIFO (Last-In-First-Out)** principle. This means elements can only be inserted or deleted from one end, called the **TOP**.
+                        </p>
+
+                        <!-- Vector SVG of Stack LIFO Mechanism -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">LIFO Stack Insertion and Deletion Mechanics</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="150" viewBox="0 0 550 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Stack Frame Cup -->
+                                    <path d="M 220 20 V 130 H 330 V 20" stroke="#334155" stroke-width="3" fill="none"/>
+                                    
+                                    <!-- Element 1 (Bottom) -->
+                                    <rect x="226" y="100" width="98" height="25" rx="4" fill="#090d1a" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="275" y="116" fill="#3b82f6" font-size="9" font-family="monospace" text-anchor="middle">Data Element 1</text>
+                                    
+                                    <!-- Element 2 -->
+                                    <rect x="226" y="70" width="98" height="25" rx="4" fill="#090d1a" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="275" y="86" fill="#3b82f6" font-size="9" font-family="monospace" text-anchor="middle">Data Element 2</text>
+
+                                    <!-- Element 3 (Top) -->
+                                    <rect x="226" y="40" width="98" height="25" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                                    <text x="275" y="56" fill="#06b6d4" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">Data Element 3</text>
+
+                                    <!-- TOP Pointer Indicator -->
+                                    <path d="M 370 52.5 H 335" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrow_stack)"/>
+                                    <text x="380" y="56" fill="#06b6d4" font-size="9" font-family="monospace" font-weight="bold">TOP = 2</text>
+
+                                    <!-- Push Action -->
+                                    <path d="M 150 20 C 180 20 210 30 220 40" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_stack)"/>
+                                    <text x="140" y="35" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">PUSH (Insert)</text>
+
+                                    <!-- Pop Action -->
+                                    <path d="M 330 40 C 340 30 370 20 400 20" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_stack)"/>
+                                    <text x="410" y="35" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">POP (Delete)</text>
+
+                                    <defs>
+                                        <marker id="arrow_stack" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Stack Representations -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech">
+                            <!-- Array Representation -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">1.1 Array (Static) Representation</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Uses a fixed-size 1D array where index bounds are constant. A variable `top` tracks the index of the uppermost element.
+                                </p>
+                                <ul class="space-y-1 text-slate-500 list-inside list-disc">
+                                    <li><strong class="text-white">Overflow Condition:</strong> Occurs when attempting to push onto a full stack: <code class="text-cyan-300">top == MAX - 1</code>.</li>
+                                    <li><strong class="text-white">Underflow Condition:</strong> Occurs when attempting to pop from an empty stack: <code class="text-cyan-300">top == -1</code>.</li>
+                                </ul>
+                            </div>
+                            <!-- Linked List Representation -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">1.2 Linked List (Dynamic) Representation</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Eliminates fixed size constraints. The stack top acts as the list's `head` pointer.
+                                </p>
+                                <ul class="space-y-1 text-slate-500 list-inside list-disc">
+                                    <li><strong class="text-white">PUSH operation:</strong> Insert a new node at the beginning of the list, updating the `top` pointer: \(O(1)\) time.</li>
+                                    <li><strong class="text-white">POP operation:</strong> Delete the head node of the list and move the `top` pointer to its successor: \(O(1)\) time.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Linked Stack Diagram -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Linked Stack Node-Pointer Allocation Flow</span>
+                            <div class="flex items-center justify-center p-4 font-mono-tech text-[10px] text-purple-350 overflow-x-auto">
+                                <div class="whitespace-pre flex items-center gap-1 text-purple-400 bg-slate-950 px-4 py-3 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold">top</span>
+                                    <span>&rarr;</span>
+                                    <span class="bg-[#090d1a] border border-purple-800/40 px-2 py-1 rounded">[Data: 30 | Next]</span>
+                                    <span>&rarr;</span>
+                                    <span class="bg-[#090d1a] border border-purple-800/40 px-2 py-1 rounded">[Data: 20 | Next]</span>
+                                    <span>&rarr;</span>
+                                    <span class="bg-[#090d1a] border border-purple-800/40 px-2 py-1 rounded">[Data: 10 | Next]</span>
+                                    <span>&rarr;</span>
+                                    <span class="text-rose-500 font-bold">nullptr</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Code Implementations -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Array Code -->
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">1.3 C++ Array-Based Stack</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">#define MAX 100
+class ArrayStack {
+private:
+    int top;
+    int arr[MAX];
+public:
+    ArrayStack() { top = -1; }
+    
+    bool push(int x) {
+        if (top >= (MAX - 1)) {
+            std::cout << "Stack Overflow\n";
+            return false;
+        }
+        arr[++top] = x;
+        return true;
+    }
+    
+    int pop() {
+        if (top < 0) {
+            std::cout << "Stack Underflow\n";
+            return 0;
+        }
+        return arr[top--];
+    }
+    
+    int peek() {
+        if (top < 0) {
+            std::cout << "Stack is Empty\n";
+            return 0;
+        }
+        return arr[top];
+    }
+};</pre>
+                            </div>
+                            
+                            <!-- Linked Code -->
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">1.4 C++ Linked List Stack</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">struct Node {
+    int data;
+    Node* next;
+};
+
+class LinkedStack {
+private:
+    Node* top;
+public:
+    LinkedStack() { top = nullptr; }
+    
+    void push(int data) {
+        Node* temp = new Node();
+        temp->data = data;
+        temp->next = top;
+        top = temp;
+    }
+    
+    int pop() {
+        if (top == nullptr) {
+            std::cout << "Stack Underflow\n";
+            return 0;
+        }
+        Node* temp = top;
+        int popped = temp->data;
+        top = top->next;
+        delete temp;
+        return popped;
+    }
+};</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">The Pile of Plates Analogy 🍽️ Stack of CD cases</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Stack ko dhyan se samajhne ke liye canteen mein rakhi <strong class="text-white">Plates ki dheri (Pile of Plates)</strong> ka socho:
+                                <br><br>
+                                • <strong class="text-white">PUSH:</strong> Jab bhi clean plate aati hai, use hum dheri ke sabse upar rakhte hain (<strong class="text-cyan-300">Top of Stack</strong>).
+                                <br>
+                                • <strong class="text-white">POP:</strong> Jab kisi ko plate chahiye hoti hai, toh woh dheri ke sabse upar wali plate hi pehle uthata hai.
+                                <br><br>
+                                Jo plate sabse pehle niche rakhi gayi thi (First In), woh sabse aakhiri mein bachegi, aur jo sabse aakhiri mein sabse upar rakhi gayi hai (Last In), woh sabse pehle nikalegi (<strong class="text-purple-400">LIFO: Last In First Out</strong>). Agar dheri poori bhar gayi hai aur space nahi hai, toh use hum <strong class="text-white">Overflow</strong> kehte hain, aur agar dheri khali hai aur koi plate uthana chahe, toh use <strong class="text-white">Underflow</strong> bolte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: APPLICATIONS OF STACKS (POLISH NOTATIONS & RECURSION) -->
+                <section id="sec-stack-apps" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Applications of Stack: Polish Notations &amp; Recursion
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Because of its unique Last-In-First-Out access behavior, the Stack is one of the most powerful control structures in computer systems, supporting compilation, arithmetic parser math, and recursive loops.
+                        </p>
+
+                        <!-- Polish Notation Details -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">2.1 Arithmetic Expressions (Polish Notations)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Standard math formulas are written in **Infix** notation (operator placed between operands). Compilers convert them to parenthesless **Postfix (Reverse Polish)** or **Prefix (Polish)** formats to resolve operator precedence:
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech text-center">
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold block mb-1">INFIX NOTATION</span>
+                                    <p class="text-slate-400">$$\text{Operand 1} + \text{Operand 2}$$</p>
+                                    <code class="text-white bg-slate-900 px-1.5 py-0.5 rounded">A + B * C</code>
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-purple-400 font-bold block mb-1">POSTFIX (Reverse Polish)</span>
+                                    <p class="text-slate-400">$$\text{Operand 1} \ \text{Operand 2} +$$</p>
+                                    <code class="text-white bg-slate-900 px-1.5 py-0.5 rounded">A B C * +</code>
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-rose-400 font-bold block mb-1">PREFIX (Polish)</span>
+                                    <p class="text-slate-400">$$+ \ \text{Operand 1} \ \text{Operand 2}$$</p>
+                                    <code class="text-white bg-slate-900 px-1.5 py-0.5 rounded">+ A * B C</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Algorithms and Traces -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800 text-xs">
+                            <h4 class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">2.1.1 Infix to Postfix Conversion Trace</h4>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                <strong>Conversion Rules:</strong> Operators are pushed to the stack depending on precedence. Lower precedence operators pop higher precedence ones. Parentheses override precedence.
+                            </p>
+                            
+                            <!-- Trace Table for Infix to Postfix -->
+                            <div class="bg-slate-950 border border-slate-900 rounded-xl overflow-hidden font-mono-tech text-[10px]">
+                                <span class="text-slate-500 font-bold block p-3 border-b border-slate-900 uppercase">Tracing Infix Expression: A + B * C - D</span>
+                                <table class="w-full text-center border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-900/40 text-slate-500 border-b border-slate-900">
+                                            <th class="p-2 border-r border-slate-900">Symbol</th>
+                                            <th class="p-2 border-r border-slate-900">Stack (Top right)</th>
+                                            <th class="p-2">Postfix Output</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-400">
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">A</td>
+                                            <td class="p-2 border-r border-slate-900">[ ]</td>
+                                            <td class="p-2">A</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">+</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ + ]</td>
+                                            <td class="p-2">A</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">B</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ + ]</td>
+                                            <td class="p-2">A B</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">*</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ +, * ]</td>
+                                            <td class="p-2">A B</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">C</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ +, * ]</td>
+                                            <td class="p-2">A B C</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">-</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ - ]</td>
+                                            <td class="p-2 text-rose-400">A B C * +</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">D</td>
+                                            <td class="p-2 border-r border-slate-900 text-cyan-400 font-bold">[ - ]</td>
+                                            <td class="p-2 text-rose-400">A B C * + D</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">End</td>
+                                            <td class="p-2 border-r border-slate-900">[ ]</td>
+                                            <td class="p-2 font-bold text-emerald-400">A B C * + D -</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Postfix Evaluation -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800 text-xs">
+                            <h4 class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">2.1.2 Postfix Expression Evaluation Trace</h4>
+                            <p class="text-slate-400 text-[11px] leading-relaxed">
+                                <strong>Evaluation Algorithm:</strong> Scan Postfix from left to right. When an operator is scanned, pop the top two operands, evaluate, and push the result.
+                            </p>
+                            
+                            <!-- Trace Table for Evaluation -->
+                            <div class="bg-slate-950 border border-slate-900 rounded-xl overflow-hidden font-mono-tech text-[10px]">
+                                <span class="text-slate-500 font-bold block p-3 border-b border-slate-900 uppercase">Evaluating Postfix: 5 3 2 * + 4 -</span>
+                                <table class="w-full text-center border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-900/40 text-slate-500 border-b border-slate-900">
+                                            <th class="p-2 border-r border-slate-900">Symbol</th>
+                                            <th class="p-2 border-r border-slate-900">Action performed</th>
+                                            <th class="p-2">Stack (Top right)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-400">
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">5, 3, 2</td>
+                                            <td class="p-2 border-r border-slate-900">Push operands</td>
+                                            <td class="p-2">[ 5, 3, 2 ]</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">*</td>
+                                            <td class="p-2 border-r border-slate-900">Pop 2 &amp; 3; Push \(3 \times 2 = 6\)</td>
+                                            <td class="p-2 text-cyan-400 font-bold">[ 5, 6 ]</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">+</td>
+                                            <td class="p-2 border-r border-slate-900">Pop 6 &amp; 5; Push \(5 + 6 = 11\)</td>
+                                            <td class="p-2 text-cyan-400 font-bold">[ 11 ]</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">4</td>
+                                            <td class="p-2 border-r border-slate-900">Push operand</td>
+                                            <td class="p-2">[ 11, 4 ]</td>
+                                        </tr>
+                                        <tr class="border-b border-slate-900/40">
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">-</td>
+                                            <td class="p-2 border-r border-slate-900">Pop 4 &amp; 11; Push \(11 - 4 = 7\)</td>
+                                            <td class="p-2 text-cyan-400 font-bold">[ 7 ]</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-2 border-r border-slate-900 font-bold text-white">End</td>
+                                            <td class="p-2 border-r border-slate-900">Final pop</td>
+                                            <td class="p-2 font-bold text-emerald-400">Result = 7</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Card for Polish Notation -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Polish Notation aur Stack ka rishta 🧮</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Infix notation (jaise <code>A + B * C</code>) ko compile karte waqt brackets aur precedence ka check computer ke liye complex hota hai. Isliye compilers ise parenthesless <strong class="text-white">Postfix (Reverse Polish)</strong> notation <code>A B C * +</code> mein badal dete hain. <br><br>
+                                Iska evaluation Stack se bahut basic ho jata hai: jab bhi koi <strong class="text-white">number</strong> mile toh stack mein push karo, aur jab koi <strong class="text-white">operator</strong> (+, -, *, /) mile toh stack se 2 numbers pop karke solve karo aur result wapas stack mein daal do! Zero brackets, zero precedence confusion!
+                            </p>
+                        </div>
+
+                        <!-- Recursion concept -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">2.2 Recursion Mechanics &amp; Tower of Hanoi</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                **Recursion** occurs when a function calls itself. To manage these nested calls, the operating system uses an internal **activation stack** to save local parameters, return addresses, and variables in the *Prologue* and restore them in the *Epilogue* when returning.
+                            </p>
+
+                            <!-- Tower of Hanoi SVG representation -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Tower of Hanoi 3-Peg Configuration (Recursion Model)</span>
+                                <div class="w-full overflow-x-auto">
+                                    <svg class="mx-auto" width="550" height="100" viewBox="0 0 550 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Pegs -->
+                                        <!-- Peg A Source -->
+                                        <rect x="85" y="20" width="10" height="70" rx="2" fill="#334155"/>
+                                        <rect x="40" y="85" width="100" height="8" rx="2" fill="#334155"/>
+                                        <!-- Disks on Peg A -->
+                                        <rect x="50" y="75" width="80" height="10" rx="3" fill="#f43f5e"/>
+                                        <rect x="60" y="65" width="60" height="10" rx="3" fill="#3b82f6"/>
+                                        <rect x="70" y="55" width="40" height="10" rx="3" fill="#10b981"/>
+                                        <text x="90" y="99" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">SOURCE (A)</text>
+
+                                        <!-- Peg B Auxiliary -->
+                                        <rect x="275" y="20" width="10" height="70" rx="2" fill="#334155"/>
+                                        <rect x="230" y="85" width="100" height="8" rx="2" fill="#334155"/>
+                                        <text x="280" y="99" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">AUX (B)</text>
+
+                                        <!-- Peg C Destination -->
+                                        <rect x="465" y="20" width="10" height="70" rx="2" fill="#334155"/>
+                                        <rect x="420" y="85" width="100" height="8" rx="2" fill="#334155"/>
+                                        <text x="470" y="99" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">DEST (C)</text>
+
+                                        <!-- Recursive movement arrow -->
+                                        <path d="M 110 40 C 200 10 350 10 445 40" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_hanoi)"/>
+                                        
+                                        <defs>
+                                            <marker id="arrow_hanoi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                            </marker>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The **Tower of Hanoi** is a classic problem that can be solved recursively. It requires moving \(N\) disks from a Source peg (A) to a Destination peg (C) using an Auxiliary peg (B), subject to the rule that **no larger disk can be placed on top of a smaller disk**.
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The total number of disk moves required satisfies the recurrence relation:
+                                $$T(N) = 2T(N-1) + 1 \implies O(2^N) \text{ exponential complexity}$$
+                            </p>
+                        </div>
+
+                        <!-- Recursion types -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800 text-xs">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">2.3 Types of Recursion</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono-tech leading-normal text-slate-400">
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold block mb-1">Direct vs Indirect</span>
+                                    <strong class="text-white">Direct:</strong> Function calls itself directly (e.g. Factorial).<br>
+                                    <strong class="text-white">Indirect:</strong> Function A calls B, and B calls A, forming a mutual cyclic recursion.
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-purple-400 font-bold block mb-1">Tail vs Non-Tail</span>
+                                    <strong class="text-white">Tail:</strong> Recursive call is the last statement executed. The compiler can optimize this by reusing the current stack frame.<br>
+                                    <strong class="text-white">Non-Tail:</strong> Operations remain to be completed after the recursive call returns.
+                                </div>
+                                <div class="p-3 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-rose-400 font-bold block mb-1">Linear vs Tree</span>
+                                    <strong class="text-white">Linear:</strong> Triggers exactly one recursive call per cycle.<br>
+                                    <strong class="text-white">Tree (Multiple):</strong> Triggers two or more recursive calls, generating a call tree branching structure (e.g. Fibonacci).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tower of Hanoi C++ Code -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800 text-xs">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wider text-emerald-400">2.4 Tower of Hanoi Recursive C++ Algorithm</h3>
+                            <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">void towerOfHanoi(int n, char src, char aux, char dest) {
+    // Base Case: No disks left
+    if (n == 0) return;
+    
+    // Step 1: Move top n-1 disks from Source (src) to Aux (aux) using Dest (dest)
+    towerOfHanoi(n - 1, src, dest, aux);
+    
+    // Step 2: Move the nth (largest) disk from Source (src) to Dest (dest)
+    std::cout << "Move disk " << n << " from " << src << " to " << dest << "\n";
+    
+    // Step 3: Move the n-1 auxiliary disks from Aux (aux) to Dest (dest) using Source (src)
+    towerOfHanoi(n - 1, aux, src, dest);
+}</pre>
+                        </div>
+
+                        <!-- Hinglish Card for Hanoi & Recursion -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Recursion aur Tower of Hanoi: Dimag ki Dahi 🧠🌀</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                <strong class="text-white">Recursion</strong> ka matlab hai jab ek function khud ko bar-bar call karta hai. Par har call ke local parameters aur return variables ko store karne ke liye Operating System back-end mein <strong class="text-white">Activation Stack (Call Stack)</strong> ka help leta hai. <br><br>
+                                <strong class="text-white">Tower of Hanoi</strong> recursive programming ka best udaharan hai! 3 disks ko A se C tak shift karne ke liye hum teen clear dynamic calls likhte hain:
+                                <br><br>
+                                1. Sabse pehle upar ki 2 (n-1) disks ko A (Source) se B (Auxiliary) par shift kar do.<br>
+                                2. Sabse niche wali badi disk ko direct uthakar A se C (Destination) par rakho.<br>
+                                3. Aakhiri mein B par rakhi 2 disks ko uthakar C par set kar do (A ki help le kar).<br><br>
+                                Har disk move ke piche algorithm recursive steps run karta hai. Total operations \(2^N - 1\) chain process trigger karte hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: THE QUEUE AS AN ADT -->
+                <section id="sec-queue" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 The Queue as an Abstract Data Type (ADT)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A **Queue** is a linear data structure that operates strictly on the **FIFO (First-In-First-Out)** principle. This means elements are inserted at one end, called the **REAR**, and deleted from the opposite end, called the **FRONT**.
+                        </p>
+
+                        <!-- Vector SVG representation of Queue operations -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">FIFO Queue Insertion and Deletion Mechanics</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="120" viewBox="0 0 550 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Linear Queue Array slots -->
+                                    <g fill="#090d1a" stroke="#334155" stroke-width="1.5">
+                                        <rect x="120" y="30" width="60" height="40" rx="4"/>
+                                        <rect x="180" y="30" width="60" height="40" rx="4"/>
+                                        <rect x="240" y="30" width="60" height="40" rx="4"/>
+                                        <rect x="300" y="30" width="60" height="40" rx="4"/>
+                                        <rect x="360" y="30" width="60" height="40" rx="4"/>
+                                    </g>
+                                    <!-- Element contents -->
+                                    <text x="150" y="55" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Data 1</text>
+                                    <text x="210" y="55" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Data 2</text>
+                                    <text x="270" y="55" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Data 3</text>
+                                    
+                                    <!-- FRONT Pointer -->
+                                    <path d="M 150 95 V 70" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrow_queue)"/>
+                                    <text x="150" y="107" fill="#f43f5e" font-size="8" font-family="monospace" text-anchor="middle">FRONT = 0</text>
+
+                                    <!-- REAR Pointer -->
+                                    <path d="M 270 95 V 70" stroke="#06b6d4" stroke-width="1.5" marker-end="url(#arrow_queue)"/>
+                                    <text x="270" y="107" fill="#06b6d4" font-size="8" font-family="monospace" text-anchor="middle">REAR = 2</text>
+
+                                    <!-- Dequeue direction arrow -->
+                                    <path d="M 120 50 H 60" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_queue)"/>
+                                    <text x="45" y="45" fill="#f43f5e" font-size="8" font-family="monospace">DEQUEUE<br>(Delete)</text>
+
+                                    <!-- Enqueue direction arrow -->
+                                    <path d="M 480 50 H 420" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_queue)"/>
+                                    <text x="505" y="45" fill="#10b981" font-size="8" font-family="monospace">ENQUEUE<br>(Insert)</text>
+
+                                    <defs>
+                                        <marker id="arrow_queue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+                                        </marker>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Queue Representations -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech">
+                            <!-- Array Representation -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">3.1 Array Representation & Index Drift Problem</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Uses a 1D array where variables `front` and `rear` track the boundary indices.
+                                </p>
+                                <p class="text-[11px] text-rose-400 leading-relaxed italic border-t border-slate-900 pt-2">
+                                    <strong>The Index Drift Problem:</strong> As we insert and delete elements, `front` and `rear` both slide forward. Eventually, `rear` reaches the end of the array (<code class="text-rose-300">rear == MAX - 1</code>). Even if we have empty spaces at the beginning of the array due to earlier deletions, the system flags the queue as "FULL" (waste of memory).
+                                </p>
+                            </div>
+                            <!-- Linked List Representation -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">3.2 Linked List Representation (Dynamic)</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Eliminates fixed size boundaries. The queue is managed dynamically using two pointers:
+                                </p>
+                                <ul class="space-y-1 text-slate-500 list-inside list-disc">
+                                    <li><strong class="text-white">ENQUEUE operation:</strong> Inserts a new node at the tail of the list and updates the `rear` pointer: \(O(1)\) time.</li>
+                                    <li><strong class="text-white">DEQUEUE operation:</strong> Deletes the node at the head of the list and updates the `front` pointer: \(O(1)\) time.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Code Implementations -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Array Queue Code -->
+                            <div class="space-y-3 font-mono-tech">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">3.3 C++ Array-Based Linear Queue</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">#define MAX 100
+class ArrayQueue {
+private:
+    int front;
+    int rear;
+    int arr[MAX];
+public:
+    ArrayQueue() {
+        front = -1;
+        rear = -1;
+    }
+    
+    bool isFull() {
+        return rear == MAX - 1;
+    }
+    
+    bool isEmpty() {
+        return front == -1 || front > rear;
+    }
+    
+    void enqueue(int val) {
+        if (isFull()) {
+            std::cout << "Queue Overflow\n";
+            return;
+        }
+        if (front == -1) {
+            front = 0;
+        }
+        arr[++rear] = val;
+    }
+    
+    int dequeue() {
+        if (isEmpty()) {
+            std::cout << "Queue Underflow\n";
+            return -1;
+        }
+        int val = arr[front];
+        front++;
+        return val;
+    }
+    
+    int peek() {
+        if (isEmpty()) {
+            std::cout << "Queue is Empty\n";
+            return -1;
+        }
+        return arr[front];
+    }
+};</pre>
+                            </div>
+                            
+                            <!-- Linked Queue Code -->
+                            <div class="space-y-3 font-mono-tech">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">3.4 C++ Linked List Queue</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">struct Node {
+    int data;
+    Node* next;
+};
+
+class LinkedQueue {
+private:
+    Node* front;
+    Node* rear;
+public:
+    LinkedQueue() {
+        front = nullptr;
+        rear = nullptr;
+    }
+    
+    bool isEmpty() {
+        return front == nullptr;
+    }
+    
+    void enqueue(int val) {
+        Node* temp = new Node();
+        temp->data = val;
+        temp->next = nullptr;
+        
+        if (rear == nullptr) {
+            front = temp;
+            rear = temp;
+            return;
+        }
+        
+        rear->next = temp;
+        rear = temp;
+    }
+    
+    int dequeue() {
+        if (isEmpty()) {
+            std::cout << "Queue Underflow\n";
+            return -1;
+        }
+        
+        Node* temp = front;
+        int val = temp->data;
+        front = front->next;
+        
+        if (front == nullptr) {
+            rear = nullptr;
+        }
+        
+        delete temp;
+        return val;
+    }
+    
+    int peek() {
+        if (isEmpty()) {
+            std::cout << "Queue is Empty\n";
+            return -1;
+        }
+        return front->data;
+    }
+};</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card: Index Drift -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Index Drift: Memory ka wastage 🗑️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Linear Queue (array-based) ko ticket counter ki line ki tarah samjho:
+                                <br><br>
+                                • Dequeue (ticket purchase) hone par <strong class="text-white">front</strong> pointer aage khisak jata hai, lekin usse pehle wale index khaali ho jaate hain.
+                                <br>
+                                • Naye element hamesha line ke peeche add hote hain (<strong class="text-white">rear</strong> pointer aage badhta hai).
+                                <br><br>
+                                • <strong class="text-rose-400 font-bold">Lekin dikkat kya hai?</strong> Jab rear pointer array ke end tak pahunch jaayega (<code class="text-cyan-300">rear == MAX - 1</code>), toh Queue bol degi "FULL!". Bhale hi aage ke slots khali pade hon (kyunki front index aage badh chuka hai). Piche space khatam, aage space khali... par linear structure use aage se reuse nahi kar sakta! Isko bolte hain <strong class="text-rose-350">Index Drift</strong> ya <strong class="text-rose-350">Memory Waste</strong>.
+                                <br>
+                                • <strong class="text-emerald-400 font-bold">Solution?</strong> Circular Queue! Jisme rear wapas ghoom kar 0th index par aa jata hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: ADVANCED QUEUE TYPES (CIRCULAR, DEQUE, PRIORITY) -->
+                <section id="sec-queue-types" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Advanced Queue Variations & Applications
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            To solve the array index drift problem and support complex scheduling algorithms, we use variations of the standard queue.
+                        </p>
+
+                        <!-- Circular Queue and Deque -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                            <!-- Circular Queue -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-cyan-400 font-bold font-mono-tech text-xs block mb-2 uppercase">1. CIRCULAR QUEUE (Index Wrap-Around)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4">
+                                        Solves the memory wastage problem by **wrapping indices around** to the beginning of the array when they reach the end. It uses modulo arithmetic:
+                                        $$\text{rear} = (\text{rear} + 1) \pmod{\text{MAX}}$$
+                                        $$\text{front} = (\text{front} + 1) \pmod{\text{MAX}}$$
+                                    </p>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-cyan-500">Full condition: \((rear + 1) \pmod{\text{MAX}} == front\)</span>
+                            </div>
+
+                            <!-- Double Ended Queue -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-purple-400 font-bold font-mono-tech text-xs block mb-2 uppercase">2. DOUBLE-ENDED QUEUE (DEQUE)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4">
+                                        Allows insertions and deletions at **both ends** (Front and Rear). It can be configured in two ways:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+                                        <li><strong class="text-white">Input-Restricted:</strong> Insertion is allowed only at one end (e.g., Rear), but deletions can be performed at both ends.</li>
+                                        <li><strong class="text-white">Output-Restricted:</strong> Deletion is allowed only at one end (e.g., Front), but insertions can be performed at both ends.</li>
+                                    </ul>
+                                </div>
+                                <span class="text-[10px] font-mono-tech text-purple-500">Supports both Stack and Queue behaviors</span>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Advanced Code & Architectures -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Circular Queue Code -->
+                            <div class="space-y-3 font-mono-tech">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-cyan-400">4.1 C++ Circular Queue Implementation</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">#define MAX 5
+class CircularQueue {
+private:
+    int front, rear;
+    int arr[MAX];
+public:
+    CircularQueue() {
+        front = -1;
+        rear = -1;
+    }
+
+    bool isFull() {
+        return ((rear + 1) % MAX) == front;
+    }
+
+    bool isEmpty() {
+        return front == -1;
+    }
+
+    void enqueue(int val) {
+        if (isFull()) {
+            std::cout << "Queue Overflow\n";
+            return;
+        }
+        if (front == -1) front = 0;
+        rear = (rear + 1) % MAX;
+        arr[rear] = val;
+    }
+
+    int dequeue() {
+        if (isEmpty()) {
+            std::cout << "Queue Underflow\n";
+            return -1;
+        }
+        int val = arr[front];
+        if (front == rear) {
+            front = -1;
+            rear = -1;
+        } else {
+            front = (front + 1) % MAX;
+        }
+        return val;
+    }
+};</pre>
+                            </div>
+                            
+                            <!-- Deque Code/API -->
+                            <div class="space-y-3 font-mono-tech">
+                                <span class="text-xs font-bold text-white font-mono-tech uppercase tracking-wider text-purple-400">4.2 C++ Deque API &amp; Methods</span>
+                                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-emerald-400 text-[10px] overflow-x-auto font-mono-tech leading-relaxed">#define MAX 100
+class Deque {
+private:
+    int arr[MAX];
+    int front, rear;
+public:
+    Deque() { front = -1; rear = -1; }
+    
+    bool isFull() {
+        return ((front == 0 && rear == MAX-1) || front == rear + 1);
+    }
+    bool isEmpty() { return front == -1; }
+    
+    void insertFront(int val) {
+        if (isFull()) { std::cout << "Overflow\n"; return; }
+        if (front == -1) { front = 0; rear = 0; }
+        else if (front == 0) front = MAX - 1; // Wrap around
+        else front = front - 1;
+        arr[front] = val;
+    }
+    
+    void insertRear(int val) {
+        if (isFull()) { std::cout << "Overflow\n"; return; }
+        if (front == -1) { front = 0; rear = 0; }
+        else if (rear == MAX - 1) rear = 0; // Wrap around
+        else rear = rear + 1;
+        arr[rear] = val;
+    }
+    
+    int deleteFront() {
+        if (isEmpty()) { std::cout << "Underflow\n"; return -1; }
+        int val = arr[front];
+        if (front == rear) { front = -1; rear = -1; }
+        else if (front == MAX - 1) front = 0; // Wrap around
+        else front = front + 1;
+        return val;
+    }
+    
+    int deleteRear() {
+        if (isEmpty()) { std::cout << "Underflow\n"; return -1; }
+        int val = arr[rear];
+        if (front == rear) { front = -1; rear = -1; }
+        else if (rear == 0) rear = MAX - 1; // Wrap around
+        else rear = rear - 1;
+        return val;
+    }
+};</pre>
+                            </div>
+                        </div>
+
+                        <!-- Priority Queue and Applications -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                            <!-- Priority Queue Details -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech">
+                                <span class="text-emerald-400 font-bold font-mono-tech text-xs block mb-2 uppercase">4.3 Priority Queue Representation &amp; Complexity</span>
+                                <p class="text-slate-400 leading-relaxed font-mono-tech">
+                                    Priority Queues process nodes based on priority scores rather than arrival sequence.
+                                </p>
+                                <ul class="space-y-2 text-slate-400 list-inside list-disc font-mono-tech">
+                                    <li><strong class="text-white">Ascending Priority Queue:</strong> Dequeues the element with the lowest priority value first.</li>
+                                    <li><strong class="text-white">Descending Priority Queue:</strong> Dequeues the element with the highest priority value first.</li>
+                                </ul>
+                                <div class="border-t border-slate-900 pt-2 space-y-1">
+                                    <span class="text-slate-300 font-bold block text-[10px] uppercase font-mono-tech">Implementation Tradeoffs:</span>
+                                    <table class="w-full text-[10px] text-left border-collapse font-mono-tech">
+                                        <thead>
+                                            <tr class="border-b border-slate-800 text-slate-400">
+                                                <th class="py-1">Data Structure</th>
+                                                <th class="py-1">Enqueue Time</th>
+                                                <th class="py-1">Dequeue Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-slate-900 text-slate-500">
+                                                <td class="py-1 text-slate-300">Unordered Array</td>
+                                                <td class="py-1">\(O(1)\)</td>
+                                                <td class="py-1">\(O(N)\)</td>
+                                            </tr>
+                                            <tr class="border-b border-slate-900 text-slate-500">
+                                                <td class="py-1 text-slate-300">Ordered Array</td>
+                                                <td class="py-1">\(O(N)\)</td>
+                                                <td class="py-1">\(O(1)\)</td>
+                                            </tr>
+                                            <tr class="text-slate-500">
+                                                <td class="py-1 text-emerald-400">Binary Heap</td>
+                                                <td class="py-1">\(O(\log N)\)</td>
+                                                <td class="py-1">\(O(\log N)\)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Real-world Applications -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech">
+                                <span class="text-blue-400 font-bold font-mono-tech text-xs block mb-2 uppercase">4.4 Real-World Applications of Queues</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Queues are essential in asynchronous systems and resource scheduling:
+                                </p>
+                                <ul class="space-y-2 text-slate-400 list-inside list-disc">
+                                    <li><strong class="text-white">Printer Spooling:</strong> Documents sent to a printer are stored in a spooler queue and printed in FIFO order.</li>
+                                    <li><strong class="text-white">CPU Task Scheduling:</strong> Operating systems maintain processes ready for execution in a ready-queue (e.g., Round Robin).</li>
+                                    <li><strong class="text-white">Network Buffering:</strong> Routers use queues to hold packets incoming from high-speed links before sending over slower lines.</li>
+                                    <li><strong class="text-white">Graph BFS Traversal:</strong> Breadth-First Search uses a queue to track adjacent nodes during structural mapping.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card: Circular Queue & Deque -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Circular Queue &amp; Deque: Kab kaun sa use karein? 🧠</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                • <strong class="text-cyan-400 font-bold">Circular Queue kab use karein?</strong> Jab fixed memory buffers mein data store karna ho bina memory waste kiye. E.g., <strong class="text-white">Keyboard Buffer</strong> (jab tum type karte ho aur screen load ho rahi hoti hai) ya <strong class="text-white">Audio/Video Buffer</strong>. Modulo wrap-around memory limits mein values ghumata rehta hai.
+                                <br><br>
+                                • <strong class="text-purple-400 font-bold">Deque (Double-Ended Queue) kab use karein?</strong> Deque normal queue se zyada dynamic hai kyunki isme donon ends se insert/delete ho sakta hai. Agar tum <strong class="text-white">Undo-Redo system</strong> bana rahe ho ya <strong class="text-white">Browser History cache</strong> jahan pehle aur aakhiri pages jaldi replace ho sakein, wahan Deque fit baithta hai.
+                                <br><br>
+                                • <strong class="text-emerald-400 font-bold">Priority Queue kab use karein?</strong> Jab sequence se zyada urgency important ho. E.g., Router par video-call streaming packet ko normal file-download packet se zyada precedence milti hai taaki buffering na ho!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: INTERACTIVE STACK & QUEUE SIMULATOR SANDBOX -->
+                <section id="sec-sandbox" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Interactive Stack & Queue Simulator Sandbox
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech font-mono-tech">
+                            Choose an ADT (Stack or Queue). Run operations, watch the memory blocks and pointers update dynamically, and see the corresponding C++ algorithmic trace.
+                        </p>
+
+                        <!-- Sandbox Selector Tabs -->
+                        <div class="flex gap-2 p-1 bg-slate-950 border border-slate-850 rounded-xl mb-6 font-mono-tech text-[10px] uppercase font-bold max-w-sm">
+                            <button id="tabStack" onclick="switchSandboxMode('stack')" class="w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all">Stack (LIFO)</button>
+                            <button id="tabQueue" onclick="switchSandboxMode('queue')" class="w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all">Circular Queue (FIFO)</button>
+                        </div>
+
+                        <!-- Dynamic Controls Frame -->
+                        <div class="flex flex-wrap gap-4 items-center mb-6 font-mono-tech text-xs">
+                            <div class="flex items-center gap-2">
+                                <label class="text-slate-400">Node Data:</label>
+                                <input id="simInputVal" type="number" value="10" class="w-16 bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                            
+                            <!-- Stack actions -->
+                            <div id="stackActions" class="flex gap-2">
+                                <button onclick="simPush()" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-bold transition-all hover:bg-cyan-600">PUSH</button>
+                                <button onclick="simPop()" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white font-bold transition-all hover:bg-rose-600">POP</button>
+                                <button onclick="simPeekStack()" class="px-3 py-1.5 rounded-lg bg-purple-500 text-white font-bold transition-all hover:bg-purple-600">PEEK</button>
+                            </div>
+
+                            <!-- Queue actions -->
+                            <div id="queueActions" class="hidden flex gap-2">
+                                <button onclick="simEnqueue()" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-black font-bold transition-all hover:bg-cyan-600">ENQUEUE</button>
+                                <button onclick="simDequeue()" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white font-bold transition-all hover:bg-rose-600">DEQUEUE</button>
+                                <button onclick="simPeekQueue()" class="px-3 py-1.5 rounded-lg bg-purple-500 text-white font-bold transition-all hover:bg-purple-600">PEEK</button>
+                            </div>
+
+                            <button onclick="simClear()" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition-colors ml-auto">Clear ADT</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            <!-- Left: Emulated Hardware representation (7 cols) -->
+                            <div class="lg:col-span-7 bg-[#040914] p-6 rounded-3xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[320px]">
+                                <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                                
+                                <div class="flex justify-between items-center text-[9px] font-mono-tech text-slate-500 border-b border-slate-900 pb-3 mb-4">
+                                    <span id="telLabel">STACK REGISTER CELL MATRIX</span>
+                                    <span id="telStatus" class="text-cyan-400 font-bold">READY</span>
+                                </div>
+
+                                <!-- Virtual Stack block (Visible when mode === stack) -->
+                                <div id="visStackBox" class="flex-grow flex items-center justify-center p-4">
+                                    <div class="relative flex flex-col-reverse justify-start border-b-4 border-x-4 border-slate-700 w-36 h-48 p-1.5 space-y-1.5 space-y-reverse">
+                                        <!-- Stack cells 0 to 4 -->
+                                        <div id="sc-4" class="h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600">A[4] = --</div>
+                                        <div id="sc-3" class="h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600">A[3] = --</div>
+                                        <div id="sc-2" class="h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600">A[2] = --</div>
+                                        <div id="sc-1" class="h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600">A[1] = --</div>
+                                        <div id="sc-0" class="h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600">A[0] = --</div>
+
+                                        <!-- Top Pointer cursor -->
+                                        <div id="sc-ptr" class="absolute left-40 w-24 flex items-center font-mono-tech text-[9px] font-bold text-cyan-400 transition-all duration-300" style="bottom: -20px;">
+                                            &larr; TOP = -1
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Virtual Circular Queue block (Visible when mode === queue) -->
+                                <div id="visQueueBox" class="hidden flex-grow flex flex-col items-center justify-center p-4">
+                                    <!-- Linear grid of 5 slots showing circular indexing wrapping -->
+                                    <div class="grid grid-cols-5 gap-3 w-full max-w-md font-mono-tech text-xs text-center mb-6">
+                                        <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-0">
+                                            <span class="text-[9px] text-slate-600 block mb-1">Index 0</span>
+                                            <span class="font-bold text-slate-500" id="qcVal-0">--</span>
+                                        </div>
+                                        <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-1">
+                                            <span class="text-[9px] text-slate-600 block mb-1">Index 1</span>
+                                            <span class="font-bold text-slate-500" id="qcVal-1">--</span>
+                                        </div>
+                                        <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-2">
+                                            <span class="text-[9px] text-slate-600 block mb-1">Index 2</span>
+                                            <span class="font-bold text-slate-500" id="qcVal-2">--</span>
+                                        </div>
+                                        <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-3">
+                                            <span class="text-[9px] text-slate-600 block mb-1">Index 3</span>
+                                            <span class="font-bold text-slate-500" id="qcVal-3">--</span>
+                                        </div>
+                                        <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-4">
+                                            <span class="text-[9px] text-slate-600 block mb-1">Index 4</span>
+                                            <span class="font-bold text-slate-500" id="qcVal-4">--</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Pointer readouts -->
+                                    <div class="flex gap-8 font-mono-tech text-[10px] text-slate-400">
+                                        <div><span class="text-rose-500 font-bold block mb-0.5">FRONT pointer (Delete)</span> <span id="lblQFront" class="text-white font-bold">-1</span></div>
+                                        <div><span class="text-cyan-400 font-bold block mb-0.5">REAR pointer (Insert)</span> <span id="lblQRear" class="text-white font-bold">-1</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-slate-900 flex justify-between items-center text-[10px] font-mono-tech text-slate-500">
+                                    <span>ADT CAPACITY: 5 CELLS</span>
+                                    <span>SIM STATUS: ONLINE</span>
+                                </div>
+                            </div>
+
+                            <!-- Right: C++ Code window (5 cols) -->
+                            <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850 flex flex-col justify-between font-mono-tech text-xs">
+                                <div>
+                                    <span class="text-[9px] text-slate-500 block uppercase font-bold mb-2">Equivalent C++ Implementation</span>
+                                    <div class="bg-[#030712] p-4 rounded-xl border border-slate-900 text-[10px] text-emerald-400 leading-relaxed overflow-x-auto min-h-[220px]">
+                                        <pre id="codeView">Select an operation above to execute algorithmic trace.</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 STACKS & QUEUES STUDY COMPLETE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit3viva.html" class="hover:underline text-rose-400 font-bold">UNIT III VIVA arena &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic selection sandbox controller script -->
+    <script>
+        let sandboxMode = 'stack'; // 'stack' or 'queue'
+
+        // Virtual Stacks arrays (max 5)
+        let stackArray = [];
+        let stackMax = 5;
+
+        // Virtual Queue arrays (max 5, circular queue representation)
+        let queueArray = [null, null, null, null, null];
+        let qMax = 5;
+        let qFront = -1;
+        let qRear = -1;
+
+        // C++ Code Templates
+        const cppTemplates = {
+            push: `void push(int val) {
+    if (top >= MAX - 1) {
+        cout << "OVERFLOW!";
+        return;
+    }
+    top++;
+    array[top] = val;
+}`,
+            pop: `int pop() {
+    if (top < 0) {
+        cout << "UNDERFLOW!";
+        return -1;
+    }
+    int val = array[top];
+    top--;
+    return val;
+}`,
+            peekStack: `int peek() {
+    if (top < 0) return -1;
+    return array[top];
+}`,
+            enqueue: `void enqueue(int val) {
+    if ((rear + 1) % MAX == front) {
+        cout << "QUEUE OVERFLOW!";
+        return;
+    }
+    if (front == -1) {
+        front = 0; rear = 0;
+    } else {
+        rear = (rear + 1) % MAX;
+    }
+    queue[rear] = val;
+}`,
+            dequeue: `int dequeue() {
+    if (front == -1) {
+        cout << "QUEUE UNDERFLOW!";
+        return -1;
+    }
+    int val = queue[front];
+    if (front == rear) {
+        front = -1; rear = -1; // Reset
+    } else {
+        front = (front + 1) % MAX;
+    }
+    return val;
+}`,
+            peekQueue: `int peek() {
+    if (front == -1) return -1;
+    return queue[front];
+}`
+        };
+
+        function switchSandboxMode(mode) {
+            sandboxMode = mode;
+            const btnStack = document.getElementById('tabStack');
+            const btnQueue = document.getElementById('tabQueue');
+            const boxStack = document.getElementById('visStackBox');
+            const boxQueue = document.getElementById('visQueueBox');
+            const stackAct = document.getElementById('stackActions');
+            const queueAct = document.getElementById('queueActions');
+            const telLabel = document.getElementById('telLabel');
+
+            if (mode === 'stack') {
+                btnStack.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                btnQueue.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                boxStack.classList.remove('hidden');
+                boxQueue.classList.add('hidden');
+                stackAct.classList.remove('hidden');
+                queueAct.classList.add('hidden');
+                telLabel.textContent = "STACK REGISTER CELL MATRIX";
+                document.getElementById('codeView').textContent = "Select an operation above to execute algorithmic trace.";
+            } else {
+                btnQueue.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                btnStack.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                boxStack.classList.add('hidden');
+                boxQueue.classList.remove('hidden');
+                stackAct.classList.add('hidden');
+                queueAct.classList.remove('hidden');
+                telLabel.textContent = "CIRCULAR QUEUE DATA MATRIX";
+                document.getElementById('codeView').textContent = "Select an operation above to execute algorithmic trace.";
+            }
+            updateStatus("READY", "text-cyan-400");
+        }
+
+        function updateStatus(text, colorClass) {
+            const status = document.getElementById('telStatus');
+            status.textContent = text;
+            status.className = `font-bold ${colorClass}`;
+        }
+
+        // --- STACK OPERATION CONTROLLER ---
+        function updateStackUI() {
+            // Render cells 0 to 4
+            for (let i = 0; i < 5; i++) {
+                const cell = document.getElementById(`sc-${i}`);
+                if (i < stackArray.length) {
+                    cell.textContent = `A[${i}] = ${stackArray[i]}`;
+                    cell.className = "h-8 border border-cyan-500 bg-cyan-950/20 text-xs font-mono-tech text-cyan-400 font-bold rounded flex items-center justify-center";
+                } else {
+                    cell.textContent = `A[${i}] = --`;
+                    cell.className = "h-8 border border-slate-800 rounded flex items-center justify-center text-xs font-mono-tech text-slate-600";
+                }
+            }
+
+            // Adjust Top Pointer Arrow vertical position dynamically
+            const ptr = document.getElementById('sc-ptr');
+            let topIndex = stackArray.length - 1;
+            ptr.innerHTML = `&larr; TOP = ${topIndex}`;
+            
+            if (topIndex === -1) {
+                ptr.style.bottom = "-20px";
+            } else {
+                // Map bottom offsets: 0 -> 2px, 1 -> 38px, 2 -> 74px, 3 -> 110px, 4 -> 146px
+                let px = 2 + (topIndex * 38);
+                ptr.style.bottom = px + "px";
+            }
+        }
+
+        function simPush() {
+            const valInput = document.getElementById('simInputVal');
+            let val = parseInt(valInput.value) || 10;
+
+            if (stackArray.length >= stackMax) {
+                updateStatus("OVERFLOW ERROR!", "text-rose-500 animate-pulse");
+                document.getElementById('codeView').textContent = "C++ Error: Stack Overflow condition met!\nCannot push element.";
+                return;
+            }
+
+            stackArray.push(val);
+            updateStackUI();
+            updateStatus("PUSH SUCCESSFUL", "text-emerald-400");
+            document.getElementById('codeView').textContent = `// Tracing Stack PUSH operation:
+${cppTemplates.push}
+
+Executed: top++ -> top is now ${stackArray.length - 1}
+Assigned: array[${stackArray.length - 1}] = ${val};`;
+        }
+
+        function simPop() {
+            if (stackArray.length === 0) {
+                updateStatus("UNDERFLOW ERROR!", "text-rose-500 animate-pulse");
+                document.getElementById('codeView').textContent = "C++ Error: Stack Underflow condition met!\nCannot pop element from empty stack.";
+                return;
+            }
+
+            let poppedVal = stackArray.pop();
+            updateStackUI();
+            updateStatus("POP SUCCESSFUL", "text-emerald-400");
+            document.getElementById('codeView').textContent = `// Tracing Stack POP operation:
+${cppTemplates.pop}
+
+Executed: popped value = ${poppedVal}
+Executed: top-- -> top is now ${stackArray.length - 1}`;
+        }
+
+        function simPeekStack() {
+            if (stackArray.length === 0) {
+                updateStatus("EMPTY STACK", "text-amber-500");
+                return;
+            }
+            let topVal = stackArray[stackArray.length - 1];
+            updateStatus("PEEK VALUE: " + topVal, "text-purple-400");
+            document.getElementById('codeView').textContent = `// Tracing Stack PEEK operation:
+${cppTemplates.peekStack}
+
+Returned value at Top: ${topVal}`;
+        }
+
+        // --- CIRCULAR QUEUE OPERATION CONTROLLER ---
+        function updateQueueUI() {
+            // Render 5 cells
+            for (let i = 0; i < 5; i++) {
+                const cell = document.getElementById(`qc-${i}`);
+                const valNode = document.getElementById(`qcVal-${i}`);
+
+                if (queueArray[i] !== null) {
+                    valNode.textContent = queueArray[i];
+                    valNode.className = "font-bold text-cyan-400";
+                    cell.className = "p-3 border border-cyan-500 bg-cyan-950/20 rounded-xl relative";
+                } else {
+                    valNode.textContent = "--";
+                    valNode.className = "font-bold text-slate-500";
+                    cell.className = "p-3 border border-slate-800 rounded-xl relative";
+                }
+
+                // Add small pointer tags
+                let indicators = [];
+                if (i === qFront) indicators.push('<span class="text-rose-400">F</span>');
+                if (i === qRear) indicators.push('<span class="text-cyan-400">R</span>');
+
+                // Remove existing pointer tags if any
+                const oldTag = cell.querySelector('.ptr-tag');
+                if (oldTag) cell.removeChild(oldTag);
+
+                if (indicators.length > 0) {
+                    const tag = document.createElement('div');
+                    tag.className = "ptr-tag absolute -bottom-5 left-0 right-0 text-[8px] font-bold text-center space-x-1";
+                    tag.innerHTML = indicators.join('+');
+                    cell.appendChild(tag);
+                }
+            }
+
+            // Sync pointer labels
+            document.getElementById('lblQFront').textContent = qFront;
+            document.getElementById('lblQRear').textContent = qRear;
+        }
+
+        function simEnqueue() {
+            const valInput = document.getElementById('simInputVal');
+            let val = parseInt(valInput.value) || 10;
+
+            // Check if queue is full: (rear + 1) % MAX == front
+            if ((qRear + 1) % qMax === qFront) {
+                updateStatus("QUEUE OVERFLOW!", "text-rose-500 animate-pulse");
+                document.getElementById('codeView').textContent = "C++ Error: Circular Queue Overflow!\nCannot enqueue element.";
+                return;
+            }
+
+            if (qFront === -1) {
+                qFront = 0; qRear = 0;
+            } else {
+                qRear = (qRear + 1) % qMax;
+            }
+
+            queueArray[qRear] = val;
+            updateQueueUI();
+            updateStatus("ENQUEUE SUCCESSFUL", "text-emerald-400");
+            document.getElementById('codeView').textContent = `// Tracing Queue ENQUEUE operation:
+${cppTemplates.enqueue}
+
+Executed: rear = (rear + 1) % MAX -> rear is now ${qRear}
+Assigned: queue[${qRear}] = ${val};`;
+        }
+
+        function simDequeue() {
+            if (qFront === -1) {
+                updateStatus("QUEUE UNDERFLOW!", "text-rose-500 animate-pulse");
+                document.getElementById('codeView').textContent = "C++ Error: Circular Queue Underflow!\nCannot dequeue from empty queue.";
+                return;
+            }
+
+            let dequeuedVal = queueArray[qFront];
+            queueArray[qFront] = null; // empty
+
+            if (qFront === qRear) {
+                // reset pointers
+                qFront = -1; qRear = -1;
+            } else {
+                qFront = (qFront + 1) % qMax;
+            }
+
+            updateQueueUI();
+            updateStatus("DEQUEUE SUCCESSFUL", "text-emerald-400");
+            document.getElementById('codeView').textContent = `// Tracing Queue DEQUEUE operation:
+${cppTemplates.dequeue}
+
+Executed: dequeued value = ${dequeuedVal}
+Executed: front = (front + 1) % MAX -> front is now ${qFront}`;
+        }
+
+        function simPeekQueue() {
+            if (qFront === -1) {
+                updateStatus("EMPTY QUEUE", "text-amber-500");
+                return;
+            }
+            let frontVal = queueArray[qFront];
+            updateStatus("PEEK VALUE: " + frontVal, "text-purple-400");
+            document.getElementById('codeView').textContent = `// Tracing Queue PEEK operation:
+${cppTemplates.peekQueue}
+
+Returned value at Front: ${frontVal}`;
+        }
+
+        // Global Clear
+        function simClear() {
+            if (sandboxMode === 'stack') {
+                stackArray = [];
+                updateStackUI();
+            } else {
+                queueArray = [null, null, null, null, null];
+                qFront = -1; qRear = -1;
+                updateQueueUI();
+            }
+            updateStatus("ADT CLEARED", "text-cyan-400");
+            document.getElementById('codeView').textContent = "Workspace reset.";
+        }
+
+        // Initialize sandbox displays on load
+        window.addEventListener('DOMContentLoaded', () => {
+            switchSandboxMode('stack');
+            updateStackUI();
+            updateQueueUI();
+        });
+
+        // Floating Back to Top button scroll behavior
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible', 'scale-90');
+                backToTopBtn.classList.add('opacity-100', 'visible', 'scale-100');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible', 'scale-100');
+                backToTopBtn.classList.add('opacity-0', 'invisible', 'scale-90');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+    <!-- Floating Back to Top Button -->
+    <button id="backToTopBtn" onclick="scrollToTop()" class="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 hover:text-white hover:bg-slate-800 hover:border-cyan-500 shadow-xl transition-all duration-300 opacity-0 invisible scale-90 flex items-center justify-center" title="Back to Top">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+</body>
+</html>

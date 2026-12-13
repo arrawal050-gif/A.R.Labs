@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Compare Static Memory Allocation and Dynamic Memory Allocation with reference to C plus plus .",
+    "start_ms": 0,
+    "end_ms": 7824
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: Memory allocation in C plus plus differs in terms of time, size, and system storage partitions: PARAMETER STATIC ALLOCATION DYNAMIC ALLOCATION Memory Area Allocated in the **Stack** partition. Allocated in the **Heap** partition. Allocation Time Occurs at **Compile minus time**. Occurs at **Run minus time** (during execution). Operator over Functions Standard variables declaration (e.g. int arr [ 100 ] ;). Uses new & delete operators in C plus plus (or malloc() & free()). Size Flexibility Fixed size. Cannot grow or shrink. Highly flexible. Allocated size can be adjusted dynamically. Hinglish Concept: Static memory (Stack) bilkul hotel room booking jaisa hai jahan aapne pehle se fix kar liya ki kitne bande rukenge (compile minus time boundary). Dynamic memory (Heap) dosto ke sath outing jaisa hai—raste me jitne bande judte jayenge, hum raste mein hi unki seat book karwate chalenge (`new` over `delete` using Heap) runtime ke dauran.",
+    "start_ms": 8824,
+    "end_ms": 78112
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Describe the node structure of a Doubly Linked List (DLL) and discuss its advantages over a Singly Linked List (SLL).",
+    "start_ms": 79612,
+    "end_ms": 89308
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: A **Doubly Linked List (DLL)** is a linear data structure where each node contains three fields: data, a pointer to the previous node, and a pointer to the next node. 1. C plus plus DLL Node Representation: struct DLLNode int data; over over Data segment DLLNode* prev; over over Pointer to preceding node DLLNode* next; over over Pointer to succeeding node ; 2. Core Advantages of DLL over SLL: Bidirectional Traversal: We can traverse both forward (using `next`) and backward (using `prev`). SLL only allows forward traversal. Efficient Deletion: Deleting a node in SLL requires finding its predecessor, which takes O(N) time. In DLL, the node has direct reference to its predecessor via `prev`, enabling O(1) deletion if the node pointer is known. Easier Node Insertion: We can easily insert a new node before a given node without traversing from the head. Hinglish Concept: SLL ek unidirectional rasta hai—aap sirf aage ja sakte ho. Agar kisi element ko delete karna ho toh humein starting se traverse karke pichla node dhoondhna padta hai. DLL (Doubly Linked List) mein har node ke paas pichle node ka address (`prev`) aur agle node ka address (`next`) dono hote hain, isiliye bidirectional driving asan ho jati hai aur deletion O(1) speed par ho jata hai.",
+    "start_ms": 90308,
+    "end_ms": 187004
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Write a complete, well minus commented C plus plus algorithm over function to insert a node at a specific position k in a Singly Linked List (SLL).",
+    "start_ms": 188504,
+    "end_ms": 200504
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Expected C plus plus Implementation: struct Node int data; Node* next; Node(int val) : data(val), next(nullptr) ; over over Function to insert a node at position k (1 minus indexed) void insertAtPosition(Node*& head, int val, int k) Node* newNode equals new Node(val); over over Step 1: Allocate new node on Heap over over Step 2: Handle edge case: Insertion at the head (position k equals 1) if (k equals equals 1) newNode minus >next equals head; over over Point new node next to current head head equals newNode; over over Update head to point to the new node return; over over Step 3: Traverse to the (k minus 1) minus th node Node* temp equals head; for (int i equals 1; temp ! equals nullptr && i < k minus 1; i plus plus ) temp equals temp minus >next; over over Step 4: Handle case where position k exceeds list bounds if (temp equals equals nullptr) std::cout << \"Invalid Position!\" << std::endl; delete newNode; over over Free allocated memory to prevent memory leaks return; over over Step 5: Adjust pointer links (ORDER IS CRUCIAL!) newNode minus >next equals temp minus >next; over over Connect new node's next to the next node in line temp minus >next equals newNode; over over Point predecessor's next to the new node Hinglish Concept: SLL ke beech mein node insert karte waqt hamesha pehle naye node ko aage connect karo (newNode minus >next equals temp minus >next;) aur fir pichle node ko naye node se link karo (temp minus >next equals newNode;). Agar aapne pichla link pehle tod diya, toh aage ki poori chain memory mein khogo jayegi aur dynamic data leakage ho jayega!",
+    "start_ms": 201504,
+    "end_ms": 325200
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Describe the First minus Fit, Best minus Fit, and Worst minus Fit memory allocation strategies. Given a free memory list of blocks: 150 KB, 300 KB, 50 KB, and 200 KB, trace which block is allocated for a request of 120 KB using each strategy.",
+    "start_ms": 326700,
+    "end_ms": 350244
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Expected Exam Answer & Allocation Trace: 1. Explanation of Strategies: First minus Fit: Scans the free list from the head and allocates the **very first block** that is large enough. It is incredibly fast but leads to memory fragmentation at the beginning of the list. Best minus Fit: Scans the entire list and allocates the **smallest block** that is large enough. This minimizes wasted space (internal fragmentation) but is slow because it has to search the entire list. Worst minus Fit: Scans the entire list and allocates the **largest available block**, leaving a large remaining fragment that is still useful for other allocations. 2. Tracing Proof for Request Size equals 120 KB: Given Free List Blocks: [ 150 KB, 300 KB, 50 KB, 200 KB ] First minus Fit: Scans from the head. The first block is **150 KB**. Since 150 KB greater than or equal to 120 KB , it allocates **150 KB**. Remaining Internal Fragmentation equals 150 minus 120 equals 30 KB . Best minus Fit: Scans all blocks to find the smallest block greater than or equal to 120 KB . The candidate blocks are 150 KB, 300 KB, and 200 KB. The smallest among these is **150 KB**, so it allocates **150 KB**. Remaining Internal Fragmentation equals 150 minus 120 equals 30 KB . Worst minus Fit: Scans all blocks to find the largest available block. The largest block is **300 KB**. Since 300 KB greater than or equal to 120 KB , it allocates **300 KB**. Remaining Internal Fragmentation equals 300 minus 120 equals 180 KB . Hinglish Concept: Memory strategies ko parking space ki tarah samjho: • First minus Fit (Fastest): Pehli khali jagah jo gadi ke size ki dikhi, wahan gadi thonk di (`150 KB`). • Best minus Fit (Sasta): Poori parking dhoondi aur sabse tight fits space dhoondi jisme sabse kam jagah waste ho (`150 KB`). • Worst minus Fit (Raja Size): Sabse bada space chunna taaki bachi hui space me ek aur choti car (process) baad mein khadi ho sake (`300 KB`).",
+    "start_ms": 351244,
+    "end_ms": 514540
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain how a single minus variable polynomial can be represented using a Linked List. Write a complete, well minus commented C plus plus algorithm over function to perform the addition of two polynomials.",
+    "start_ms": 516040,
+    "end_ms": 531280
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: Unlike arrays where sparse polynomials waste memory, a linked list represents only non minus zero terms dynamically. Each node has three fields: **Coefficient (coeff)**, **Exponent (exp)**, and a **Next pointer**: C plus plus Polynomial Addition Algorithm: struct PolyNode int coeff; int exp; PolyNode* next; PolyNode(int c, int e) : coeff(c), exp(e), next(nullptr) ; over over Function to add two polynomials represented as linked lists PolyNode* addPolynomials(PolyNode* poly1, PolyNode* poly2) PolyNode* dummy equals new PolyNode(0, 0); over over Dummy header node PolyNode* temp equals dummy; while (poly1 ! equals nullptr && poly2 ! equals nullptr) if (poly1 minus >exp > poly2 minus >exp) over over Case A: Exponent 1 is greater, copy Poly1 node temp minus >next equals new PolyNode(poly1 minus >coeff, poly1 minus >exp); poly1 equals poly1 minus >next; else if (poly1 minus >exp < poly2 minus >exp) over over Case B: Exponent 2 is greater, copy Poly2 node temp minus >next equals new PolyNode(poly2 minus >coeff, poly2 minus >exp); poly2 equals poly2 minus >next; else over over Case C: Exponents are equal, add coefficients int sumCoeff equals poly1 minus >coeff plus poly2 minus >coeff; if (sumCoeff ! equals 0) over over Only store non minus zero terms temp minus >next equals new PolyNode(sumCoeff, poly1 minus >exp); poly1 equals poly1 minus >next; poly2 equals poly2 minus >next; if (temp minus >next ! equals nullptr) temp equals temp minus >next; over over Append any remaining terms from either polynomial while (poly1 ! equals nullptr) temp minus >next equals new PolyNode(poly1 minus >coeff, poly1 minus >exp); poly1 equals poly1 minus >next; temp equals temp minus >next; while (poly2 ! equals nullptr) temp minus >next equals new PolyNode(poly2 minus >coeff, poly2 minus >exp); poly2 equals poly2 minus >next; temp equals temp minus >next; PolyNode* resultHead equals dummy minus >next; delete dummy; over over Deallocate dummy header node return resultHead; Hinglish Concept: Polynomial addition algorithm standard merge sort logic par chalta hai. Hum dono polynomials ke head pointers se traverse karte hain. Agar exponents mismatch hain, toh bade power wale node ko copy karte hain. Agar exponents match hain, toh dono ke coefficients ko add karke result node bante hain, aur pointer ko aage badha dete hain.",
+    "start_ms": 532280,
+    "end_ms": 737120
+  }
+]

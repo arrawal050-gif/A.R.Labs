@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Detailed - 8051 Assembly Language Programming</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit IV: 8051 Assembly Language Programming & Delay Math
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Assembly Syntax, Directives, 5 addressing modes, Bit/SFR Memory allocation, signed arithmetic, interrupts, and delay loops.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit4exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="mp_unit4viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-structure" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 ASM Syntax</a>
+            <a href="#sec-modes" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Addressing Modes</a>
+            <a href="#sec-bit-mem" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Bit-Addressing</a>
+            <a href="#sec-instructions" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Instructions</a>
+            <a href="#sec-interrupts" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Interrupts</a>
+            <a href="#sec-delays" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Delay Math</a>
+            <a href="#sec-sandbox" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">7.0 Delay Calculator</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-structure" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 8051 ASM Structure & Directives</a>
+                            <a href="#sec-modes" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Addressing Modes Map</a>
+                            <a href="#sec-bit-mem" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Bit-Addressing I/O & RAM</a>
+                            <a href="#sec-instructions" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Instruction Groups</a>
+                            <a href="#sec-interrupts" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Interrupt Vector logic</a>
+                            <a href="#sec-delays" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Time Delay Mathematics</a>
+                            <a href="#sec-sandbox" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0 Delay Calculator Sandbox</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTEI401<br>
+                        Department: CSE/IT/EC-IoT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: 8051 ASM STRUCTURE & DIRECTIVES -->
+                <section id="sec-structure" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 8051 Assembly Language Syntax, Directives & Assembling Process
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-cyan-400 font-mono-tech">1.1 Assembly Language Structure & Syntax</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                8051 Assembly language consists of a series of statements that instruct the CPU. Each instruction line represents a specific machine-level CPU operation, conforming to a strict structure containing four fields:
+                            </p>
+                            
+                            <!-- Detailed explanation of fields -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech mt-2">
+                                <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-850">
+                                    <strong class="text-emerald-400 block mb-1">1. LABEL: (Optional)</strong>
+                                    <p class="text-slate-400 leading-relaxed">
+                                        An alphanumeric tag (ending with a colon `:`) used to represent a memory address. It acts as a target name for branching instructions (like <code class="text-cyan-300">LJMP LABEL_NAME</code> or <code class="text-cyan-300">DJNZ R1, LOOP_START</code>). Labels must start with a letter and are limited to 31 characters.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-850">
+                                    <strong class="text-cyan-400 block mb-1">2. MNEMONIC: (Required)</strong>
+                                    <p class="text-slate-400 leading-relaxed">
+                                        The instruction opcode (like <code class="text-cyan-300">MOV</code>, <code class="text-cyan-300">ADD</code>, <code class="text-cyan-300">CJNE</code>, or <code class="text-cyan-300">LCALL</code>). It informs the assembler which physical CPU operation is to be performed.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-850">
+                                    <strong class="text-purple-400 block mb-1">3. OPERAND(S): (Depends on Instruction)</strong>
+                                    <p class="text-slate-400 leading-relaxed">
+                                        The data values or registers operated on by the mnemonic. It can include zero, one, or two operands. If two are present, the left operand is the **Destination** and the right is the **Source**, separated by a comma: <code class="text-cyan-300">MOV Destination, Source</code>.
+                                    </p>
+                                </div>
+                                <div class="p-3.5 bg-slate-950/60 rounded-xl border border-slate-850">
+                                    <strong class="text-slate-400 block mb-1">4. COMMENT: (Optional)</strong>
+                                    <p class="text-slate-400 leading-relaxed">
+                                        Documentation starting with a semicolon <code class="text-amber-400">;</code>. The assembler ignores comments during translation, but they are critical for code readability.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vector SVG of Instruction format -->
+                        <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-2">Structure of an Assembly Instruction</span>
+                            <div class="w-full overflow-x-auto">
+                                <svg class="mx-auto" width="550" height="70" viewBox="0 0 550 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Label block -->
+                                    <rect x="10" y="15" width="90" height="40" rx="4" fill="#090d1a" stroke="#10b981" stroke-width="1.5"/>
+                                    <text x="55" y="35" fill="#10b981" font-size="10" font-family="monospace" text-anchor="middle">LABEL:</text>
+                                    <text x="55" y="48" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(Optional)</text>
+
+                                    <!-- Opcode block -->
+                                    <rect x="120" y="15" width="100" height="40" rx="4" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                                    <text x="170" y="38" fill="#06b6d4" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">MNEMONIC</text>
+
+                                    <!-- Operand block -->
+                                    <rect x="240" y="15" width="140" height="40" rx="4" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="310" y="38" fill="#8b5cf6" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">OPERAND(S)</text>
+
+                                    <!-- Comment block -->
+                                    <rect x="400" y="15" width="140" height="40" rx="4" fill="#090d1a" stroke="#64748b" stroke-width="1"/>
+                                    <text x="470" y="35" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">; COMMENT</text>
+                                    <text x="470" y="48" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(Starts with ;)</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Lifecycle of an 8051 program -->
+                        <div class="space-y-4 border-t border-slate-800/80 pt-6">
+                            <h3 class="text-lg font-bold text-cyan-400 font-mono-tech">1.2 Assembling and Running an 8051 Program</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Compiling assembly source code into a executable format that the microcontroller can execute involves several distinct tools:
+                            </p>
+
+                            <!-- SVG compilation flowchart -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">8051 Compilation & Burning Lifecycle</span>
+                                <div class="w-full overflow-x-auto">
+                                    <svg class="mx-auto" width="620" height="150" viewBox="0 0 620 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Editor Block -->
+                                        <rect x="10" y="20" width="90" height="50" rx="6" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="55" y="42" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">1. Editor</text>
+                                        <text x="55" y="58" fill="#10b981" font-size="8" font-family="monospace" text-anchor="middle">`code.asm`</text>
+
+                                        <!-- Arrow 1 -->
+                                        <path d="M 100 45 H 125" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow_comp)"/>
+
+                                        <!-- Assembler Block -->
+                                        <rect x="130" y="20" width="100" height="50" rx="6" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                                        <text x="180" y="42" fill="#06b6d4" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">2. Assembler</text>
+                                        <text x="180" y="58" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(Compiler)</text>
+
+                                        <!-- Arrow 2 to OBJ -->
+                                        <path d="M 230 45 H 255" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow_comp)"/>
+
+                                        <!-- LST Output (Branch down) -->
+                                        <path d="M 180 70 V 105 H 130" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow_comp)"/>
+                                        <rect x="35" y="95" width="90" height="30" rx="4" fill="#180f15" stroke="#f43f5e" stroke-width="1"/>
+                                        <text x="80" y="114" fill="#f43f5e" font-size="9" font-family="monospace" text-anchor="middle">List: `code.lst`</text>
+
+                                        <!-- Linker Block -->
+                                        <rect x="260" y="20" width="100" height="50" rx="6" fill="#090d1a" stroke="#8b5cf6" stroke-width="1.5"/>
+                                        <text x="310" y="42" fill="#8b5cf6" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">3. Linker</text>
+                                        <text x="310" y="58" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">`code.obj`</text>
+
+                                        <!-- Arrow 3 to hex converter -->
+                                        <path d="M 360 45 H 385" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow_comp)"/>
+
+                                        <!-- Hex Generator/File Block -->
+                                        <rect x="390" y="20" width="100" height="50" rx="6" fill="#090d1a" stroke="#eab308" stroke-width="1.5"/>
+                                        <text x="440" y="42" fill="#eab308" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">4. Hex Creator</text>
+                                        <text x="440" y="58" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">`code.hex`</text>
+
+                                        <!-- Arrow 4 to ROM Burner -->
+                                        <path d="M 490 45 H 515" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow_comp)"/>
+
+                                        <!-- Device Programmer ROM -->
+                                        <rect x="520" y="20" width="90" height="50" rx="6" fill="#111827" stroke="#10b981" stroke-width="2"/>
+                                        <text x="565" y="40" fill="#10b981" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">5. Programmer</text>
+                                        <text x="565" y="55" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">(Burns Hex to)</text>
+                                        <text x="565" y="65" fill="#06b6d4" font-size="8" font-family="monospace" text-anchor="middle">8051 ROM</text>
+
+                                        <defs>
+                                            <marker id="arrow_comp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                                            </marker>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <ol class="list-decimal list-inside space-y-3 text-xs font-mono-tech text-slate-400 pl-2">
+                                <li>
+                                    <strong class="text-white">Writing Code (Editor):</strong> 
+                                    Write instructions in a standard text editor (like Notepad, Keil $\mu$Vision, etc.) and save the file with the extension <code class="text-cyan-300">.asm</code> or <code class="text-cyan-300">.src</code>.
+                                </li>
+                                <li>
+                                    <strong class="text-white">Assembling (Assembler):</strong> 
+                                    The assembler parses the `.asm` file and checks for syntax errors. If clean, it outputs:
+                                    <br>
+                                    - <strong class="text-white">Object File (`.obj`):</strong> Machine code representation containing bytes corresponding to your mnemonic statements.
+                                    <br>
+                                    - <strong class="text-white">List File (`.lst`):</strong> A detailed text file containing memory address offsets, instruction opcodes, and the original code lines. Extremely useful for debugging.
+                                </li>
+                                <li>
+                                    <strong class="text-white">Linking (Linker):</strong> 
+                                    Combines one or more `.obj` files (and any pre-compiled library modules) to produce an absolute executable file (<code class="text-purple-300">.abs</code>). It maps all relative addresses to physical physical locations.
+                                </li>
+                                <li>
+                                    <strong class="text-white">Generating Hex Code:</strong> 
+                                    An object-to-hex utility converts the absolute file into Intel Hex format (<code class="text-yellow-400">.hex</code>). This standardized format represents the byte-by-byte ROM contents as ASCII hex characters.
+                                </li>
+                                <li>
+                                    <strong class="text-white">Burning / Programming:</strong> 
+                                    A hardware programmer (or bootloader utility) reads the `.hex` file and writes (burns) these binary instructions into the 8051's internal Program ROM (such as the Flash memory of an AT89S51).
+                                </li>
+                            </ol>
+                        </div>
+
+                        <!-- Data Types & Directives -->
+                        <div class="space-y-4 border-t border-slate-800/80 pt-6">
+                            <h3 class="text-lg font-bold text-purple-400 font-mono-tech">1.3 8051 Data Types & Storage Allocation</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                The 8051 is primarily an 8-bit architecture, meaning its registers, ALU, and internal buses are optimized for single-byte operations.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white block">Unsigned Byte</strong>
+                                    <p class="text-slate-500">Range: 0 to 255 (\(00\text{H}\) to \(\text{FFH}\))</p>
+                                    <p class="text-slate-400">Used for raw numeric values, counters, ASCII characters, and port configurations.</p>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white block">Signed Byte (2's Complement)</strong>
+                                    <p class="text-slate-500">Range: -128 to +127</p>
+                                    <p class="text-slate-400">Bit 7 is the sign bit. Used for signed arithmetic operations.</p>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-1">
+                                    <strong class="text-white block">16-Bit Word</strong>
+                                    <p class="text-slate-500">Range: 0 to 65535 (\(0000\text{H}\) to \(\text{FFFFH}\))</p>
+                                    <p class="text-slate-400">Stored as High-Byte followed by Low-Byte. Handled by pointer registers like DPTR or Program Counter (PC).</p>
+                                </div>
+                            </div>
+
+                            <!-- Assembler Directives -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs">
+                                <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">8051 Assembler Directives Reference</span>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-400">
+                                    <ul class="space-y-2">
+                                        <li><strong class="text-white">ORG (Origin):</strong> Sets the starting address for code storage in Program ROM. <code class="text-cyan-300">ORG 0000H</code> directs the compiler to load the subsequent instruction at ROM address 0x0000.</li>
+                                        <li><strong class="text-white">DB (Define Byte):</strong> Allocates 8-bit values in ROM. Multiple byte structures can be allocated: <code class="text-cyan-300">MY_DATA DB 28, 0F5H, 'A'</code>.</li>
+                                        <li><strong class="text-white">DW (Define Word):</strong> Allocates 16-bit word structures (high byte stored first, low byte second): <code class="text-cyan-300">ADDR_LIST DW 2045H, 90AAH</code>.</li>
+                                        <li><strong class="text-white">EQU (Equate):</strong> Defines a symbolic constant name for a numeric value: <code class="text-cyan-300">LIMIT EQU 99</code>.</li>
+                                    </ul>
+                                    <ul class="space-y-2">
+                                        <li><strong class="text-white">SET:</strong> Similar to EQU, but the defined symbol can be re-defined later in the program: <code class="text-cyan-300">COUNT SET 05H</code>.</li>
+                                        <li><strong class="text-white">BIT:</strong> Declares a name for a specific bit address in RAM or I/O: <code class="text-cyan-300">ALARM_PIN BIT P1.3</code> or <code class="text-cyan-300">FLAG_BIT BIT 20H.2</code>.</li>
+                                        <li><strong class="text-white">DATA:</strong> Assigns a symbolic name to an 8-bit internal RAM address: <code class="text-cyan-300">TEMP_VAR DATA 30H</code>.</li>
+                                        <li><strong class="text-white">END:</strong> Tells the assembler that the source file is finished. Any text appearing after the `END` directive is completely ignored.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Assembly Compiler Rules & Compilation Lifecycle 🤖📝</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Chalo is compilation process ko ek simple example se samjhte hain:
+                                <br><br>
+                                Tumne ek computer class join ki aur apni notebook me hand-written recipe likhi (yeh hai tumhara <strong class="text-white">`.asm` source file</strong>).
+                                <br><br>
+                                Phir compiler (<strong class="text-white">Assembler</strong>) ne notebook padh kar saare spelling mistakes check kiye aur use binary code (<strong class="text-white">`.obj` machine code</strong>) me translate kiya. Saath hi usne ek summary register (<strong class="text-white">`.lst` list file</strong>) banayi jisme likha tha ki kis line par kaun sa code aur machine operation code generate hua hai.
+                                <br><br>
+                                Agar multiple instructions file hain, toh <strong class="text-white">Linker</strong> ne un sabhi files ko aapas me interconnect kar ke physical addresses set kiye. Usse bani absolute binary jo final code me translate hui (<strong class="text-white">`.hex` file</strong>).
+                                <br><br>
+                                Ab is Intel HEX code ko physical IC me dalne ke liye ek <strong class="text-white">Device Programmer (Burner)</strong> ka use hota hai, jo physical signals bhejh kar 8051 ke ROM (read-only memory) block me write kar deta hai. Ab program 8051 par execute hone ke liye taiyaar hai!
+                                <br><br>
+                                • <strong class="text-white">Directives (ORG, EQU, DB, DW, BIT):</strong> Yeh sab directives humare compiler ke liye rules hote hain, CPU ke liye nahi. Jaise <code class="text-cyan-300">ORG 0000H</code> bolta hai: "Bhai compiler, program ko memory address 0000H se store karna shuru karo."
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: ADDRESSING MODES OF 8051 -->
+                <section id="sec-modes" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 8051 Addressing Modes (Accessing Memory Nodes)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            The 8051 CPU provides five primary addressing modes to access operational data stored in register files, internal RAM locations, Special Function Registers (SFRs), or external program memory banks.
+                        </p>
+
+                        <!-- Addressing Mode Selector Tabs -->
+                        <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+                            <button onclick="changeAddressingMode('immediate')" id="tab-addr-immediate" class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-cyan-500/20 bg-cyan-950/20 text-cyan-400 hover:bg-cyan-950/40 transition-all font-bold">1. Immediate</button>
+                            <button onclick="changeAddressingMode('register')" id="tab-addr-register" class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 hover:bg-slate-850 transition-all">2. Register</button>
+                            <button onclick="changeAddressingMode('direct')" id="tab-addr-direct" class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 hover:bg-slate-850 transition-all">3. Direct</button>
+                            <button onclick="changeAddressingMode('indirect')" id="tab-addr-indirect" class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 hover:bg-slate-850 transition-all">4. Register Indirect</button>
+                            <button onclick="changeAddressingMode('indexed')" id="tab-addr-indexed" class="px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 hover:bg-slate-850 transition-all">5. Indexed</button>
+                        </div>
+
+                        <!-- Interactive Visual Area -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left: Interactive SVG Data Path -->
+                            <div class="col-span-1 lg:col-span-6 bg-slate-950/90 p-4 rounded-xl border border-slate-900 flex flex-col justify-between min-h-[300px]">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-4" id="addressing-diagram-title">Data Path Diagram</span>
+                                <div class="w-full flex-grow flex items-center justify-center">
+                                    <svg id="addressing-svg" width="340" height="240" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+                                        <!-- CPU Accumulator Block -->
+                                        <rect id="svg-block-acc" x="15" y="95" width="85" height="50" rx="4" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="57" y="120" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">Accumulator</text>
+                                        <text x="57" y="133" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(ACC / A)</text>
+
+                                        <!-- CPU Register Bank Block -->
+                                        <rect id="svg-block-reg" x="180" y="20" width="140" height="40" rx="4" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="250" y="40" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">Register Bank</text>
+                                        <text x="250" y="52" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(R0 - R7 in RAM)</text>
+
+                                        <!-- CPU Internal RAM Block (Direct addresses) -->
+                                        <rect id="svg-block-ram" x="180" y="95" width="140" height="40" rx="4" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="250" y="115" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">Internal RAM</text>
+                                        <text x="250" y="127" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(00H - 7FH / SFRs)</text>
+
+                                        <!-- CPU Program ROM Block -->
+                                        <rect id="svg-block-rom" x="180" y="170" width="140" height="40" rx="4" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="250" y="190" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">Program ROM</text>
+                                        <text x="250" y="202" fill="#64748b" font-size="8" font-family="monospace" text-anchor="middle">(On-Chip Code ROM)</text>
+
+                                        <!-- Connections & Paths -->
+                                        <!-- Immediate Path (ROM instruction to ACC) -->
+                                        <path id="svg-path-immediate" d="M 180 190 H 130 V 120 H 100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+                                        
+                                        <!-- Register Path (Reg Bank to ACC) -->
+                                        <path id="svg-path-register" d="M 180 40 H 130 V 120 H 100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+                                        <!-- Direct RAM Path (Internal RAM to ACC) -->
+                                        <path id="svg-path-direct" d="M 180 115 H 100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+                                        <!-- Register Indirect Path -->
+                                        <path id="svg-path-indirect-ptr" d="M 250 60 V 95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="2,2" fill="none"/>
+                                        <path id="svg-path-indirect-data" d="M 180 115 H 100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+                                        <!-- Indexed Path -->
+                                        <circle id="svg-block-add" cx="130" cy="190" r="10" fill="#090d1a" stroke="#64748b" stroke-width="1.5"/>
+                                        <text x="130" y="193" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">+</text>
+                                        <path id="svg-path-indexed-acc" d="M 57 145 V 190 H 120" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+                                        <path id="svg-path-indexed-rom" d="M 140 190 H 180" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+                                        <path id="svg-path-indexed-data" d="M 250 170 V 155 H 130 V 120 H 100" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right: Detailed Card -->
+                            <div class="col-span-1 lg:col-span-6 space-y-4 flex flex-col justify-between">
+                                <div class="glass-panel p-5 rounded-xl border border-slate-800/80 bg-slate-950/40 space-y-3 font-mono-tech text-xs">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="text-cyan-400 font-bold uppercase text-[10px] tracking-wider" id="addr-mode-title">Immediate Addressing Mode</h4>
+                                        <span class="px-2 py-0.5 bg-cyan-950 text-cyan-400 rounded text-[9px] font-bold" id="addr-mode-symbol">#Value</span>
+                                    </div>
+                                    
+                                    <div class="space-y-2 text-slate-300">
+                                        <div><strong class="text-white">Syntax Pattern:</strong> <code class="text-emerald-400" id="addr-syntax">MOV A, #constant_value</code></div>
+                                        <div><strong class="text-white">Physical Target Area:</strong> <span class="text-purple-400" id="addr-target">Instruction Stream (Program ROM)</span></div>
+                                        <div class="border-t border-slate-850 pt-2 text-[11px] leading-relaxed text-slate-400" id="addr-desc">
+                                            The data value is provided directly in the instruction byte stream, rather than being fetched from a RAM address or register.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-slate-950 border border-slate-900 rounded p-2.5 space-y-1">
+                                        <span class="text-slate-500 text-[10px] block font-bold uppercase">Code Examples:</span>
+                                        <pre class="text-amber-300 text-[10px]" id="addr-examples">MOV A, #25H      ; Load immediate hex value 25H to ACC
+MOV DPTR, #9000H ; Load 16-bit address 9000H into data pointer</pre>
+                                    </div>
+                                </div>
+
+                                <!-- Hinglish Analogy Panel -->
+                                <div class="border-l-3 border-cyan-500 bg-cyan-950/10 rounded-r-xl p-4 border border-slate-850">
+                                    <div class="flex items-center gap-1.5 mb-1.5">
+                                        <span class="bg-cyan-500 text-black text-[9px] font-mono-tech font-bold px-1.5 py-0.2 rounded">HINGLISH CONCEPT</span>
+                                        <span class="text-[10px] text-cyan-300 font-mono-tech font-bold" id="addr-hinglish-title">Immediate Analogy</span>
+                                    </div>
+                                    <p class="text-slate-300 text-[11px] leading-relaxed font-mono-tech" id="addr-hinglish-desc">
+                                        Isme data direct instruction ke andar hi chipka hota hai. Jaise agar tum pizza mangwate ho toh bolte ho "direct mere haath me pizza dedo", bina kisi address par dhoonde.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: BIT-ADDRESSABLE RAM & I/O MAPS -->
+                <section id="sec-bit-mem" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Bit-Addressable Memory Maps for I/O & Internal RAM
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            The 8051 has a dedicated **Boolean Processor** that allows instructions to access and manipulate individual single bits. Single-bit addressing is available in two regions: Internal RAM (address <code class="text-cyan-300">20H</code> to <code class="text-cyan-300">2FH</code>) and bit-addressable Special Function Registers (SFRs).
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left: Byte Address Selection Board -->
+                            <div class="col-span-1 lg:col-span-4 bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-4">
+                                <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center border-b border-slate-900 pb-2">Select Byte Address</span>
+                                
+                                <div class="space-y-3 font-mono-tech text-xs">
+                                    <div>
+                                        <span class="text-purple-400 block text-[9px] uppercase font-bold mb-1.5">Internal RAM (20H - 2FH)</span>
+                                        <div class="grid grid-cols-4 gap-1.5">
+                                            <button onclick="selectBitByte('20H')" id="btn-byte-20H" class="p-1.5 rounded bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 font-bold transition-all text-center">20H</button>
+                                            <button onclick="selectBitByte('21H')" id="btn-byte-21H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">21H</button>
+                                            <button onclick="selectBitByte('22H')" id="btn-byte-22H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">22H</button>
+                                            <button onclick="selectBitByte('23H')" id="btn-byte-23H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">23H</button>
+                                            <button onclick="selectBitByte('24H')" id="btn-byte-24H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">24H</button>
+                                            <button onclick="selectBitByte('25H')" id="btn-byte-25H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">25H</button>
+                                            <button onclick="selectBitByte('26H')" id="btn-byte-26H" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">26H</button>
+                                            <button onclick="selectBitByte('2FH')" id="btn-byte-2FH" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">2FH</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <span class="text-cyan-400 block text-[9px] uppercase font-bold mb-1.5">Bit-Addressable SFRs</span>
+                                        <div class="grid grid-cols-2 gap-1.5">
+                                            <button onclick="selectBitByte('P1')" id="btn-byte-P1" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">Port 1 (90H)</button>
+                                            <button onclick="selectBitByte('TCON')" id="btn-byte-TCON" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">TCON (88H)</button>
+                                            <button onclick="selectBitByte('PSW')" id="btn-byte-PSW" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">PSW (D0H)</button>
+                                            <button onclick="selectBitByte('ACC')" id="btn-byte-ACC" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center">ACC (E0H)</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Bit Address Decoder & Boolean Operations -->
+                            <div class="col-span-1 lg:col-span-8 flex flex-col justify-between space-y-4">
+                                <!-- Byte Bit lanes layout -->
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 text-xs font-mono-tech space-y-3">
+                                    <div class="flex justify-between border-b border-slate-900 pb-2">
+                                        <span class="text-slate-500 font-bold block uppercase text-[10px]">8-Bit Bit-Address Breakdown for <span id="bit-decoder-byte-name" class="text-white">20H</span></span>
+                                        <span class="text-cyan-400 font-bold" id="bit-decoder-byte-desc">RAM Space (128-bit area)</span>
+                                    </div>
+
+                                    <!-- 8-Bit Blocks Row -->
+                                    <div class="grid grid-cols-8 gap-1.5 text-center mt-2">
+                                        <!-- Bit 7 -->
+                                        <button onclick="highlightBitCell(7)" id="bit-cell-7" class="p-2.5 rounded bg-cyan-950/20 border border-cyan-500/30 text-cyan-400 font-bold transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D7</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-7">07H</span>
+                                        </button>
+                                        <!-- Bit 6 -->
+                                        <button onclick="highlightBitCell(6)" id="bit-cell-6" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D6</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-6">06H</span>
+                                        </button>
+                                        <!-- Bit 5 -->
+                                        <button onclick="highlightBitCell(5)" id="bit-cell-5" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D5</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-5">05H</span>
+                                        </button>
+                                        <!-- Bit 4 -->
+                                        <button onclick="highlightBitCell(4)" id="bit-cell-4" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D4</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-4">04H</span>
+                                        </button>
+                                        <!-- Bit 3 -->
+                                        <button onclick="highlightBitCell(3)" id="bit-cell-3" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D3</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-3">03H</span>
+                                        </button>
+                                        <!-- Bit 2 -->
+                                        <button onclick="highlightBitCell(2)" id="bit-cell-2" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D2</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-2">02H</span>
+                                        </button>
+                                        <!-- Bit 1 -->
+                                        <button onclick="highlightBitCell(1)" id="bit-cell-1" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D1</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-1">01H</span>
+                                        </button>
+                                        <!-- Bit 0 -->
+                                        <button onclick="highlightBitCell(0)" id="bit-cell-0" class="p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center">
+                                            <span class="text-[8px] text-slate-500">D0</span>
+                                            <span class="text-[11px] font-extrabold mt-1" id="bit-addr-hex-0">00H</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Bit description and Assembly instruction examples card -->
+                                <div class="glass-panel p-5 rounded-xl border border-slate-800/80 bg-slate-950/40 font-mono-tech text-xs space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-purple-400 font-bold block uppercase text-[10px]">Active Bit Node Details</span>
+                                        <span id="active-bit-address" class="text-white bg-slate-900 px-2 py-0.5 border border-slate-800 rounded font-bold">Bit Address: 07H</span>
+                                    </div>
+                                    <div class="space-y-1.5 text-slate-300">
+                                        <div><strong class="text-slate-400">Functional Denotation:</strong> <span class="text-cyan-400" id="bit-denotation">20H.7</span></div>
+                                        <div><strong class="text-slate-400">Common Application:</strong> <span class="text-slate-200" id="bit-app">General Boolean variable flag storage (Bit 7 of Byte 20H).</span></div>
+                                    </div>
+                                    
+                                    <div class="bg-slate-950 border border-slate-900 rounded p-2.5 space-y-1">
+                                        <span class="text-slate-500 text-[10px] block font-bold uppercase">Target Boolean Instructions:</span>
+                                        <pre class="text-amber-300 text-[10px] leading-relaxed" id="bit-instructions">SETB 07H     ; Set Bit 07H to 1 (ACC.7 flag is active)
+CLR  07H     ; Clear Bit 07H to 0
+CPL  07H     ; Complement (invert) Bit 07H
+JB   07H, L1 ; Jump to L1 if Bit 07H is set to 1</pre>
+                                    </div>
+                                </div>
+
+                                <!-- Hinglish Analogy card -->
+                                <div class="border-l-3 border-cyan-500 bg-cyan-950/10 rounded-r-xl p-4 border border-slate-850">
+                                    <div class="flex items-center gap-1.5 mb-1">
+                                        <span class="bg-cyan-500 text-black text-[9px] font-mono-tech font-bold px-1.5 py-0.2 rounded">HINGLISH CONCEPT</span>
+                                        <span class="text-[10px] text-cyan-300 font-mono-tech font-bold">Bits Accessing Logic 🏡🔑</span>
+                                    </div>
+                                    <p class="text-slate-300 text-[11px] leading-relaxed font-mono-tech">
+                                        8051 me memory cells (bytes) ko pura ghar samjho. Standard microprocessors me aapko pura ghar ek sath access karna padta hai (8-bit access). Lekin 8051 ke paas ek **Special Boolean Processor** hota hai, jo aapko pure ghar ke andar ke kisi **ek specific room ki switch** (single bit) ko bina baaki rooms ko touch kiye, direct turn ON (`SETB`) ya OFF (`CLR`) karne deta hai!
+                                        <br>
+                                        • <code class="text-cyan-300">20H</code> se <code class="text-cyan-300">2FH</code> tak internal RAM ke 16 bytes addressable hote hain, jo aapas me milkar exact **128 switch rooms (00H to 7FH)** banate hain.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: INSTRUCTION SET & ARITHMETIC LOGIC OPERATIONS -->
+                <section id="sec-instructions" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Instruction Set, Signed Numbers & Bitwise Operations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-8 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            The 8051 instruction set is highly optimized for control operations. Let's study the critical functional groupings in detail.
+                        </p>
+
+                        <!-- 4.1 Arithmetic & Signed Concepts -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-cyan-400 font-mono-tech">4.1 Arithmetic Instructions & Signed Numbers</h3>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                The 8051 performs standard 8-bit additions (<code class="text-cyan-300">ADD</code>, <code class="text-cyan-300">ADDC</code>) and subtractions (<code class="text-cyan-300">SUBB</code>). 
+                                Signed numbers use **2's complement** representation, where the MSB (Bit 7) acts as the sign bit:
+                                <br>
+                                • <strong class="text-white">Positive range:</strong> \(0\text{ to }+127\) (\(00\text{H}\) to \(7\text{FH}\))
+                                <br>
+                                • <strong class="text-white">Negative range:</strong> \(-1\text{ to }-128\) (\(\text{FFH}\) to \(80\text{H}\))
+                            </p>
+
+                            <!-- Interactive Flags & Signed Arithmetic Calculator -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs">
+                                <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider border-b border-slate-900 pb-2">Interactive Signed ALU & Status Flags Simulator</span>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="space-y-1.5">
+                                        <label class="text-slate-500 block text-[9px] uppercase font-bold">Operand A (ACC) (Hex)</label>
+                                        <input id="aluOpA" type="text" value="50" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-slate-500 block text-[9px] uppercase font-bold">Operation</label>
+                                        <select id="aluOp" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400">
+                                            <option value="ADD">ADD (A + B)</option>
+                                            <option value="SUBB">SUBB (A - B - CY)</option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-slate-500 block text-[9px] uppercase font-bold">Operand B (Hex)</label>
+                                        <input id="aluOpB" type="text" value="40" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                                    </div>
+                                </div>
+
+                                <!-- ALU Calculation Visual Panel -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-900 pt-4 text-slate-400">
+                                    <div class="space-y-1">
+                                        <span class="text-slate-500 text-[10px] block uppercase font-bold">ALU Data Values:</span>
+                                        <div class="bg-slate-900/60 p-3 rounded space-y-1.5 text-[11px]">
+                                            <div>A: <span class="text-white font-bold" id="calcA-hex">50H</span> $\rightarrow$ Binary: <span class="text-cyan-300" id="calcA-bin">01010000</span> (Signed: <span id="calcA-dec" class="text-purple-300">+80</span>)</div>
+                                            <div>B: <span class="text-white font-bold" id="calcB-hex">40H</span> $\rightarrow$ Binary: <span class="text-cyan-300" id="calcB-bin">01000000</span> (Signed: <span id="calcB-dec" class="text-purple-300">+64</span>)</div>
+                                            <div class="border-t border-slate-800 pt-1.5">Result: <span class="text-emerald-400 font-bold" id="calcRes-hex">90H</span> $\rightarrow$ Binary: <span class="text-emerald-300" id="calcRes-bin">10010000</span> (Signed: <span id="calcRes-dec" class="text-rose-400">-112</span>)</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Status Flags Panel -->
+                                    <div class="space-y-1">
+                                        <span class="text-slate-500 text-[10px] block uppercase font-bold">ALU Status Flags Result:</span>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <!-- CY -->
+                                            <div class="p-2 rounded bg-slate-900 border border-slate-800 text-center space-y-1">
+                                                <span class="text-slate-500 block text-[9px] font-bold">CY (Carry)</span>
+                                                <span id="flag-cy" class="text-xs font-extrabold text-slate-500">0</span>
+                                                <span class="text-[8px] text-slate-600 block">Out of Bit 7</span>
+                                            </div>
+                                            <!-- AC -->
+                                            <div class="p-2 rounded bg-slate-900 border border-slate-800 text-center space-y-1">
+                                                <span class="text-slate-500 block text-[9px] font-bold">AC (Aux Carry)</span>
+                                                <span id="flag-ac" class="text-xs font-extrabold text-slate-500">0</span>
+                                                <span class="text-[8px] text-slate-600 block">Out of Bit 3</span>
+                                            </div>
+                                            <!-- OV -->
+                                            <div class="p-2 rounded bg-slate-900 border border-slate-800 text-center space-y-1">
+                                                <span class="text-slate-500 block text-[9px] font-bold">OV (Overflow)</span>
+                                                <span id="flag-ov" class="text-xs font-extrabold text-slate-500">0</span>
+                                                <span class="text-[8px] text-slate-600 block">\(CY_7 \oplus CY_6\)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-950 p-2.5 rounded text-[10px] text-slate-500 leading-relaxed italic border border-slate-900/60" id="alu-math-explanation">
+                                    Explanation: Adding positive numbers (+80 and +64) resulted in a negative signed representation (-112), triggering a Signed Overflow (OV = 1) because the value exceeds +127.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4.2 Logical, Compare & Rotate -->
+                        <div class="space-y-4 border-t border-slate-800/80 pt-6">
+                            <h3 class="text-lg font-bold text-purple-400 font-mono-tech">4.2 Logical, Compare & Rotate Instructions</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Logical instructions manipulate ACC bits. Compare instructions perform comparisons. Let's look at the **Accumulator Bit-Shift Visualizer**:
+                            </p>
+
+                            <!-- Rotate Instruction Visualizer Box -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs">
+                                <div class="flex justify-between border-b border-slate-900 pb-2">
+                                    <span class="text-slate-500 font-bold block uppercase text-[10px]">Accumulator Bit-Shift Simulator</span>
+                                    <div class="flex gap-2">
+                                        <select id="rotateMode" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-cyan-400 font-bold focus:outline-none">
+                                            <option value="RL">RL A (Rotate Left)</option>
+                                            <option value="RLC">RLC A (Rotate Left via CY)</option>
+                                            <option value="RR">RR A (Rotate Right)</option>
+                                            <option value="RRC">RRC A (Rotate Right via CY)</option>
+                                            <option value="SWAP">SWAP A (Swap Nibbles)</option>
+                                        </select>
+                                        <button onclick="stepRotateShift()" class="px-2.5 py-1 bg-cyan-600 hover:bg-cyan-500 text-black font-extrabold rounded transition-all">Step Shift 🔄</button>
+                                    </div>
+                                </div>
+
+                                <!-- Registers/Bits display -->
+                                <div class="space-y-4 py-2">
+                                    <!-- Carry flag block -->
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-slate-500 text-[10px] w-20 uppercase font-bold">Carry Flag:</span>
+                                        <div id="rotate-cy-box" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-500 font-bold flex items-center justify-center text-sm transition-all">
+                                            0
+                                        </div>
+                                    </div>
+
+                                    <!-- ACC bits block -->
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-slate-500 text-[10px] w-20 uppercase font-bold">Accumulator:</span>
+                                        <div class="flex gap-1.5">
+                                            <div id="rot-bit-7" class="w-8 h-8 rounded border border-cyan-500/30 bg-cyan-950/10 text-cyan-400 font-bold flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D7</span><span class="font-bold">1</span>
+                                            </div>
+                                            <div id="rot-bit-6" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D6</span><span class="font-bold">1</span>
+                                            </div>
+                                            <div id="rot-bit-5" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D5</span><span class="font-bold">0</span>
+                                            </div>
+                                            <div id="rot-bit-4" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D4</span><span class="font-bold">0</span>
+                                            </div>
+                                            <div id="rot-bit-3" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D3</span><span class="font-bold">1</span>
+                                            </div>
+                                            <div id="rot-bit-2" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D2</span><span class="font-bold">0</span>
+                                            </div>
+                                            <div id="rot-bit-1" class="w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D1</span><span class="font-bold">1</span>
+                                            </div>
+                                            <div id="rot-bit-0" class="w-8 h-8 rounded border border-cyan-500/30 bg-cyan-950/10 text-cyan-400 font-bold flex flex-col items-center justify-center text-xs transition-all">
+                                                <span class="text-[6px] text-slate-500">D0</span><span class="font-bold">0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-950 p-2.5 rounded text-[10px] text-slate-400 border border-slate-900" id="rotate-explanation">
+                                    Rotate operation: Shifts bits left/right or swaps lower and upper 4-bit nibbles.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4.3 Jump, Loop & Call Instructions -->
+                        <div class="space-y-4 border-t border-slate-800/80 pt-6 text-xs font-mono-tech">
+                            <h3 class="text-lg font-bold text-amber-400 font-sans">4.3 Program Branching: Jump, Loop & Call Instructions</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed font-sans">
+                                Branching instructions alter the program flow by reloading the Program Counter (PC) with a new target address.
+                            </p>
+
+                            <!-- Branching Table -->
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-slate-500 font-bold block uppercase text-[10px]">Summary of Branching Groups</span>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-slate-400 border-collapse">
+                                        <thead>
+                                            <tr class="border-b border-slate-900 text-white font-bold">
+                                                <th class="py-2">Mnemonic</th>
+                                                <th class="py-2">Description</th>
+                                                <th class="py-2">Range & Execution Mode</th>
+                                                <th class="py-2">Stack Operations</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-900/60 leading-relaxed">
+                                            <tr>
+                                                <td class="py-2.5 font-bold text-cyan-300">SJMP target</td>
+                                                <td class="py-2.5">Short Jump (Relative)</td>
+                                                <td class="py-2.5">PC is loaded with \(PC \pm 127\) bytes relative offset.</td>
+                                                <td class="py-2.5 text-slate-500">None</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 font-bold text-cyan-300">AJMP / ACALL</td>
+                                                <td class="py-2.5">Absolute Jump / Call</td>
+                                                <td class="py-2.5">Jumps to an address within the same 2KB memory page.</td>
+                                                <td class="py-2.5 text-purple-300">ACALL pushes PC onto stack.</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 font-bold text-cyan-300">LJMP / LCALL</td>
+                                                <td class="py-2.5">Long Jump / Call</td>
+                                                <td class="py-2.5">Jumps/Calls to any 16-bit address within the 64KB ROM space.</td>
+                                                <td class="py-2.5 text-purple-300">LCALL pushes PC (2 bytes) onto stack.</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 font-bold text-cyan-300">DJNZ Rn, target</td>
+                                                <td class="py-2.5">Decrement & Jump if Not Zero</td>
+                                                <td class="py-2.5">Decrements register Rn. Jumps if result is not zero. Used for looping.</td>
+                                                <td class="py-2.5 text-slate-500">None</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-2.5 font-bold text-cyan-300">RET / RETI</td>
+                                                <td class="py-2.5">Return / Return from Interrupt</td>
+                                                <td class="py-2.5">Pops PC back from the stack to return to the calling code.</td>
+                                                <td class="py-2.5 text-purple-300">Pops 2 bytes from stack to PC.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Overflows & Subroutines 🚴📚</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                • <strong class="text-white">Overflow (OV Flag):</strong> Jab hum do signed numbers ko jodte hain, aur answer signed limit (\(-128\) se \(+127\)) ke bahar nikal jata hai, toh standard **OV flag** set ho jata hai. Jaise agar tum 80 aur 60 ko add karoge, toh mathematics ke according 140 aana chahiye, lekin 8-bit signed range me 140 representation exists hi nahi karta (bit 7 sign change hokar value negative dikhega).
+                                <br><br>
+                                • <strong class="text-white">Call Instructions (ACALL / LCALL):</strong> Yeh ek temporary break ki tarah hai. Jab CPU `LCALL` chalata hai, toh woh current study page (<strong class="text-white">Program Counter (PC)</strong>) par ek bookmark lagakar use <strong class="text-white">Stack Memory</strong> me rakh deta hai, aur direct helper subroutine par chala jata hai. Subroutine ke end me jab `RET` aata hai, toh stack se address wapas nikal kar PC me load kiya jata hai aur CPU pehli line se read karna shuru kar deta hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: INTERRUPT VECTOR LOGIC -->
+                <section id="sec-interrupts" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 8051 Interrupt Structures & Vector Tables
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An **Interrupt** suspends the main program's execution, saving the return address onto the stack, and transfers control to a dedicated subroutine called the **Interrupt Service Routine (ISR)**.
+                        </p>
+
+                        <!-- Interactive Interrupt Vector Lookup -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left: Interactive List -->
+                            <div class="col-span-1 lg:col-span-5 bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-4 text-xs font-mono-tech">
+                                <span class="text-slate-500 font-bold block uppercase text-[10px] tracking-wider border-b border-slate-900 pb-2">Select Interrupt Source</span>
+                                <div class="space-y-2">
+                                    <button onclick="selectIntSource('reset')" id="btn-int-reset" class="w-full text-left p-2.5 rounded border border-rose-500/20 bg-rose-950/10 text-rose-400 font-bold hover:bg-rose-950/20 transition-all flex justify-between">
+                                        <span>System Reset (RST)</span>
+                                        <span>0000H</span>
+                                    </button>
+                                    <button onclick="selectIntSource('int0')" id="btn-int-int0" class="w-full text-left p-2.5 rounded border border-cyan-500/30 bg-cyan-950/20 text-cyan-400 font-bold hover:bg-cyan-950/30 transition-all flex justify-between">
+                                        <span>External Int 0 (\(\overline{\text{INT0}}\))</span>
+                                        <span>0003H</span>
+                                    </button>
+                                    <button onclick="selectIntSource('tf0')" id="btn-int-tf0" class="w-full text-left p-2.5 rounded border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 transition-all flex justify-between">
+                                        <span>Timer 0 Overflow (TF0)</span>
+                                        <span>000BH</span>
+                                    </button>
+                                    <button onclick="selectIntSource('int1')" id="btn-int-int1" class="w-full text-left p-2.5 rounded border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 transition-all flex justify-between">
+                                        <span>External Int 1 (\(\overline{\text{INT1}}\))</span>
+                                        <span>0013H</span>
+                                    </button>
+                                    <button onclick="selectIntSource('tf1')" id="btn-int-tf1" class="w-full text-left p-2.5 rounded border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 transition-all flex justify-between">
+                                        <span>Timer 1 Overflow (TF1)</span>
+                                        <span>001BH</span>
+                                    </button>
+                                    <button onclick="selectIntSource('serial')" id="btn-int-serial" class="w-full text-left p-2.5 rounded border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 transition-all flex justify-between">
+                                        <span>Serial Port Port (RI/TI)</span>
+                                        <span>0023H</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right: Details Card -->
+                            <div class="col-span-1 lg:col-span-7 flex flex-col justify-between space-y-4">
+                                <div class="glass-panel p-5 rounded-xl border border-slate-800/80 bg-slate-950/40 font-mono-tech text-xs space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="text-cyan-400 font-bold uppercase text-[10px] tracking-wider" id="int-title">External Interrupt 0</h4>
+                                        <span id="int-vector" class="text-white bg-slate-900 px-2 py-0.5 border border-slate-800 rounded font-bold">Vector: 0003H</span>
+                                    </div>
+                                    <div class="space-y-2 text-slate-300">
+                                        <div><strong class="text-slate-400">Trigger Flag:</strong> <span class="text-emerald-400 font-bold" id="int-flag">IE0 (in TCON register)</span></div>
+                                        <div><strong class="text-slate-400">Triggering Method:</strong> <span class="text-slate-200" id="int-trigger">Low level or Falling edge on Pin P3.2</span></div>
+                                        <div><strong class="text-slate-400">Bit Control Enable:</strong> <span class="text-purple-400" id="int-enable">EX0 (IE.0 bit)</span></div>
+                                        <div><strong class="text-slate-400">Bit Priority Control:</strong> <span class="text-purple-400" id="int-priority">PX0 (IP.0 bit)</span></div>
+                                        <div class="border-t border-slate-850 pt-2 text-[11px] leading-relaxed text-slate-400" id="int-desc">
+                                            Triggered via low logic level or falling-edge transition on physical pin 12 (P3.2). TCON.1 is automatically set when the event occurs and cleared when the CPU branches to the vector.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hinglish Analogy panel -->
+                                <div class="border-l-3 border-cyan-500 bg-cyan-950/10 rounded-r-xl p-4 border border-slate-850">
+                                    <div class="flex items-center gap-1.5 mb-1">
+                                        <span class="bg-cyan-500 text-black text-[9px] font-mono-tech font-bold px-1.5 py-0.2 rounded">HINGLISH CONCEPT</span>
+                                        <span class="text-[10px] text-cyan-300 font-mono-tech font-bold">Interrupt Analogy 🔔☕</span>
+                                    </div>
+                                    <p class="text-slate-300 text-[11px] leading-relaxed font-mono-tech" id="int-hinglish">
+                                        Interrupts ko door bell ki tarah samjho. Tum ghar me baith kar padhai kar rahe ho (main code execution). Jaise hi bell bajti hai (\(\text{INT0}\) active level/edge), tum padhna band karte ho aur check karte ho ki register open hai kya (<strong class="text-white">IE global interrupt EA enable</strong> check). Agar check pass hai, toh tum book me bookmark lagate ho (<strong class="text-white">PC register pushed to Stack</strong>) aur gate kholne jaate ho (<strong class="text-white">Vector ISR execution</strong>). Gate band karne ke baad tum wapas aate ho aur bookmark remove kar ke wahi se padhna shuru kar dete ho (<strong class="text-white">`RETI` pops PC back</strong>).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vector flowchart sequence steps -->
+                        <div class="space-y-3 border-t border-slate-800/80 pt-6 text-xs font-mono-tech text-slate-400">
+                            <span class="text-slate-200 font-bold block uppercase text-[10px]">CPU Automatic Response Sequence on Interrupt Trigger:</span>
+                            <div class="grid grid-cols-1 md:grid-cols-6 gap-2 text-center text-[10px]">
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-cyan-400 font-bold block mb-1">1. FINISH</span>
+                                    Finish current instruction execution cycle.
+                                </div>
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-purple-400 font-bold block mb-1">2. PUSH PC</span>
+                                    Push low & high byte of PC (return address) onto Stack.
+                                </div>
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-emerald-400 font-bold block mb-1">3. DISABLE</span>
+                                    Block lower/equal priority levels internally.
+                                </div>
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-amber-400 font-bold block mb-1">4. CLEAR</span>
+                                    Clear hardware trigger flags (except RI/TI).
+                                </div>
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-rose-400 font-bold block mb-1">5. BRANCH</span>
+                                    Load Vector Address into PC to enter ISR.
+                                </div>
+                                <div class="p-2.5 rounded bg-slate-950 border border-slate-900">
+                                    <span class="text-cyan-400 font-bold block mb-1">6. RETI</span>
+                                    Execute RETI: Pop PC back, restore interrupt logic.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IE and IP Register control -->
+                        <div class="space-y-4 text-xs text-slate-400 border-t border-slate-800/80 pt-6">
+                            <p class="text-slate-300">
+                                Interrupt operations are configured using two Special Function Registers (SFRs):
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                    <strong class="text-white block border-b border-slate-900 pb-1.5">• IE (Interrupt Enable - Address A8H):</strong> 
+                                    Bit-addressable register used to enable or disable individual interrupt requests.
+                                    <ul class="space-y-1.5 mt-2 text-[11px] list-inside list-disc">
+                                        <li><strong class="text-slate-200">EA (IE.7):</strong> Global Interrupt Enable switch. Must be 1 for *any* other interrupt to respond.</li>
+                                        <li><strong class="text-slate-200">ES (IE.4):</strong> Serial Port Interrupt enable bit.</li>
+                                        <li><strong class="text-slate-200">ET1 / ET0 (IE.3, IE.1):</strong> Timer 1 and Timer 0 overflow interrupt enable bits.</li>
+                                        <li><strong class="text-slate-200">EX1 / EX0 (IE.2, IE.0):</strong> External Interrupt 1 and 0 enable bits.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-900 space-y-2">
+                                    <strong class="text-white block border-b border-slate-900 pb-1.5">• IP (Interrupt Priority - Address B8H):</strong> 
+                                    Bit-addressable register used to assign a high (1) or low (0) priority level to each interrupt.
+                                    <ul class="space-y-1.5 mt-2 text-[11px] list-inside list-disc">
+                                        <li>A high-priority interrupt can nest inside (interrupt) a low-priority ISR execution block.</li>
+                                        <li>If two interrupts trigger at the exact same clock cycle, they are resolved by their hardwired priority: <br><strong class="text-cyan-400">RST &gt; INT0 &gt; TF0 &gt; INT1 &gt; TF1 &gt; Serial</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: TIME DELAY MATHEMATICS FOR VARIOUS 8051 CHIPS -->
+                <section id="sec-delays" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Time Delay Mathematics & Chip-Specific Clocks
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Generating precise time delays using software loops is a fundamental task in microcontroller programming. The delay period depends on the microcontroller's internal clock divider architecture and the crystal oscillator frequency ($XTAL$).
+                        </p>
+
+                        <!-- Clock Division architectures -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">6.1 Machine Cycle Architectures across 8051 Families</h3>
+                            <p class="text-xs text-slate-400">
+                                Different 8051 chips have different clock division factors. This changes how many oscillator clock periods make up a single machine cycle (instruction cycle):
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech">
+                                <div class="p-4 rounded-xl bg-slate-950 border border-slate-900">
+                                    <span class="text-cyan-400 font-bold block mb-1">STANDARD 8051 (12T)</span>
+                                    <p class="text-slate-400">1 Machine Cycle = **12 Clock Periods**</p>
+                                    <p class="text-slate-500 mt-2">Used in classic Intel 8051, AT89C51, and AT89S51.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-950 border border-slate-900">
+                                    <span class="text-purple-400 font-bold block mb-1">DALLAS SEMI (4T)</span>
+                                    <p class="text-slate-400">1 Machine Cycle = **4 Clock Periods**</p>
+                                    <p class="text-slate-500 mt-2">Used in high-speed Dallas/Maxim DS89C420 chips (executes 3x faster!).</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-950 border border-slate-900">
+                                    <span class="text-rose-400 font-bold block mb-1">MAXIM/SILABS (1T)</span>
+                                    <p class="text-slate-400">1 Machine Cycle = **1 Clock Period**</p>
+                                    <p class="text-slate-500 mt-2">Modern 8051 cores. Executes instructions up to 12x faster than standard chips.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instruction cycle counts -->
+                        <div class="space-y-3 border-t border-slate-800/80 pt-6">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider">6.2 Instruction Cycle Execution Benchmarks</h3>
+                            <p class="text-xs text-slate-400">
+                                Delay loops rely on instructions that take a known number of machine cycles. Below are execution cycles for common delay loop instructions:
+                            </p>
+                            <div class="overflow-x-auto bg-slate-950/80 p-4 rounded-xl border border-slate-900 text-xs font-mono-tech">
+                                <table class="w-full text-left text-slate-400 border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-slate-900 text-white font-bold">
+                                            <th class="py-1.5">Instruction</th>
+                                            <th class="py-1.5">Standard 12T Cycles</th>
+                                            <th class="py-1.5">Dallas 4T Cycles</th>
+                                            <th class="py-1.5">Maxim 1T Cycles</th>
+                                            <th class="py-1.5">Role in Delay Code</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-900/60 leading-relaxed text-slate-300">
+                                        <tr>
+                                            <td class="py-2 font-bold text-cyan-300">NOP</td>
+                                            <td class="py-2">1 Machine Cycle</td>
+                                            <td class="py-2">1 Machine Cycle</td>
+                                            <td class="py-2">1 Machine Cycle</td>
+                                            <td class="py-2">Waste time (no operation, just consumes cycles).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-bold text-cyan-300">MOV Rn, #value</td>
+                                            <td class="py-2">1 Machine Cycle</td>
+                                            <td class="py-2">2 Machine Cycles</td>
+                                            <td class="py-2">2 Machine Cycles</td>
+                                            <td class="py-2">Initialize loop counter variables.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-bold text-cyan-300">DJNZ Rn, target</td>
+                                            <td class="py-2">2 Machine Cycles</td>
+                                            <td class="py-2">4 Machine Cycles</td>
+                                            <td class="py-2">3 Machine Cycles</td>
+                                            <td class="py-2">Main loop branching instruction. Runs inside loops.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-bold text-cyan-300">LCALL / ACALL</td>
+                                            <td class="py-2">2 Machine Cycles</td>
+                                            <td class="py-2">4 Machine Cycles</td>
+                                            <td class="py-2">4 Machine Cycles</td>
+                                            <td class="py-2">Call the delay subroutine block (2 MCs overhead).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2 font-bold text-cyan-300">RET</td>
+                                            <td class="py-2">2 Machine Cycles</td>
+                                            <td class="py-2">4 Machine Cycles</td>
+                                            <td class="py-2">4 Machine Cycles</td>
+                                            <td class="py-2">Return back from the subroutine (2 MCs overhead).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Mathematical Proof equations -->
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400 border-t border-slate-800/80 pt-6">
+                            <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">6.3 Mathematical Delay Formulation Proofs:</span>
+                            <p>To calculate the exact execution time of a delay subroutine, we use: </p>
+                            <p class="text-center font-bold text-white">$$f_{\text{mc}} = \frac{XTAL}{T_{\text{ratio}}} \quad \text{and} \quad T_{\text{mc}} = \frac{1}{f_{\text{mc}}} = \frac{T_{\text{ratio}}}{XTAL}$$</p>
+                            
+                            <div class="space-y-3">
+                                <span class="text-white block font-bold">A. Single-Loop Subroutine Analysis:</span>
+                                <pre class="bg-slate-900 p-2.5 rounded text-amber-300 font-bold">
+; Subroutine overhead: LCALL [2 MC] + MOV [1 MC] + RET [2 MC] = 5 MCs
+DELAY_1:  MOV R0, #250     ; [1 MC]
+LOOP_1:   DJNZ R0, LOOP_1   ; [2 MCs] (runs 250 times)
+          RET               ; [2 MCs]</pre>
+                                <p>Total machine cycles ($MC$) required is: \(MC_{\text{total}} = 2\ (\text{LCALL}) + 1\ (\text{MOV}) + (250 \times 2)\ (\text{DJNZ}) + 2\ (\text{RET}) = 505\text{ cycles}\).</p>
+                                <p>For a standard 12T AT89C51 chip running with an \(11.0592\text{ MHz}\) crystal:</p>
+                                <p class="text-center font-bold text-white">$$T_{\text{mc}} = \frac{12}{11.0592\text{ MHz}} = 1.085\ \mu\text{s}$$</p>
+                                <p class="text-center font-bold text-cyan-400 text-sm">$$\text{Delay} = MC_{\text{total}} \times T_{\text{mc}} = 505 \times 1.085\ \mu\text{s} = 547.92\ \mu\text{s}$$</p>
+                            </div>
+                            
+                            <div class="space-y-3 border-t border-slate-900 pt-3">
+                                <span class="text-white block font-bold">B. Nested Double-Loop Subroutine Analysis:</span>
+                                <pre class="bg-slate-900 p-2.5 rounded text-amber-300 font-bold">
+; Double-loop structure:
+DELAY_2:  MOV R1, #100      ; [1 MC]
+L1:       MOV R0, #200      ; [1 MC] (runs R1 times)
+L2:       DJNZ R0, L2       ; [2 MCs] (runs R1 * R0 times)
+          DJNZ R1, L1       ; [2 MCs] (runs R1 times)
+          RET               ; [2 MCs]</pre>
+                                <p>Total machine cycles ($MC$) required is: \(MC_{\text{total}} = 2\ (\text{LCALL}) + 1\ (\text{MOV R1}) + [R_1 \times (1\ (\text{MOV R0}) + (R_0 \times 2)\ (\text{DJNZ R0}) + 2\ (\text{DJNZ R1}))] + 2\ (\text{RET})\).</p>
+                                <p class="text-center font-bold text-white">$$MC_{\text{total}} = 2 + 1 + [100 \times (1 + (200 \times 2) + 2)] + 2 = 5 + [100 \times 403] = 40,305\text{ cycles}$$</p>
+                                <p class="text-center font-bold text-cyan-400 text-sm">$$\text{Delay} = 40305 \times 1.085\ \mu\text{s} = 43.73\text{ ms}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-rose-500 bg-rose-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-rose-300 font-mono-tech font-bold">The Bicycle Gear Analogy 🚴⚙️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Clock division ratio (\(T_{\text{ratio}}\)) ko bicycle ke gear ratio ki tarah samjho:
+                                <br><br>
+                                • <strong class="text-white">Standard 8051 (12T Gear):</strong> Aapko padel (crystal clock) ko pura <strong class="text-white">12 baar ghoomana</strong> padta hai tab jaakar cycle ka wheel (Machine Cycle) ek baar poora ghoomta hai. Isme mechanical speed kam hoti hai aur delay lamba banta hai.
+                                <br><br>
+                                • <strong class="text-white">Modern 1T Core (Direct Drive):</strong> Aap padel ko <strong class="text-white">ek baar ghoomate ho</strong> aur wheel turant ek baar ghoom jata hai! 
+                                <br><br>
+                                Is high gear efficiency ki wajah se same crystal frequency (\(12\text{ MHz}\)) par modern 1T chips standard 12T chips se **12x faster** kaam karti hain. Isliye code likhte waqt target hardware chip select karna bohot zaroori hota hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: INTERACTIVE CLOCK & LOOP DELAY CALCULATOR SANDBOX -->
+                <section id="sec-sandbox" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Interactive 8051 Clock & Loop Delay Calculator
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech">
+                            Configure your hardware setup and loop counts below to calculate the generated time delay.
+                        </p>
+
+                        <!-- Parameters Config Inputs -->
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 font-mono-tech text-xs">
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">8051 Family Type</label>
+                                <select id="inputRatio" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400">
+                                    <option value="12" selected>Standard 8051 (12T)</option>
+                                    <option value="4">Dallas Semi DS89C420 (4T)</option>
+                                    <option value="1">Maxim/SiLabs High Speed (1T)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Crystal Frequency (XTAL)</label>
+                                <div class="flex gap-1">
+                                    <input id="inputXtal" type="number" value="11.0592" step="0.0001" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                                    <span class="p-1.5 bg-slate-950 border border-slate-800 text-slate-500 rounded text-[9px] flex items-center">MHz</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Outer Loop Count (R1)</label>
+                                <input id="inputR1" type="number" value="100" min="1" max="255" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Inner Loop Count (R0)</label>
+                                <input id="inputR0" type="number" value="200" min="1" max="255" class="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Interactive Delay Formula output -->
+                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900 font-mono-tech text-xs space-y-3">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED DELAY CALCULATION PROOF:</span>
+                            <div class="text-slate-400 space-y-2 leading-relaxed">
+                                <div>1. Single Machine Cycle Duration (\(T_{\text{mc}}\)):
+                                    <span class="text-slate-200 block font-bold">
+                                        $$T_{\text{mc}} = \frac{T_{\text{ratio}}}{XTAL} = \frac{\text{<span id="solRatioVal">12</span>}}{\text{<span id="solXtalVal">11.0592</span>}\text{ MHz}} = \text{<span id="solTmcOutput">1.085</span>}\ \mu\text{s}$$
+                                    </span>
+                                </div>
+                                <div class="border-t border-slate-900/80 pt-2">2. Loop Structure Machine Cycles (\(MC\)):
+                                    <p class="text-[10px] text-slate-500 mt-1">Nested loop code:</p>
+                                    <pre class="bg-slate-900/60 p-2 rounded text-amber-400 text-[10px] my-1">
+MOV R1, #R1         ; [1 MC]
+L1: MOV R0, #R0     ; [1 MC] (Executes R1 times)
+L2: DJNZ R0, L2     ; [2 MC] (Executes R1 * R0 times)
+    DJNZ R1, L1     ; [2 MC] (Executes R1 times)</pre>
+                                    <span class="text-slate-200 block font-bold">
+                                        $$MC = 1 + [R_1 \times (1 + (R_0 \times 2) + 2)] = 1 + [\text{<span id="solR1Val">100</span>} \times (3 + (\text{<span id="solR0Val">200</span>} \times 2))]$$
+                                        $$MC = \text{<span id="solMcOutput">40301</span>} \text{ total cycles}$$
+                                    </span>
+                                </div>
+                                <div class="border-t border-slate-900/80 pt-2">3. Total Calculated Time Delay:
+                                    <span class="text-emerald-400 block font-bold text-xs">
+                                        $$\text{Time Delay} = MC \times T_{\text{mc}} = \text{<span id="solMcRef">40301</span>} \times \text{<span id="solTmcRef">1.085</span>}\ \mu\text{s} = \text{<span id="solDelayOutput">43.73</span>}\text{ ms}$$
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 MPMC DETAILED WORKSPACE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit4exam.html" class="hover:underline text-amber-400 font-bold">NEXT: EXAM MODULES &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active address decoding calculator logic -->
+    <script>
+        // ==========================================
+        // 1. ADDRESSING MODES DATA & LOGIC
+        // ==========================================
+        const addressingModesData = {
+            immediate: {
+                title: "Immediate Addressing Mode",
+                symbol: "#Value",
+                syntax: "MOV A, #constant_value",
+                target: "Instruction Stream (Program ROM)",
+                desc: "The operand is a constant value provided directly in the instruction byte stream, rather than being fetched from a RAM address or register. A '#' symbol always precedes immediate data.",
+                examples: "MOV A, #25H      ; Load immediate hex value 25H to ACC\nMOV DPTR, #9000H ; Load 16-bit address 9000H into data pointer\nMOV R3, #45      ; Load decimal 45 into R3",
+                hinglishTitle: "Immediate Analogy 🍕📦",
+                hinglishDesc: "Isme data direct instruction ke andar hi likha hota hai. Jaise agar tum pizza order karte ho aur delivery agent direct tumhare hath me pizza dedeta hai (bina kisi cabinet ya fridge me dhoonde), yeh immediate delivery hai! '#' symbol compiler ko batata hai ki yeh value data hai, koi address nahi.",
+                activePaths: ['svg-path-immediate'],
+                activeBlocks: ['svg-block-acc', 'svg-block-rom']
+            },
+            register: {
+                title: "Register Addressing Mode",
+                symbol: "Rn Registers",
+                syntax: "MOV A, Rn",
+                target: "Register Bank (RAM 00H - 1FH)",
+                desc: "The source or destination operand resides in one of the active registers (R0 through R7) of the selected register bank, or registers A and B. Access is extremely fast since registers are directly part of the internal CPU hardware layout.",
+                examples: "MOV A, R1      ; Copy content of register R1 to ACC\nADD A, R5      ; Add R5 to ACC\nMOV R2, A      ; Copy ACC to R2",
+                hinglishTitle: "Register Analogy 🗃️⚡",
+                hinglishDesc: "Ghar me rakhi hui 'drawers' ki tarah R0-R7 ko samjho. Har drawer ke paas ek fixed label hai. Agar tum bolte ho 'R1 drawer se file nikal kar table (ACC) par rakh do', toh yeh Register addressing hai. Drawer bohot paas hone ke kaaran time bilkul nahi lagta.",
+                activePaths: ['svg-path-register'],
+                activeBlocks: ['svg-block-acc', 'svg-block-reg']
+            },
+            direct: {
+                title: "Direct Addressing Mode",
+                symbol: "Byte Address",
+                syntax: "MOV A, direct_address",
+                target: "Internal RAM / SFRs (00H - FFH)",
+                desc: "The 8-bit memory address of the operand is specified directly in the instruction. This mode allows access to all 128 bytes of internal RAM and all Special Function Registers (SFRs) like P1, TCON, SCON, etc.",
+                examples: "MOV A, 30H     ; Copy content of RAM address 30H to ACC\nMOV P1, A      ; Output ACC contents directly to Port 1 (address 90H)\nMOV 40H, R0    ; Copy R0 to RAM address 40H",
+                hinglishTitle: "Direct Analogy ✉️📮",
+                hinglishDesc: "Yeh postal code ya letter address ki tarah hai. Jab tum directly address likh dete ho ki 'RAM ke block number 30H se data le aao', toh CPU wahi jata hai aur data utha leta hai. Isme kisi intermediate pointer ya drawer ki help nahi chahiye hoti.",
+                activePaths: ['svg-path-direct'],
+                activeBlocks: ['svg-block-acc', 'svg-block-ram']
+            },
+            indirect: {
+                title: "Register Indirect Addressing Mode",
+                symbol: "@Ri Pointer",
+                syntax: "MOV A, @Ri",
+                target: "RAM addressed via pointer R0/R1",
+                desc: "A register acts as a pointer holding the physical memory address of the operand. Only registers R0 and R1 can be used as indirect pointers. Symbolised by '@' prefixed to R0/R1. Essential for writing loops to access array blocks in RAM.",
+                examples: "MOV R0, #30H   ; Load memory address 30H into R0 pointer\nMOV A, @R0     ; Copy data from address pointed by R0 (30H) to ACC\nMOV @R1, #00H  ; Clear RAM location pointed by R1 to 0",
+                hinglishTitle: "Indirect Analogy 🔑🔐",
+                hinglishDesc: "Yeh 'Treasure Hunt' game ki tarah hai! Tum R0 drawer open karte ho toh wahan direct sona (data) nahi milta, balki ek chitti milti hai jispar likha hota hai 'Address 30H par jao'. Tum us address par jaakar memory locker open karte ho aur data uthate ho. `@R0` pointer memory loop chalane me sabse zyada helpful hota hai.",
+                activePaths: ['svg-path-indirect-ptr', 'svg-path-indirect-data'],
+                activeBlocks: ['svg-block-acc', 'svg-block-reg', 'svg-block-ram']
+            },
+            indexed: {
+                title: "Indexed Addressing Mode",
+                symbol: "Base + Offset",
+                syntax: "MOVC A, @A+DPTR or MOVC A, @A+PC",
+                target: "Program ROM Code Memory (64KB space)",
+                desc: "Used strictly to read constant lookup tables stored in Program ROM. The absolute address is calculated as the sum of a base register (DPTR or PC) and an offset index stored in ACC. Uses instruction 'MOVC' (Move Code).",
+                examples: "MOV DPTR, #2000H ; Load base address of lookup table\nMOV A, #05H      ; Load table offset index (row index)\nMOVC A, @A+DPTR  ; Reads byte from ROM address 2005H into ACC",
+                hinglishTitle: "Indexed Analogy 📊🗺️",
+                hinglishDesc: "Iska matlab hai map ke coordinates. Pehle tum ek starting base landmark decide karte ho (DPTR = 2000H) aur fir bolte ho 'Main is landmark se 5 blocks aage jaunga' (A = 05H). CPU dono ko jodta hai aur relative address (2005H) se lookup table ka value read kar leta hai. Character displays ya math function values lookup karne me yeh best hai.",
+                activePaths: ['svg-path-indexed-acc', 'svg-path-indexed-rom', 'svg-path-indexed-data'],
+                activeBlocks: ['svg-block-acc', 'svg-block-rom', 'svg-block-add']
+            }
+        };
+
+        function changeAddressingMode(modeId) {
+            const data = addressingModesData[modeId];
+            if (!data) return;
+
+            // 1. Update text elements
+            document.getElementById('addr-mode-title').textContent = data.title;
+            document.getElementById('addr-mode-symbol').textContent = data.symbol;
+            document.getElementById('addr-syntax').textContent = data.syntax;
+            document.getElementById('addr-target').textContent = data.target;
+            document.getElementById('addr-desc').textContent = data.desc;
+            document.getElementById('addr-examples').textContent = data.examples;
+            document.getElementById('addr-hinglish-title').textContent = data.hinglishTitle;
+            document.getElementById('addr-hinglish-desc').textContent = data.hinglishDesc;
+            document.getElementById('addressing-diagram-title').textContent = `Data Flow: ${data.title}`;
+
+            // 2. Update active tab styling
+            const allTabs = ['immediate', 'register', 'direct', 'indirect', 'indexed'];
+            allTabs.forEach(tab => {
+                const el = document.getElementById(`tab-addr-${tab}`);
+                if (tab === modeId) {
+                    el.className = "px-4 py-2 text-xs font-mono-tech rounded-lg border border-cyan-500/20 bg-cyan-950/20 text-cyan-400 font-bold transition-all";
+                } else {
+                    el.className = "px-4 py-2 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 hover:bg-slate-850 transition-all";
+                }
+            });
+
+            // 3. Update SVG paths and blocks
+            const allPaths = [
+                'svg-path-immediate', 'svg-path-register', 'svg-path-direct', 
+                'svg-path-indirect-ptr', 'svg-path-indirect-data', 
+                'svg-path-indexed-acc', 'svg-path-indexed-rom', 'svg-path-indexed-data'
+            ];
+            const allBlocks = ['svg-block-acc', 'svg-block-reg', 'svg-block-ram', 'svg-block-rom', 'svg-block-add'];
+
+            // Dim everything first
+            allPaths.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('stroke', '#1e293b');
+                    el.setAttribute('stroke-width', '1');
+                    el.setAttribute('stroke-dasharray', '3,3');
+                }
+            });
+            allBlocks.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('stroke', '#1e293b');
+                    el.setAttribute('stroke-width', '1');
+                    el.setAttribute('fill', '#020617');
+                }
+            });
+
+            // Highlight active paths
+            data.activePaths.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('stroke', '#06b6d4');
+                    el.setAttribute('stroke-width', '2.5');
+                    el.setAttribute('stroke-dasharray', 'none');
+                }
+            });
+
+            // If indirect pointer line exists, keep its dashed configuration but change color
+            if (modeId === 'indirect') {
+                const ptrEl = document.getElementById('svg-path-indirect-ptr');
+                if (ptrEl) {
+                    ptrEl.setAttribute('stroke', '#8b5cf6');
+                    ptrEl.setAttribute('stroke-width', '2');
+                    ptrEl.setAttribute('stroke-dasharray', '2,2');
+                }
+            }
+
+            // Highlight active blocks
+            data.activeBlocks.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('stroke', '#06b6d4');
+                    el.setAttribute('stroke-width', '2');
+                    el.setAttribute('fill', 'rgba(6, 182, 212, 0.05)');
+                }
+            });
+        }
+
+
+        // ==========================================
+        // 2. BIT-ADDRESSABLE RAM & I/O MAPPINGS
+        // ==========================================
+        let selectedByte = '20H';
+        let selectedBit = 7;
+
+        const sfrBitNames = {
+            'P1': ['P1.7', 'P1.6', 'P1.5', 'P1.4', 'P1.3', 'P1.2', 'P1.1', 'P1.0'],
+            'TCON': ['TF1', 'TR1', 'TF0', 'TR0', 'IE1', 'IT1', 'IE0', 'IT0'],
+            'PSW': ['CY', 'AC', 'F0', 'RS1', 'RS0', 'OV', 'UD', 'P'],
+            'ACC': ['ACC.7', 'ACC.6', 'ACC.5', 'ACC.4', 'ACC.3', 'ACC.2', 'ACC.1', 'ACC.0']
+        };
+
+        const sfrBitDescriptions = {
+            'P1': [
+                "Input/Output general pin state for Port 1 Pin 7",
+                "Input/Output general pin state for Port 1 Pin 6",
+                "Input/Output general pin state for Port 1 Pin 5",
+                "Input/Output general pin state for Port 1 Pin 4",
+                "Input/Output general pin state for Port 1 Pin 3",
+                "Input/Output general pin state for Port 1 Pin 2",
+                "Input/Output general pin state for Port 1 Pin 1",
+                "Input/Output general pin state for Port 1 Pin 0"
+            ],
+            'TCON': [
+                "Timer 1 Overflow Flag (Hardware set on overflow, cleared by branching to ISR)",
+                "Timer 1 Run Control Bit (Software set to start timer, clear to stop)",
+                "Timer 0 Overflow Flag (Hardware set on overflow, cleared by branching to ISR)",
+                "Timer 0 Run Control Bit (Software set to start timer, clear to stop)",
+                "External Interrupt 1 Edge Flag (Hardware set on edge detection, cleared by entering ISR)",
+                "External Interrupt 1 Trigger Type Control (Set for falling-edge trigger, clear for low-level)",
+                "External Interrupt 0 Edge Flag (Hardware set on edge detection, cleared by entering ISR)",
+                "External Interrupt 0 Trigger Type Control (Set for falling-edge trigger, clear for low-level)"
+            ],
+            'PSW': [
+                "CY - Carry Flag (ALU arithmetic carry-out flag)",
+                "AC - Auxiliary Carry Flag (ALU decimal arithmetic half-carry flag)",
+                "F0 - User flag 0 available for general Boolean logic",
+                "RS1 - Register Bank select bit 1",
+                "RS0 - Register Bank select bit 0",
+                "OV - Overflow Flag (ALU signed arithmetic status flag)",
+                "UD - User flag available for general logic",
+                "P - Parity Flag (Hardware sets to 1 if Accumulator has odd number of ones, updated every cycle)"
+            ],
+            'ACC': [
+                "Accumulator Bit 7 (Sign bit during signed calculations)",
+                "Accumulator Bit 6",
+                "Accumulator Bit 5",
+                "Accumulator Bit 4",
+                "Accumulator Bit 3",
+                "Accumulator Bit 2",
+                "Accumulator Bit 1",
+                "Accumulator Bit 0"
+            ]
+        };
+
+        function getBitAddress(byte, bitIndex) {
+            // For RAM 20H-2FH
+            if (byte.endsWith('H') && byte.startsWith('2')) {
+                let byteVal = parseInt(byte.substring(0, 2), 16);
+                let startBit = (byteVal - 0x20) * 8;
+                let bitAddr = startBit + bitIndex;
+                return bitAddr.toString(16).toUpperCase() + 'H';
+            }
+            // For SFRs
+            let baseAddresses = { 'P1': 0x90, 'TCON': 0x88, 'PSW': 0xD0, 'ACC': 0xE0 };
+            if (baseAddresses[byte] !== undefined) {
+                let bitAddr = baseAddresses[byte] + bitIndex;
+                return bitAddr.toString(16).toUpperCase() + 'H';
+            }
+            return '??H';
+        }
+
+        function selectBitByte(byteName) {
+            selectedByte = byteName;
+            
+            // 1. Highlight active button in byte select grid
+            const ramBytes = ['20H', '21H', '22H', '23H', '24H', '25H', '26H', '2FH'];
+            const sfrBytes = ['P1', 'TCON', 'PSW', 'ACC'];
+            
+            [...ramBytes, ...sfrBytes].forEach(name => {
+                const btn = document.getElementById(`btn-byte-${name}`);
+                if (btn) {
+                    if (name === byteName) {
+                        btn.className = "p-1.5 rounded bg-cyan-950/40 border border-cyan-500/30 text-cyan-400 font-bold transition-all text-center";
+                    } else {
+                        btn.className = "p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all text-center";
+                    }
+                }
+            });
+
+            // 2. Update Byte description text
+            document.getElementById('bit-decoder-byte-name').textContent = byteName;
+            if (byteName.endsWith('H')) {
+                document.getElementById('bit-decoder-byte-desc').textContent = "RAM Space (128-bit area)";
+            } else {
+                document.getElementById('bit-decoder-byte-desc').textContent = "SFR registers control";
+            }
+
+            // 3. Update the 8 bit address cells row values
+            for (let i = 0; i < 8; i++) {
+                const hexEl = document.getElementById(`bit-addr-hex-${i}`);
+                if (hexEl) {
+                    hexEl.textContent = getBitAddress(byteName, i);
+                }
+            }
+
+            // Highlight Bit 7 as default selection
+            highlightBitCell(7);
+        }
+
+        function highlightBitCell(bitIndex) {
+            selectedBit = bitIndex;
+
+            // Update UI blocks style
+            for (let i = 0; i < 8; i++) {
+                const cell = document.getElementById(`bit-cell-${i}`);
+                if (cell) {
+                    if (i === bitIndex) {
+                        cell.className = "p-2.5 rounded bg-cyan-950/20 border border-cyan-500/30 text-cyan-400 font-bold transition-all flex flex-col items-center";
+                    } else {
+                        cell.className = "p-2.5 rounded bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 transition-all flex flex-col items-center";
+                    }
+                }
+            }
+
+            // Update details texts
+            const bitAddr = getBitAddress(selectedByte, bitIndex);
+            document.getElementById('active-bit-address').textContent = `Bit Address: ${bitAddr}`;
+
+            let denotation = "";
+            let app = "";
+            
+            if (selectedByte.endsWith('H')) {
+                denotation = `${selectedByte}.${bitIndex} (or absolute bit address ${bitAddr})`;
+                app = `General Boolean variable storage slot. You can read, clear, or toggle this single bit inside RAM block.`;
+            } else {
+                let nameList = sfrBitNames[selectedByte];
+                let descList = sfrBitDescriptions[selectedByte];
+                denotation = `${nameList[7 - bitIndex]} (${selectedByte}.${bitIndex})`;
+                app = descList[7 - bitIndex];
+            }
+
+            document.getElementById('bit-denotation').textContent = denotation;
+            document.getElementById('bit-app').textContent = app;
+
+            // Generate assembly examples
+            let pinName = selectedByte.endsWith('H') ? bitAddr : `${selectedByte}.${bitIndex}`;
+            let ins = `SETB ${pinName}     ; Set this bit to 1\nCLR  ${pinName}     ; Clear this bit to 0\nCPL  ${pinName}     ; Invert (complement) this bit\nJB   ${pinName}, LABEL_X ; Jump to LABEL_X if bit is 1`;
+            document.getElementById('bit-instructions').textContent = ins;
+        }
+
+
+        // ==========================================
+        // 3. INTERACTIVE SIGNED ALU CALCULATOR
+        // ==========================================
+        function solveSignedMath() {
+            const hexA = document.getElementById('aluOpA').value.trim();
+            const hexB = document.getElementById('aluOpB').value.trim();
+            const op = document.getElementById('aluOp').value;
+
+            // Parse values
+            let valA = parseInt(hexA, 16) || 0;
+            let valB = parseInt(hexB, 16) || 0;
+            valA &= 0xFF; // restrict to 8-bit
+            valB &= 0xFF;
+
+            document.getElementById('aluOpA').value = valA.toString(16).toUpperCase();
+            document.getElementById('aluOpB').value = valB.toString(16).toUpperCase();
+
+            // Signed decimal equivalents
+            let decA = valA > 127 ? valA - 256 : valA;
+            let decB = valB > 127 ? valB - 256 : valB;
+
+            // Perform ALU operation
+            let valRes = 0;
+            let cy = 0;
+            let ac = 0;
+            let ov = 0;
+            let explanation = "";
+
+            if (op === 'ADD') {
+                valRes = valA + valB;
+                
+                // Carry out of bit 7
+                if (valRes > 255) cy = 1;
+                
+                // Auxiliary Carry (from bit 3 to 4)
+                if (((valA & 0x0F) + (valB & 0x0F)) > 15) ac = 1;
+                
+                // Overflow (using carry XOR logic or signed limits)
+                // OV = carry_out_of_bit_6 XOR carry_out_of_bit_7
+                let bit6Sum = (valA & 0x7F) + (valB & 0x7F);
+                let carry6 = bit6Sum > 127 ? 1 : 0;
+                let carry7 = valRes > 255 ? 1 : 0;
+                ov = carry6 ^ carry7;
+
+                valRes &= 0xFF; // restrict result to 8 bits
+                let decRes = valRes > 127 ? valRes - 256 : valRes;
+
+                explanation = `ADD arithmetic math: Dec ${decA} + Dec ${decB} = Dec ${decA + decB}. `;
+                if (ov) {
+                    explanation += `Signed overflow (OV = 1) triggered because ${decA + decB} exceeds boundaries of 8-bit signed representations (-128 to +127).`;
+                } else {
+                    explanation += `Result fits safely inside signed range, OV flag remains 0.`;
+                }
+            } else {
+                // SUBB (A - B - CY) - assuming CY_in = 0 for basic display
+                valRes = valA - valB;
+                
+                // Borrow (CY)
+                if (valA < valB) cy = 1;
+                
+                // Auxiliary Borrow (AC)
+                if ((valA & 0x0F) < (valB & 0x0F)) ac = 1;
+
+                // Overflow flag
+                // For subtraction, OV is set if operands have different signs, 
+                // and the result sign differs from operand A's sign.
+                let signA = valA >> 7;
+                let signB = valB >> 7;
+                let signRes = (valRes & 0x80) >> 7;
+                if (signA !== signB && signRes !== signA) ov = 1;
+
+                valRes = (valRes + 256) & 0xFF;
+                let decRes = valRes > 127 ? valRes - 256 : valRes;
+
+                explanation = `SUBB arithmetic math: Dec ${decA} - Dec ${decB} = Dec ${decA - decB}. `;
+                if (ov) {
+                    explanation += `Signed overflow (OV = 1) triggered because result exceeds boundaries of 8-bit signed representations (-128 to +127).`;
+                } else {
+                    explanation += `Result fits safely inside signed range, OV flag remains 0.`;
+                }
+            }
+
+            // Update UI elements
+            document.getElementById('calcA-hex').textContent = valA.toString(16).toUpperCase() + 'H';
+            document.getElementById('calcB-hex').textContent = valB.toString(16).toUpperCase() + 'H';
+            document.getElementById('calcRes-hex').textContent = valRes.toString(16).toUpperCase() + 'H';
+
+            document.getElementById('calcA-bin').textContent = valA.toString(2).padStart(8, '0');
+            document.getElementById('calcB-bin').textContent = valB.toString(2).padStart(8, '0');
+            document.getElementById('calcRes-bin').textContent = valRes.toString(2).padStart(8, '0');
+
+            document.getElementById('calcA-dec').textContent = (decA >= 0 ? '+' : '') + decA;
+            document.getElementById('calcB-dec').textContent = (decB >= 0 ? '+' : '') + decB;
+            
+            let decRes = valRes > 127 ? valRes - 256 : valRes;
+            document.getElementById('calcRes-dec').textContent = (decRes >= 0 ? '+' : '') + decRes;
+
+            // Flags UI
+            const cyEl = document.getElementById('flag-cy');
+            const acEl = document.getElementById('flag-ac');
+            const ovEl = document.getElementById('flag-ov');
+
+            cyEl.textContent = cy;
+            acEl.textContent = ac;
+            ovEl.textContent = ov;
+
+            cyEl.className = cy ? "text-xs font-extrabold text-cyan-400" : "text-xs font-extrabold text-slate-500";
+            acEl.className = ac ? "text-xs font-extrabold text-purple-400" : "text-xs font-extrabold text-slate-500";
+            ovEl.className = ov ? "text-xs font-extrabold text-rose-500 animate-pulse" : "text-xs font-extrabold text-slate-500";
+
+            document.getElementById('alu-math-explanation').textContent = explanation;
+        }
+
+        // Attach event listeners to ALU inputs
+        ['aluOpA', 'aluOpB', 'aluOp'].forEach(id => {
+            document.getElementById(id).addEventListener('input', solveSignedMath);
+            document.getElementById(id).addEventListener('change', solveSignedMath);
+        });
+
+
+        // ==========================================
+        // 4. ACCUMULATOR ROTATE INSTRUCTION SHIFTER
+        // ==========================================
+        let rotateAcc = 0xCA; // 11001010
+        let rotateCy = 0;
+
+        function updateRotateUI() {
+            // Update carry box
+            const cyBox = document.getElementById('rotate-cy-box');
+            cyBox.textContent = rotateCy;
+            if (rotateCy) {
+                cyBox.className = "w-8 h-8 rounded border border-cyan-500/30 bg-cyan-950/10 text-cyan-400 font-bold flex items-center justify-center text-sm transition-all";
+            } else {
+                cyBox.className = "w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-500 font-bold flex items-center justify-center text-sm transition-all";
+            }
+
+            // Update accumulator bit cells
+            for (let i = 0; i < 8; i++) {
+                const bitVal = (rotateAcc >> i) & 1;
+                const cell = document.getElementById(`rot-bit-${i}`);
+                if (cell) {
+                    cell.querySelector('span.font-bold').textContent = bitVal;
+                    if (bitVal) {
+                        cell.className = "w-8 h-8 rounded border border-cyan-500/30 bg-cyan-950/10 text-cyan-400 font-bold flex flex-col items-center justify-center text-xs transition-all";
+                    } else {
+                        cell.className = "w-8 h-8 rounded border border-slate-800 bg-slate-900 text-slate-400 flex flex-col items-center justify-center text-xs transition-all";
+                    }
+                }
+            }
+        }
+
+        function stepRotateShift() {
+            const mode = document.getElementById('rotateMode').value;
+            let explanation = "";
+
+            if (mode === 'RL') {
+                let bit7 = (rotateAcc & 0x80) >> 7;
+                rotateAcc = ((rotateAcc << 1) | bit7) & 0xFF;
+                explanation = `RL A (Rotate Left): Bit 7 (${bit7}) shifted around to become Bit 0. No carry flags were affected.`;
+            } else if (mode === 'RLC') {
+                let bit7 = (rotateAcc & 0x80) >> 7;
+                let oldCy = rotateCy;
+                rotateCy = bit7;
+                rotateAcc = ((rotateAcc << 1) | oldCy) & 0xFF;
+                explanation = `RLC A (Rotate Left via CY): Bit 7 (${bit7}) went into Carry flag. Old Carry (${oldCy}) shifted into Bit 0.`;
+            } else if (mode === 'RR') {
+                let bit0 = rotateAcc & 1;
+                rotateAcc = ((rotateAcc >> 1) | (bit0 << 7)) & 0xFF;
+                explanation = `RR A (Rotate Right): Bit 0 (${bit0}) shifted around to become Bit 7. No carry flags were affected.`;
+            } else if (mode === 'RRC') {
+                let bit0 = rotateAcc & 1;
+                let oldCy = rotateCy;
+                rotateCy = bit0;
+                rotateAcc = ((rotateAcc >> 1) | (oldCy << 7)) & 0xFF;
+                explanation = `RRC A (Rotate Right via CY): Bit 0 (${bit0}) went into Carry flag. Old Carry (${oldCy}) shifted into Bit 7.`;
+            } else if (mode === 'SWAP') {
+                let lowerNibble = rotateAcc & 0x0F;
+                let upperNibble = (rotateAcc & 0xF0) >> 4;
+                rotateAcc = (lowerNibble << 4) | upperNibble;
+                explanation = `SWAP A (Swap Nibbles): Swapped lower nibble (${lowerNibble.toString(2).padStart(4,'0')}) and upper nibble (${upperNibble.toString(2).padStart(4,'0')}).`;
+            }
+
+            updateRotateUI();
+            document.getElementById('rotate-explanation').textContent = explanation;
+        }
+
+
+        // ==========================================
+        // 5. INTERRUPT SOURCE EXPLORER
+        // ==========================================
+        const interruptsData = {
+            reset: {
+                title: "System Reset (RST)",
+                vector: "Vector: 0000H",
+                flag: "None (Direct hardware Pin 9 signal)",
+                trigger: "High logic state input on RST pin for at least 2 machine cycles",
+                enable: "Enabled by default (Cannot be software disabled)",
+                priority: "Highest fixed priority",
+                desc: "Clears all internal CPU registers (PC reloaded with 0000H, SP reset to 07H, Port registers set to FFH). This initializes the microcontroller hardware parameters immediately.",
+                hinglish: "System Reset is like your computer's power switch restart. Jaise hi RST pin par voltage high hota hai, CPU apna sara kaam chhodkar, registers ko empty karta hai, stack pointer ko reset (07H) karta hai, aur program memory ke ekdum starting location (0000H) se code ko execute karna shuru kar deta hai."
+            },
+            int0: {
+                title: "External Interrupt 0 (INT0)",
+                vector: "Vector: 0003H",
+                flag: "IE0 (in TCON.1 register bit)",
+                trigger: "Low level logic state or falling-edge signal on Pin 12 (P3.2)",
+                enable: "EX0 (IE.0 register bit) & EA (IE.7 global)",
+                priority: "PX0 (IP.0 register bit)",
+                desc: "Triggered by external peripherals like sensors or input keys. If configured as edge-triggered (IT0 = 1 in TCON), the IE0 flag is automatically cleared by hardware when control branches to the ISR.",
+                hinglish: "External Interrupt 0 (\(\overline{\text{INT0}}\)) pin P3.2 par connect hota hai. Jab pin par trigger falling edge ya low level signal aata hai, CPU current program rok kar address 0003H par branch kar jata hai jahan sensor alert handle karne ka program likha hota hai."
+            },
+            tf0: {
+                title: "Timer 0 Overflow Interrupt (TF0)",
+                vector: "Vector: 000BH",
+                flag: "TF0 (in TCON.5 register bit)",
+                trigger: "Timer/Counter 0 register overflow (from FFFFH back to 0000H)",
+                enable: "ET0 (IE.1 register bit) & EA (IE.7 global)",
+                priority: "PT0 (IP.1 register bit)",
+                desc: "Triggered when Timer 0 count overflows. Hardware automatically clears the TF0 status flag once the CPU jumps to the Timer 0 ISR.",
+                hinglish: "Timer 0 counts blocks. Jab Timer 0 counter overflow hokar maximum (FFFFH) se reset hokar 0000H par aata hai, toh TF0 interrupt flag 1 ho jata hai. CPU direct 000BH address par jaakar Timer overflow handling run karta hai."
+            },
+            int1: {
+                title: "External Interrupt 1 (INT1)",
+                vector: "Vector: 0013H",
+                flag: "IE1 (in TCON.3 register bit)",
+                trigger: "Low level logic state or falling-edge signal on Pin 13 (P3.3)",
+                enable: "EX1 (IE.2 register bit) & EA (IE.7 global)",
+                priority: "PX1 (IP.2 register bit)",
+                desc: "Operating exactly like External Interrupt 0, but mapped to pin P3.3. Used for secondary external sensor events.",
+                hinglish: "INT1 pin P3.3 par mapped hai. Iska control logic aur edge/level decoding INT0 ki tarah hi hota hai, bus iska absolute execution branch address 0013H hai."
+            },
+            tf1: {
+                title: "Timer 1 Overflow Interrupt (TF1)",
+                vector: "Vector: 001BH",
+                flag: "TF1 (in TCON.7 register bit)",
+                trigger: "Timer/Counter 1 register overflow (from FFFFH back to 0000H)",
+                enable: "ET1 (IE.3 register bit) & EA (IE.7 global)",
+                priority: "PT1 (IP.3 register bit)",
+                desc: "Triggered when Timer 1 count overflows. Used commonly for Baud Rate generation and timing delays.",
+                hinglish: "Timer 1 ka counts limits jab complete ho jati hai, toh TF1 status register set hokar interrupt vector 001BH par code jump kara deta hai."
+            },
+            serial: {
+                title: "Serial Port Interrupt (RI/TI)",
+                vector: "Vector: 0023H",
+                flag: "RI (Receive Interrupt) / TI (Transmit Interrupt) in SCON",
+                trigger: "Completion of 8-bit serial byte receive or transmit cycle",
+                enable: "ES (IE.4 register bit) & EA (IE.7 global)",
+                priority: "PS (IP.4 register bit)",
+                desc: "Must be cleared by software inside the ISR! The CPU does not clear RI or TI automatically since the ISR code needs to query which flag caused the interrupt.",
+                hinglish: "Serial communication interrupt vector 0023H par branch karta hai. Sabse important baat: Is interrupt ka status flag (RI ya TI) CPU automatically clear nahi karta. Programmer ko software me manually `<code class='text-cyan-300'>CLR RI</code>` ya `<code class='text-cyan-300'>CLR TI</code>` likhna padta hai, taaki CPU ko pata chale ki data read ho chuka hai."
+            }
+        };
+
+        function selectIntSource(id) {
+            const data = interruptsData[id];
+            if (!data) return;
+
+            // 1. Update text elements
+            document.getElementById('int-title').textContent = data.title;
+            document.getElementById('int-vector').textContent = data.vector;
+            document.getElementById('int-flag').textContent = data.flag;
+            document.getElementById('int-trigger').textContent = data.trigger;
+            document.getElementById('int-enable').textContent = data.enable;
+            document.getElementById('int-priority').textContent = data.priority;
+            document.getElementById('int-desc').textContent = data.desc;
+            document.getElementById('int-hinglish').innerHTML = data.hinglish;
+
+            // 2. Update active button classes
+            const allInts = ['reset', 'int0', 'tf0', 'int1', 'tf1', 'serial'];
+            allInts.forEach(name => {
+                const btn = document.getElementById(`btn-int-${name}`);
+                if (btn) {
+                    if (name === id) {
+                        if (name === 'reset') {
+                            btn.className = "w-full text-left p-2.5 rounded border border-rose-500/30 bg-rose-950/20 text-rose-400 font-bold transition-all flex justify-between";
+                        } else {
+                            btn.className = "w-full text-left p-2.5 rounded border border-cyan-500/30 bg-cyan-950/20 text-cyan-400 font-bold transition-all flex justify-between";
+                        }
+                    } else {
+                        btn.className = "w-full text-left p-2.5 rounded border border-slate-800 bg-slate-900 text-slate-400 hover:text-cyan-300 transition-all flex justify-between";
+                    }
+                }
+            });
+        }
+
+
+        // ==========================================
+        // 6. TIME DELAY SANDBOX CALCULATOR (Section 7.0)
+        // ==========================================
+        function solveDelayMath() {
+            // Select elements
+            const ratioEl = document.getElementById('inputRatio');
+            const xtalEl = document.getElementById('inputXtal');
+            const r1El = document.getElementById('inputR1');
+            const r0El = document.getElementById('inputR0');
+
+            const solRatioVal = document.getElementById('solRatioVal');
+            const solXtalVal = document.getElementById('solXtalVal');
+            const solTmcOutput = document.getElementById('solTmcOutput');
+
+            const solR1Val = document.getElementById('solR1Val');
+            const solR0Val = document.getElementById('solR0Val');
+            const solMcOutput = document.getElementById('solMcOutput');
+
+            const solMcRef = document.getElementById('solMcRef');
+            const solTmcRef = document.getElementById('solTmcRef');
+            const solDelayOutput = document.getElementById('solDelayOutput');
+
+            // Parse values
+            let ratio = parseInt(ratioEl.value) || 12;
+            let xtal = parseFloat(xtalEl.value) || 11.0592;
+            let r1 = parseInt(r1El.value) || 100;
+            let r0 = parseInt(r0El.value) || 200;
+
+            // Restrict inputs bounds safely
+            r1 = Math.min(255, Math.max(1, r1));
+            r0 = Math.min(255, Math.max(1, r0));
+            r1El.value = r1;
+            r0El.value = r0;
+
+            // Compute single machine cycle duration (microseconds)
+            let tmc = ratio / xtal;
+            
+            // Calculate total machine cycles for nested loops:
+            // MC = 2 (LCALL) + 1 (MOV R1) + R1 * (1 (MOV R0) + 2*R0 (DJNZ R0) + 2 (DJNZ R1)) + 2 (RET)
+            // MC = 5 + R1 * (3 + 2*R0)
+            let mc = 5 + r1 * (3 + 2 * r0);
+
+            // Compute total time delay
+            let totalDelay = mc * tmc; // in microseconds
+            let displayDelay = "";
+
+            if (totalDelay >= 1000) {
+                displayDelay = (totalDelay / 1000).toFixed(3) + " ms";
+            } else {
+                displayDelay = totalDelay.toFixed(2) + " μs";
+            }
+
+            // Update UI elements
+            solRatioVal.textContent = ratio;
+            solXtalVal.textContent = xtal.toFixed(4);
+            solTmcOutput.textContent = tmc.toFixed(3);
+
+            solR1Val.textContent = r1;
+            solR0Val.textContent = r0;
+            solMcOutput.textContent = mc.toLocaleString();
+
+            solMcRef.textContent = mc.toLocaleString();
+            solTmcRef.textContent = tmc.toFixed(3);
+            solDelayOutput.textContent = displayDelay;
+
+            // Force MathJax to update math formatting safely
+            MathJax.typesetPromise();
+        }
+
+        // Attach event listeners to delay calculator inputs
+        ['inputRatio', 'inputXtal', 'inputR1', 'inputR0'].forEach(id => {
+            document.getElementById(id).addEventListener('input', solveDelayMath);
+        });
+
+        // Initialize math calculations and other modules on launch
+        window.onload = function() {
+            solveDelayMath();
+            changeAddressingMode('immediate');
+            selectBitByte('20H');
+            solveSignedMath();
+            updateRotateUI();
+            selectIntSource('int0');
+        }
+    </script>
+</body>
+</html>

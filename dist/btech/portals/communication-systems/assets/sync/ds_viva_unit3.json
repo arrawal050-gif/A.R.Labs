@@ -1,0 +1,146 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What is the Stack Abstract Data Type (ADT) and why is it categorized as a LIFO structure?",
+    "start_ms": 0,
+    "end_ms": 7752
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: A **Stack** is a linear data structure that operates strictly on the **LIFO (Last minus In minus First minus Out)** principle. As an **Abstract Data Type (ADT)**, it defines a logical representation of a sequential container characterized by its behaviors and operations, independent of any concrete storage implementation. The core mathematical operations specified by the Stack ADT are: push(x): Inserts element x at the top boundary. pop(): Removes and returns the element at the top boundary. peek() or top(): Returns the element at the top without removing it. isEmpty(): Returns boolean true if stack is empty, else false. It is a LIFO pipeline because elements are added and removed from a single point (the TOP), ensuring the most recently added item is processed first. Hinglish Concept: Stack ko samajhne ke liye ek ke upar ek rakhi clean plates ki dheri (pile of plates) ka socho. Sabse naya plate sabse upar rakha jata hai (`push`) aur uthate waqt bhi sabse upar wala plate sabse pehle uthaya jata hai (`pop`). Isliye ise **LIFO (Last In First Out)** kehte hain—jo aakhiri mein aaya, woh pehle gaya!",
+    "start_ms": 8752,
+    "end_ms": 85360
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Define Stack Overflow and Stack Underflow with their exact boundary check conditions.",
+    "start_ms": 86860,
+    "end_ms": 93244
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: These conditions represent boundary violations during stack mutations: Stack Overflow: Occurs when you attempt to insert (push) a new element, but the stack has already consumed its maximum allocated space. In a static array implementation of size `MAX`: if (top equals equals MAX minus 1) over over Stack Overflow Condition Stack Underflow: Occurs when you attempt to remove (pop) or read (peek) an element from a stack that contains zero active elements. In a 0 minus indexed array implementation where `top` is initialized to ` minus 1`: if (top equals equals minus 1) over over Stack Underflow Condition Hinglish Concept: **Overflow** tab hota hai jab dabbi (array) full ho chuki ho aur aap zabardasti aur data push kar rahe ho. **Underflow** tab hota hai jab stack bilkul khali ho (`top equals equals minus 1`) aur aap usme se data nikalne (`pop`) ki koshish kar rahe ho.",
+    "start_ms": 94244,
+    "end_ms": 156932
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Contrast Array Representation and Linked List Representation of a Stack.",
+    "start_ms": 158432,
+    "end_ms": 164624
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: The comparative parameters are: Memory Allocation: Array allocation is static (compile minus time sized), allocating contiguous blocks. Linked list allocation is dynamic (allocated on heap during runtime on minus demand). Time Complexity: Push and Pop operations are O(1) in both representations. Memory Overhead: Arrays have zero pointer overhead. Linked lists require additional memory per node to store reference links (4 over 8 bytes pointer per node). Overflow Limits: Array representation has a fixed `MAX` size limit. Linked representation has no fixed ceiling and only overflows if the heap runs out of RAM. Hinglish Concept: Array wala stack compile time pe fix size ka banta hai, isliye agar use na karein toh space waste hoti hai. Linked list wala stack dynamic heap memory se space leta hai, toh memory wastage nahi hoti. Par isme har data ke saath aane minus jane ka link address (pointer) rakhna padta hai jo additional space leta hai.",
+    "start_ms": 165624,
+    "end_ms": 233496
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What is the role of the Activation Stack (Call Stack) during recursive executions?",
+    "start_ms": 234996,
+    "end_ms": 241644
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Recursion is mathematically supported by the system's **Call Stack** (Activation Stack). Whenever a recursive function calls itself, execution of the current scope is suspended, and the operating system pushes an **Activation Record (Stack Frame)** onto the stack. This frame stores: Function parameter arguments. Local variables inside the scope. The return address (to resume execution in the calling scope). When the recursion hits its base case, stack frames are popped in LIFO order, restoring local variables and passing calculations back up the chain. If base cases are missing, recursion triggers infinite calls, saturating stack space and leading to a runtime **Stack Overflow** crash. Hinglish Concept: Jab function khud ko call karta hai toh compiler purana state bhoolta nahi hai. Woh har call ke parameters, local variables aur return point ko Stack frame me save kar leta hai. Jab aakhir me termination condition (base case) true hoti hai, toh stack se ek minus ek karke states pop (restore) hoti hain.",
+    "start_ms": 242644,
+    "end_ms": 312652
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is Polish Notation, and why is Postfix preferred by compiler parsing engines?",
+    "start_ms": 314152,
+    "end_ms": 321352
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: **Polish Notation** (Prefix) and **Reverse Polish Notation** (Postfix) are notations where operators precede or follow operands, respectively. In standard **Infix** notation (A plus B times C), parentheses are required to force execution sequences, and operators have precedence rules. Compilers convert infix expressions to **Postfix** format (A \\ B \\ C \\ times \\ plus ) because: It completely eliminates operator precedence checks during parsing. It operates without parentheses, eliminating nested checks. It is easily evaluated in a single linear pass using a simple Stack. Hinglish Concept: Compilers ko brackets aur operator precedence (DMAS rule) check karne me heavy processing karni padti hai. Postfix format (jaise `A B C * plus `) me brackets ki jarurat hi nahi padti. Isko scan karte waqt left minus to minus right bina confusion stack se instant calculate kiya ja sakta hai.",
+    "start_ms": 322352,
+    "end_ms": 388352
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: Trace step minus by minus step the conversion of infix expression A plus B * C minus D to postfix.",
+    "start_ms": 389852,
+    "end_ms": 399044
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: We scan the infix expression from left to right: Scan `A` (Operand) \\to Output: `A` Scan ` plus ` (Operator) \\to Push to Stack. Stack: ` [ plus ] ` Scan `B` (Operand) \\to Output: `A B` Scan `*` (Operator). Since `*` has higher precedence than ` plus ` (top of stack), push `*`. Stack: ` [ plus , * ] ` Scan `C` (Operand) \\to Output: `A B C` Scan ` minus ` (Operator). Since ` minus ` has lower precedence than `*` and equal to ` plus `, pop `*` and ` plus ` to output, then push ` minus `. Output: `A B C * plus `, Stack: ` [ minus ] ` Scan `D` (Operand) \\to Output: `A B C * plus D` End of Expression: Pop remaining stack operators to output. Output: `A B C * plus D minus ` Final Postfix String: A B C * plus D minus Hinglish Concept: Infix se postfix conversion me high power operators (jaise `*`) low power (jaise ` plus `) ke upar stack me baith sakte hain. Par jab doosra low power operator (` minus `) aayega, toh stack me pehle se baitha high power pop hokar output output stream me chala jata hai.",
+    "start_ms": 400044,
+    "end_ms": 484068
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: Explain the recursive algorithm to solve the Tower of Hanoi, and its time over space complexity.",
+    "start_ms": 485568,
+    "end_ms": 493056
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: To move N disks from source peg A to destination peg C using auxiliary peg B: Move top N minus 1 disks recursively from A to B using C. Move the remaining largest disk directly from A to C. Move the N minus 1 disks recursively from B to C using A. minus **Time Complexity:** Governed by recurrence relation T(N) equals 2T(N minus 1) plus 1, resolving to Big O(2 raised to the power of N) (exponential runtime). minus **Space Complexity:** Determined by maximum recursion call stack depth: Big O(N) auxiliary space. Hinglish Concept: Rule hai ki badi disk choti ke upar nahi aayegi. Iska algorithm bahut simple hai: pehle top ke `n minus 1` disks ko source `A` se helper `B` par shift karo, fir direct sabse badi disk ko destination `C` par set kar do, aur aakhir me un `n minus 1` disks ko helper `B` se destination `C` par transfer kar do. Complexity iski 2 raised to the power of N minus 1 movements hoti hai.",
+    "start_ms": 494056,
+    "end_ms": 563152
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: Differentiate between Tail, Non minus Tail, and Tree Recursion. Which is optimal?",
+    "start_ms": 564652,
+    "end_ms": 571900
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: Tail Recursion: The recursive call is the absolute last statement executed. Compiler optimizations like **Tail Call Optimization (TCO)** can reuse the current activation frame instead of creating a new one, reducing stack space to Big O(1). Non minus Tail Recursion: The calling function performs calculations (like multiplication) after the recursive call returns. Stack frames must be held until all nested calls resolve. Tree Recursion: The function body initiates multiple recursive calls (e.g. Fibonacci sequence `fib(n minus 1) plus fib(n minus 2)`), causing exponential growth of stack frames. Hinglish Concept: **Tail Recursion** sabse efficient hai kyuki recursive call ke baad koi calculation baaki nahi rehti, jisse compiler stack space reuse kar leta hai. **Non minus Tail** me pending calculation hone se stack bharta hai, aur **Tree Recursion** me toh call tree branches ban jati hain jo memory ke liye heavy hoti hai.",
+    "start_ms": 572900,
+    "end_ms": 636932
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is the Queue ADT and explain the FIFO pipeline.",
+    "start_ms": 638432,
+    "end_ms": 643520
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: A **Queue** is a linear data structure that functions on the **FIFO (First minus In minus First minus Out)** principle. Elements are inserted at one boundary, called the **Rear** or tail, and removed from the opposite boundary, called the **Front** or head. Core Queue ADT operations: enqueue(x): Inserts element x at the Rear. dequeue(): Removes and returns the element at the Front. isEmpty(): Checks if queue is empty. isFull(): Checks if queue has hit maximum array capacity. Hinglish Concept: Queue ek ticket line ki tarah hai. Jo banda pehle line me aaya (First In), use pehle ticket milegi aur woh pehle exit karega (First Out). Naya data humesha tail (`Rear`) se join karega, aur process start (`Front`) se hoga.",
+    "start_ms": 644520,
+    "end_ms": 695496
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: Explain the limitation of a Linear Queue in an array. How does a Circular Queue resolve it?",
+    "start_ms": 696996,
+    "end_ms": 704052
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: minus **Limitation:** In a simple linear queue using a static array, dequeue operations increment the `Front` pointer, meaning empty slots at lower indices are abandoned. Once the `Rear` pointer reaches the end index (`Rear equals equals MAX minus 1`), the queue reports it is **Full**, even if many empty slots exist at the front, leading to memory waste. minus **Solution:** A **Circular Queue** treats the array buffer as a circular circle where the last index wraps around to the first. Pointers advance using **Modulo Arithmetic**: Rear equals (Rear plus 1) % MAX; over over Enqueue wrap minus around pointer mutation Front equals (Front plus 1) % MAX; over over Dequeue wrap minus around pointer mutation This allows reuse of vacated memory spaces. Hinglish Concept: Linear Queue me element delete karne par `Front` aage badh jata hai, aur peeche khali hui space waste ho jati hai kyuki `Rear` piche wapas nahi aa sakta. Circular Queue isko gol loop me badal deta hai. Modulo arithmetic `%` ki help se pointer end se seedhe wapas first index par jump kar jata hai.",
+    "start_ms": 705052,
+    "end_ms": 779068
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: What is a Deque? Distinguish between Input minus Restricted and Output minus Restricted Deques.",
+    "start_ms": 780568,
+    "end_ms": 788344
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: A **Double minus Ended Queue (Deque)** is a generalization of a queue where insertion and deletion operations can happen at both Front and Rear boundaries. Depending on operational restrictions, it is classified as: Input minus Restricted Deque: Insertions are restricted to only one end (Rear), but deletions can occur at both Front and Rear. Output minus Restricted Deque: Deletions are restricted to only one end (Front), but insertions can occur at both Front and Rear. Hinglish Concept: Deque (Double Ended Queue) me dono side se entry aur exit open hoti hai. • **Input minus Restricted:** Naya data sirf ek hi side se ghusega, par exit dono gate se ho sakta hai. • **Output minus Restricted:** Exit sirf front se hoga, par data insert dono side se ho sakta hai.",
+    "start_ms": 789344,
+    "end_ms": 845312
+  },
+  {
+    "element_id": "q12",
+    "text": "Question 12: What is a Priority Queue, and how does it bypass the standard FIFO pipeline?",
+    "start_ms": 846812,
+    "end_ms": 853196
+  },
+  {
+    "element_id": "a12",
+    "text": "Answer: A **Priority Queue** is a collection of elements where each element has an assigned **priority value**. The retrieval pattern overrides standard FIFO order: Elements with higher priority are dequeued before elements with lower priority. If elements share the same priority, they are processed in standard FIFO order. It is usually implemented using **Binary Heaps** (Min minus Heap or Max minus Heap) to maintain optimal lookup and deletion times of Big O(\\log N). Hinglish Concept: Yeh aisi queue hai jahan line me lagne ka time nahi balki priority matter karti hai. Jis patient ki priority sabse high hogi (jaise ICU emergency), use line break karke pehle bulaya jayega, bhale hi woh pehle aaya ho ya baad me.",
+    "start_ms": 854196,
+    "end_ms": 902052
+  }
+]

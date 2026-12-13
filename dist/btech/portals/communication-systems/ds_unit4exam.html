@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit IV: Trees & Graphs Exam Workspace
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank, Tree Balancing, & MST Solvers.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit4detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">EXAM READY</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">BST Deletion (Case 3 Trap):</strong> When deleting a node with two children, many students just delete it and try to patch the children arbitrarily. This is a fatal logical error. You must replace the target node with either its **Inorder Successor** (smallest in right subtree) or **Inorder Predecessor** (largest in left subtree), and then delete that successor/predecessor node.</li>
+                    <li><strong class="text-rose-300">Swapping General-to-Binary Conversion Pointers:</strong> When converting a General Tree using the Left-Child Right-Sibling (LCRS) algorithm, remember that the **left pointer** always points to the *first child*, and the **right pointer** points to the *immediate sibling*. Swapping these mappings will result in a completely incorrect binary representation.</li>
+                    <li><strong class="text-rose-300">Kruskal's Cycle Detection:</strong> In Kruskal's algorithm, always sort *all* edges in ascending order first. When selecting edges, you must check for **cycles**. If adding an edge connects two vertices that are already in the same connected component, you must reject it.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Binary Tree Classifications & LCRS (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Classify the types of Binary Trees. Explain the Left-Child Right-Sibling (LCRS) algorithm to convert a General Tree to a Binary Tree.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>1. Binary Tree Classifications:</strong></p>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs text-slate-400 font-mono-tech">
+                        <li><strong class="text-white">Full Binary Tree:</strong> Every node other than leaves has exactly 0 or 2 children. No node contains a single child.</li>
+                        <li><strong class="text-white">Complete Binary Tree:</strong> All levels are completely filled except possibly the last, which must be filled progressively from left to right.</li>
+                        <li><strong class="text-white">Perfect Binary Tree:</strong> All internal nodes have exactly two children, and all leaf nodes reside on the exact same depth level. Total nodes \(N\) at height \(h\) satisfies: \(N = 2^{h+1} - 1\).</li>
+                    </ul>
+
+                    <p class="font-bold text-white mt-4">2. Left-Child Right-Sibling (LCRS) Conversion Rules:</p>
+                    <p class="text-xs">To represent a general tree dynamically as a binary tree, we map node pointers using two strict rules:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <p>&bull; <strong>Left Pointer:</strong> Points directly to the **first/eldest child** of the current node in the general tree.</p>
+                        <p>&bull; <strong>Right Pointer:</strong> Points directly to the **immediate sibling** (next node on the same level) of the current node.</p>
+                        <p class="text-cyan-400 italic">This structure maps multi-way branches into standard, highly efficient binary nodes.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> General Tree me ek parent ke dheron bacche ho sakte hain, jise memory me store karna complex hai. Isiliye hum <strong class="text-white">LCRS (Left-Child Right-Sibling)</strong> rule lagate hain. Parent ke left pointer par sirf uske sabse bade bacche (<strong class="text-white">Left Child</strong>) ka haath dete hain. Baaki bacchon ko ek-dusre ka haath pakda dete hain (<strong class="text-white">Right Sibling</strong>). Isse poora complex tree ek systematic binary layout me adjust ho jata hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: BST Deletion Cases (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Explain the three cases of deleting a node from a Binary Search Tree (BST).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Deleting a node from a BST requires restructuring pointers to preserve the BST property: \(\text{Left Subtree} < \text{Root} < \text{Right Subtree}\). The operation is divided into three distinct cases based on the target node's children:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white block mb-1">Case 1: Node is a Leaf (0 Children):</strong>
+                            <p>Simply delete the node and set the corresponding parent's child pointer (left or right) to <code class="text-cyan-300">NULL</code>.</p>
+                            <p class="text-slate-500 italic">Complexity: \(O(1)\) after finding the node.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">Case 2: Node has exactly One Child:</strong>
+                            <p>Bypass the node. Connect the target node's single child directly to its parent node, then free the memory of the target node.</p>
+                            <p class="text-slate-500 italic">Complexity: \(O(1)\) pointer adjustment.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">Case 3: Node has Two Children:</strong>
+                            <p>You cannot delete the node directly. Instead:</p>
+                            <ul class="list-decimal list-inside pl-2 space-y-1">
+                                <li>Find the **Inorder Successor** (the smallest value in its right subtree) or the **Inorder Predecessor** (the largest value in its left subtree).</li>
+                                <li>Copy the successor's data value into the target node.</li>
+                                <li>Recursively delete the successor node (which is guaranteed to fall under Case 1 or Case 2, making its removal straightforward).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> BST se node hatane ke 3 rules hain:
+                        <br>&bull; <strong class="text-white">Case 1 (Leaf):</strong> Us khali patte ko direct kat do.
+                        <br>&bull; <strong class="text-white">Case 2 (1 Child):</strong> Us node ko bypass karke uske akele bacche ko direct dada (parent) se connect kar do.
+                        <br>&bull; <strong class="text-white">Case 3 (2 Children):</strong> Yeh sabse important hai! Aap direct delete nahi kar sakte. Aapko uske right side ke sabse chote padosi (<strong class="text-white">Inorder Successor</strong>) ko uthakar uski jagah bithana padega, aur fir us padosi ke purane empty node ko delete karna hoga.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: AVL Rotations & Balancing (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: What are AVL Trees? Explain the four types of rotations (LL, RR, LR, RL) used to rebalance an AVL Tree with examples.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>An **AVL Tree** is a self-balancing Binary Search Tree where the heights of the left and right subtrees of any node differ by at most 1. This difference is called the **Balance Factor (BF)**:</p>
+                    <p class="text-center font-bold">$$BF = \text{Height}(\text{Left Subtree}) - \text{Height}(\text{Right Subtree}) \in \{-1, 0, 1\}$$</p>
+                    <p>If an insertion or deletion causes \(|BF| \ge 2\), the tree is unbalanced. We restore balance using one of four rotations:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-white block mb-1">1. LL Rotation (Single Right Rotation):</strong>
+                            <p>Triggered when a node is inserted into the left subtree of the left child. We perform a single right rotation around the parent node to restore balance.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> Tree \(30 \to 20 \to 10\) is balanced by rotating \(20\) to the root, making \(10\) its left child and \(30\) its right child.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">2. RR Rotation (Single Left Rotation):</strong>
+                            <p>Triggered when a node is inserted into the right subtree of the right child. We perform a single left rotation around the parent node.</p>
+                            <p class="text-cyan-400"><span class="text-white">Example:</span> Tree \(10 \to 20 \to 30\) is balanced by rotating \(20\) to the root, making \(10\) its left child and \(30\) its right child.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">3. LR Rotation (Left-Right Double Rotation):</strong>
+                            <p>Triggered when a node is inserted into the right subtree of the left child (forming a zigzag shape). We perform a left rotation on the child node first, converting it to an LL case, and then a right rotation on the parent node.</p>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-white block mb-1">4. RL Rotation (Right-Left Double Rotation):</strong>
+                            <p>Triggered when a node is inserted into the left subtree of the right child. We perform a right rotation on the child node first, converting it to an RR case, and then a left rotation on the parent node.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Standard BST me agar sorted data (10, 20, 30) insert kar dein, toh tree skewed (ek sidhi dandi jaisa) ho jata hai, jisse search speed slow ho jati hai. <strong class="text-white">AVL Tree</strong> isko automatic balance karta hai. Agar kisi node ka balance factor \(+2\) ya \(-2\) ho jaye, toh hum rotations lagate hain. Agar tilted line ek taraf ho (LL ya RR), toh hum **Single Rotation** lagate hain. Agar zigzag tilted ho (LR ya RL), toh pehle use straight karte hain fir rotate karte hain (**Double Rotation**).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Prim's vs Kruskal's MST Algorithms (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Define Minimum Cost Spanning Tree (MST). Differentiate between Prim's and Kruskal's algorithms.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A **Spanning Tree** of a connected, undirected graph is a subgraph that connects all vertices of the graph with the minimum number of edges, without forming any cycles. For a graph with \(V\) vertices, the spanning tree must have exactly **\(V-1\) edges**.</p>
+                    <p>The **Minimum Cost Spanning Tree (MST)** is the spanning tree where the sum of the weights of the edges is minimized.</p>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-3">PARAMETER</th>
+                                    <th class="p-3 text-cyan-400">PRIM'S ALGORITHM</th>
+                                    <th class="p-3 text-purple-400">KRUSKAL'S ALGORITHM</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Core Strategy</td>
+                                    <td class="p-3 text-cyan-300">**Vertex-Based**: Starts from a single root vertex and grows the tree by adding adjacent nodes.</td>
+                                    <td class="p-3 text-purple-300">**Edge-Based**: Sorts all edges in the graph in ascending order and adds them one by one.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Cycle Prevention</td>
+                                    <td class="p-3 text-cyan-300">Naturally avoids cycles by selecting only edges that connect visited vertices to unvisited ones.</td>
+                                    <td class="p-3 text-purple-300">Explicitly checks for cycles using disjoint set structures (Union-Find) before adding each edge.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Graph Suitability</td>
+                                    <td class="p-3 text-cyan-300">Highly efficient for **dense graphs** (many edges).</td>
+                                    <td class="p-3 text-purple-300">Highly efficient for **sparse graphs** (fewer edges).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-900/20">
+                                    <td class="p-3 font-bold text-slate-300">Time Complexity</td>
+                                    <td class="p-3 text-cyan-300">\(O(V^2)\) with adjacency matrix, or \(O(E \log V)\) with Fibonacci heap.</td>
+                                    <td class="p-3 text-purple-300">\(O(E \log E)\) or \(O(E \log V)\) due to sorting step.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Spanning tree ka matlab hai saare shehron (vertices) ko connect karna bina kisi loop/circle ke. 
+                        <br>&bull; <strong class="text-white">Prim's (Vertex-based):</strong> Yeh Indore (starting node) se shuru karega aur usse connect hone wale sabse saste road ko pakad kar aage badhega (connected components grow karega).
+                        <br>&bull; <strong class="text-white">Kruskal's (Edge-based):</strong> Yeh pure desh ke roads ko saste se mehnge rates me sort kar dega aur bina connected component soche, sabse sasti roads uthana shuru karega. Bas cycle check lagata jayega taaki loop na bane!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: BST Recursive Traversals (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Write C++ functions to implement the three recursive traversals (Preorder, Inorder, and Postorder) of a Binary Tree.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">C++ Recursive Implementations:</p>
+                    
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) : data(val), left(nullptr), right(nullptr) {}
+};
+
+// 1. Inorder Traversal (Left -> Root -> Right)
+void inorder(Node* root) {
+    if (root == nullptr) return;
+    inorder(root->left);        // Visit Left Subtree
+    std::cout << root->data << " "; // Visit Root Node
+    inorder(root->right);       // Visit Right Subtree
+}
+
+// 2. Preorder Traversal (Root -> Left -> Right)
+void preorder(Node* root) {
+    if (root == nullptr) return;
+    std::cout << root->data << " "; // Visit Root Node
+    preorder(root->left);       // Visit Left Subtree
+    preorder(root->right);      // Visit Right Subtree
+}
+
+// 3. Postorder Traversal (Left -> Right -> Root)
+void postorder(Node* root) {
+    if (root == nullptr) return;
+    postorder(root->left);      // Visit Left Subtree
+    postorder(root->right);     // Visit Right Subtree
+    std::cout << root->data << " "; // Visit Root Node
+}</pre>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Traversals ka recursive code bohot simple aur chota hota hai. Bas print statement ki position badalni hoti hai:
+                        <br>&bull; <strong class="text-white">Preorder:</strong> Print statement dono recursive calls ke pehle hota hai (Root-Left-Right).
+                        <br>&bull; <strong class="text-white">Inorder:</strong> Print statement dono calls ke beech me hota hai (Left-Root-Right). BST me isse hamesha sorted elements milte hain!
+                        <br>&bull; <strong class="text-white">Postorder:</strong> Print statement dono calls ke baad me hota hai (Left-Right-Root).
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE BST BUILDER & TRAVERSAL COMPILER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">BST Topology Builder & Traversal Compiler</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter any comma-separated sequence of numbers below. The compiler will recursively construct the BST, draw its physical topological tree diagram in real-time, and compute the three standard traversals instantly.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="sm:col-span-3 space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">COMMA-SEPARATED BST KEYS</label>
+                        <input id="inputBstKeys" type="text" value="50, 30, 70, 20, 40, 60, 80" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 font-bold">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="compileBstTree()" class="w-full py-2 bg-cyan-500 hover:bg-cyan-600 text-black font-bold font-mono-tech text-xs rounded-lg shadow-lg transition-all">
+                            COMPILE & DRAW TREE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Splitted display grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left: Dynamic SVG Tree Graph (7 cols) -->
+                    <div class="lg:col-span-7 bg-[#040914] p-4 rounded-2xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                        <span class="text-[9px] font-mono-tech text-slate-500 block uppercase mb-4">BST GRAPH COMPILER VISUALIZER</span>
+                        <div class="flex-grow flex items-center justify-center">
+                            <svg id="bstSvg" class="w-full h-64 block" viewBox="0 0 500 240"></svg>
+                        </div>
+                    </div>
+
+                    <!-- Right: Compiler Outputs (5 cols) -->
+                    <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850 flex flex-col justify-between font-mono-tech text-xs text-slate-300">
+                        <div class="space-y-4">
+                            <span class="text-[9px] text-slate-500 block uppercase font-bold">RESOLVED BST TRAVERSAL ARRAYS:</span>
+                            <div class="space-y-3">
+                                <div class="p-2.5 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-cyan-400 font-bold block mb-1">PREORDER TRAVERSAL (Root-L-R)</span>
+                                    <span id="outPreorder" class="text-white font-bold"></span>
+                                </div>
+                                <div class="p-2.5 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-purple-400 font-bold block mb-1">INORDER TRAVERSAL (L-Root-R)</span>
+                                    <span id="outInorder" class="text-white font-bold"></span>
+                                </div>
+                                <div class="p-2.5 bg-slate-950 border border-slate-900 rounded-lg">
+                                    <span class="text-rose-400 font-bold block mb-1">POSTORDER TRAVERSAL (L-R-Root)</span>
+                                    <span id="outPostorder" class="text-white font-bold"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE GRAPH & KRUSKAL'S MST SOLVER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Kruskal's Minimum Spanning Tree (MST) Solver</h3>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed mb-6 font-mono-tech">
+                    Syllabus: "Prim's & Kruskal's Algorithm". Below is a 5-node weighted graph. Modify the edge weights in the matrix, click "COMPILE MST" to view Kruskal's step-by-step edge selection list, cycle detection traces, and see the resolved MST plotted in green.
+                </p>
+
+                <!-- Input matrix and MST Outputs -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-6">
+                    
+                    <!-- Left: Interactive weight matrix (5 cols) -->
+                    <div class="lg:col-span-5 bg-slate-950 p-5 rounded-2xl border border-slate-900 font-mono-tech text-xs">
+                        <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider mb-4">Edit Graph Edge Weights:</span>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">Edge A-B Weight:</span>
+                                <input id="wAB" type="number" value="1" min="1" max="20" class="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-white font-bold focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">Edge A-C Weight:</span>
+                                <input id="wAC" type="number" value="4" min="1" max="20" class="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-white font-bold focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">Edge B-C Weight:</span>
+                                <input id="wBC" type="number" value="3" min="1" max="20" class="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-white font-bold focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">Edge B-D Weight:</span>
+                                <input id="wBD" type="number" value="2" min="1" max="20" class="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-white font-bold focus:outline-none focus:border-purple-500">
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">Edge C-D Weight:</span>
+                                <input id="wCD" type="number" value="5" min="1" max="20" class="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-white font-bold focus:outline-none focus:border-purple-500">
+                            </div>
+                        </div>
+
+                        <button onclick="compileMstKruskal()" class="w-full mt-6 py-2.5 bg-purple-500 hover:bg-purple-600 text-black font-bold rounded-lg shadow-lg transition-all">
+                            COMPILE & SOLVE MST
+                        </button>
+                    </div>
+
+                    <!-- Right: Dynamic SVG Graph Plotter (7 cols) -->
+                    <div class="lg:col-span-7 bg-[#040914] p-4 rounded-2xl border border-slate-900 relative overflow-hidden flex flex-col justify-between min-h-[250px]">
+                        <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                        <span class="text-[9px] font-mono-tech text-slate-500 block uppercase mb-4">MST RESOLVER GRAPHICAL OUTPUT (Selected in Green, Rejected in Dotted Red)</span>
+                        <div class="flex-grow flex items-center justify-center">
+                            <svg id="mstSvg" class="w-full h-64 block" viewBox="0 0 500 240"></svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Kruskal's sorted edge selection trace -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">KRUSKAL'S RECURSIVE EDGE SELECTION TRACE:</span>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-center border-collapse text-[11px] text-slate-400">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-2">SORTED ORDER</th>
+                                    <th class="p-2">EDGE TERMINALS</th>
+                                    <th class="p-2">WEIGHT</th>
+                                    <th class="p-2">CYCLE CHECK STATUS</th>
+                                    <th class="p-2">DECISION / ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mstTraceBody" class="divide-y divide-slate-900">
+                                <!-- Traces appended dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="border-t border-slate-900 pt-3 flex justify-between text-white font-bold text-sm">
+                        <span>TOTAL MINIMUM COST OF SPANNING TREE:</span>
+                        <span id="lblMstCost" class="text-emerald-400 font-extrabold text-base">0</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 TREES & GRAPHS EXAM REVISIONS READY</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-emerald-400 font-bold font-mono-tech">PORTAL CORES ACTIVE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // --- BST COMPILER BACKEND ENGINE ---
+        class BstNode {
+            constructor(val) {
+                this.val = val;
+                this.left = null;
+                this.right = null;
+                this.x = 0;
+                this.y = 0;
+            }
+        }
+
+        let bstRoot = null;
+
+        function insertBstNode(root, val) {
+            if (!root) return new BstNode(val);
+            if (val < root.val) root.left = insertBstNode(root.left, val);
+            else if (val > root.val) root.right = insertBstNode(root.right, val);
+            return root;
+        }
+
+        function calculateNodeCoords(node, x, y, spacing) {
+            if (!node) return;
+            node.x = x;
+            node.y = y;
+            calculateNodeCoords(node.left, x - spacing, y + 50, spacing / 1.7);
+            calculateNodeCoords(node.right, x + spacing, y + 50, spacing / 1.7);
+        }
+
+        function compileBstTree() {
+            const rawInput = document.getElementById('inputBstKeys').value || "50, 30, 70, 20, 40, 60, 80";
+            let keys = rawInput.split(',').map(k => parseInt(k.trim())).filter(k => !isNaN(k));
+            
+            if (keys.length === 0) return;
+
+            bstRoot = null;
+            keys.forEach(k => {
+                bstRoot = insertBstNode(bstRoot, k);
+            });
+
+            // Calculate layout positions
+            calculateNodeCoords(bstRoot, 250, 40, 100);
+
+            // Draw SVG Tree
+            drawBstSvg();
+
+            // Compute Traversals
+            let inorderArr = [];
+            let preorderArr = [];
+            let postorderArr = [];
+
+            const runInorder = (node) => {
+                if (!node) return;
+                runInorder(node.left);
+                inorderArr.push(node.val);
+                runInorder(node.right);
+            };
+
+            const runPreorder = (node) => {
+                if (!node) return;
+                preorderArr.push(node.val);
+                runPreorder(node.left);
+                runPreorder(node.right);
+            };
+
+            const runPostorder = (node) => {
+                if (!node) return;
+                runPostorder(node.left);
+                runPostorder(node.right);
+                postorderArr.push(node.val);
+            };
+
+            runInorder(bstRoot);
+            runPreorder(bstRoot);
+            runPostorder(bstRoot);
+
+            document.getElementById('outInorder').textContent = inorderArr.join(', ');
+            document.getElementById('outPreorder').textContent = preorderArr.join(', ');
+            document.getElementById('outPostorder').textContent = postorderArr.join(', ');
+        }
+
+        function drawBstSvg() {
+            const svg = document.getElementById('bstSvg');
+            svg.innerHTML = '';
+
+            if (!bstRoot) return;
+
+            // 1. Draw connection link lines recursively first
+            const drawLines = (node) => {
+                if (!node) return;
+                if (node.left) {
+                    svg.innerHTML += `<line x1="${node.x}" y1="${node.y}" x2="${node.left.x}" y2="${node.left.y}" stroke="#1e293b" stroke-width="2"/>`;
+                    drawLines(node.left);
+                }
+                if (node.right) {
+                    svg.innerHTML += `<line x1="${node.x}" y1="${node.y}" x2="${node.right.x}" y2="${node.right.y}" stroke="#1e293b" stroke-width="2"/>`;
+                    drawLines(node.right);
+                }
+            };
+            drawLines(bstRoot);
+
+            // 2. Draw node circles
+            const drawNodes = (node) => {
+                if (!node) return;
+                svg.innerHTML += `
+                    <circle cx="${node.x}" cy="${node.y}" r="14" fill="#090d1a" stroke="#06b6d4" stroke-width="2"/>
+                    <text x="${node.x}" y="${node.y + 3}" fill="#cbd5e1" font-size="9" font-family="monospace" font-weight="bold" text-anchor="middle">${node.val}</text>
+                `;
+                drawNodes(node.left);
+                drawNodes(node.right);
+            };
+            drawNodes(bstRoot);
+        }
+
+        // --- KRUSKAL'S MST COMPILER & DISJOINT-SET UNION-FIND ENGINE ---
+        const nodesMst = {
+            A: { x: 130, y: 60, label: "A" },
+            B: { x: 370, y: 60, label: "B" },
+            C: { x: 130, y: 180, label: "C" },
+            D: { x: 370, y: 180, label: "D" }
+        };
+
+        // Disjoint Set Structure (Union-Find) for Cycle Detection
+        class DisjointSet {
+            constructor(elements) {
+                this.parent = {};
+                elements.forEach(e => {
+                    this.parent[e] = e;
+                });
+            }
+
+            find(item) {
+                if (this.parent[item] === item) return item;
+                return this.find(this.parent[item]); // simple recursive find
+            }
+
+            union(setA, setB) {
+                let rootA = this.find(setA);
+                let rootB = this.find(setB);
+                if (rootA !== rootB) {
+                    this.parent[rootB] = rootA;
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        function compileMstKruskal() {
+            // Get user edited weights
+            let wAB = parseInt(document.getElementById('wAB').value) || 1;
+            let wAC = parseInt(document.getElementById('wAC').value) || 4;
+            let wBC = parseInt(document.getElementById('wBC').value) || 3;
+            let wBD = parseInt(document.getElementById('wBD').value) || 2;
+            let wCD = parseInt(document.getElementById('wCD').value) || 5;
+
+            // Generate edge objects
+            let edges = [
+                { from: "A", to: "B", weight: wAB },
+                { from: "A", to: "C", weight: wAC },
+                { from: "B", to: "C", weight: wBC },
+                { from: "B", to: "D", weight: wBD },
+                { from: "C", to: "D", weight: wCD }
+            ];
+
+            // 1. Kruskal Step 1: Sort all edges in ascending order of weights
+            edges.sort((e1, e2) => e1.weight - e2.weight);
+
+            // Initialize disjoint sets for vertices A, B, C, D
+            let ds = new DisjointSet(["A", "B", "C", "D"]);
+            let selectedEdges = [];
+            let totalMstCost = 0;
+            let traceLogs = [];
+
+            // 2. Kruskal Step 2: Iterate through sorted edges and apply union-find cycle test
+            edges.forEach((edge, idx) => {
+                let rootSrc = ds.find(edge.from);
+                let rootDst = ds.find(edge.to);
+
+                let isCycle = rootSrc === rootDst;
+                let decision = "";
+                let classStyle = "";
+
+                if (!isCycle) {
+                    ds.union(edge.from, edge.to);
+                    selectedEdges.push(edge);
+                    totalMstCost += edge.weight;
+                    decision = "ACCEPTED (No Cycle)";
+                    classStyle = "text-emerald-400 font-bold bg-emerald-950/20";
+                } else {
+                    decision = "REJECTED (Forms Cycle!)";
+                    classStyle = "text-rose-400 font-bold bg-rose-950/20";
+                }
+
+                traceLogs.push({
+                    order: idx + 1,
+                    term: `${edge.from}-${edge.to}`,
+                    weight: edge.weight,
+                    check: `Find(${edge.from})=${rootSrc}, Find(${edge.to})=${rootDst}`,
+                    decision: decision,
+                    style: classStyle
+                });
+            });
+
+            // Sync with GUI Trace Table
+            const tbody = document.getElementById('mstTraceBody');
+            tbody.innerHTML = '';
+            traceLogs.forEach(log => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-900/40 border-b border-slate-900/60 text-center ${log.style}">
+                        <td class="p-2 border-r border-slate-900/50">${log.order}</td>
+                        <td class="p-2 border-r border-slate-900/50 font-bold">Edge ${log.term}</td>
+                        <td class="p-2 border-r border-slate-900/50">${log.weight}</td>
+                        <td class="p-2 border-r border-slate-900/50 font-mono-tech text-[10px]">${log.check}</td>
+                        <td class="p-2 font-bold">${log.decision}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('lblMstCost').textContent = totalMstCost;
+
+            // Draw final MST graph with color updates
+            drawMstSvg(edges, selectedEdges);
+        }
+
+        function drawMstSvg(allEdgesSorted, acceptedEdges) {
+            const svg = document.getElementById('mstSvg');
+            svg.innerHTML = '';
+
+            // Draw edge lines
+            allEdgesSorted.forEach(edge => {
+                const n1 = nodesMst[edge.from];
+                const n2 = nodesMst[edge.to];
+                
+                // Determine if this edge is in the accepted MST list
+                let isAccepted = acceptedEdges.some(ae => ae.from === edge.from && ae.to === edge.to && ae.weight === edge.weight);
+                let color = isAccepted ? "#10b981" : "#ef4444"; // green for accepted, red for rejected
+                let strokeWidth = isAccepted ? "3.5" : "1.5";
+                let dash = isAccepted ? "" : "3,3";
+
+                svg.innerHTML += `
+                    <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dash}"/>
+                    <rect x="${(n1.x + n2.x)/2 - 10}" y="${(n1.y + n2.y)/2 - 10}" width="20" height="16" rx="3" fill="#020617" stroke="#1e293b"/>
+                    <text x="${(n1.x + n2.x)/2}" y="${(n1.y + n2.y)/2 + 2}" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">${edge.weight}</text>
+                `;
+            });
+
+            // Draw Node Circles
+            Object.keys(nodesMst).forEach(key => {
+                const n = nodesMst[key];
+                svg.innerHTML += `
+                    <circle cx="${n.x}" cy="${n.y}" r="16" fill="#090d1a" stroke="#a855f7" stroke-width="2"/>
+                    <text x="${n.x}" y="${n.y + 3}" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">${n.label}</text>
+                `;
+            });
+        }
+
+        function switchSandboxMode(mode) {
+            sandboxMode = mode;
+            const tabBst = document.getElementById('tabBst');
+            const tabMst = document.getElementById('tabMst');
+            const panelBst = document.getElementById('panelBst');
+            const panelMst = document.getElementById('panelMst');
+            const telLabel = document.getElementById('telLabel');
+
+            if (mode === 'bst') {
+                tabBst.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                tabMst.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                panelBst.classList.remove('hidden');
+                panelMst.classList.add('hidden');
+                telLabel.textContent = "BST DYNAMIC TOPOLOGY DIAGRAM";
+                compileBstTree();
+            } else {
+                tabMst.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                tabBst.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                panelMst.classList.remove('hidden');
+                panelBst.classList.add('hidden');
+                telLabel.textContent = "4-NODE MINIMUM COST SPANNING TREE (MST)";
+                compileMstKruskal();
+            }
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            switchSandboxMode('bst');
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Classify the types of Binary Trees. Explain the Left minus Child Right minus Sibling (LCRS) algorithm to convert a General Tree to a Binary Tree.", "start_ms": 0, "end_ms": 12072}, {"element_id": "a1", "text": "Answer: 1. Binary Tree Classifications: Full Binary Tree: Every node other than leaves has exactly 0 or 2 children. No node contains a single child. Complete Binary Tree: All levels are completely filled except possibly the last, which must be filled progressively from left to right. Perfect Binary Tree: All internal nodes have exactly two children, and all leaf nodes reside on the exact same depth level. Total nodes N at height h satisfies: N equals 2 raised to the power of h plus 1 minus 1. 2. Left minus Child Right minus Sibling (LCRS) Conversion Rules: To represent a general tree dynamically as a binary tree, we map node pointers using two strict rules: • Left Pointer: Points directly to the **first over eldest child** of the current node in the general tree. • Right Pointer: Points directly to the **immediate sibling** (next node on the same level) of the current node. This structure maps multi minus way branches into standard, highly efficient binary nodes. Hinglish Concept: General Tree me ek parent ke dheron bacche ho sakte hain, jise memory me store karna complex hai. Isiliye hum LCRS (Left minus Child Right minus Sibling) rule lagate hain. Parent ke left pointer par sirf uske sabse bade bacche (Left Child) ka haath dete hain. Baaki bacchon ko ek minus dusre ka haath pakda dete hain (Right Sibling). Isse poora complex tree ek systematic binary layout me adjust ho jata hai!", "start_ms": 13072, "end_ms": 112096}, {"element_id": "q2", "text": "Question 2: Explain the three cases of deleting a node from a Binary Search Tree (BST).", "start_ms": 113596, "end_ms": 120148}, {"element_id": "a2", "text": "Answer: Deleting a node from a BST requires restructuring pointers to preserve the BST property: Left Subtree < Root < Right Subtree . The operation is divided into three distinct cases based on the target node's children: Case 1: Node is a Leaf (0 Children): Simply delete the node and set the corresponding parent's child pointer (left or right) to NULL. Complexity: O(1) after finding the node. Case 2: Node has exactly One Child: Bypass the node. Connect the target node's single child directly to its parent node, then free the memory of the target node. Complexity: O(1) pointer adjustment. Case 3: Node has Two Children: You cannot delete the node directly. Instead: Find the **Inorder Successor** (the smallest value in its right subtree) or the **Inorder Predecessor** (the largest value in its left subtree). Copy the successor's data value into the target node. Recursively delete the successor node (which is guaranteed to fall under Case 1 or Case 2, making its removal straightforward). Hinglish Concept: BST se node hatane ke 3 rules hain: • Case 1 (Leaf): Us khali patte ko direct kat do. • Case 2 (1 Child): Us node ko bypass karke uske akele bacche ko direct dada (parent) se connect kar do. • Case 3 (2 Children): Yeh sabse important hai! Aap direct delete nahi kar sakte. Aapko uske right side ke sabse chote padosi (Inorder Successor) ko uthakar uski jagah bithana padega, aur fir us padosi ke purane empty node ko delete karna hoga.", "start_ms": 121148, "end_ms": 225884}, {"element_id": "q3", "text": "Question 3: What are AVL Trees? Explain the four types of rotations (LL, RR, LR, RL) used to rebalance an AVL Tree with examples.", "start_ms": 227384, "end_ms": 238760}, {"element_id": "a3", "text": "Answer: An **AVL Tree** is a self minus balancing Binary Search Tree where the heights of the left and right subtrees of any node differ by at most 1. This difference is called the **Balance Factor (BF)**: BF equals Height ( Left Subtree ) minus Height ( Right Subtree ) in \\ minus 1, 0, 1\\ If an insertion or deletion causes |BF| greater than or equal to 2, the tree is unbalanced. We restore balance using one of four rotations: 1. LL Rotation (Single Right Rotation): Triggered when a node is inserted into the left subtree of the left child. We perform a single right rotation around the parent node to restore balance. Example: Tree 30 \\to 20 \\to 10 is balanced by rotating 20 to the root, making 10 its left child and 30 its right child. 2. RR Rotation (Single Left Rotation): Triggered when a node is inserted into the right subtree of the right child. We perform a single left rotation around the parent node. Example: Tree 10 \\to 20 \\to 30 is balanced by rotating 20 to the root, making 10 its left child and 30 its right child. 3. LR Rotation (Left minus Right Double Rotation): Triggered when a node is inserted into the right subtree of the left child (forming a zigzag shape). We perform a left rotation on the child node first, converting it to an LL case, and then a right rotation on the parent node. 4. RL Rotation (Right minus Left Double Rotation): Triggered when a node is inserted into the left subtree of the right child. We perform a right rotation on the child node first, converting it to an RR case, and then a left rotation on the parent node. Hinglish Concept: Standard BST me agar sorted data (10, 20, 30) insert kar dein, toh tree skewed (ek sidhi dandi jaisa) ho jata hai, jisse search speed slow ho jati hai. AVL Tree isko automatic balance karta hai. Agar kisi node ka balance factor plus 2 ya minus 2 ho jaye, toh hum rotations lagate hain. Agar tilted line ek taraf ho (LL ya RR), toh hum **Single Rotation** lagate hain. Agar zigzag tilted ho (LR ya RL), toh pehle use straight karte hain fir rotate karte hain (**Double Rotation**).", "start_ms": 239760, "end_ms": 389904}, {"element_id": "q4", "text": "Question 4: Define Minimum Cost Spanning Tree (MST). Differentiate between Prim's and Kruskal's algorithms.", "start_ms": 391404, "end_ms": 399540}, {"element_id": "a4", "text": "Answer: A **Spanning Tree** of a connected, undirected graph is a subgraph that connects all vertices of the graph with the minimum number of edges, without forming any cycles. For a graph with V vertices, the spanning tree must have exactly **V minus 1 edges**. The **Minimum Cost Spanning Tree (MST)** is the spanning tree where the sum of the weights of the edges is minimized. PARAMETER PRIM'S ALGORITHM KRUSKAL'S ALGORITHM Core Strategy **Vertex minus Based**: Starts from a single root vertex and grows the tree by adding adjacent nodes. **Edge minus Based**: Sorts all edges in the graph in ascending order and adds them one by one. Cycle Prevention Naturally avoids cycles by selecting only edges that connect visited vertices to unvisited ones. Explicitly checks for cycles using disjoint set structures (Union minus Find) before adding each edge. Graph Suitability Highly efficient for **dense graphs** (many edges). Highly efficient for **sparse graphs** (fewer edges). Time Complexity O(V raised to the power of 2) with adjacency matrix, or O(E \\log V) with Fibonacci heap. O(E \\log E) or O(E \\log V) due to sorting step. Hinglish Concept: Spanning tree ka matlab hai saare shehron (vertices) ko connect karna bina kisi loop over circle ke. • Prim's (Vertex minus based): Yeh Indore (starting node) se shuru karega aur usse connect hone wale sabse saste road ko pakad kar aage badhega (connected components grow karega). • Kruskal's (Edge minus based): Yeh pure desh ke roads ko saste se mehnge rates me sort kar dega aur bina connected component soche, sabse sasti roads uthana shuru karega. Bas cycle check lagata jayega taaki loop na bane!", "start_ms": 400540, "end_ms": 513916}, {"element_id": "q5", "text": "Question 5: Write C plus plus functions to implement the three recursive traversals (Preorder, Inorder, and Postorder) of a Binary Tree.", "start_ms": 515416, "end_ms": 524968}, {"element_id": "a5", "text": "Answer: C plus plus Recursive Implementations: struct Node int data; Node* left; Node* right; Node(int val) : data(val), left(nullptr), right(nullptr) ; over over 1. Inorder Traversal (Left minus > Root minus > Right) void inorder(Node* root) if (root equals equals nullptr) return; inorder(root minus >left); over over Visit Left Subtree std::cout << root minus >data << \" \"; over over Visit Root Node inorder(root minus >right); over over Visit Right Subtree over over 2. Preorder Traversal (Root minus > Left minus > Right) void preorder(Node* root) if (root equals equals nullptr) return; std::cout << root minus >data << \" \"; over over Visit Root Node preorder(root minus >left); over over Visit Left Subtree preorder(root minus >right); over over Visit Right Subtree over over 3. Postorder Traversal (Left minus > Right minus > Root) void postorder(Node* root) if (root equals equals nullptr) return; postorder(root minus >left); over over Visit Left Subtree postorder(root minus >right); over over Visit Right Subtree std::cout << root minus >data << \" \"; over over Visit Root Node Hinglish Concept: Traversals ka recursive code bohot simple aur chota hota hai. Bas print statement ki position badalni hoti hai: • Preorder: Print statement dono recursive calls ke pehle hota hai (Root minus Left minus Right). • Inorder: Print statement dono calls ke beech me hota hai (Left minus Root minus Right). BST me isse hamesha sorted elements milte hain! • Postorder: Print statement dono calls ke baad me hota hai (Left minus Right minus Root).", "start_ms": 525968, "end_ms": 639344}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

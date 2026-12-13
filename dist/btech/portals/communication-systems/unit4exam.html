@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 4 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT IV</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit IV: Digital Modulation Exam Companion
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit4detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit4viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="unit4experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Confusing Bit Rate (\(R_b\)) and Symbol Rate (\(R_s\)):</strong> In QPSK, two bits form a symbol. Therefore, the symbol duration \(T_s = 2T_b\). The transmission bandwidth depends on the symbol rate, making QPSK's bandwidth exactly half of BPSK's for the same bit rate: \(BW_{\text{QPSK}} = R_b\), whereas \(BW_{\text{BPSK}} = 2R_b\).</li>
+                    <li><strong class="text-rose-300">DPSK XNOR Encoding Logic Error:</strong> When writing the DPSK truth table, remember the rule: \(d_k = b_k \odot d_{k-1}\) (using XNOR). If the current input bit \(b_k\) is \(1\), the output symbol stays identical to the previous symbol (\(d_k = d_{k-1}\)). If \(b_k = 0\), the phase must shift by \(\pi\). Forgetting this logic leads to an incorrect encoding sequence.</li>
+                    <li><strong class="text-rose-300">Errors in complementary error function (\(\text{erfc}\)) vs error function (\(\text{erf}\)):</strong> Note the identity: \(\text{erfc}(x) = 1 - \text{erf}(x)\). Always check which function values are given in the exam question to avoid calculation errors in Probability of Error.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Need for Digital Modulation (Q4A) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Explain the need for digital carrier modulation over direct baseband pulse transmission.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A digital unmodulated pulse train (baseband signal) has low-frequency spectral energy centered around DC. Direct transmission of these baseband pulses is restricted due to these core bottlenecks:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <ul class="space-y-2 list-decimal list-inside">
+                            <li><strong class="text-white">Practicability of Antenna Height (\(L\)):</strong> For efficient wireless radiation, physical antenna height must satisfy \(L \ge \lambda/4 = c/4f\). Low baseband frequencies yield extremely long wavelengths, requiring antennas of several kilometers. Modulation onto a gigahertz carrier shrinks the physical antenna size to centimeters.</li>
+                            <li><strong class="text-white">Frequency Division Multiplexing (FDM):</strong> Without modulation, multiple digital streams sent simultaneously over the air would share the same low-frequency band, overlapping and jamming each other completely. Carrier modulation shifts different channels to distinct high-frequency slots.</li>
+                            <li><strong class="text-white">Medium Compatibility:</strong> High-frequency carriers can propagate effectively through specific mediums (such as free-space vacuum or fiber-optic cables) where low-frequency baseband pulses face immense attenuation.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Computer se nikalne wala raw digital data (0s aur 1s) baseband hota hai, jiska rasta hawa me direct travel karna impossible hai (antenna size km me chahiye hoga). Modulating carrier signal is absolute low-frequency train ko ek high-speed high-frequency vehicle ke upar bitha kar centimeter lamba antenna use karke transmit karne layak banata hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: QPSK Derivation & Constellation (Q4B) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: Define Quadrature Phase Shift Keying (QPSK). Derive its signal coordinates and explain its spectral efficiency.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>Definition:</strong> QPSK is a 4-level Phase Modulation scheme where incoming binary data is grouped into pairs of two bits, called **di-bits** (\(11, 01, 00, 10\)), to modulate the carrier phase into one of four distinct states separated by \(90^\circ\).</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <p>1. The QPSK waveforms over symbol interval \(T_s = 2T_b\) are represented mathematically as:</p>
+                        <p class="text-center text-slate-100 font-bold">$$s_i(t) = \sqrt{\frac{2E_s}{T_s}} \cos\left[2\pi f_c t + (2i-1)\frac{\pi}{4}\right] \quad i = 1,2,3,4$$</p>
+                        <p>2. Using trigonometric expansion, we map this onto two orthonormal basis functions, \(\phi_1(t) = \sqrt{\frac{2}{T_s}}\cos(2\pi f_c t)\) and \(\phi_2(t) = \sqrt{\frac{2}{T_s}}\sin(2\pi f_c t)\):</p>
+                        <p class="text-center text-slate-100 font-bold">$$s_i(t) = \left[ \sqrt{E_s} \cos\left( (2i-1)\frac{\pi}{4} \right) \right] \phi_1(t) - \left[ \sqrt{E_s} \sin\left( (2i-1)\frac{\pi}{4} \right) \right] \phi_2(t)$$</p>
+                        <p>3. This shows QPSK has a 2-dimensional constellation. Since \(E_s = 2E_b\), the coordinates are:</p>
+                        <p class="text-center text-cyan-400 font-bold">$$\mathbf{s}_i = \left( \pm \sqrt{E_b}, \pm \sqrt{E_b} \right)$$</p>
+                        <p>4. **Spectral Efficiency Advantage:** Since QPSK transmits 2 bits per symbol, its symbol rate is halved (\(R_s = R_b/2\)). The required transmission bandwidth is:</p>
+                        <p class="text-center font-bold">$$BW_{\text{QPSK}} = R_s = \frac{R_b}{2} \text{ Hz} \quad \left(\text{Compared to } BW_{\text{BPSK}} = R_b \text{ Hz}\right)$$</p>
+                        <p>This mathematically proves QPSK transmits twice the data rate over the exact same bandwidth as BPSK, doubling its spectral efficiency.</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> QPSK ka constellation diagram 2D plane par square shape banata hai. Charon quadrant points \((45^\circ, 135^\circ, 225^\circ, 315^\circ)\) par are spaced. Isme har symbol par 2 bits (di-bit) pack hote hain, isiliye symbol speed half ho jati hai aur bandwidth exact half bachti hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: Coherent BPSK Wave & Error Probability Derivation (Q4C) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Derive the mathematical expression for BPSK, calculate its Euclidean distance, and formulate its coherent Bit Error Probability (\(P_e\)) under AWGN.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Derivation Proof:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <p>1. <strong>Signal Formulation:</strong> In Binary Phase Shift Keying, the phase of a constant-amplitude carrier is switched by \(180^\circ\) to represent binary states:</p>
+                        <p class="text-center text-slate-100 font-bold">$$s_1(t) = \sqrt{\frac{2E_b}{T_b}} \cos(2\pi f_c t) \quad \text{for Bit 1}$$</p>
+                        <p class="text-center text-slate-100 font-bold">$$s_2(t) = -\sqrt{\frac{2E_b}{T_b}} \cos(2\pi f_c t) \quad \text{for Bit 0}$$</p>
+                        
+                        <p>2. <strong>Basis Function Mapping:</strong> Using the single orthonormal basis function \(\phi_1(t) = \sqrt{\frac{2}{T_b}} \cos(2\pi f_c t)\), the signals represent as:</p>
+                        <p class="text-center font-bold">$$s_1(t) = \sqrt{E_b}\phi_1(t) \quad \text{and} \quad s_2(t) = -\sqrt{E_b}\phi_1(t)$$</p>
+                        <p>This shows BPSK has a 1-dimensional constellation. The coordinates are \(s_{11} = +\sqrt{E_b}\) and \(s_{21} = -\sqrt{E_b}\).</p>
+
+                        <p>3. <strong>Euclidean Distance (\(d\)):</strong> The distance between these constellation points is maximized:</p>
+                        <p class="text-center text-cyan-300 font-bold">$$d = \sqrt{(s_{11} - s_{21})^2} = \sqrt{(\sqrt{E_b} - (-\sqrt{E_b}))^2} = 2\sqrt{E_b}$$</p>
+
+                        <p>4. <strong>Bit Error Probability (\(P_e\)) formulation:</strong> The coherent detector correlates the received signal \(r(t) = s_i(t) + w(t)\) with \(\phi_1(t)\). Under AWGN noise of double-sided spectral density \(N_0/2\), the decision variable is a Gaussian random variable. The probability of error is the area under the tail of the Gaussian distribution, yielding:</p>
+                        <p class="text-center text-cyan-400 font-bold text-sm bg-slate-900 p-3 rounded-lg border border-slate-850">
+                            $$P_e = \frac{1}{2} \text{erfc}\left( \sqrt{\frac{E_b}{N_0}} \right)$$
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> BPSK antipodal signaling hai (mirror opposite phases). Iska constellation points line ke opposite ends par hota hai jinki doori <strong class="text-white">\(2\sqrt{E_b}\)</strong> hai. Distance maximum hone ke karan, in noise levels iska Bit Error rate sabse behtareen (\(0.5\text{erfc}(\sqrt{E_b/N_0})\)) hota hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: DPSK Transmitter & Receiver Operations (Q4C OR) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q4(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: Explain the working of Differential Phase Shift Keying (DPSK). Encode the binary sequence {1, 0, 1, 1, 0} using XNOR logic.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>DPSK Working Principle:</strong> DPSK is a non-coherent modulation scheme that encodes information as phase changes relative to the previous symbol, eliminating the need for complex carrier synchronization circuits at the receiver.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-purple-400 font-bold block uppercase">DPSK TRANSMITTER ENCODING RULE:</span>
+                        <p>The encoded sequence \(d_k\) is generated from the input sequence \(b_k\) and the delayed output \(d_{k-1}\) using XNOR logic: \(d_k = b_k \odot d_{k-1}\).</p>
+                        <p>Let's encode the sequence \(b_k = \{1, 0, 1, 1, 0\}\) assuming reference bit \(d_0 = 1\):</p>
+                        
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-center border-collapse">
+                                <thead class="bg-slate-900 text-slate-200">
+                                    <tr class="border-b border-slate-800">
+                                        <th class="p-2">Step</th>
+                                        <th class="p-2">\(k=0\)</th>
+                                        <th class="p-2">\(k=1\)</th>
+                                        <th class="p-2">\(k=2\)</th>
+                                        <th class="p-2">\(k=3\)</th>
+                                        <th class="p-2">\(k=4\)</th>
+                                        <th class="p-2">\(k=5\)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/40 text-slate-400">
+                                    <tr>
+                                        <td class="p-2 font-bold text-left text-slate-300">Input Bit \(b_k\)</td>
+                                        <td>-</td>
+                                        <td class="text-white font-bold">1</td>
+                                        <td class="text-white font-bold">0</td>
+                                        <td class="text-white font-bold">1</td>
+                                        <td class="text-white font-bold">1</td>
+                                        <td class="text-white font-bold">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-left text-slate-300">Delayed Bit \(d_{k-1}\)</td>
+                                        <td>-</td>
+                                        <td>1</td>
+                                        <td class="text-cyan-400 font-bold">1</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                    </tr>
+                                    <tr class="bg-slate-950/40">
+                                        <td class="p-2 font-bold text-left text-slate-200">Encoded \(d_k = b_k \odot d_{k-1}\)</td>
+                                        <td class="text-cyan-400 font-bold">1 (Ref)</td>
+                                        <td class="text-cyan-400 font-bold">1</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                        <td class="text-cyan-400 font-bold">0</td>
+                                        <td class="text-cyan-400 font-bold">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold text-left text-slate-300">Phase \(\theta_k\)</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td>\(\pi\)</td>
+                                        <td>\(\pi\)</td>
+                                        <td>\(\pi\)</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> DPSK encoding ka rule bada simple hai: XNOR gate logic. Agar incoming bit \(b_k = 1\) hai, toh output state \(d_k\) pichli state \(d_{k-1}\) jaisi hi rahegi (phase change = 0). Agar incoming bit \(b_k = 0\) hai, toh output state change ho jayegi (phase change = \(\pi\)).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: BFSK Orthogonality & Spacing Criteria (Mid-Sem High Yield) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">MID-SEM HIGH YIELD</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain Binary Frequency Shift Keying (BFSK). Derive the minimum carrier frequency separation required for coherent BFSK orthogonality.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>In BFSK, we shift between two distinct frequencies \(f_1\) (Mark) and \(f_2\) (Space) to represent binary states. For coherent detection without cross-channel crosstalk, the carriers must be mathematically orthogonal.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <span class="text-purple-400 font-bold block uppercase">ORTHOGONALITY PROOF:</span>
+                        <p>1. Two signals are orthogonal over interval \(T_b\) if their integrated inner product evaluates to zero:</p>
+                        <p class="text-center">$$\int_0^{T_b} \cos(2\pi f_1 t) \cos(2\pi f_2 t) dt = 0$$</p>
+                        <p>2. Using trigonometric identity \(\cos(A)\cos(B) = \frac{1}{2}[\cos(A+B) + \cos(A-B)]\):</p>
+                        <p class="text-center">$$\frac{1}{2} \int_0^{T_b} [\cos(2\pi(f_1+f_2)t) + \cos(2\pi(f_1-f_2)t)] dt = 0$$</p>
+                        <p>3. Integrating and substituting limits yields:</p>
+                        <p class="text-center">$$\frac{\sin(2\pi(f_1+f_2)T_b)}{4\pi(f_1+f_2)} + \frac{\sin(2\pi(f_1-f_2)T_b)}{4\pi(f_1-f_2)} = 0$$</p>
+                        <p>4. Since \(f_1 + f_2 \gg f_1 - f_2\), the first term is negligibly small. For the second term to evaluate to zero, the sine argument must be a multiple of \(\pi\):</p>
+                        <p class="text-center font-bold">$$2\pi(f_1 - f_2)T_b = n\pi \implies f_1 - f_2 = \frac{n}{2T_b}$$</p>
+                        <p>5. For minimum frequency separation (\(n = 1\)), the coherent orthogonality spacing condition is:</p>
+                        <p class="text-center text-cyan-300 font-bold text-sm bg-slate-900 p-2 rounded">
+                            $$\Delta f_{\text{coherent}} = f_1 - f_2 = \frac{1}{2T_b} = 0.5 R_b$$
+                        </p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Orthogonality ka matlab hai ki dono frequencies (\(f_1\) aur \(f_2\)) independent hain aur bina kisi interference ke decode ho sakti hain. Is independence ke liye coherent detection me carriers ke beech ka gap kam se kam <strong class="text-white">\(0.5 R_b\)</strong> hona compulsory hai!
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE DIGITAL LINK BUDGET & ERROR PROBABILITY SOLVER TOOL -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Digital Link Budget & Error Probability Solver</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter your digital link parameters below to calculate bit energy, spectral noise density, Euclidean distances, and coherent bit error probabilities, formatted step-by-step for university answer sheets.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">BIT RATE (Rb) in Mbps</label>
+                        <input id="solveRb" type="number" value="2" step="0.5" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">TRANSMIT POWER (Pt) in mW</label>
+                        <input id="solvePt" type="number" value="0.28" step="0.01" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">DOUBLE NOISE PSD (N0/2) in pW/Hz</label>
+                        <input id="solveN0Half" type="number" value="10" step="1" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">SCHEME MODE</label>
+                        <select id="solveScheme" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:border-cyan-400">
+                            <option value="bpsk">BPSK / QPSK</option>
+                            <option value="bfsk">Coherent BFSK</option>
+                            <option value="dpsk">Non-Coherent DPSK</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Solver Output display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED UNIVERSITY EXAM ANSWERS SHEETS:</span>
+                    <div class="text-slate-400 space-y-2 leading-relaxed">
+                        <div>1. Bit Duration (\(T_b\)) calculation:
+                            <span id="solTbText" class="text-slate-200 block font-bold">$$T_b = \frac{1}{R_b} = \frac{1}{2 \times 10^6\text{ bps}} = 0.5 \times 10^{-6}\text{ seconds}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">2. Single-Sided Noise PSD (\(N_0\)) calculation:
+                            <span id="solN0Text" class="text-slate-200 block font-bold">$$N_0 = 2 \times \frac{N_0}{2} = 2 \times (10 \times 10^{-12}) = 2 \times 10^{-11}\text{ W/Hz}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">3. Energy per Bit (\(E_b\)) calculation:
+                            <span id="solEbText" class="text-slate-200 block font-bold">$$E_b = P_t \times T_b = (0.28 \times 10^{-3}\text{ W}) \times (0.5 \times 10^{-6}\text{ s}) = 1.40 \times 10^{-10}\text{ Joules}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">4. Signal-to-Noise ratio (\(E_b / N_0\)):
+                            <span id="solRatioText" class="text-slate-200 block font-bold">$$\frac{E_b}{N_0} = \frac{1.40 \times 10^{-10}}{2 \times 10^{-11}} = 7.00 \quad \left(10 \log_{10}(7.00) = 8.45\text{ dB}\right)$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">5. Euclidean Distance (\(d\)) on constellation map:
+                            <span id="solDistText" class="text-slate-200 block font-bold">$$d = 2\sqrt{E_b} = 2\sqrt{1.40 \times 10^{-10}} = 2.37 \times 10^{-5}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">6. Coherent Bit Error Probability (\(P_e\)) calculation:
+                            <span id="solPeText" class="text-emerald-400 block font-bold">$$P_e = \frac{1}{2} \text{erfc}\left( \sqrt{\frac{E_b}{N_0}} \right) = 0.5 \times \text{erfc}(\sqrt{7.00}) \approx 7.73 \times 10^{-5}$$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 4 EXAM PREP MODULE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit4viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // Standard erfc function approximation in JavaScript (highly accurate Chebyshev fitting)
+        function erfc(x) {
+            if (x < 0) return 2.0 - erfc(-x);
+            let t = 1.0 / (1.0 + 0.5 * x);
+            let ans = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37389870 + t * (-0.18121878 + t * (0.05885816 + t * (0.01254744 + t * (-0.00949476 + t * (0.00374091 + t * (-0.00183867 + t * (0.00037156 + t * (-0.00013981 + t * (0.00004184 + t * (-0.00001539 + t * (0.00000206 + t * (-0.00000251)))))))))))))));
+            return ans;
+        }
+
+        // Link Budget & Error Probability Solver
+        const solveRb = document.getElementById('solveRb');
+        const solvePt = document.getElementById('solvePt');
+        const solveN0Half = document.getElementById('solveN0Half');
+        const solveScheme = document.getElementById('solveScheme');
+
+        function runDigitalLinkSolver() {
+            let rbVal = parseFloat(solveRb.value) || 2; // in Mbps
+            let ptVal = parseFloat(solvePt.value) || 0.28; // in mW
+            let n0HalfVal = parseFloat(solveN0Half.value) || 10; // in pW/Hz
+            let mode = solveScheme.value;
+
+            // Calculations
+            let rbHz = rbVal * 1e6;
+            let ptWatts = ptVal * 1e-3;
+            let n0HalfWatts = n0HalfVal * 1e-12;
+
+            let tb = 1 / rbHz;
+            let n0 = 2 * n0HalfWatts;
+            let eb = ptWatts * tb;
+            let ratio = eb / n0;
+            let ratioDb = 10 * Math.log10(ratio);
+
+            let dist = 0;
+            let pe = 0;
+            let peFormulaHtml = "";
+
+            if (mode === 'bpsk') {
+                dist = 2 * Math.sqrt(eb);
+                pe = 0.5 * erfc(Math.sqrt(ratio));
+                peFormulaHtml = `$$P_e = \\frac{1}{2} \\text{erfc}\\left( \\sqrt{\\frac{E_b}{N_0}} \\right) = 0.5 \\times \\text{erfc}(\\sqrt{${ratio.toFixed(2)}}) \\approx ${pe.toExponential(3)}$$`;
+            } else if (mode === 'bfsk') {
+                dist = Math.sqrt(2 * eb);
+                pe = 0.5 * erfc(Math.sqrt(ratio / 2));
+                peFormulaHtml = `$$P_e = \\frac{1}{2} \\text{erfc}\\left( \\sqrt{\\frac{E_b}{2 N_0}} \\right) = 0.5 \\times \\text{erfc}(\\sqrt{${(ratio/2).toFixed(2)}}) \\approx ${pe.toExponential(3)}$$`;
+            } else if (mode === 'dpsk') {
+                dist = 2 * Math.sqrt(eb); // relative proxy
+                pe = 0.5 * Math.exp(-ratio);
+                peFormulaHtml = `$$P_e = \\frac{1}{2} \\exp\\left(-\\frac{E_b}{N_0}\\right) = 0.5 \\times \\exp(-${ratio.toFixed(2)}) \\approx ${pe.toExponential(3)}$$`;
+            }
+
+            // Render equations text via MathJax
+            document.getElementById('solTbText').innerHTML = `$$T_b = \\frac{1}{R_b} = \\frac{1}{${rbVal} \\times 10^6\\text{ bps}} = ${tb.toExponential(2)}\\text{ seconds}$$`;
+            document.getElementById('solN0Text').innerHTML = `$$N_0 = 2 \\times \\frac{N_0}{2} = 2 \\times (${n0HalfVal} \\times 10^{-12}) = ${n0.toExponential(2)}\\text{ W/Hz}$$`;
+            document.getElementById('solEbText').innerHTML = `$$E_b = P_t \\times T_b = (${ptVal} \\times 10^{-3}\\text{ W}) \\times (${tb.toExponential(2)}\\text{ s}) = ${eb.toExponential(3)}\\text{ Joules}$$`;
+            document.getElementById('solRatioText').innerHTML = `$$\\frac{E_b}{N_0} = \\frac{${eb.toExponential(3)}}{${n0.toExponential(2)}} = ${ratio.toFixed(2)} \\quad \\left(10 \\log_{10}(${ratio.toFixed(2)}) = ${ratioDb.toFixed(2)}\\text{ dB}\\right)$$`;
+            document.getElementById('solDistText').innerHTML = `$$d = ${mode === 'bfsk' ? '\\sqrt{2E_b}' : '2\\sqrt{E_b}'} = ${dist.toExponential(3)}$$`;
+            document.getElementById('solPeText').innerHTML = peFormulaHtml;
+
+            // Trigger typesetting
+            MathJax.typesetPromise();
+        }
+
+        // Add event listeners for inputs
+        [solveRb, solvePt, solveN0Half, solveScheme].forEach(input => {
+            input.addEventListener('input', runDigitalLinkSolver);
+        });
+
+        // Initialize progress tracker and solver at load
+        window.onload = function() {
+            calculateProgress();
+            runDigitalLinkSolver();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Explain the need for digital carrier modulation over direct baseband pulse transmission.", "start_ms": 0, "end_ms": 6768}, {"element_id": "a1", "text": "Answer: A digital unmodulated pulse train (baseband signal) has low minus frequency spectral energy centered around DC. Direct transmission of these baseband pulses is restricted due to these core bottlenecks: Practicability of Antenna Height (L): For efficient wireless radiation, physical antenna height must satisfy L greater than or equal to lambda over 4 equals c over 4f. Low baseband frequencies yield extremely long wavelengths, requiring antennas of several kilometers. Modulation onto a gigahertz carrier shrinks the physical antenna size to centimeters. Frequency Division Multiplexing (FDM): Without modulation, multiple digital streams sent simultaneously over the air would share the same low minus frequency band, overlapping and jamming each other completely. Carrier modulation shifts different channels to distinct high minus frequency slots. Medium Compatibility: High minus frequency carriers can propagate effectively through specific mediums (such as free minus space vacuum or fiber minus optic cables) where low minus frequency baseband pulses face immense attenuation. Hinglish Concept: Computer se nikalne wala raw digital data (0s aur 1s) baseband hota hai, jiska rasta hawa me direct travel karna impossible hai (antenna size km me chahiye hoga). Modulating carrier signal is absolute low minus frequency train ko ek high minus speed high minus frequency vehicle ke upar bitha kar centimeter lamba antenna use karke transmit karne layak banata hai!", "start_ms": 7768, "end_ms": 109264}, {"element_id": "q2", "text": "Question 2: Define Quadrature Phase Shift Keying (QPSK). Derive its signal coordinates and explain its spectral efficiency.", "start_ms": 110764, "end_ms": 119788}, {"element_id": "a2", "text": "Answer: Definition: QPSK is a 4 minus level Phase Modulation scheme where incoming binary data is grouped into pairs of two bits, called **di minus bits** (11, 01, 00, 10), to modulate the carrier phase into one of four distinct states separated by 90^\\circ. 1. The QPSK waveforms over symbol interval T s equals 2T b are represented mathematically as: s i(t) equals \\sqrt 2E s over T s \\cos less than or equal to ft [ 2pi f c t plus (2i minus 1)pi over 4\\right ] i equals 1,2,3,4 2. Using trigonometric expansion, we map this onto two orthonormal basis functions, phi 1(t) equals \\sqrt 2 over T s \\cos(2pi f c t) and phi 2(t) equals \\sqrt 2 over T s \\sin(2pi f c t): s i(t) equals less than or equal to ft [ \\sqrt E s \\cos less than or equal to ft( (2i minus 1)pi over 4 \\right) \\right ] phi 1(t) minus less than or equal to ft [ \\sqrt E s \\sin less than or equal to ft( (2i minus 1)pi over 4 \\right) \\right ] phi 2(t) 3. This shows QPSK has a 2 minus dimensional constellation. Since E s equals 2E b, the coordinates are: \\mathbf s i equals less than or equal to ft( plus or minus \\sqrt E b , plus or minus \\sqrt E b \\right) 4. **Spectral Efficiency Advantage:** Since QPSK transmits 2 bits per symbol, its symbol rate is halved (R s equals R b over 2). The required transmission bandwidth is: BW_ QPSK equals R s equals R b over 2 Hz less than or equal to ft( Compared to BW_ BPSK equals R b Hz \\right) This mathematically proves QPSK transmits twice the data rate over the exact same bandwidth as BPSK, doubling its spectral efficiency. Hinglish Concept: QPSK ka constellation diagram 2D plane par square shape banata hai. Charon quadrant points (45^\\circ, 135^\\circ, 225^\\circ, 315^\\circ) par are spaced. Isme har symbol par 2 bits (di minus bit) pack hote hain, isiliye symbol speed half ho jati hai aur bandwidth exact half bachti hai!", "start_ms": 120788, "end_ms": 295916}, {"element_id": "q3", "text": "Question 3: Derive the mathematical expression for BPSK, calculate its Euclidean distance, and formulate its coherent Bit Error Probability (P e) under AWGN.", "start_ms": 297416, "end_ms": 309848}, {"element_id": "a3", "text": "Answer: Full Step minus by minus Step Derivation Proof: 1. Signal Formulation: In Binary Phase Shift Keying, the phase of a constant minus amplitude carrier is switched by 180^\\circ to represent binary states: s 1(t) equals \\sqrt 2E b over T b \\cos(2pi f c t) for Bit 1 s 2(t) equals minus \\sqrt 2E b over T b \\cos(2pi f c t) for Bit 0 2. Basis Function Mapping: Using the single orthonormal basis function phi 1(t) equals \\sqrt 2 over T b \\cos(2pi f c t), the signals represent as: s 1(t) equals \\sqrt E b phi 1(t) and s 2(t) equals minus \\sqrt E b phi 1(t) This shows BPSK has a 1 minus dimensional constellation. The coordinates are s 11 equals plus \\sqrt E b and s 21 equals minus \\sqrt E b . 3. Euclidean Distance (d): The distance between these constellation points is maximized: d equals \\sqrt (s 11 minus s 21) raised to the power of 2 equals \\sqrt (\\sqrt E b minus ( minus \\sqrt E b )) raised to the power of 2 equals 2\\sqrt E b 4. Bit Error Probability (P e) formulation: The coherent detector correlates the received signal r(t) equals s i(t) plus w(t) with phi 1(t). Under AWGN noise of double minus sided spectral density N 0 over 2, the decision variable is a Gaussian random variable. The probability of error is the area under the tail of the Gaussian distribution, yielding: P e equals 1 over 2 erfc less than or equal to ft( \\sqrt E b over N 0 \\right) Hinglish Concept: BPSK antipodal signaling hai (mirror opposite phases). Iska constellation points line ke opposite ends par hota hai jinki doori 2\\sqrt E b hai. Distance maximum hone ke karan, in noise levels iska Bit Error rate sabse behtareen (0.5 erfc (\\sqrt E b over N 0 )) hota hai!", "start_ms": 310848, "end_ms": 467016}, {"element_id": "q4", "text": "Question 4: Explain the working of Differential Phase Shift Keying (DPSK). Encode the binary sequence 1, 0, 1, 1, 0 using XNOR logic.", "start_ms": 468516, "end_ms": 480540}, {"element_id": "a4", "text": "Answer: DPSK Working Principle: DPSK is a non minus coherent modulation scheme that encodes information as phase changes relative to the previous symbol, eliminating the need for complex carrier synchronization circuits at the receiver. DPSK TRANSMITTER ENCODING RULE: The encoded sequence d k is generated from the input sequence b k and the delayed output d k minus 1 using XNOR logic: d k equals b k \\odot d k minus 1. Let's encode the sequence b k equals \\ 1, 0, 1, 1, 0\\ assuming reference bit d 0 equals 1: Step k equals 0 k equals 1 k equals 2 k equals 3 k equals 4 k equals 5 Input Bit b k minus 1 0 1 1 0 Delayed Bit d k minus 1 minus 1 1 0 0 0 Encoded d k equals b k \\odot d k minus 1 1 (Ref) 1 0 0 0 1 Phase theta k 0 0 pi pi pi 0 Hinglish Concept: DPSK encoding ka rule bada simple hai: XNOR gate logic. Agar incoming bit b k equals 1 hai, toh output state d k pichli state d k minus 1 jaisi hi rahegi (phase change equals 0). Agar incoming bit b k equals 0 hai, toh output state change ho jayegi (phase change equals pi).", "start_ms": 481540, "end_ms": 573820}, {"element_id": "q5", "text": "Question 5: Explain Binary Frequency Shift Keying (BFSK). Derive the minimum carrier frequency separation required for coherent BFSK orthogonality.", "start_ms": 575320, "end_ms": 586528}, {"element_id": "a5", "text": "Answer: In BFSK, we shift between two distinct frequencies f 1 (Mark) and f 2 (Space) to represent binary states. For coherent detection without cross minus channel crosstalk, the carriers must be mathematically orthogonal. ORTHOGONALITY PROOF: 1. Two signals are orthogonal over interval T b if their integrated inner product evaluates to zero: in t 0 raised to the power of T b \\cos(2pi f 1 t) \\cos(2pi f 2 t) dt equals 0 2. Using trigonometric identity \\cos(A)\\cos(B) equals 1 over 2 [ \\cos(A plus B) plus \\cos(A minus B) ] : 1 over 2 in t 0 raised to the power of T b [ \\cos(2pi(f 1 plus f 2)t) plus \\cos(2pi(f 1 minus f 2)t) ] dt equals 0 3. Integrating and substituting limits yields: \\sin(2pi(f 1 plus f 2)T b) over 4pi(f 1 plus f 2) plus \\sin(2pi(f 1 minus f 2)T b) over 4pi(f 1 minus f 2) equals 0 4. Since f 1 plus f 2 is much greater than f 1 minus f 2, the first term is negligibly small. For the second term to evaluate to zero, the sine argument must be a multiple of pi: 2pi(f 1 minus f 2)T b equals npi \\implies f 1 minus f 2 equals n over 2T b 5. For minimum frequency separation (n equals 1), the coherent orthogonality spacing condition is: delta f_ coherent equals f 1 minus f 2 equals 1 over 2T b equals 0.5 R b Hinglish Concept: Orthogonality ka matlab hai ki dono frequencies (f 1 aur f 2) independent hain aur bina kisi interference ke decode ho sakti hain. Is independence ke liye coherent detection me carriers ke beech ka gap kam se kam 0.5 R b hona compulsory hai!", "start_ms": 587528, "end_ms": 728072}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

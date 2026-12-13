@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emu8086 Web Edition - Virtual Microprocessor Workstation</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1f',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-panel {
+            background: rgba(9, 13, 31, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Desktop OS window styling */
+        .window-frame {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .bg-slate-850 {
+            background-color: #172237;
+        }
+
+        .bg-slate-950 {
+            background-color: #070d1e;
+        }
+
+        .border-slate-750 {
+            border-color: #232e42;
+        }
+
+        .border-slate-850 {
+            border-color: #111a2e;
+        }
+
+        .floating-window {
+            position: absolute;
+            display: none;
+            flex-direction: column;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .window-titlebar {
+            cursor: move;
+        }
+
+        .disasm-active-line {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+
+        .debug-active-line {
+            background-color: #eab308 !important;
+            color: #000000 !important;
+        }
+
+        .register-changed {
+            animation: flash-yellow 1s ease-out;
+        }
+
+        @keyframes flash-yellow {
+            0% {
+                background-color: rgba(234, 179, 8, 0.4);
+            }
+
+            100% {
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+
+        <!-- HEADER DASHBOARD BANNER -->
+        <header
+            class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 mb-6 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300 font-bold">EMU8086 EMULATOR LAB STATION</span>
+                </div>
+                <h1
+                    class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Emu8086 Web Edition Workstation
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Syllabus-Aligned Assembly Coding IDE, Real-time
+                    1MB RAM Decoder, and DOS CRT Terminal.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit1detailed.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED
+                    STUDY</a>
+                <a href="mp_unit1exam.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM
+                    REVISION</a>
+                <a href="mp_unit1viva.html"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA
+                    PREP</a>
+                <a href="documentation.html" target="_blank"
+                    class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-rose-400 transition-all font-bold">EMU8086
+                    DOCUMENTATION</a>
+            </div>
+        </header>
+
+        <!-- MAIN DESKTOP ENVIRONMENT WORKSPACE -->
+        <section class="relative min-h-[600px] bg-[#020617] rounded-3xl p-4 mb-6 overflow-visible">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+                
+                <!-- LEFT COLUMN: EMULATOR WINDOW (lg:col-span-7) -->
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="window-frame bg-slate-900 border border-slate-750 rounded shadow-xl flex flex-col h-full font-sans">
+                        
+                        <!-- Window Title Bar -->
+                        <div class="bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs select-none rounded-t">
+                            <span class="font-bold flex items-center gap-1.5">
+                                <span class="text-cyan-400">⚙️</span> emulator: noname.com_
+                                <span id="lblEmuState" class="ml-3 text-[10px] text-emerald-400 font-bold animate-pulse uppercase">STANDBY</span>
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">_</button>
+                                <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">[]</button>
+                                <button class="w-4 h-4 bg-slate-700 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Menu Bar -->
+                        <div class="bg-slate-950 border-b border-slate-850 text-slate-400 text-[11px] px-3 py-0.5 flex gap-4 select-none">
+                            <span class="hover:text-white cursor-pointer transition-colors">file</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">math</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">debug</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">view</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">external</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">virtual devices</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">virtual drive</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">help</span>
+                        </div>
+                        
+                        <!-- Toolbar -->
+                        <div class="bg-slate-900/80 border-b border-slate-850 p-2 flex items-center justify-between gap-4 flex-wrap text-xs select-none">
+                            <div class="flex items-center gap-1">
+                                <button onclick="triggerFileInput()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-16 text-center transition-all cursor-pointer font-bold">
+                                    <span class="text-xs">📁</span>
+                                    <span class="text-[9px] mt-0.5">Load</span>
+                                </button>
+                                <button onclick="compileCode()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-16 text-center transition-all cursor-pointer font-bold">
+                                    <span class="text-xs">🔄</span>
+                                    <span class="text-[9px] mt-0.5">reload</span>
+                                </button>
+                                <button onclick="stepBackProgram()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-18 text-center transition-all cursor-pointer font-bold">
+                                    <span class="text-xs text-rose-500">◀</span>
+                                    <span class="text-[9px] mt-0.5 text-rose-400">step back</span>
+                                </button>
+                                <button onclick="stepProgram()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-18 text-center transition-all cursor-pointer font-bold">
+                                    <span class="text-xs text-emerald-500">⬇</span>
+                                    <span class="text-[9px] mt-0.5 text-emerald-400 font-bold">single step</span>
+                                </button>
+                                <button onclick="runProgram()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-16 text-center transition-all cursor-pointer font-bold">
+                                    <span class="text-xs text-cyan-400">▶▶</span>
+                                    <span class="text-[9px] mt-0.5 text-cyan-400">run</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Delay Speed slider -->
+                            <div class="flex items-center gap-2 bg-slate-950 px-3 py-1 border border-slate-850 rounded">
+                                <span class="text-[10px] text-slate-500 font-mono-tech select-none">step delay ms:</span>
+                                <input id="sliderSpeed" type="range" min="0" max="1000" step="50" value="0" class="w-20 accent-cyan-500 h-1 bg-slate-800 rounded-full cursor-pointer">
+                                <input id="inputSpeedVal" type="number" min="0" max="1000" value="0" oninput="changeSpeedFromInput(this.value)" class="w-12 bg-slate-900 border border-slate-800 text-cyan-400 font-mono-tech font-bold text-center text-[10px] rounded focus:outline-none focus:border-cyan-500">
+                            </div>
+                        </div>
+                        
+                        <!-- Main Columns Pane -->
+                        <div class="grid grid-cols-12 flex-grow bg-slate-950 p-2 gap-2" style="min-height: 380px;">
+                            
+                            <!-- Registers Panel (col-span-3) -->
+                            <div class="col-span-3 border border-slate-850 rounded p-2 flex flex-col bg-slate-900/60 font-mono-tech text-[11px] relative pt-3.5">
+                                <span class="absolute -top-2 left-2 bg-slate-900/80 px-1 border border-slate-850 text-[9px] font-bold text-slate-400 select-none uppercase rounded">registers</span>
+                                
+                                <div class="flex-grow space-y-2 select-none">
+                                    <!-- H and L headers -->
+                                    <div class="flex justify-end pr-4 text-[9px] text-slate-500 font-bold gap-6">
+                                        <span>H</span>
+                                        <span>L</span>
+                                    </div>
+                                    <!-- AX -->
+                                    <div class="flex items-center justify-between" id="box-AX">
+                                        <span class="text-cyan-400 font-bold">AX</span>
+                                        <div class="flex items-center gap-1">
+                                            <input id="regAH" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                            <input id="regAL" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                        </div>
+                                    </div>
+                                    <!-- BX -->
+                                    <div class="flex items-center justify-between" id="box-BX">
+                                        <span class="text-cyan-400 font-bold">BX</span>
+                                        <div class="flex items-center gap-1">
+                                            <input id="regBH" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                            <input id="regBL" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                        </div>
+                                    </div>
+                                    <!-- CX -->
+                                    <div class="flex items-center justify-between" id="box-CX">
+                                        <span class="text-cyan-400 font-bold">CX</span>
+                                        <div class="flex items-center gap-1">
+                                            <input id="regCH" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                            <input id="regCL" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                        </div>
+                                    </div>
+                                    <!-- DX -->
+                                    <div class="flex items-center justify-between" id="box-DX">
+                                        <span class="text-cyan-400 font-bold">DX</span>
+                                        <div class="flex items-center gap-1">
+                                            <input id="regDH" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                            <input id="regDL" type="text" maxlength="2" class="w-7 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="00">
+                                        </div>
+                                    </div>
+                                    
+                                    <hr class="border-slate-850 my-1">
+                                    
+                                    <!-- Pointers -->
+                                    <!-- CS -->
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400 font-bold">CS</span>
+                                        <input id="regCS" type="text" maxlength="4" class="w-16 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0700">
+                                    </div>
+                                    <!-- IP -->
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-purple-400 font-bold">IP</span>
+                                        <input id="regIP" type="text" maxlength="4" class="w-16 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0100">
+                                    </div>
+                                    <!-- SS -->
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400 font-bold">SS</span>
+                                        <input id="regSS" type="text" maxlength="4" class="w-16 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0700">
+                                    </div>
+                                    <!-- SP -->
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400 font-bold">SP</span>
+                                        <input id="regSP" type="text" maxlength="4" class="w-16 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="FFFE">
+                                    </div>
+                                    <!-- BP -->
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400 font-bold">BP</span>
+                                        <input id="regBP" type="text" maxlength="4" class="w-16 bg-slate-950 border border-slate-850 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0000">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Memory Bytes Listing (col-span-4) -->
+                            <div class="col-span-4 flex flex-col border border-slate-850 rounded bg-slate-900/40 p-1.5 pt-2">
+                                <div class="flex items-center justify-center p-1 border-b border-slate-850 mb-1 select-none">
+                                    <input id="valCSStartIP" type="text" onchange="updateMemoryBytesList()" class="w-24 bg-slate-950 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[11px] rounded focus:outline-none focus:border-cyan-500 uppercase" value="0700:0100">
+                                </div>
+                                <div id="memoryBytesList" class="flex-grow overflow-y-auto font-mono-tech text-[10px] leading-relaxed p-1 h-72 select-none">
+                                    <!-- Loaded by JS -->
+                                </div>
+                            </div>
+                            
+                            <!-- Disassembly Pane (col-span-5) -->
+                            <div class="col-span-5 flex flex-col border border-slate-850 rounded bg-slate-900/40 p-1.5 pt-2">
+                                <div class="flex items-center justify-center p-1 border-b border-slate-850 mb-1 select-none">
+                                    <input id="valCSIP" type="text" class="w-24 bg-slate-950 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[11px] rounded focus:outline-none focus:border-cyan-500 uppercase" value="0700:0110" readonly>
+                                </div>
+                                <div id="disassemblyList" class="flex-grow overflow-y-auto font-mono-tech text-[10px] leading-relaxed p-1 h-72 select-text">
+                                    <!-- Loaded by JS -->
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <!-- Bottom window navigation bar -->
+                        <div class="bg-slate-900 border-t border-slate-850 px-2 py-1.5 flex flex-wrap gap-1 justify-between select-none rounded-b">
+                            <div class="flex gap-1 flex-wrap">
+                                <button id="btnToggleScreen" onclick="toggleFloatingWindow('terminalWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">screen</button>
+                                <button id="btnToggleSource" onclick="focusEditor()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">source</button>
+                                <button onclick="resetProcessor()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">reset</button>
+                                <button onclick="toggleFloatingWindow('auxWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">aux</button>
+                                <button id="btnToggleVars" onclick="toggleFloatingWindow('variablesWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">vars</button>
+                                <button onclick="toggleFloatingWindow('calculatorWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">calc</button>
+                                <button id="btnToggleStack" onclick="toggleFloatingWindow('stackWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">stack</button>
+                                <button id="btnToggleFlags" onclick="toggleFloatingWindow('flagsWindow')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-350 hover:text-white font-mono-tech text-[10px] rounded transition-all">flags</button>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- RIGHT COLUMN: EDITOR WINDOW (lg:col-span-5) -->
+                <div class="lg:col-span-5 flex flex-col">
+                    <div class="window-frame bg-slate-900 border border-slate-750 rounded shadow-xl flex flex-col h-full font-sans">
+                        
+                        <!-- Window Title Bar -->
+                        <div class="bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs select-none rounded-t">
+                            <span id="editorTitleText" class="font-bold flex items-center gap-1.5">
+                                📝 emu8086 - assembler and microprocessor emulator 4.08
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">_</button>
+                                <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">[]</button>
+                                <button class="w-4 h-4 bg-slate-700 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Menu Bar -->
+                        <div class="bg-slate-950 border-b border-slate-850 text-slate-400 text-[11px] px-3 py-0.5 flex gap-4 select-none">
+                            <span class="hover:text-white cursor-pointer transition-colors">file</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">edit</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">bookmarks</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">assembler</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">emulator</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">math</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">ascii codes</span>
+                            <span class="hover:text-white cursor-pointer transition-colors">help</span>
+                        </div>
+                        
+                        <!-- Toolbar -->
+                        <div class="bg-slate-900/80 border-b border-slate-850 p-2 flex items-center justify-start gap-1 flex-wrap text-xs select-none">
+                            <button onclick="clearEditor()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-14 text-center transition-all cursor-pointer font-bold">
+                                <span>📄</span>
+                                <span class="text-[9px] mt-0.5">new</span>
+                            </button>
+                            <button onclick="triggerFileInput()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-14 text-center transition-all cursor-pointer font-bold">
+                                <span>📁</span>
+                                <span class="text-[9px] mt-0.5">open</span>
+                            </button>
+                            
+                            <!-- Examples drop menu -->
+                            <div class="relative group">
+                                <button class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-16 text-center transition-all cursor-pointer font-bold">
+                                    <span>⭐</span>
+                                    <span class="text-[9px] mt-0.5 flex items-center gap-0.5">examples <span class="text-[7px]">▼</span></span>
+                                </button>
+                                <div class="absolute left-0 mt-1 bg-slate-900 border border-slate-750 rounded shadow-xl py-1 hidden group-hover:block z-50 w-44 font-mono-tech text-[10px]">
+                                    <a onclick="loadPracticalTemplate('add16')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 2: Addition</a>
+                                    <a onclick="loadPracticalTemplate('sub16')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 2: Subtraction</a>
+                                    <a onclick="loadPracticalTemplate('mul16')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 2: Multiplication</a>
+                                    <a onclick="loadPracticalTemplate('div16')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 2: Division</a>
+                                    <a onclick="loadPracticalTemplate('comp')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 3: Complement</a>
+                                    <a onclick="loadPracticalTemplate('larger')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 4: Larger of Two</a>
+                                    <a onclick="loadPracticalTemplate('shift')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 5: Shift 8-Bit</a>
+                                    <a onclick="loadPracticalTemplate('wave')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer border-b border-slate-850">Practical 6: Square Wave</a>
+                                    <a onclick="loadPracticalTemplate('int21')" class="block px-3 py-1.5 hover:bg-slate-800 text-cyan-400 cursor-pointer">DOS INT 21H Input/Print</a>
+                                </div>
+                            </div>
+                            
+                            <button onclick="downloadAsmFile()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-14 text-center transition-all cursor-pointer font-bold">
+                                <span>💾</span>
+                                <span class="text-[9px] mt-0.5">save</span>
+                            </button>
+                            <button onclick="compileCode()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-amber-500 hover:text-amber-400 px-2 py-1 rounded w-14 text-center transition-all cursor-pointer font-bold">
+                                <span>🛠️</span>
+                                <span class="text-[9px] mt-0.5">compile</span>
+                            </button>
+                            <button onclick="compileAndEmulate()" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-cyan-400 hover:text-cyan-300 px-2 py-1 rounded w-14 text-center transition-all cursor-pointer font-bold">
+                                <span>💻</span>
+                                <span class="text-[9px] mt-0.5">emulate</span>
+                            </button>
+                            <button onclick="toggleFloatingWindow('calculatorWindow')" class="flex flex-col items-center bg-slate-950 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white px-2 py-1 rounded w-16 text-center transition-all cursor-pointer font-bold">
+                                <span>🧮</span>
+                                <span class="text-[9px] mt-0.5">calculator</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Textarea and Line numbers -->
+                        <div class="flex-grow flex bg-[#030712] p-2 font-mono-tech text-[11px] min-h-[350px] relative select-text">
+                            <!-- line gutter -->
+                            <div id="lineGutter" class="w-8 select-none text-slate-600 text-right pr-2.5 border-r border-slate-900 leading-6">
+                                <!-- Populated by JS -->
+                            </div>
+                            
+                            <!-- Textarea Editor -->
+                            <textarea id="editorCode" spellcheck="false" class="flex-grow bg-transparent text-slate-200 border-none outline-none pl-3 resize-none leading-6 font-mono-tech focus:ring-0 focus:outline-none" placeholder="; Write 8086 Assembly code here..." oninput="updateLineNumbers()"></textarea>
+                            
+                            <!-- Readonly debug active highlighting display -->
+                            <div id="editorDebugContainer" class="absolute inset-y-2 left-10 right-2 bg-transparent text-slate-200 border-none outline-none pl-1 leading-6 font-mono-tech overflow-y-auto cursor-text select-text h-[95%]" style="display: none;" onclick="focusEditor()">
+                                <!-- Populated by JS -->
+                            </div>
+                            
+                            <input type="file" id="fileInput" class="hidden" accept=".asm,.txt" onchange="handleFileSelect(event)">
+                        </div>
+                        
+                        <!-- Assembler Status Console -->
+                        <div class="border-t border-slate-800 bg-[#02050e] flex flex-col font-mono-tech text-[10px] h-[130px] select-none">
+                            <!-- Console Title / Status Bar -->
+                            <div class="bg-slate-950 px-3 py-1 flex justify-between items-center text-slate-500 border-b border-slate-900 select-none">
+                                <span class="font-bold flex items-center gap-1.5 text-[9px] text-slate-400">
+                                    <span>⚙️</span> ASSEMBLER STATUS CONSOLE
+                                </span>
+                                <span id="compilerStatusIndicator" class="text-emerald-400 font-bold">READY</span>
+                            </div>
+                            <!-- Log Output Container -->
+                            <div id="compilerLogText" class="flex-grow p-2.5 overflow-y-auto text-slate-300 whitespace-pre-wrap select-text leading-relaxed">C:\&gt; Assembler initialized. Ready to compile.</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- BOTTOM WINDOW: RAM VIEW -->
+            <div class="w-full">
+                <div class="window-frame bg-slate-900 border border-slate-750 rounded shadow-xl flex flex-col font-sans">
+                    
+                    <!-- Title Bar -->
+                    <div class="bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs select-none rounded-t">
+                        <span class="font-bold flex items-center gap-1.5">
+                            <span>💾</span> Random Access Memory
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">_</button>
+                            <button class="w-4 h-4 bg-slate-700 text-slate-300 rounded-sm flex items-center justify-center hover:bg-slate-650 text-[10px] font-bold">[]</button>
+                            <button class="w-4 h-4 bg-slate-700 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="bg-slate-950 border-b border-slate-850 p-2 flex items-center justify-between gap-4 flex-wrap text-xs select-none font-mono-tech">
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400">GOTO:</span>
+                            <input id="inputMemQuery" type="text" value="2000:0500" class="w-24 bg-slate-900 border border-slate-800 text-cyan-400 font-bold text-center px-2 py-0.5 rounded focus:outline-none focus:border-cyan-500 uppercase">
+                            <button onclick="updateMemoryTable()" class="px-3 py-0.5 bg-slate-850 hover:bg-slate-750 border border-slate-750 text-slate-200 font-bold rounded cursor-pointer transition-all">update</button>
+                        </div>
+                        
+                        <div class="flex items-center gap-3 text-slate-350">
+                            <label class="flex items-center gap-1.5 cursor-pointer hover:text-white transition-colors">
+                                <input type="radio" name="memViewMode" value="table" checked onchange="toggleMemViewMode(this.value)" class="accent-cyan-500">
+                                <span>table</span>
+                            </label>
+                            <label class="flex items-center gap-1.5 cursor-pointer hover:text-white transition-colors">
+                                <input type="radio" name="memViewMode" value="list" onchange="toggleMemViewMode(this.value)" class="accent-cyan-500">
+                                <span>list</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Display Dump box -->
+                    <div class="bg-[#030712] p-3.5 font-mono-tech text-[11px] text-slate-300 leading-relaxed overflow-x-auto min-h-[160px] max-h-[220px]" id="memoryTextDumpContainer" style="white-space: pre;">
+                        <!-- Updated by JS -->
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- FLOATING WINDOWS PORTAL -->
+            
+            <!-- 1. CRT BIOS Terminal Window -->
+            <div id="terminalWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 440px; left: 180px; top: 120px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">🖥️ EMU8086_CRT_TERMINAL.EXE</span>
+                    <button onclick="closeFloatingWindow('terminalWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="bg-black p-3.5 font-mono-tech text-[11px] text-green-500 relative flex flex-col justify-between" style="height: 180px;">
+                    <div class="absolute inset-0 scanlines pointer-events-none opacity-30"></div>
+                    <div id="terminalScreen" class="h-full overflow-y-auto whitespace-pre-wrap select-text pr-2 leading-relaxed z-10">
+                        C:\&gt; emu8086 bios systems initialized.<br>C:\&gt; Awaiting program compilation...
+                    </div>
+                </div>
+                <div class="bg-slate-900 border-t border-slate-850 px-3 py-1 flex justify-between items-center font-mono-tech text-[9px] text-slate-500">
+                    <span>MODE: COHERENT ALPHANUMERIC</span>
+                    <span>OUT: STANDARD DISPLAY</span>
+                </div>
+            </div>
+            
+            <!-- 2. Stack Window -->
+            <div id="stackWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 320px; left: 350px; top: 150px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">🥞 EMU8086_STACK_VIEWER.EXE</span>
+                    <button onclick="closeFloatingWindow('stackWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="p-2 bg-slate-950 max-h-[190px] overflow-y-auto">
+                    <table class="w-full text-left font-mono-tech text-[10px] text-slate-400">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-500">
+                                <th class="p-1">STACK ADDR</th>
+                                <th class="p-1 text-center">HEX WORD</th>
+                                <th class="p-1 text-right">DECIMAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stackTableBody">
+                            <tr>
+                                <td colspan="3" class="p-2 text-center text-slate-650 italic">Stack empty (SP = FFF0H).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-900 border-t border-slate-850 px-3 py-1 flex justify-between items-center font-mono-tech text-[9px] text-slate-500 select-none">
+                    <span>STACK BASE: SS:FFF0H</span>
+                    <span class="text-cyan-400" id="lblStackSP">SP = FFF0H</span>
+                </div>
+            </div>
+            
+            <!-- 3. Variables Window -->
+            <div id="variablesWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 440px; left: 240px; top: 180px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">📊 EMU8086_VARIABLES_INSPECTOR.EXE</span>
+                    <button onclick="closeFloatingWindow('variablesWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="p-2 bg-slate-950 max-h-[220px] overflow-y-auto">
+                    <table class="w-full text-left font-mono-tech text-[10px] text-slate-400">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-500">
+                                <th class="p-1">NAME</th>
+                                <th class="p-1">TYPE</th>
+                                <th class="p-1">ADDRESS</th>
+                                <th class="p-1 text-center">HEX VALUE</th>
+                                <th class="p-1 text-right">DECIMAL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="variablesTableBody">
+                            <tr>
+                                <td colspan="5" class="p-2 text-center text-slate-650 italic">No variables declared.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-900 border-t border-slate-850 px-3 py-1 flex justify-between items-center font-mono-tech text-[9px] text-slate-500 select-none">
+                    <span>Symbol layout tracking enabled.</span>
+                    <span id="lblVariablesCount" class="text-cyan-400 font-bold">0 Symbols</span>
+                </div>
+            </div>
+            
+            <!-- 4. Flags Window -->
+            <div id="flagsWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 220px; left: 100px; top: 140px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">🏳️ flags</span>
+                    <button onclick="closeFloatingWindow('flagsWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="p-3 bg-slate-950 select-none">
+                    <span class="text-[9px] font-bold text-slate-500 block uppercase font-mono-tech mb-2">FLAGS REGISTER (9 bits)</span>
+                    <div class="grid grid-cols-3 gap-1.5 text-center font-mono-tech text-[10px] text-slate-400">
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-CF">CF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-PF">PF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-AF">AF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-ZF">ZF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-SF">SF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-OF">OF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-TF">TF: 0</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-IF">IF: 1</div>
+                        <div class="p-1 rounded bg-slate-900 border border-transparent" id="flag-DF">DF: 0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. Auxiliary segment registers and index registers -->
+            <div id="auxWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 220px; left: 100px; top: 290px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">🎛️ auxiliary registers</span>
+                    <button onclick="closeFloatingWindow('auxWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="p-3 bg-slate-950 font-mono-tech text-[11px] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">DS</span>
+                        <input id="regDS" type="text" maxlength="4" class="w-20 bg-slate-900 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="2000">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">ES</span>
+                        <input id="regES" type="text" maxlength="4" class="w-20 bg-slate-900 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="4000">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">SI</span>
+                        <input id="regSI" type="text" maxlength="4" class="w-20 bg-slate-900 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0000">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400 font-bold">DI</span>
+                        <input id="regDI" type="text" maxlength="4" class="w-20 bg-slate-900 border border-slate-800 text-slate-100 text-center font-bold font-mono-tech text-[10px] uppercase rounded focus:border-cyan-500 focus:outline-none" value="0000">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. Calculator Window -->
+            <div id="calculatorWindow" class="floating-window window-frame bg-slate-900 border border-slate-750 rounded shadow-2xl flex flex-col font-sans select-none" style="width: 250px; left: 520px; top: 90px;">
+                <div class="window-titlebar bg-slate-800 text-slate-100 px-3 py-1.5 flex justify-between items-center text-xs cursor-move select-none rounded-t">
+                    <span class="font-bold flex items-center gap-1.5">🧮 calculator</span>
+                    <button onclick="closeFloatingWindow('calculatorWindow')" class="w-4 h-4 bg-slate-750 hover:bg-rose-950 text-rose-400 rounded-sm flex items-center justify-center text-[10px] font-bold">X</button>
+                </div>
+                <div class="p-3.5 bg-slate-950 font-mono-tech text-[11px] space-y-2.5">
+                    <div>
+                        <span class="text-[9px] text-slate-500 font-bold uppercase block mb-1">hexadecimal</span>
+                        <input id="calcHex" type="text" oninput="updateCalculator('hex', this.value)" class="w-full bg-slate-900 border border-slate-800 text-cyan-400 font-bold text-sm px-2.5 py-1 rounded focus:outline-none focus:border-cyan-500 uppercase" placeholder="e.g. A3">
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-500 font-bold uppercase block mb-1">decimal</span>
+                        <input id="calcDec" type="number" oninput="updateCalculator('dec', this.value)" class="w-full bg-slate-900 border border-slate-800 text-cyan-400 font-bold text-sm px-2.5 py-1 rounded focus:outline-none focus:border-cyan-500" placeholder="e.g. 163">
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-500 font-bold uppercase block mb-1">binary</span>
+                        <input id="calcBin" type="text" oninput="updateCalculator('bin', this.value)" class="w-full bg-slate-900 border border-slate-800 text-cyan-400 font-bold text-sm px-2.5 py-1 rounded focus:outline-none focus:border-cyan-500" placeholder="e.g. 10100011">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Core notification banner at bottom-right corner -->
+            <div id="notifyBanner" class="absolute bottom-3 right-3 bg-cyan-950/40 border border-cyan-800/60 p-2.5 rounded-xl text-[10px] font-mono-tech max-w-sm shadow-lg pointer-events-auto z-[200] text-cyan-300">
+                Welcome to Emu8086 Web! Customize registers or load code templates to begin.
+            </div>
+            
+        </section>
+
+        <!-- HINGLISH EXAM EXPLANATION GUIDELINE CARD -->
+        <section class="glass-panel p-6 rounded-3xl border border-slate-800 mb-8">
+            <div class="flex items-center gap-2 mb-3">
+                <span
+                    class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2.5 py-1 rounded-lg">HINGLISH
+                    CONCEPT SAMJHO!</span>
+                <span class="text-xs text-purple-300 font-mono-tech font-bold">Assembly Debugging Guide 🕹️💻</span>
+            </div>
+            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                Emu8086 hamare likhe hue assembly instructions (human-readable) ko machine codes (0s aur 1s) mein
+                convert karke CPU ko step-by-step chalata hai.
+                <br><br>
+                • <strong class="text-white">AX, BX, CX, DX:</strong> Yeh registers humari short-term memory lockers
+                hain. Saara manipulation inhi me hota hai. Add/Sub karte waqt inki hexadecimal values badalti hain jo
+                upar Workspace me real-time highlight hoti hain.
+                <br><br>
+                • <strong class="text-white">IP (Instruction Pointer):</strong> Yeh CPU ka directional map hai. Yeh CS
+                register ke sath judkar (`CS:IP`) humesha agle line ka memory address dikhata hai. Jumps (`JMP`, `JG`)
+                hote hi `IP` ki value jump karke targeted instruction location par chali jati hai!
+                <br><br>
+                • <strong class="text-white">ST2104 Kit Demultiplexing:</strong> Humne CPU pins AD0-AD15 padha hai. Jab
+                hamari code loop mein memory locations (`[BX]`) ya output lines (`OUT 10H`) access karti hai, toh
+                real-time data flow in RAM viewer boxes mein store hota hai.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="mt-auto border-t border-slate-800/60 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <div>
+                © 2026 SVVV Indore Engineering Workstation - EMU8086 Engine online.
+            </div>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">MAIN GATEWAY HUB</a>
+                <span>|</span>
+                <a href="mp_unit1detailed.html" class="hover:underline text-cyan-400">STUDY GUIDES</a>
+                <span>|</span>
+                <a href="documentation.html" target="_blank" class="hover:underline text-rose-400 font-bold">EMU8086
+                    DOCUMENTATION</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- EMU8086 EMULATOR BACKEND INTERPRETER CORE -->
+    <script>
+        // Simulated 1MB Physical RAM Memory Block
+        const memorySize = 1048576; // 1 MB
+        const RAM = new Uint8Array(memorySize);
+
+        // Simulated CPU state
+        const CPU = {
+            // General Purpose
+            AX: 0, BX: 0, CX: 0, DX: 0,
+            // Pointers & Indices
+            SP: 0xFFF0, BP: 0, SI: 0, DI: 0,
+            // Segment Registers
+            CS: 0x1000, DS: 0x2000, SS: 0x3000, ES: 0x4000,
+            // Instruction Pointer
+            IP: 0,
+            // Flags Register (9 bits active)
+            Flags: {
+                CF: 0, PF: 0, AF: 0, ZF: 0, SF: 0, TF: 0, IF: 1, DF: 0, OF: 0
+            }
+        };
+
+        // Track register modifications for highlight animations
+        let alteredRegisters = new Set();
+
+        // Intermediate structure representing parsed instructions
+        let compiledInstructions = [];
+        let labelAddressMap = {};
+        let symbolTable = {}; // name -> { offset, type, size }
+        let executionHistory = []; // stack of snaps
+        let memoryWritesThisStep = []; // temporary diff accumulator
+
+        let isRunning = false;
+        let isHalted = false;
+        let runTimerId = null;
+
+        // Interactive keyboard interrupts variables
+        let waitingForKeyInput = false;
+        let autoRunAfterKey = false;
+        let nextIPAfterKey = 0;
+        let startIP = 0; // base IP from ORG directive
+
+        // Syllabus code templates
+        const practicalTemplates = {
+            add16: `; Practical 2: 16-Bit Arithmetic Addition (with variables)
+.MODEL SMALL
+.DATA
+  VAL1 DW 1234H
+  VAL2 DW 5678H
+  SUM  DW ?
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, VAL1      ; Load VAL1 into AX
+  MOV BX, VAL2      ; Load VAL2 into BX
+  ADD AX, BX        ; Add BX to AX
+  MOV SUM, AX       ; Store result in SUM
+  MOV DX, SUM       ; Also store in DX for visual check
+  HLT               ; Halt processor`,
+
+            sub16: `; Practical 2: 16-Bit Arithmetic Subtraction (with variables)
+.MODEL SMALL
+.DATA
+  VAL1 DW 7AC5H
+  VAL2 DW 2410H
+  DIFF DW ?
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, VAL1
+  MOV BX, VAL2
+  SUB AX, BX
+  MOV DIFF, AX
+  MOV DX, DIFF
+  HLT`,
+
+            mul16: `; Practical 2: 16-Bit Multiplication
+.MODEL SMALL
+.DATA
+  NUM1 DW 0025H     ; 37 decimal
+  NUM2 DW 0010H     ; 16 decimal
+  PROD DW 2 DUP(0)  ; 32-bit product
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, NUM1
+  MOV BX, NUM2
+  MUL BX            ; Multiply AX by BX, result in DX:AX
+  MOV PROD, AX      ; Store lower word
+  MOV [PROD+2], DX  ; Store upper word
+  HLT`,
+
+            div16: `; Practical 2: 16-Bit Division
+.MODEL SMALL
+.DATA
+  DIVIDEND DW 0250H, 0000H ; 32-bit (592 decimal)
+  DIVISOR  DW 0010H        ; 16 decimal
+  QUOTIENT DW ?
+  REMAINDER DW ?
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, DIVIDEND
+  MOV DX, [DIVIDEND+2]
+  MOV CX, DIVISOR
+  DIV CX            ; Divide DX:AX by CX, Quotient in AX, Remainder in DX
+  MOV QUOTIENT, AX
+  MOV REMAINDER, DX
+  HLT`,
+
+            comp: `; Practical 3: 1's and 2's Complement of a 16-Bit Number
+.MODEL SMALL
+.DATA
+  NUM DW 1234H
+  ONES_COMP DW ?
+  TWOS_COMP DW ?
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, NUM
+  NOT AX            ; 1's complement
+  MOV ONES_COMP, AX
+  ADD AX, 1         ; 2's complement
+  MOV TWOS_COMP, AX
+  HLT`,
+
+            larger: `; Practical 4: Find larger of two numbers
+.MODEL SMALL
+.DATA
+  NUM1 DW 8530H
+  NUM2 DW 9210H
+  RESULT DW ?
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AX, NUM1
+  MOV BX, NUM2
+  CMP AX, BX        ; Compare NUM1 and NUM2
+  JG  AX_LARGER     ; Jump if AX > BX
+  
+  ; BX is larger
+  MOV RESULT, BX
+  JMP EXIT
+  
+AX_LARGER:
+  MOV RESULT, AX
+  
+EXIT:
+  MOV DX, RESULT    ; Store in DX for trace
+  HLT`,
+
+            shift: `; Practical 5: Shift 8-Bit Number left by 2-bits
+.MODEL SMALL
+.DATA
+  VAL DB 0CH        ; 12 decimal (00001100b)
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  MOV AL, VAL
+  MOV CL, 02H       ; Load shift count
+  SHL AL, CL        ; Shift AL left by CL bits (Result: 30H)
+  MOV VAL, AL
+  HLT`,
+
+            wave: `; Practical 6: Generate Square Wave Output (Mock Port)
+START:
+  MOV AL, 00H       ; Logic Low
+  OUT 10H, AL       ; Send to Port 10h
+  MOV AL, FFH       ; Logic High
+  OUT 10H, AL       ; Send to Port 10h
+  JMP START         ; Infinite loop for square wave`,
+
+            int21: `; Interactive Keyboard Read and String Print
+.MODEL SMALL
+.DATA
+  PROMPT DB 'Press any key: $'
+  MSG DB 0DH, 0AH, 'You pressed: $'
+  CHAR DB ?, '$'
+.CODE
+  MOV AX, @DATA
+  MOV DS, AX
+  
+  ; Print prompt
+  MOV AH, 09H
+  MOV DX, OFFSET PROMPT
+  INT 21H
+  
+  ; Read char from keyboard with echo
+  MOV AH, 01H
+  INT 21H           ; character returned in AL
+  MOV CHAR, AL      ; save it
+  
+  ; Print response message
+  MOV AH, 09H
+  MOV DX, OFFSET MSG
+  INT 21H
+  
+  HLT`
+        };
+
+        // Clear IDE workspace
+        function clearEditor() {
+            document.getElementById('editorCode').value = '';
+            updateLineNumbers();
+        }
+
+        // Generate line numbers gutter
+        function updateLineNumbers() {
+            const editor = document.getElementById('editorCode');
+            const lines = editor.value.split('\n');
+            const gutter = document.getElementById('lineGutter');
+            gutter.innerHTML = '';
+            for (let i = 1; i <= Math.max(15, lines.length); i++) {
+                gutter.innerHTML += i.toString().padStart(2, '0') + '<br>';
+            }
+        }
+        document.getElementById('editorCode').addEventListener('input', updateLineNumbers);
+
+        // Load specific practical template
+        function loadPracticalTemplate(val) {
+            if (!val) return;
+            const editor = document.getElementById('editorCode');
+            editor.value = practicalTemplates[val];
+            updateLineNumbers();
+            notify("Loaded Practical Template: " + val.toUpperCase());
+        }
+
+        // Custom notification system
+        function notify(msg) {
+            const banner = document.getElementById('notifyBanner');
+            banner.innerHTML = `<span class="text-cyan-300 font-bold animate-pulse">&gt;&gt; ${msg}</span>`;
+        }
+
+        // Assembler and execution console logger
+        function logCompiler(msg, type = 'info') {
+            const logContainer = document.getElementById('compilerLogText');
+            const indicator = document.getElementById('compilerStatusIndicator');
+            if (!logContainer || !indicator) return;
+
+            let prefix = "";
+            let colorClass = "text-slate-300";
+
+            switch (type) {
+                case 'error':
+                    prefix = "[ERROR] ";
+                    colorClass = "text-rose-450 font-bold";
+                    indicator.textContent = "BUILD FAILED";
+                    indicator.className = "text-rose-500 font-bold";
+                    break;
+                case 'success':
+                    prefix = "[SUCCESS] ";
+                    colorClass = "text-emerald-400 font-bold";
+                    indicator.textContent = "BUILD SUCCESS";
+                    indicator.className = "text-emerald-400 font-bold";
+                    break;
+                case 'run':
+                    prefix = "[RUNNING] ";
+                    colorClass = "text-cyan-400";
+                    indicator.textContent = "RUNNING";
+                    indicator.className = "text-cyan-400 font-bold animate-pulse";
+                    break;
+                case 'halt':
+                    prefix = "[HALTED] ";
+                    colorClass = "text-rose-400 font-bold";
+                    indicator.textContent = "HALTED";
+                    indicator.className = "text-rose-500 font-bold";
+                    break;
+                case 'stop':
+                    prefix = "[PAUSED] ";
+                    colorClass = "text-amber-500 font-bold";
+                    indicator.textContent = "PAUSED";
+                    indicator.className = "text-amber-500 font-bold";
+                    break;
+                case 'reset':
+                    prefix = "[RESET] ";
+                    colorClass = "text-slate-500";
+                    indicator.textContent = "STANDBY";
+                    indicator.className = "text-emerald-400 font-bold";
+                    break;
+                case 'keywait':
+                    prefix = "[WAIT_KEY] ";
+                    colorClass = "text-yellow-500 font-bold animate-pulse";
+                    indicator.textContent = "WAIT_KEY";
+                    indicator.className = "text-yellow-500 font-bold animate-pulse";
+                    break;
+                default:
+                    prefix = "[INFO] ";
+                    colorClass = "text-slate-355";
+                    break;
+            }
+
+            logContainer.innerHTML += `<br><span class="${colorClass}">${prefix}${msg}</span>`;
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Helper: parse numeric constant/hex token
+        function parseNumericToken(token) {
+            token = token.trim().toUpperCase();
+            if (token.endsWith('H')) {
+                return parseInt(token.substring(0, token.length - 1), 16) || 0;
+            }
+            if (token.endsWith('B')) {
+                return parseInt(token.substring(0, token.length - 1), 2) || 0;
+            }
+            return parseInt(token, 10) || 0;
+        }
+
+        // Helper: parse variables declaration arrays, strings, DUPs
+        function parseDataValues(valString) {
+            let values = [];
+            let i = 0;
+            while (i < valString.length) {
+                while (i < valString.length && (valString[i] === ' ' || valString[i] === ',' || valString[i] === '\t')) {
+                    i++;
+                }
+                if (i >= valString.length) break;
+
+                if (valString[i] === "'" || valString[i] === '"') {
+                    let quote = valString[i];
+                    i++;
+                    while (i < valString.length && valString[i] !== quote) {
+                        values.push(valString.charCodeAt(i));
+                        i++;
+                    }
+                    if (i < valString.length) i++; // skip quote
+                } else {
+                    let start = i;
+                    while (i < valString.length && valString[i] !== ',') {
+                        i++;
+                    }
+                    let token = valString.substring(start, i).trim().toUpperCase();
+                    let dupMatch = token.match(/^(\d+)\s+DUP\s*\((.*)\)$/i);
+                    if (dupMatch) {
+                        let count = parseInt(dupMatch[1], 10);
+                        let subVals = parseDataValues(dupMatch[2].trim());
+                        for (let c = 0; c < count; c++) {
+                            values.push(...subVals);
+                        }
+                    } else {
+                        if (token === '?') {
+                            values.push(0);
+                        } else {
+                            values.push(parseNumericToken(token));
+                        }
+                    }
+                }
+            }
+            return values;
+        }
+
+        // Helper: resolve variable/constant symbols in parameters
+        function resolveSymbols(operandStr) {
+            let s = operandStr.trim();
+            let offsetMatch = s.match(/^OFFSET\s+([A-Za-z_][A-Za-z0-9_]*)/i);
+            if (offsetMatch) {
+                let symName = offsetMatch[1].toUpperCase();
+                if (symbolTable[symName] !== undefined) {
+                    return symbolTable[symName].offset.toString() + "H";
+                } else {
+                    throw new Error("Symbol " + symName + " not defined");
+                }
+            }
+
+            let symNameUpper = s.toUpperCase();
+            if (symbolTable[symNameUpper] !== undefined) {
+                return `[${symbolTable[symNameUpper].offset}H]`;
+            }
+
+            if (s.startsWith('[') && s.endsWith(']')) {
+                let inner = s.substring(1, s.length - 1);
+                let terms = inner.split('+').map(t => t.trim());
+                let resolvedTerms = terms.map(t => {
+                    let tUpper = t.toUpperCase();
+                    if (symbolTable[tUpper] !== undefined) {
+                        return symbolTable[tUpper].offset.toString() + "H";
+                    }
+                    return t;
+                });
+                return `[${resolvedTerms.join('+')}]`;
+            }
+
+            return s;
+        }
+
+        // Compile raw assembly text into intermediate executable instruction logs
+        function compileCode() {
+            stopProgram();
+            const source = document.getElementById('editorCode').value;
+            const lines = source.split('\n');
+
+            try {
+                RAM.fill(0);
+                symbolTable = {};
+                labelAddressMap = {};
+                compiledInstructions = [];
+                executionHistory = [];
+                waitingForKeyInput = false;
+
+                let dataOffset = 0;
+                let currentSegment = 'CODE';
+                startIP = 0;
+
+                // Clear Terminal console
+                document.getElementById('terminalScreen').innerHTML = "C:\\&gt; Executing SVVV Assembler v2.0...<br>C:\\&gt; Source code loaded.";
+
+                // Reset compiler console log
+                document.getElementById('compilerLogText').innerHTML = "C:\\&gt; Assembling source code...";
+                logCompiler("Cleaning structures, stripping comments, parsing segment directives...", "info");
+
+                // First Pass: Clean structures, extract EQU and variables
+                let cleanLines = [];
+                let equMap = {};
+
+                lines.forEach((lineText, idx) => {
+                    let cleaned = lineText.split(';')[0].trim(); // strip comments
+                    if (cleaned.length === 0) return;
+
+                    let equMatch = cleaned.match(/^([A-Za-z_][A-Za-z0-9_]*)\s+EQU\s+(.+)$/i);
+                    if (equMatch) {
+                        let name = equMatch[1].toUpperCase();
+                        let val = equMatch[2].trim();
+                        equMap[name] = val;
+                        return;
+                    }
+                    cleanLines.push({ text: cleaned, lineNo: idx + 1 });
+                });
+
+                // Apply EQU replacements
+                cleanLines.forEach(item => {
+                    Object.keys(equMap).forEach(constName => {
+                        let regex = new RegExp('\\b' + constName + '\\b', 'gi');
+                        item.text = item.text.replace(regex, equMap[constName]);
+                    });
+                });
+
+                let codeLines = [];
+                let logicalIndex = 0;
+
+                cleanLines.forEach(item => {
+                    let cleaned = item.text;
+                    let upper = cleaned.toUpperCase();
+
+                    // Structural directives skips
+                    if (upper.startsWith('.MODEL') || upper.startsWith('.STACK') || upper.startsWith('ASSUME') || upper.startsWith('END') || upper.endsWith('SEGMENT') || upper.endsWith('ENDS') || upper.includes(' PROC') || upper.includes(' ENDP')) {
+                        if (upper === '.DATA' || upper.includes('DATA SEGMENT')) {
+                            currentSegment = 'DATA';
+                        } else if (upper === '.CODE' || upper.includes('CODE SEGMENT')) {
+                            currentSegment = 'CODE';
+                        }
+                        return;
+                    }
+
+                    if (upper.startsWith('ORG ')) {
+                        let orgValToken = cleaned.substring(4).trim();
+                        startIP = parseNumericToken(orgValToken);
+                        return;
+                    }
+
+                    // Parse data variables
+                    if (currentSegment === 'DATA' || upper.includes(' DB ') || upper.includes(' DW ')) {
+                        let varMatch = cleaned.match(/^([A-Za-z_][A-Za-z0-9_]*)\s+(DB|DW)\s+(.+)$/i);
+                        if (varMatch) {
+                            let name = varMatch[1].toUpperCase();
+                            let type = varMatch[2].toUpperCase();
+                            let valString = varMatch[3].trim();
+
+                            let startOffset = dataOffset;
+                            let vals = parseDataValues(valString);
+                            let physDS = CPU.DS * 16;
+
+                            if (type === 'DB') {
+                                vals.forEach(v => {
+                                    if (physDS + dataOffset < memorySize) {
+                                        RAM[physDS + dataOffset] = v & 0xFF;
+                                    }
+                                    dataOffset++;
+                                });
+                            } else {
+                                vals.forEach(v => {
+                                    if (physDS + dataOffset + 1 < memorySize) {
+                                        RAM[physDS + dataOffset] = v & 0xFF;
+                                        RAM[physDS + dataOffset + 1] = (v >> 8) & 0xFF;
+                                    }
+                                    dataOffset += 2;
+                                });
+                            }
+
+                            symbolTable[name] = {
+                                offset: startOffset,
+                                type: type,
+                                size: dataOffset - startOffset
+                            };
+                            return;
+                        }
+                    }
+
+                    // Labels extractor
+                    if (cleaned.includes(':')) {
+                        const parts = cleaned.split(':');
+                        const labelName = parts[0].trim().toUpperCase();
+                        labelAddressMap[labelName] = logicalIndex;
+                        cleaned = parts[1].trim();
+                    }
+
+                    if (cleaned.length > 0) {
+                        codeLines.push({
+                            raw: cleaned,
+                            lineNo: item.lineNo,
+                            index: logicalIndex
+                        });
+                        logicalIndex++;
+                    }
+                });
+
+                // Log data symbol layout
+                let symbolKeys = Object.keys(symbolTable);
+                if (symbolKeys.length > 0) {
+                    logCompiler(`Data Segment: Loaded ${symbolKeys.length} variables.`, "info");
+                    symbolKeys.forEach(k => {
+                        let sym = symbolTable[k];
+                        logCompiler(`  Variable [${k}]: Offset ${sym.offset.toString(16).toUpperCase().padStart(4, '0')}H (${sym.type}, size: ${sym.size} bytes)`, "info");
+                    });
+                }
+
+                // Second Pass: Parse instructions
+                codeLines.forEach(inst => {
+                    const parts = inst.raw.match(/([A-Za-z]+)\s*(.*)/);
+                    if (parts) {
+                        inst.opcode = parts[1].trim().toUpperCase();
+                        let argsString = parts[2].trim();
+                        inst.args = argsString ? argsString.split(',').map(a => a.trim()) : [];
+
+                        inst.args = inst.args.map(arg => {
+                            let argUpper = arg.toUpperCase();
+                            if (argUpper === '@DATA') {
+                                return "2000H";
+                            }
+                            return resolveSymbols(arg);
+                        });
+                    } else {
+                        inst.opcode = inst.raw.toUpperCase();
+                        inst.args = [];
+                    }
+
+                    // Repetition prefixes extractor
+                    let isRep = false;
+                    if (inst.opcode === 'REP') {
+                        isRep = true;
+                        if (inst.args.length > 0) {
+                            inst.opcode = inst.args[0].toUpperCase();
+                            inst.args = inst.args.slice(1);
+                        }
+                    }
+                    inst.isRep = isRep;
+
+                    compiledInstructions.push(inst);
+                });
+
+                logCompiler(`Code Segment: Assembled ${compiledInstructions.length} instructions.`, "info");
+
+                resetProcessor();
+                logCompiler("Assembling completed successfully with zero errors.", "success");
+                logCompiler(`Entry point loaded at CS:IP &rarr; ${CPU.CS.toString(16).toUpperCase().padStart(4, '0')}:${startIP.toString(16).toUpperCase().padStart(4, '0')}H`, "info");
+                notify("Compilation Successful! Status: READY TO EMULATE");
+                document.getElementById('lblEmuState').textContent = "STANDBY - READY";
+                document.getElementById('lblEmuState').className = "text-emerald-400 font-bold animate-pulse";
+
+                // Populate workspace instruction simulated machine code bytes
+                populateInstructionRAM();
+                
+                // Update start address view box
+                document.getElementById('valCSStartIP').value = CPU.CS.toString(16).toUpperCase().padStart(4, '0') + ":" + startIP.toString(16).toUpperCase().padStart(4, '0');
+                
+                updateWorkspaceDisplays();
+
+            } catch (err) {
+                logCompiler(`Assembly error: ${err.message}`, "error");
+                const banner = document.getElementById('notifyBanner');
+                if (banner) {
+                    banner.innerHTML = `<span class="text-rose-400 font-bold animate-pulse">&gt;&gt; Assembly Error: ${err.message}</span>`;
+                }
+                const container = document.getElementById('disassemblyList');
+                if (container) {
+                    container.innerHTML = `<div class="text-rose-500 font-bold text-center pt-8 text-rose-450">Assembling failed.<br>${err.message}</div>`;
+                }
+            }
+        }
+
+        // Hardware math converters: Parse hex, binary, decimals into integers
+        function parseValue(operand, size = 16) {
+            if (!operand) return 0;
+            let valStr = operand.trim().toUpperCase();
+
+            let regVal = getRegisterVal(valStr);
+            if (regVal !== null) {
+                return regVal;
+            }
+
+            if (valStr.startsWith('[') && valStr.endsWith(']')) {
+                return readMemory(valStr, size);
+            }
+
+            if (valStr.endsWith('H')) {
+                return parseInt(valStr.substring(0, valStr.length - 1), 16) || 0;
+            }
+            if (valStr.endsWith('B')) {
+                return parseInt(valStr.substring(0, valStr.length - 1), 2) || 0;
+            }
+            if ((valStr.startsWith("'") && valStr.endsWith("'")) || (valStr.startsWith('"') && valStr.endsWith('"'))) {
+                return valStr.charCodeAt(1);
+            }
+            return parseInt(valStr, 10) || 0;
+        }
+
+        // Parse memory offset brackets
+        function evaluateMemoryOffset(innerStr) {
+            let terms = innerStr.split('+').map(t => t.trim());
+            let offset = 0;
+            terms.forEach(t => {
+                if (t === 'BX') offset += CPU.BX;
+                else if (t === 'SI') offset += CPU.SI;
+                else if (t === 'DI') offset += CPU.DI;
+                else if (t === 'BP') offset += CPU.BP;
+                else {
+                    if (t.endsWith('H')) {
+                        offset += parseInt(t.substring(0, t.length - 1), 16) || 0;
+                    } else if (t.endsWith('B')) {
+                        offset += parseInt(t.substring(0, t.length - 1), 2) || 0;
+                    } else {
+                        offset += parseInt(t, 10) || 0;
+                    }
+                }
+            });
+            return offset & 0xFFFF;
+        }
+
+        function getRegisterVal(regName) {
+            let name = regName.toUpperCase();
+            if (name === 'AX') return CPU.AX;
+            if (name === 'BX') return CPU.BX;
+            if (name === 'CX') return CPU.CX;
+            if (name === 'DX') return CPU.DX;
+            if (name === 'SP') return CPU.SP;
+            if (name === 'BP') return CPU.BP;
+            if (name === 'SI') return CPU.SI;
+            if (name === 'DI') return CPU.DI;
+            if (name === 'CS') return CPU.CS;
+            if (name === 'DS') return CPU.DS;
+            if (name === 'SS') return CPU.SS;
+            if (name === 'ES') return CPU.ES;
+            if (name === 'IP') return CPU.IP;
+
+            if (name === 'AL') return CPU.AX & 0xFF;
+            if (name === 'AH') return (CPU.AX >> 8) & 0xFF;
+            if (name === 'BL') return CPU.BX & 0xFF;
+            if (name === 'BH') return (CPU.BX >> 8) & 0xFF;
+            if (name === 'CL') return CPU.CX & 0xFF;
+            if (name === 'CH') return (CPU.CX >> 8) & 0xFF;
+            if (name === 'DL') return CPU.DX & 0xFF;
+            if (name === 'DH') return (CPU.DX >> 8) & 0xFF;
+
+            return null;
+        }
+
+        function is16BitRegister(regName) {
+            let name = regName.toUpperCase();
+            return ['AX', 'BX', 'CX', 'DX', 'SP', 'BP', 'SI', 'DI', 'CS', 'DS', 'SS', 'ES', 'IP'].includes(name);
+        }
+
+        function setRegisterVal(regName, value) {
+            let name = regName.toUpperCase();
+            value = value & 0xFFFF;
+            alteredRegisters.add(name);
+
+            if (name === 'AX') { CPU.AX = value; return; }
+            if (name === 'BX') { CPU.BX = value; return; }
+            if (name === 'CX') { CPU.CX = value; return; }
+            if (name === 'DX') { CPU.DX = value; return; }
+            if (name === 'SP') { CPU.SP = value; return; }
+            if (name === 'BP') { CPU.BP = value; return; }
+            if (name === 'SI') { CPU.SI = value; return; }
+            if (name === 'DI') { CPU.DI = value; return; }
+            if (name === 'CS') { CPU.CS = value; return; }
+            if (name === 'DS') { CPU.DS = value; return; }
+            if (name === 'SS') { CPU.SS = value; return; }
+            if (name === 'ES') { CPU.ES = value; return; }
+            if (name === 'IP') { CPU.IP = value; return; }
+
+            let byteVal = value & 0xFF;
+            alteredRegisters.add(name === 'AH' || name === 'AL' ? 'AX' : (name === 'BH' || name === 'BL' ? 'BX' : (name === 'CH' || name === 'CL' ? 'CX' : 'DX')));
+
+            if (name === 'AL') { CPU.AX = (CPU.AX & 0xFF00) | byteVal; return; }
+            if (name === 'AH') { CPU.AX = (CPU.AX & 0x00FF) | (byteVal << 8); return; }
+            if (name === 'BL') { CPU.BX = (CPU.BX & 0xFF00) | byteVal; return; }
+            if (name === 'BH') { CPU.BX = (CPU.BX & 0x00FF) | (byteVal << 8); return; }
+            if (name === 'CL') { CPU.CX = (CPU.CX & 0xFF00) | byteVal; return; }
+            if (name === 'CH') { CPU.CX = (CPU.CX & 0x00FF) | (byteVal << 8); return; }
+            if (name === 'DL') { CPU.DX = (CPU.DX & 0xFF00) | byteVal; return; }
+            if (name === 'DH') { CPU.DX = (CPU.DX & 0x00FF) | (byteVal << 8); return; }
+        }
+
+        // Get 20-bit physical memory address
+        function getPhysicalAddress(operandStr, isWrite = false) {
+            let s = operandStr.trim().toUpperCase();
+            let segmentReg = null;
+
+            let colonIdx = s.indexOf(':');
+            if (colonIdx !== -1) {
+                let segPrefix = s.substring(0, colonIdx).trim();
+                if (['CS', 'DS', 'SS', 'ES'].includes(segPrefix)) {
+                    segmentReg = segPrefix;
+                    s = s.substring(colonIdx + 1).trim();
+                }
+            }
+
+            if (s.startsWith('[') && s.endsWith(']')) {
+                let inner = s.substring(1, s.length - 1).trim();
+                let offset = evaluateMemoryOffset(inner);
+
+                if (!segmentReg) {
+                    if (inner.includes('BP') || inner.includes('SP')) {
+                        segmentReg = 'SS';
+                    } else {
+                        segmentReg = 'DS';
+                    }
+                }
+                return (CPU[segmentReg] * 16) + offset;
+            }
+            return null;
+        }
+
+        function readMemory(operandStr, size = 8) {
+            let physAddr = getPhysicalAddress(operandStr);
+            if (physAddr !== null && physAddr < memorySize) {
+                if (size === 8) {
+                    return RAM[physAddr];
+                } else {
+                    let low = RAM[physAddr];
+                    let high = (physAddr + 1 < memorySize) ? RAM[physAddr + 1] : 0;
+                    return low | (high << 8);
+                }
+            }
+            return 0;
+        }
+
+        function writeRAM(physAddr, value) {
+            if (physAddr < memorySize) {
+                memoryWritesThisStep.push({ address: physAddr, oldValue: RAM[physAddr] });
+                RAM[physAddr] = value & 0xFF;
+            }
+        }
+
+        function writeMemory(operandStr, value, size = 8) {
+            let physAddr = getPhysicalAddress(operandStr, true);
+            if (physAddr !== null && physAddr < memorySize) {
+                if (size === 8) {
+                    writeRAM(physAddr, value);
+                } else {
+                    writeRAM(physAddr, value);
+                    writeRAM(physAddr + 1, value >> 8);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        function parseSizeAndOperand(argStr) {
+            let s = argStr.trim().toUpperCase();
+            let size = null;
+            if (s.startsWith('BYTE PTR ')) {
+                size = 8;
+                s = s.substring(9).trim();
+            } else if (s.startsWith('WORD PTR ')) {
+                size = 16;
+                s = s.substring(9).trim();
+            }
+            return { operand: s, size: size };
+        }
+
+        // Logic flag updater
+        function updateFlags(result, size = 16) {
+            let mask = size === 16 ? 0xFFFF : 0xFF;
+            let val = result & mask;
+            let signBit = size === 16 ? 0x8000 : 0x80;
+
+            CPU.Flags.ZF = val === 0 ? 1 : 0;
+            CPU.Flags.SF = (val & signBit) ? 1 : 0;
+
+            let popCount = 0;
+            let lowerByte = val & 0xFF;
+            for (let i = 0; i < 8; i++) {
+                if ((lowerByte >> i) & 1) popCount++;
+            }
+            CPU.Flags.PF = popCount % 2 === 0 ? 1 : 0;
+        }
+
+        function updateFlagsAdd(op1, op2, size) {
+            let result = op1 + op2;
+            let mask = size === 16 ? 0xFFFF : 0xFF;
+            let signBit = size === 16 ? 0x8000 : 0x80;
+            let val = result & mask;
+
+            CPU.Flags.ZF = val === 0 ? 1 : 0;
+            CPU.Flags.SF = (val & signBit) ? 1 : 0;
+            CPU.Flags.CF = result > mask ? 1 : 0;
+
+            let popCount = 0;
+            let lowByte = val & 0xFF;
+            for (let i = 0; i < 8; i++) {
+                if ((lowByte >> i) & 1) popCount++;
+            }
+            CPU.Flags.PF = popCount % 2 === 0 ? 1 : 0;
+
+            let signOp1 = op1 & signBit;
+            let signOp2 = op2 & signBit;
+            let signRes = val & signBit;
+            CPU.Flags.OF = (signOp1 === signOp2 && signOp1 !== signRes) ? 1 : 0;
+            CPU.Flags.AF = (((op1 & 0x0F) + (op2 & 0x0F)) > 0x0F) ? 1 : 0;
+        }
+
+        function updateFlagsSub(op1, op2, size) {
+            let result = op1 - op2;
+            let mask = size === 16 ? 0xFFFF : 0xFF;
+            let signBit = size === 16 ? 0x8000 : 0x80;
+            let val = result & mask;
+
+            CPU.Flags.ZF = val === 0 ? 1 : 0;
+            CPU.Flags.SF = (val & signBit) ? 1 : 0;
+            CPU.Flags.CF = op1 < op2 ? 1 : 0;
+
+            let popCount = 0;
+            let lowByte = val & 0xFF;
+            for (let i = 0; i < 8; i++) {
+                if ((lowByte >> i) & 1) popCount++;
+            }
+            CPU.Flags.PF = popCount % 2 === 0 ? 1 : 0;
+
+            let signOp1 = op1 & signBit;
+            let signOp2 = op2 & signBit;
+            let signRes = val & signBit;
+            CPU.Flags.OF = (signOp1 !== signOp2 && signOp1 !== signRes) ? 1 : 0;
+            CPU.Flags.AF = ((op1 & 0x0F) < (op2 & 0x0F)) ? 1 : 0;
+        }
+
+        function executeStringInstruction(opcode) {
+            let dfSign = (CPU.Flags.DF === 1) ? -1 : 1;
+            if (opcode === 'MOVSB') {
+                let srcPhys = (CPU.DS * 16) + CPU.SI;
+                let dstPhys = (CPU.ES * 16) + CPU.DI;
+                let val = RAM[srcPhys];
+                writeRAM(dstPhys, val);
+                CPU.SI = (CPU.SI + dfSign) & 0xFFFF;
+                CPU.DI = (CPU.DI + dfSign) & 0xFFFF;
+                alteredRegisters.add('SI'); alteredRegisters.add('DI');
+            } else if (opcode === 'MOVSW') {
+                let srcPhys = (CPU.DS * 16) + CPU.SI;
+                let dstPhys = (CPU.ES * 16) + CPU.DI;
+                let valLow = RAM[srcPhys];
+                let valHigh = RAM[srcPhys + 1];
+                let val = valLow | (valHigh << 8);
+                writeRAM(dstPhys, val & 0xFF);
+                writeRAM(dstPhys + 1, (val >> 8) & 0xFF);
+                CPU.SI = (CPU.SI + dfSign * 2) & 0xFFFF;
+                CPU.DI = (CPU.DI + dfSign * 2) & 0xFFFF;
+                alteredRegisters.add('SI'); alteredRegisters.add('DI');
+            } else if (opcode === 'LODSB') {
+                let srcPhys = (CPU.DS * 16) + CPU.SI;
+                let val = RAM[srcPhys];
+                CPU.AX = (CPU.AX & 0xFF00) | val;
+                CPU.SI = (CPU.SI + dfSign) & 0xFFFF;
+                alteredRegisters.add('AX'); alteredRegisters.add('SI');
+            } else if (opcode === 'LODSW') {
+                let srcPhys = (CPU.DS * 16) + CPU.SI;
+                let val = RAM[srcPhys] | (RAM[srcPhys + 1] << 8);
+                CPU.AX = val;
+                CPU.SI = (CPU.SI + dfSign * 2) & 0xFFFF;
+                alteredRegisters.add('AX'); alteredRegisters.add('SI');
+            } else if (opcode === 'STOSB') {
+                let dstPhys = (CPU.ES * 16) + CPU.DI;
+                writeRAM(dstPhys, CPU.AX & 0xFF);
+                CPU.DI = (CPU.DI + dfSign) & 0xFFFF;
+                alteredRegisters.add('DI');
+            } else if (opcode === 'STOSW') {
+                let dstPhys = (CPU.ES * 16) + CPU.DI;
+                writeRAM(dstPhys, CPU.AX & 0xFF);
+                writeRAM(dstPhys + 1, (CPU.AX >> 8) & 0xFF);
+                CPU.DI = (CPU.DI + dfSign * 2) & 0xFFFF;
+                alteredRegisters.add('DI');
+            }
+        }
+
+        // Emulates execution of a single instruction at CS:IP
+        function stepProgram() {
+            if (!isDebugMode) {
+                compileAndEmulate();
+            }
+            if (compiledInstructions.length === 0) {
+                notify("Error: Compile a program first.");
+                return;
+            }
+            if (isHalted) {
+                notify("Processor Halted. Reset CPU to re-run.");
+                return;
+            }
+            if (waitingForKeyInput) {
+                notify("Awaiting keyboard input in terminal screen.");
+                return;
+            }
+
+            let instIndex = Math.floor((CPU.IP - startIP) / 2);
+            if (instIndex < 0 || instIndex >= compiledInstructions.length) {
+                isHalted = true;
+                notify("End of code reached. Processor Halted.");
+                logCompiler("End of code reached. Processor Halted.", "halt");
+                document.getElementById('lblEmuState').textContent = "HALTED";
+                document.getElementById('lblEmuState').className = "text-rose-500 font-bold animate-pulse";
+                stopProgram();
+                return;
+            }
+
+            // Save history snapshot before state modification
+            let historySnapshot = {
+                CPU: JSON.parse(JSON.stringify(CPU)),
+                memoryChanges: [],
+                terminalHTML: document.getElementById('terminalScreen').innerHTML,
+                notifyText: document.getElementById('notifyBanner').innerHTML,
+                isHalted: isHalted
+            };
+
+
+            // Execute active command
+            const inst = compiledInstructions[instIndex];
+            alteredRegisters.clear();
+            memoryWritesThisStep = [];
+
+            let nextIP = CPU.IP + 2; // default sequential IP flow (each inst is 2 bytes virtual size)
+            let opcode = inst.opcode;
+            let args = inst.args;
+
+            let opName = inst.opcode;
+            let argsStr = inst.args.join(', ');
+            let asmText = argsStr ? `${opName} ${argsStr}` : opName;
+            if (inst.isRep) asmText = `REP ${asmText}`;
+            logCompiler(`Step executing at ${CPU.CS.toString(16).toUpperCase().padStart(4, '0')}:${CPU.IP.toString(16).toUpperCase().padStart(4, '0')}H &rarr; ${asmText}`, "info");
+
+            try {
+                // Parse sizes:
+                let size = 16;
+                let destInfo = args[0] ? parseSizeAndOperand(args[0]) : null;
+                let srcInfo = args[1] ? parseSizeAndOperand(args[1]) : null;
+                let destName = destInfo ? destInfo.operand : "";
+                let srcName = srcInfo ? srcInfo.operand : "";
+
+                if (destName) {
+                    if (getRegisterVal(destName) !== null) {
+                        size = is16BitRegister(destName) ? 16 : 8;
+                    } else if (srcName && getRegisterVal(srcName) !== null) {
+                        size = is16BitRegister(srcName) ? 16 : 8;
+                    } else if (destInfo.size) {
+                        size = destInfo.size;
+                    } else if (srcInfo && srcInfo.size) {
+                        size = srcInfo.size;
+                    }
+                }
+
+                switch (opcode) {
+                    case 'MOV': {
+                        let srcVal = parseValue(srcName, size);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, srcVal, size);
+                        } else {
+                            setRegisterVal(destName, srcVal);
+                        }
+                        break;
+                    }
+                    case 'ADD': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let result = destVal + srcVal;
+                        let val = result & (size === 16 ? 0xFFFF : 0xFF);
+
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        updateFlagsAdd(destVal, srcVal, size);
+                        break;
+                    }
+                    case 'SUB': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let result = destVal - srcVal;
+                        let val = result & (size === 16 ? 0xFFFF : 0xFF);
+
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        updateFlagsSub(destVal, srcVal, size);
+                        break;
+                    }
+                    case 'MUL': {
+                        let srcVal = parseValue(args[0], size);
+                        if (size === 8) {
+                            let result = (CPU.AX & 0xFF) * srcVal;
+                            CPU.AX = result & 0xFFFF;
+                            alteredRegisters.add('AX');
+                            CPU.Flags.CF = ((result >> 8) & 0xFF) !== 0 ? 1 : 0;
+                            CPU.Flags.OF = CPU.Flags.CF;
+                        } else {
+                            let result = (CPU.AX & 0xFFFF) * srcVal;
+                            CPU.AX = result & 0xFFFF;
+                            CPU.DX = (result >> 16) & 0xFFFF;
+                            alteredRegisters.add('AX'); alteredRegisters.add('DX');
+                            CPU.Flags.CF = CPU.DX !== 0 ? 1 : 0;
+                            CPU.Flags.OF = CPU.Flags.CF;
+                        }
+                        break;
+                    }
+                    case 'DIV': {
+                        let srcVal = parseValue(args[0], size);
+                        if (srcVal === 0) throw new Error("Divide by Zero");
+                        if (size === 8) {
+                            let dividend = CPU.AX & 0xFFFF;
+                            let quotient = Math.floor(dividend / srcVal);
+                            let remainder = dividend % srcVal;
+                            if (quotient > 0xFF) throw new Error("Divide Overflow");
+                            CPU.AX = (remainder << 8) | (quotient & 0xFF);
+                            alteredRegisters.add('AX');
+                        } else {
+                            let dividend = (CPU.DX << 16) | (CPU.AX & 0xFFFF);
+                            let quotient = Math.floor(dividend / srcVal);
+                            let remainder = dividend % srcVal;
+                            if (quotient > 0xFFFF) throw new Error("Divide Overflow");
+                            CPU.AX = quotient & 0xFFFF;
+                            CPU.DX = remainder & 0xFFFF;
+                            alteredRegisters.add('AX'); alteredRegisters.add('DX');
+                        }
+                        break;
+                    }
+                    case 'NOT': {
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (~destVal) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        break;
+                    }
+                    case 'AND': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal & srcVal) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        updateFlags(val, size);
+                        CPU.Flags.CF = 0; CPU.Flags.OF = 0;
+                        break;
+                    }
+                    case 'OR': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal | srcVal) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        updateFlags(val, size);
+                        CPU.Flags.CF = 0; CPU.Flags.OF = 0;
+                        break;
+                    }
+                    case 'XOR': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal ^ srcVal) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        updateFlags(val, size);
+                        CPU.Flags.CF = 0; CPU.Flags.OF = 0;
+                        break;
+                    }
+                    case 'TEST': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal & srcVal) & (size === 16 ? 0xFFFF : 0xFF);
+                        updateFlags(val, size);
+                        CPU.Flags.CF = 0; CPU.Flags.OF = 0;
+                        break;
+                    }
+                    case 'CMP': {
+                        let srcVal = parseValue(srcName, size);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        updateFlagsSub(destVal, srcVal, size);
+                        break;
+                    }
+                    case 'INC': {
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal + 1) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        let oldCF = CPU.Flags.CF;
+                        updateFlagsAdd(destVal, 1, size);
+                        CPU.Flags.CF = oldCF;
+                        break;
+                    }
+                    case 'DEC': {
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal - 1) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        let oldCF = CPU.Flags.CF;
+                        updateFlagsSub(destVal, 1, size);
+                        CPU.Flags.CF = oldCF;
+                        break;
+                    }
+                    case 'SHL': {
+                        let count = parseValue(args[1]);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = (destVal << count) & (size === 16 ? 0xFFFF : 0xFF);
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        CPU.Flags.CF = (count > 0) ? ((destVal >> (size - count)) & 1) : 0;
+                        updateFlags(val, size);
+                        break;
+                    }
+                    case 'SHR': {
+                        let count = parseValue(args[1]);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let val = destVal >> count;
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        CPU.Flags.CF = (count > 0) ? ((destVal >> (count - 1)) & 1) : 0;
+                        updateFlags(val, size);
+                        break;
+                    }
+                    case 'SAR': {
+                        let count = parseValue(args[1]);
+                        let destVal = (getPhysicalAddress(destName) !== null) ? readMemory(destName, size) : parseValue(destName, size);
+                        let signBit = size === 16 ? 0x8000 : 0x80;
+                        let isSigned = destVal & signBit;
+                        let val = destVal >> count;
+                        if (isSigned) {
+                            let fillMask = size === 16 ? 0xFFFF : 0xFF;
+                            for (let i = 0; i < count; i++) {
+                                val |= (signBit >> i);
+                            }
+                            val &= fillMask;
+                        }
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, size);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        CPU.Flags.CF = (count > 0) ? ((destVal >> (count - 1)) & 1) : 0;
+                        updateFlags(val, size);
+                        break;
+                    }
+                    case 'PUSH': {
+                        let val = parseValue(args[0], 16);
+                        CPU.SP = (CPU.SP - 2) & 0xFFFF;
+                        alteredRegisters.add('SP');
+                        let physAddr = (CPU.SS * 16) + CPU.SP;
+                        writeRAM(physAddr, val & 0xFF);
+                        writeRAM(physAddr + 1, (val >> 8) & 0xFF);
+                        break;
+                    }
+                    case 'POP': {
+                        let physAddr = (CPU.SS * 16) + CPU.SP;
+                        let val = 0;
+                        if (physAddr < memorySize) {
+                            val = RAM[physAddr] | (RAM[physAddr + 1] << 8);
+                        }
+                        CPU.SP = (CPU.SP + 2) & 0xFFFF;
+                        alteredRegisters.add('SP');
+                        if (getPhysicalAddress(destName) !== null) {
+                            writeMemory(destName, val, 16);
+                        } else {
+                            setRegisterVal(destName, val);
+                        }
+                        break;
+                    }
+                    case 'CALL': {
+                        let label = args[0].toUpperCase();
+                        if (labelAddressMap[label] === undefined) throw new Error("Label not found: " + label);
+                        CPU.SP = (CPU.SP - 2) & 0xFFFF;
+                        alteredRegisters.add('SP');
+                        let physAddr = (CPU.SS * 16) + CPU.SP;
+                        writeRAM(physAddr, nextIP & 0xFF);
+                        writeRAM(physAddr + 1, (nextIP >> 8) & 0xFF);
+                        nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'RET': {
+                        let physAddr = (CPU.SS * 16) + CPU.SP;
+                        let val = 0;
+                        if (physAddr < memorySize) {
+                            val = RAM[physAddr] | (RAM[physAddr + 1] << 8);
+                        }
+                        CPU.SP = (CPU.SP + 2) & 0xFFFF;
+                        alteredRegisters.add('SP');
+                        nextIP = val;
+                        break;
+                    }
+                    case 'LOOP': {
+                        CPU.CX = (CPU.CX - 1) & 0xFFFF;
+                        alteredRegisters.add('CX');
+                        let label = args[0].toUpperCase();
+                        if (CPU.CX !== 0 && labelAddressMap[label] !== undefined) {
+                            nextIP = startIP + labelAddressMap[label] * 2;
+                        }
+                        break;
+                    }
+                    case 'LOOPE':
+                    case 'LOOPZ': {
+                        CPU.CX = (CPU.CX - 1) & 0xFFFF;
+                        alteredRegisters.add('CX');
+                        let label = args[0].toUpperCase();
+                        if (CPU.CX !== 0 && CPU.Flags.ZF === 1 && labelAddressMap[label] !== undefined) {
+                            nextIP = startIP + labelAddressMap[label] * 2;
+                        }
+                        break;
+                    }
+                    case 'LOOPNE':
+                    case 'LOOPNZ': {
+                        CPU.CX = (CPU.CX - 1) & 0xFFFF;
+                        alteredRegisters.add('CX');
+                        let label = args[0].toUpperCase();
+                        if (CPU.CX !== 0 && CPU.Flags.ZF === 0 && labelAddressMap[label] !== undefined) {
+                            nextIP = startIP + labelAddressMap[label] * 2;
+                        }
+                        break;
+                    }
+                    case 'JCXZ': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.CX === 0 && labelAddressMap[label] !== undefined) {
+                            nextIP = startIP + labelAddressMap[label] * 2;
+                        }
+                        break;
+                    }
+                    case 'JMP': {
+                        let label = args[0].toUpperCase();
+                        if (labelAddressMap[label] !== undefined) {
+                            nextIP = startIP + labelAddressMap[label] * 2;
+                        }
+                        break;
+                    }
+                    case 'JE': case 'JZ': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.ZF === 1 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JNE': case 'JNZ': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.ZF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JS': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.SF === 1 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JNS': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.SF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JC': case 'JB': case 'JNAE': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.CF === 1 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JNC': case 'JAE': case 'JNB': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.CF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JO': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.OF === 1 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JNO': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.OF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JP': case 'JPE': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.PF === 1 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JNP': case 'JPO': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.PF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JG': case 'JNLE': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.ZF === 0 && CPU.Flags.SF === CPU.Flags.OF && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JGE': case 'JNL': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.SF === CPU.Flags.OF && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JL': case 'JNGE': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.SF !== CPU.Flags.OF && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JLE': case 'JNG': {
+                        let label = args[0].toUpperCase();
+                        if ((CPU.Flags.ZF === 1 || CPU.Flags.SF !== CPU.Flags.OF) && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JA': case 'JNBE': {
+                        let label = args[0].toUpperCase();
+                        if (CPU.Flags.CF === 0 && CPU.Flags.ZF === 0 && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'JBE': case 'JNA': {
+                        let label = args[0].toUpperCase();
+                        if ((CPU.Flags.CF === 1 || CPU.Flags.ZF === 1) && labelAddressMap[label] !== undefined) nextIP = startIP + labelAddressMap[label] * 2;
+                        break;
+                    }
+                    case 'OUT': {
+                        let port = parseValue(args[0]);
+                        let val = parseValue(args[1]);
+                        const scr = document.getElementById('terminalScreen');
+                        scr.innerHTML += `<br>PORT [${port.toString(16).toUpperCase()}H] OUT &rarr; ${val.toString(16).toUpperCase()}H`;
+                        scr.scrollTop = scr.scrollHeight;
+                        logCompiler(`OUT port ${port.toString(16).toUpperCase()}H &larr; value ${val.toString(16).toUpperCase()}H`, "info");
+                        break;
+                    }
+                    case 'MOVSB':
+                    case 'MOVSW':
+                    case 'LODSB':
+                    case 'LODSW':
+                    case 'STOSB':
+                    case 'STOSW': {
+                        if (inst.isRep) {
+                            if (CPU.CX > 0) {
+                                executeStringInstruction(opcode);
+                                CPU.CX = (CPU.CX - 1) & 0xFFFF;
+                                alteredRegisters.add('CX');
+                                if (CPU.CX > 0) {
+                                    nextIP = CPU.IP; // Stay here
+                                }
+                            }
+                        } else {
+                            executeStringInstruction(opcode);
+                        }
+                        break;
+                    }
+                    case 'INT': {
+                        let vector = parseValue(args[0]);
+                        if (vector === 0x21) {
+                            let ah = (CPU.AX >> 8) & 0xFF;
+                            if (ah === 0x09) {
+                                let offset = CPU.DX;
+                                let physAddr = (CPU.DS * 16) + offset;
+                                let msg = "";
+                                while (physAddr < memorySize) {
+                                    let charByte = RAM[physAddr];
+                                    if (charByte === 0x24 || charByte === 0) break;
+                                    msg += String.fromCharCode(charByte);
+                                    physAddr++;
+                                }
+                                const scr = document.getElementById('terminalScreen');
+                                scr.innerHTML += `<br>${msg}`;
+                                scr.scrollTop = scr.scrollHeight;
+                            } else if (ah === 0x02) {
+                                let charByte = CPU.DX & 0xFF;
+                                let charStr = String.fromCharCode(charByte);
+                                const scr = document.getElementById('terminalScreen');
+                                if (charByte === 13) {
+                                    scr.innerHTML += "<br>";
+                                } else {
+                                    scr.innerHTML += charStr;
+                                }
+                                scr.scrollTop = scr.scrollHeight;
+                            } else if (ah === 0x01) {
+                                // Keyboard capture mode
+                                waitingForKeyInput = true;
+                                autoRunAfterKey = isRunning;
+                                nextIPAfterKey = nextIP;
+                                stopProgram();
+                                logCompiler("INT 21H AH=01H - Awaiting terminal keyboard input...", "keywait");
+                                notify("Awaiting terminal keyboard input...");
+                                document.getElementById('lblEmuState').textContent = "WAIT_KEY";
+                                document.getElementById('lblEmuState').className = "text-yellow-500 font-bold animate-pulse";
+                                return; // yield step loop
+                            } else if (ah === 0x4C) {
+                                isHalted = true;
+                                logCompiler("Processor exited normally via INT 21H AH=4CH.", "halt");
+                                notify("Processor exited normally via INT 21H AH=4CH.");
+                                document.getElementById('lblEmuState').textContent = "HALTED";
+                                document.getElementById('lblEmuState').className = "text-rose-500 font-bold animate-pulse";
+                                stopProgram();
+                                break;
+                            }
+                        } else if (vector === 0x10) {
+                            let ah = (CPU.AX >> 8) & 0xFF;
+                            if (ah === 0x0E) {
+                                let charByte = CPU.AX & 0xFF;
+                                let charStr = String.fromCharCode(charByte);
+                                const scr = document.getElementById('terminalScreen');
+                                if (charByte === 13) {
+                                    scr.innerHTML += "<br>";
+                                } else {
+                                    scr.innerHTML += charStr;
+                                }
+                                scr.scrollTop = scr.scrollHeight;
+                            }
+                        }
+                        break;
+                    }
+                    case 'HLT': {
+                        isHalted = true;
+                        logCompiler("Processor Halted via HLT instruction.", "halt");
+                        notify("Processor Halted. Exit 00h.");
+                        document.getElementById('lblEmuState').textContent = "HALTED";
+                        document.getElementById('lblEmuState').className = "text-rose-500 font-bold animate-pulse";
+                        stopProgram();
+                        break;
+                    }
+                    case 'CLC': CPU.Flags.CF = 0; break;
+                    case 'STC': CPU.Flags.CF = 1; break;
+                    case 'CLD': CPU.Flags.DF = 0; break;
+                    case 'STD': CPU.Flags.DF = 1; break;
+                    case 'CLI': CPU.Flags.IF = 0; break;
+                    case 'STI': CPU.Flags.IF = 1; break;
+                    case 'CMC': CPU.Flags.CF = CPU.Flags.CF === 1 ? 0 : 1; break;
+                    case 'NOP': break;
+                    default: {
+                        logCompiler(`Execution Error: Unknown Opcode ${opcode}`, "error");
+                        notify("Execution Error: Unknown Opcode " + opcode);
+                        stopProgram();
+                        return;
+                    }
+                }
+            } catch (e) {
+                logCompiler(`Execution Exception: ${e.message}`, "error");
+                notify("Emulator Exception: " + e.message);
+                stopProgram();
+                return;
+            }
+
+            // Log altered registers and memory changes
+            if (alteredRegisters.size > 0) {
+                let changes = Array.from(alteredRegisters).map(reg => {
+                    let val = getRegisterVal(reg);
+                    let is16 = ['AX', 'BX', 'CX', 'DX', 'CS', 'IP', 'SS', 'SP', 'BP', 'DS', 'ES', 'SI', 'DI'].includes(reg);
+                    let len = is16 ? 4 : 2;
+                    return `${reg}=${val !== null ? val.toString(16).toUpperCase().padStart(len, '0') : '??'}H`;
+                }).join(', ');
+                logCompiler(`  State updated: ${changes}`, "info");
+            }
+            if (memoryWritesThisStep.length > 0) {
+                let memChanges = memoryWritesThisStep.map(ch => `RAM[${ch.address.toString(16).toUpperCase()}H]=${RAM[ch.address].toString(16).toUpperCase().padStart(2, '0')}H`).join(', ');
+                logCompiler(`  Memory write: ${memChanges}`, "info");
+            }
+
+            // Save snapshots to history stack
+            historySnapshot.memoryChanges = memoryWritesThisStep;
+            executionHistory.push(historySnapshot);
+
+            // Move Virtual Program Counter IP forward
+            CPU.IP = nextIP;
+            updateWorkspaceDisplays();
+        }
+
+        // Stepping backward undo mechanism
+        function stepBackProgram() {
+            if (waitingForKeyInput) {
+                notify("Cannot step back during keyboard capture waits.");
+                return;
+            }
+            if (executionHistory.length === 0) {
+                notify("No history to reverse step.");
+                return;
+            }
+
+            let popped = executionHistory.pop();
+            Object.assign(CPU, popped.CPU);
+            Object.assign(CPU.Flags, popped.CPU.Flags);
+
+            popped.memoryChanges.forEach(ch => {
+                RAM[ch.address] = ch.oldValue;
+            });
+
+            document.getElementById('terminalScreen').innerHTML = popped.terminalHTML;
+            document.getElementById('notifyBanner').innerHTML = popped.notifyText;
+
+            isHalted = popped.isHalted;
+            if (isHalted) {
+                document.getElementById('lblEmuState').textContent = "HALTED";
+                document.getElementById('lblEmuState').className = "text-rose-500 font-bold animate-pulse";
+            } else {
+                document.getElementById('lblEmuState').textContent = isRunning ? "RUNNING" : "STOPPED";
+                document.getElementById('lblEmuState').className = isRunning ? "text-emerald-400 font-bold animate-pulse" : "text-amber-500 font-bold";
+            }
+
+            alteredRegisters.clear();
+
+
+            updateWorkspaceDisplays();
+            notify("Single Step Back: Restored previous clock state.");
+        }
+
+        // Play loop execution
+        function runProgram() {
+            if (isRunning) return;
+            if (!isDebugMode) {
+                compileAndEmulate();
+            }
+            if (compiledInstructions.length === 0) {
+                notify("Compile program first.");
+                return;
+            }
+            if (isHalted) {
+                notify("Processor is Halted. Reset first.");
+                return;
+            }
+
+            isRunning = true;
+            logCompiler("Starting program execution...", "run");
+            document.getElementById('lblEmuState').textContent = "RUNNING";
+            document.getElementById('lblEmuState').className = "text-emerald-400 font-bold animate-pulse";
+
+            const speedRaw = parseInt(document.getElementById('sliderSpeed').value) || 0;
+            // Floor delay to 10ms to prevent browser lockup
+            const delay = Math.max(10, speedRaw);
+
+            runTimerId = setInterval(() => {
+                if (isHalted || waitingForKeyInput) {
+                    clearInterval(runTimerId);
+                    isRunning = false;
+                } else {
+                    stepProgram();
+                }
+            }, delay);
+        }
+
+        // Pauses playing loop
+        function stopProgram() {
+            if (runTimerId) {
+                clearInterval(runTimerId);
+                runTimerId = null;
+            }
+            let wasRunning = isRunning;
+            isRunning = false;
+            if (!isHalted && !waitingForKeyInput) {
+                if (wasRunning) {
+                    logCompiler("Execution paused by user.", "stop");
+                }
+                document.getElementById('lblEmuState').textContent = "STOPPED";
+                document.getElementById('lblEmuState').className = "text-amber-500 font-bold";
+            }
+        }
+
+        // Reset CPU state
+        function resetProcessor() {
+            stopProgram();
+            CPU.AX = 0; CPU.BX = 0; CPU.CX = 0; CPU.DX = 0;
+            CPU.SP = 0xFFF0; CPU.BP = 0; CPU.SI = 0; CPU.DI = 0;
+            CPU.CS = 0x1000; CPU.DS = 0x2000; CPU.SS = 0x3000; CPU.ES = 0x4000;
+            CPU.IP = startIP;
+
+            CPU.Flags.CF = 0; CPU.Flags.PF = 0; CPU.Flags.AF = 0; CPU.Flags.ZF = 0;
+            CPU.Flags.SF = 0; CPU.Flags.TF = 0; CPU.Flags.IF = 1; CPU.Flags.DF = 0; CPU.Flags.OF = 0;
+
+            isHalted = false;
+            waitingForKeyInput = false;
+            alteredRegisters.clear();
+            executionHistory = [];
+
+            updateWorkspaceDisplays();
+            logCompiler("Processor state reset to initial parameters.", "reset");
+            document.getElementById('lblEmuState').textContent = "STANDBY - READY";
+            document.getElementById('lblEmuState').className = "text-emerald-400 font-bold animate-pulse";
+        }
+
+        // Update values on screen
+        function updateWorkspaceDisplays() {
+            // General split registers
+            ['AX', 'BX', 'CX', 'DX'].forEach(reg => {
+                const val = CPU[reg];
+                const high = (val >> 8) & 0xFF;
+                const low = val & 0xFF;
+                
+                const highInput = document.getElementById(`reg${reg.substring(0, 1)}H`);
+                const lowInput = document.getElementById(`reg${reg.substring(0, 1)}L`);
+                if (highInput) highInput.value = high.toString(16).toUpperCase().padStart(2, '0');
+                if (lowInput) lowInput.value = low.toString(16).toUpperCase().padStart(2, '0');
+                
+                const box = document.getElementById(`box-${reg}`);
+                if (box && alteredRegisters.has(reg)) {
+                    box.classList.add('register-changed');
+                    setTimeout(() => box.classList.remove('register-changed'), 1000);
+                }
+            });
+
+            // Segment / Pointers registers
+            ['CS', 'IP', 'SS', 'SP', 'BP', 'DS', 'ES', 'SI', 'DI'].forEach(reg => {
+                const val = CPU[reg];
+                const input = document.getElementById(`reg${reg}`);
+                if (input) input.value = val.toString(16).toUpperCase().padStart(4, '0');
+            });
+
+            // Flags Update
+            Object.keys(CPU.Flags).forEach(f => {
+                const el = document.getElementById(`flag-${f}`);
+                if (el) {
+                    el.textContent = `${f}: ${CPU.Flags[f]}`;
+                    if (CPU.Flags[f] === 1) {
+                        el.className = "p-1 rounded bg-cyan-950/60 border border-cyan-800 text-cyan-400 font-bold";
+                    } else {
+                        el.className = "p-1 rounded bg-slate-900 border border-transparent";
+                    }
+                }
+            });
+
+            // Update subcomponents
+            updateMemoryTable();
+            updateStackDisplay();
+            updateVariablesDisplay();
+            updateMemoryBytesList();
+            updateDisassemblyList();
+            
+            if (isDebugMode) {
+                updateDebugViewer();
+            }
+        }
+
+        // Fetch segment offset memory and render into RAM hex grid
+        let memViewMode = 'table';
+        function toggleMemViewMode(mode) {
+            memViewMode = mode;
+            updateMemoryTable();
+        }
+
+        function updateMemoryTable() {
+            const query = document.getElementById('inputMemQuery').value || '2000:0500';
+            const parts = query.split(':');
+            let segVal = parseInt(parts[0], 16);
+            if (isNaN(segVal)) segVal = 0x2000;
+            let offsetVal = parseInt(parts[1], 16);
+            if (isNaN(offsetVal)) offsetVal = 0x0500;
+
+            const container = document.getElementById('memoryTextDumpContainer');
+            if (!container) return;
+
+            if (memViewMode === 'table') {
+                let dumpText = "";
+                for (let i = 0; i < 10; i++) {
+                    let rowOffset = (offsetVal + (i * 16)) & 0xFFFF;
+                    let physAddr = (segVal * 16) + rowOffset;
+                    
+                    let addrHex = segVal.toString(16).toUpperCase().padStart(4, '0') + ":" + rowOffset.toString(16).toUpperCase().padStart(4, '0');
+                    let bytesPart1 = [];
+                    let bytesPart2 = [];
+                    let asciiStr = "";
+
+                    for (let j = 0; j < 8; j++) {
+                        let cellAddr = physAddr + j;
+                        let byteVal = cellAddr < memorySize ? RAM[cellAddr] : 0;
+                        bytesPart1.push(byteVal.toString(16).toUpperCase().padStart(2, '0'));
+                        
+                        if (byteVal === 0) asciiStr += '.';
+                        else if (byteVal >= 32 && byteVal <= 126) asciiStr += String.fromCharCode(byteVal);
+                        else {
+                            const special = { 5: '♣', 3: '♥', 1: '☺', 2: '☻' };
+                            asciiStr += special[byteVal] || '.';
+                        }
+                    }
+
+                    for (let j = 8; j < 16; j++) {
+                        let cellAddr = physAddr + j;
+                        let byteVal = cellAddr < memorySize ? RAM[cellAddr] : 0;
+                        bytesPart2.push(byteVal.toString(16).toUpperCase().padStart(2, '0'));
+                        
+                        if (byteVal === 0) asciiStr += '.';
+                        else if (byteVal >= 32 && byteVal <= 126) asciiStr += String.fromCharCode(byteVal);
+                        else {
+                            const special = { 5: '♣', 3: '♥', 1: '☺', 2: '☻' };
+                            asciiStr += special[byteVal] || '.';
+                        }
+                    }
+
+                    dumpText += `${addrHex}  ${bytesPart1.join(' ')}-${bytesPart2.join(' ')}  ${asciiStr}\n`;
+                }
+                container.textContent = dumpText;
+            } else {
+                let dumpText = "";
+                for (let i = 0; i < 16; i++) {
+                    let cellOffset = (offsetVal + i) & 0xFFFF;
+                    let physAddr = (segVal * 16) + cellOffset;
+                    let byteVal = physAddr < memorySize ? RAM[physAddr] : 0;
+                    let hexStr = byteVal.toString(16).toUpperCase().padStart(2, '0') + "H";
+                    let decStr = byteVal.toString(10).padStart(3, ' ');
+                    let charStr = byteVal >= 32 && byteVal <= 126 ? String.fromCharCode(byteVal) : '.';
+                    
+                    dumpText += `${segVal.toString(16).toUpperCase().padStart(4, '0')}:${cellOffset.toString(16).toUpperCase().padStart(4, '0')}  =  ${hexStr}  (${decStr})  '${charStr}'\n`;
+                }
+                container.textContent = dumpText;
+            }
+        }
+
+        // Render visual Stack contents
+        function updateStackDisplay() {
+            const tbody = document.getElementById('stackTableBody');
+            const lblStackSP = document.getElementById('lblStackSP');
+            if (!tbody || !lblStackSP) return;
+
+            lblStackSP.textContent = `SP = ${CPU.SP.toString(16).toUpperCase().padStart(4, '0')}H`;
+            tbody.innerHTML = '';
+
+            let spVal = CPU.SP;
+            for (let i = 0; i < 10; i++) {
+                let currSP = (spVal + (i * 2)) & 0xFFFF;
+                if (currSP > 0xFFF0) break;
+
+                let physAddr = (CPU.SS * 16) + currSP;
+                let low = physAddr < memorySize ? RAM[physAddr] : 0;
+                let high = (physAddr + 1) < memorySize ? RAM[physAddr + 1] : 0;
+                let wordVal = low | (high << 8);
+
+                let tr = document.createElement('tr');
+                if (currSP === spVal) {
+                    tr.className = "bg-purple-950/40 border-b border-purple-800/30 text-purple-200 font-bold";
+                } else {
+                    tr.className = "border-b border-slate-900 hover:bg-slate-900/40";
+                }
+
+                let addrStr = CPU.SS.toString(16).toUpperCase().padStart(4, '0') + ":" + currSP.toString(16).toUpperCase().padStart(4, '0');
+                let hexStr = wordVal.toString(16).toUpperCase().padStart(4, '0') + "H";
+
+                tr.innerHTML = `
+                    <td class="p-1.5 font-bold">${addrStr} ${currSP === spVal ? ' &larr; SP' : ''}</td>
+                    <td class="p-1.5 text-center">${hexStr}</td>
+                    <td class="p-1.5 text-right">${wordVal}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-2 text-center text-slate-650 italic">Stack empty (SP = FFF0H).</td></tr>`;
+            }
+        }
+
+        // Render symbol table inspector
+        function updateVariablesDisplay() {
+            const tbody = document.getElementById('variablesTableBody');
+            const lblCount = document.getElementById('lblVariablesCount');
+            if (!tbody || !lblCount) return;
+
+            tbody.innerHTML = '';
+            let keys = Object.keys(symbolTable);
+            lblCount.textContent = `${keys.length} Symbols`;
+
+            if (keys.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-2 text-center text-slate-650 italic">No variables declared in data segment.</td></tr>`;
+                return;
+            }
+
+            keys.forEach(name => {
+                let sym = symbolTable[name];
+                let physAddr = (CPU.DS * 16) + sym.offset;
+
+                let hexVal = "";
+                let decVal = "";
+
+                if (sym.type === 'DB') {
+                    if (sym.size === 1) {
+                        let val = RAM[physAddr];
+                        hexVal = val.toString(16).toUpperCase().padStart(2, '0') + "H";
+                        decVal = val.toString(10);
+                    } else {
+                        let bytes = [];
+                        for (let i = 0; i < Math.min(sym.size, 5); i++) {
+                            bytes.push(RAM[physAddr + i].toString(16).toUpperCase().padStart(2, '0') + "H");
+                        }
+                        hexVal = bytes.join(', ') + (sym.size > 5 ? '...' : '');
+                        decVal = `[Array of ${sym.size} Bytes]`;
+                    }
+                } else if (sym.type === 'DW') {
+                    if (sym.size === 2) {
+                        let low = RAM[physAddr];
+                        let high = RAM[physAddr + 1];
+                        let val = low | (high << 8);
+                        hexVal = val.toString(16).toUpperCase().padStart(4, '0') + "H";
+                        decVal = val.toString(10);
+                    } else {
+                        let words = [];
+                        for (let i = 0; i < Math.min(sym.size / 2, 3); i++) {
+                            let low = RAM[physAddr + i * 2];
+                            let high = RAM[physAddr + i * 2 + 1];
+                            words.push((low | (high << 8)).toString(16).toUpperCase().padStart(4, '0') + "H");
+                        }
+                        hexVal = words.join(', ') + (sym.size > 6 ? '...' : '');
+                        decVal = `[Array of ${sym.size / 2} Words]`;
+                    }
+                }
+
+                let tr = document.createElement('tr');
+                tr.className = "border-b border-slate-900 hover:bg-slate-900/40";
+                let addrStr = CPU.DS.toString(16).toUpperCase().padStart(4, '0') + ":" + sym.offset.toString(16).toUpperCase().padStart(4, '0');
+
+                tr.innerHTML = `
+                    <td class="p-1.5 font-bold text-slate-350">${name}</td>
+                    <td class="p-1.5 text-cyan-400 font-bold">${sym.type}</td>
+                    <td class="p-1.5 text-slate-500 font-bold">${addrStr}</td>
+                    <td class="p-1.5 text-center text-slate-300 font-mono-tech">${hexVal}</td>
+                    <td class="p-1.5 text-right text-slate-300 font-mono-tech">${decVal}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Update Emulator memory bytes list
+        function updateMemoryBytesList() {
+            const inputVal = document.getElementById('valCSStartIP').value || '0700:0100';
+            const parts = inputVal.split(':');
+            let seg = parseInt(parts[0], 16);
+            if (isNaN(seg)) seg = CPU.CS;
+            let offset = parseInt(parts[1], 16);
+            if (isNaN(offset)) offset = startIP;
+
+            const container = document.getElementById('memoryBytesList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const basePhys = (seg * 16) + offset;
+            for (let i = 0; i < 20; i++) {
+                const phys = (basePhys + i) & 0xFFFFF;
+                const byte = RAM[phys];
+                const hexStr = byte.toString(16).toUpperCase().padStart(2, '0');
+                const decStr = byte.toString(10).padStart(3, '0');
+                let charStr = 'NULL';
+                if (byte === 0) charStr = 'NULL';
+                else if (byte === 32) charStr = 'SPA';
+                else if (byte >= 32 && byte <= 126) charStr = String.fromCharCode(byte);
+                else {
+                    const specialChars = {
+                        1: '☺', 2: '☻', 3: '♥', 4: '♦', 5: '♣', 6: '♠', 8: '◘', 9: '○', 14: '♫',
+                        184: '¸', 142: 'Å', 216: '╪', 160: 'á', 138: 'è', 246: '÷', 227: 'π', 139: 'ï', 200: '╚'
+                    };
+                    charStr = specialChars[byte] || '.';
+                }
+
+                const item = document.createElement('div');
+                const isPC = phys === ((CPU.CS * 16) + CPU.IP);
+                if (isPC) {
+                    item.className = "flex justify-between items-center py-0.5 px-1 bg-cyan-950/40 text-cyan-400 font-bold border border-cyan-800/40 rounded";
+                } else {
+                    item.className = "flex justify-between items-center py-0.5 px-1 hover:bg-slate-900 rounded text-slate-350";
+                }
+
+                item.innerHTML = `
+                    <span class="text-cyan-500 font-bold">${phys.toString(16).toUpperCase().padStart(5, '0')}</span>
+                    <span class="font-bold ml-2">${hexStr}</span>
+                    <span class="text-slate-500 ml-2">${decStr}</span>
+                    <span class="text-purple-400 w-10 text-right overflow-hidden text-ellipsis whitespace-nowrap">${charStr}</span>
+                `;
+                container.appendChild(item);
+            }
+        }
+
+        // Update Emulator disassembly list
+        function updateDisassemblyList() {
+            const container = document.getElementById('disassemblyList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            document.getElementById('valCSIP').value = CPU.CS.toString(16).toUpperCase().padStart(4, '0') + ":" + CPU.IP.toString(16).toUpperCase().padStart(4, '0');
+
+            if (compiledInstructions.length === 0) {
+                container.innerHTML = `<div class="text-slate-500 italic text-center pt-8">No code compiled.</div>`;
+                return;
+            }
+
+            let activeIdx = Math.floor((CPU.IP - startIP) / 2);
+
+            compiledInstructions.forEach((inst, idx) => {
+                const instIP = startIP + idx * 2;
+                const active = idx === activeIdx;
+
+                const item = document.createElement('div');
+                item.id = `disasm-row-${idx}`;
+                if (active) {
+                    item.className = "flex justify-between items-center py-1 px-2 disasm-active-line font-bold rounded shadow select-none";
+                } else {
+                    item.className = "flex justify-between items-center py-0.5 px-2 hover:bg-slate-900 rounded select-text text-slate-350";
+                }
+
+                let opName = inst.opcode;
+                let argsStr = inst.args.join(', ');
+                let asmText = argsStr ? `${opName} ${argsStr}` : opName;
+                if (inst.isRep) asmText = `REP ${asmText}`;
+
+                item.innerHTML = `
+                    <span class="${active ? 'text-white' : 'text-slate-500'} font-bold">${instIP.toString(16).toUpperCase().padStart(4, '0')}</span>
+                    <span class="ml-3 flex-grow font-bold">${asmText}</span>
+                `;
+                container.appendChild(item);
+
+                if (active) {
+                    item.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        // Mock machine code bytes map
+        function getInstructionBytes(opcode, args) {
+            opcode = opcode.toUpperCase();
+            let dest = args[0] ? args[0].toUpperCase() : "";
+            let src = args[1] ? args[1].toUpperCase() : "";
+
+            if (opcode === 'NOP') return [0x90];
+            if (opcode === 'HLT') return [0xF4];
+            if (opcode === 'RET') return [0xC3];
+
+            const reg16List = ['AX', 'CX', 'DX', 'BX', 'SP', 'BP', 'SI', 'DI'];
+            const reg8List = ['AL', 'CL', 'DL', 'BL', 'AH', 'CH', 'DH', 'BH'];
+
+            if (opcode === 'INC') {
+                let idx16 = reg16List.indexOf(dest);
+                if (idx16 !== -1) return [0x40 + idx16];
+                let idx8 = reg8List.indexOf(dest);
+                if (idx8 !== -1) return [0xFE, 0xC0 + idx8];
+            }
+
+            if (opcode === 'DEC') {
+                let idx16 = reg16List.indexOf(dest);
+                if (idx16 !== -1) return [0x48 + idx16];
+                let idx8 = reg8List.indexOf(dest);
+                if (idx8 !== -1) return [0xFE, 0xC8 + idx8];
+            }
+
+            if (opcode === 'PUSH') {
+                let idx16 = reg16List.indexOf(dest);
+                if (idx16 !== -1) return [0x50 + idx16];
+            }
+
+            if (opcode === 'POP') {
+                let idx16 = reg16List.indexOf(dest);
+                if (idx16 !== -1) return [0x58 + idx16];
+            }
+
+            if (opcode === 'INT') {
+                let val = parseValue(dest);
+                return [0xCD, val & 0xFF];
+            }
+
+            if (opcode === 'JMP') return [0xEB, 0x00];
+            if (opcode === 'LOOP') return [0xE2, 0x00];
+            if (opcode === 'LOOPE' || opcode === 'LOOPZ') return [0xE1, 0x00];
+            if (opcode === 'LOOPNE' || opcode === 'LOOPNZ') return [0xE0, 0x00];
+            if (opcode === 'JCXZ') return [0xE3, 0x00];
+
+            const jumpOpcodes = {
+                'JE': 0x74, 'JZ': 0x74, 'JNE': 0x75, 'JNZ': 0x75,
+                'JS': 0x78, 'JNS': 0x79, 'JC': 0x72, 'JB': 0x72, 'JNAE': 0x72,
+                'JNC': 0x73, 'JAE': 0x73, 'JNB': 0x73, 'JO': 0x70, 'JNO': 0x71,
+                'JP': 0x7A, 'JPE': 0x7A, 'JNP': 0x7B, 'JPO': 0x7B,
+                'JG': 0x7F, 'JNLE': 0x7F, 'JGE': 0x7D, 'JNL': 0x7D,
+                'JL': 0x7C, 'JNGE': 0x7C, 'JLE': 0x7E, 'JNG': 0x7E,
+                'JA': 0x77, 'JNBE': 0x77, 'JBE': 0x76, 'JNA': 0x76
+            };
+            if (jumpOpcodes[opcode] !== undefined) {
+                return [jumpOpcodes[opcode], 0x00];
+            }
+
+            if (opcode === 'CALL') return [0xE8, 0x00];
+
+            if (opcode === 'CMP') {
+                if (dest === 'AX' && src === 'BX') return [0x3B, 0xC3];
+                if (dest === 'AX' && src === 'CX') return [0x3B, 0xC1];
+                if (dest === 'AX' && src === 'DX') return [0x3B, 0xC2];
+                if (dest === 'AX') {
+                    let val = parseValue(src);
+                    return [0x3D, val & 0xFF];
+                }
+            }
+
+            if (opcode === 'MOV') {
+                if (dest === 'AX' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB8, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'BX' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xBB, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'CX' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB9, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'DX' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xBA, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'AL' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB0, val & 0xFF];
+                }
+                if (dest === 'BL' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB3, val & 0xFF];
+                }
+                if (dest === 'CL' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB1, val & 0xFF];
+                }
+                if (dest === 'DL' && src.endsWith('H') && !src.startsWith('[')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0xB2, val & 0xFF];
+                }
+                if (dest === 'DS' && src === 'AX') return [0x8E, 0xD8];
+                if (dest === 'ES' && src === 'AX') return [0x8E, 0xC0];
+                if (dest === 'SS' && src === 'AX') return [0x8E, 0xD0];
+                if (dest === 'AL' && src.startsWith('[') && src.endsWith(']')) {
+                    let inner = src.substring(1, src.length - 1);
+                    let val = parseInt(inner, 16) || 0;
+                    return [0xA0, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'AX' && src.startsWith('[') && src.endsWith(']')) {
+                    let inner = src.substring(1, src.length - 1);
+                    let val = parseInt(inner, 16) || 0;
+                    return [0xA1, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest.startsWith('[') && dest.endsWith(']') && src === 'AX') {
+                    let inner = dest.substring(1, dest.length - 1);
+                    let val = parseInt(inner, 16) || 0;
+                    return [0xA3, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest.startsWith('[') && dest.endsWith(']') && src === 'AL') {
+                    let inner = dest.substring(1, dest.length - 1);
+                    let val = parseInt(inner, 16) || 0;
+                    return [0xA2, val & 0xFF, (val >> 8) & 0xFF];
+                }
+                if (dest === 'BL' && src === 'AL') return [0x8A, 0xD8];
+                if (dest === 'AL' && src === 'BL') return [0x8A, 0xC3];
+                if (dest === 'CX' && src === 'AX') return [0x8B, 0xC8];
+                if (dest === 'DX' && src === 'AX') return [0x8B, 0xD0];
+            }
+
+            if (opcode === 'ADD') {
+                if (dest === 'AX' && src === 'BX') return [0x03, 0xC3];
+                if (dest === 'AX' && src === 'CX') return [0x03, 0xC1];
+                if (dest === 'AX' && src === 'DX') return [0x03, 0xC2];
+                if (dest === 'AX' && src.endsWith('H')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0x05, val & 0xFF, (val >> 8) & 0xFF];
+                }
+            }
+
+            if (opcode === 'SUB') {
+                if (dest === 'AX' && src === 'BX') return [0x2B, 0xC3];
+                if (dest === 'AX' && src === 'CX') return [0x2B, 0xC1];
+                if (dest === 'AX' && src === 'DX') return [0x2B, 0xC2];
+                if (dest === 'AX' && src.endsWith('H')) {
+                    let val = parseInt(src, 16) || 0;
+                    return [0x2D, val & 0xFF, (val >> 8) & 0xFF];
+                }
+            }
+
+            if (opcode === 'MUL') {
+                if (dest === 'BX') return [0xF7, 0xE3];
+                if (dest === 'CX') return [0xF7, 0xE1];
+                if (dest === 'DX') return [0xF7, 0xE2];
+                if (dest === 'BL') return [0xF6, 0xE3];
+                if (dest === 'CL') return [0xF6, 0xE1];
+                if (dest === 'DL') return [0xF6, 0xE2];
+            }
+
+            if (opcode === 'DIV') {
+                if (dest === 'BX') return [0xF7, 0xF3];
+                if (dest === 'CX') return [0xF7, 0xF1];
+                if (dest === 'DX') return [0xF7, 0xF2];
+                if (dest === 'BL') return [0xF6, 0xF3];
+                if (dest === 'CL') return [0xF6, 0xF1];
+                if (dest === 'DL') return [0xF6, 0xF2];
+            }
+
+            return [0x90, 0x90];
+        }
+
+        // Fill memory RAM with instruction bytes
+        function populateInstructionRAM() {
+            let physCS = CPU.CS * 16;
+            compiledInstructions.forEach((inst, idx) => {
+                let bytes = getInstructionBytes(inst.opcode, inst.args);
+                let b0 = bytes[0] !== undefined ? bytes[0] : 0x90;
+                let b1 = bytes[1] !== undefined ? bytes[1] : 0x00;
+                RAM[physCS + startIP + idx * 2] = b0;
+                RAM[physCS + startIP + idx * 2 + 1] = b1;
+            });
+        }
+
+        // Draggable Floating Windows Manager
+        function makeDraggable(windowId) {
+            const win = document.getElementById(windowId);
+            if (!win) return;
+            const titlebar = win.querySelector('.window-titlebar');
+            if (!titlebar) return;
+
+            let isDragging = false;
+            let startX = 0, startY = 0;
+            let initialLeft = 0, initialTop = 0;
+
+            titlebar.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return;
+                if (e.target.tagName === 'BUTTON') return;
+
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                
+                const rect = win.getBoundingClientRect();
+                const parent = win.offsetParent || document.body;
+                const parentRect = parent.getBoundingClientRect();
+
+                initialLeft = rect.left - parentRect.left;
+                initialTop = rect.top - parentRect.top;
+
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+                
+                bringToFront(win);
+            });
+
+            function onMouseMove(e) {
+                if (!isDragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                win.style.left = `${initialLeft + dx}px`;
+                win.style.top = `${initialTop + dy}px`;
+            }
+
+            function onMouseUp() {
+                isDragging = false;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+        }
+
+        function bringToFront(win) {
+            const windows = document.querySelectorAll('.floating-window');
+            let maxZ = 100;
+            windows.forEach(w => {
+                const z = parseInt(w.style.zIndex) || 100;
+                if (z > maxZ) maxZ = z;
+            });
+            win.style.zIndex = maxZ + 1;
+        }
+
+        function toggleFloatingWindow(windowId) {
+            const win = document.getElementById(windowId);
+            if (!win) return;
+            
+            const activeBtnMap = {
+                terminalWindow: 'btnToggleScreen',
+                variablesWindow: 'btnToggleVars',
+                stackWindow: 'btnToggleStack',
+                flagsWindow: 'btnToggleFlags'
+            };
+            
+            const btnId = activeBtnMap[windowId];
+            const btn = btnId ? document.getElementById(btnId) : null;
+
+            if (win.style.display === 'none' || win.style.display === '') {
+                win.style.display = 'flex';
+                bringToFront(win);
+                if (btn) {
+                    btn.classList.remove('bg-slate-800', 'text-slate-350');
+                    btn.classList.add('bg-cyan-950/60', 'text-cyan-400', 'border-cyan-800', 'font-bold');
+                }
+            } else {
+                win.style.display = 'none';
+                if (btn) {
+                    btn.classList.remove('bg-cyan-950/60', 'text-cyan-400', 'border-cyan-800', 'font-bold');
+                    btn.classList.add('bg-slate-800', 'text-slate-350');
+                }
+            }
+        }
+
+        function closeFloatingWindow(windowId) {
+            const win = document.getElementById(windowId);
+            if (win) {
+                win.style.display = 'none';
+                
+                const activeBtnMap = {
+                    terminalWindow: 'btnToggleScreen',
+                    variablesWindow: 'btnToggleVars',
+                    stackWindow: 'btnToggleStack',
+                    flagsWindow: 'btnToggleFlags'
+                };
+                const btnId = activeBtnMap[windowId];
+                const btn = btnId ? document.getElementById(btnId) : null;
+                if (btn) {
+                    btn.classList.remove('bg-cyan-950/60', 'text-cyan-400', 'border-cyan-800', 'font-bold');
+                    btn.classList.add('bg-slate-800', 'text-slate-350');
+                }
+            }
+        }
+
+        // Calculator Interactive conversions
+        function updateCalculator(sourceType, val) {
+            const hexInput = document.getElementById('calcHex');
+            const decInput = document.getElementById('calcDec');
+            const binInput = document.getElementById('calcBin');
+
+            if (!val) {
+                if (sourceType !== 'hex') hexInput.value = '';
+                if (sourceType !== 'dec') decInput.value = '';
+                if (sourceType !== 'bin') binInput.value = '';
+                return;
+            }
+
+            try {
+                let decimalValue = 0;
+                if (sourceType === 'hex') {
+                    decimalValue = parseInt(val, 16);
+                } else if (sourceType === 'dec') {
+                    decimalValue = parseInt(val, 10);
+                } else if (sourceType === 'bin') {
+                    decimalValue = parseInt(val, 2);
+                }
+
+                if (isNaN(decimalValue)) return;
+                decimalValue = decimalValue & 0xFFFF;
+
+                if (sourceType !== 'hex') hexInput.value = decimalValue.toString(16).toUpperCase();
+                if (sourceType !== 'dec') decInput.value = decimalValue.toString(10);
+                if (sourceType !== 'bin') binInput.value = decimalValue.toString(2);
+            } catch (e) {}
+        }
+
+        // Wire event listeners on Manual registers input changes
+        function wireRegisterInputs() {
+            const pairMap = {
+                AH: { reg: 'AX', byte: 'H' },
+                AL: { reg: 'AX', byte: 'L' },
+                BH: { reg: 'BX', byte: 'H' },
+                BL: { reg: 'BX', byte: 'L' },
+                CH: { reg: 'CX', byte: 'H' },
+                CL: { reg: 'CX', byte: 'L' },
+                DH: { reg: 'DX', byte: 'H' },
+                DL: { reg: 'DX', byte: 'L' }
+            };
+
+            Object.keys(pairMap).forEach(id => {
+                const input = document.getElementById(`reg${id}`);
+                if (input) {
+                    input.addEventListener('change', () => {
+                        let val = parseInt(input.value, 16);
+                        if (isNaN(val)) val = 0;
+                        val = val & 0xFF;
+                        
+                        const meta = pairMap[id];
+                        const curVal = CPU[meta.reg];
+                        let newVal = 0;
+                        if (meta.byte === 'H') {
+                            newVal = (curVal & 0x00FF) | (val << 8);
+                        } else {
+                            newVal = (curVal & 0xFF00) | val;
+                        }
+                        
+                        CPU[meta.reg] = newVal;
+                        alteredRegisters.add(meta.reg);
+                        updateWorkspaceDisplays();
+                        notify(`Changed ${id} manually to ${val.toString(16).toUpperCase().padStart(2, '0')}H`);
+                    });
+                }
+            });
+
+            const pointerRegs = ['CS', 'IP', 'SS', 'SP', 'BP', 'DS', 'ES', 'SI', 'DI'];
+            pointerRegs.forEach(reg => {
+                const input = document.getElementById(`reg${reg}`);
+                if (input) {
+                    input.addEventListener('change', () => {
+                        let val = parseInt(input.value, 16);
+                        if (isNaN(val)) val = 0;
+                        val = val & 0xFFFF;
+                        
+                        CPU[reg] = val;
+                        alteredRegisters.add(reg);
+                        updateWorkspaceDisplays();
+                        notify(`Changed ${reg} manually to ${val.toString(16).toUpperCase().padStart(4, '0')}H`);
+                    });
+                }
+            });
+        }
+
+        // Toggles editor debug highlighted list modes
+        let isDebugMode = false;
+        function setEditorMode(debug) {
+            isDebugMode = debug;
+            const textarea = document.getElementById('editorCode');
+            const gutter = document.getElementById('lineGutter');
+            const dbgContainer = document.getElementById('editorDebugContainer');
+            const titleText = document.getElementById('editorTitleText');
+
+            if (debug) {
+                textarea.style.display = 'none';
+                gutter.style.display = 'none';
+                dbgContainer.style.display = 'block';
+                titleText.innerHTML = "💾 original source code";
+                updateDebugViewer();
+            } else {
+                textarea.style.display = 'block';
+                gutter.style.display = 'block';
+                dbgContainer.style.display = 'none';
+                titleText.innerHTML = "📝 emu8086 - assembler and microprocessor emulator 4.08";
+                updateLineNumbers();
+            }
+        }
+
+        function focusEditor() {
+            setEditorMode(false);
+            document.getElementById('editorCode').focus();
+        }
+
+        function compileAndEmulate() {
+            compileCode();
+            const term = document.getElementById('terminalWindow');
+            if (term && term.style.display === 'none') {
+                toggleFloatingWindow('terminalWindow');
+            }
+            setEditorMode(true);
+        }
+
+        // Highlight active line index in editor debug block
+        function updateDebugViewer() {
+            const dbgContainer = document.getElementById('editorDebugContainer');
+            const textarea = document.getElementById('editorCode');
+            if (!dbgContainer || !textarea) return;
+
+            const codeText = textarea.value;
+            const lines = codeText.split('\n');
+
+            let activeLineNo = -1;
+            if (compiledInstructions.length > 0) {
+                let instIndex = Math.floor((CPU.IP - startIP) / 2);
+                if (instIndex >= 0 && instIndex < compiledInstructions.length) {
+                    activeLineNo = compiledInstructions[instIndex].lineNo;
+                }
+            }
+
+            dbgContainer.innerHTML = '';
+            lines.forEach((lineText, idx) => {
+                const lineNo = idx + 1;
+                const isActive = lineNo === activeLineNo;
+                const lineDiv = document.createElement('div');
+                
+                if (isActive) {
+                    lineDiv.className = "debug-active-line font-bold px-1 rounded-sm select-none py-0.5 leading-6 flex items-center";
+                } else {
+                    lineDiv.className = "px-1 py-0.5 leading-6 hover:bg-slate-900 rounded-sm flex items-center text-slate-300";
+                }
+                
+                lineDiv.innerHTML = `<span class="text-slate-600 w-8 select-none text-right pr-2 mr-2 border-r border-slate-900">${lineNo.toString().padStart(2, '0')}</span><span class="whitespace-pre font-mono-tech">${lineText || ' '}</span>`;
+                dbgContainer.appendChild(lineDiv);
+
+                if (isActive) {
+                    lineDiv.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        // Trigger local file selection
+        function triggerFileInput() {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('editorCode').value = e.target.result;
+                setEditorMode(false);
+                updateLineNumbers();
+                notify("Loaded file: " + file.name);
+            };
+            reader.readAsText(file);
+        }
+
+        // Adjust program running intervals
+        function changeSpeedFromInput(val) {
+            val = parseInt(val);
+            if (isNaN(val)) val = 0;
+            if (val < 0) val = 0;
+            if (val > 1000) val = 1000;
+            document.getElementById('sliderSpeed').value = val;
+            document.getElementById('inputSpeedVal').value = val;
+            if (isRunning) {
+                stopProgram();
+                runProgram();
+            }
+        }
+
+        // Double click interactive RAM modifications
+        document.getElementById('memoryTextDumpContainer').addEventListener('dblclick', () => {
+            const query = document.getElementById('inputMemQuery').value || '2000:0500';
+            const parts = query.split(':');
+            let seg = parseInt(parts[0], 16) || 0x2000;
+            let off = parseInt(parts[1], 16) || 0x0500;
+            
+            const addrStr = prompt("Enter offset address in Hex to edit (e.g. 0500):", off.toString(16).toUpperCase());
+            if (addrStr === null) return;
+            let targetOff = parseInt(addrStr, 16);
+            if (isNaN(targetOff)) return;
+            
+            const valStr = prompt(`Enter new Hex byte for address ${seg.toString(16).toUpperCase()}:${targetOff.toString(16).toUpperCase()} (e.g. FF):`);
+            if (valStr === null) return;
+            let targetVal = parseInt(valStr, 16);
+            if (isNaN(targetVal)) return;
+
+            let phys = (seg * 16) + targetOff;
+            if (phys < memorySize) {
+                RAM[phys] = targetVal & 0xFF;
+                updateWorkspaceDisplays();
+                notify(`Manually edited memory at ${seg.toString(16).toUpperCase()}:${targetOff.toString(16).toUpperCase()} to ${targetVal.toString(16).toUpperCase()}H`);
+            }
+        });
+
+        // Trigger local file download
+        function downloadAsmFile() {
+            const code = document.getElementById('editorCode').value;
+            const blob = new Blob([code], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "program_8086.asm";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Listen for Keyboard commands
+        window.addEventListener('keydown', (e) => {
+            if (!waitingForKeyInput) {
+                if (document.activeElement && (document.activeElement.id === 'editorCode' || document.activeElement.tagName === 'INPUT')) {
+                    if (e.key === 'F8' || e.key === 'F9') {
+                        e.preventDefault();
+                        if (e.key === 'F8') stepProgram();
+                        else runProgram();
+                    }
+                    return;
+                }
+                if (e.key === 'F8') {
+                    e.preventDefault();
+                    stepProgram();
+                } else if (e.key === 'F9') {
+                    e.preventDefault();
+                    runProgram();
+                }
+                return;
+            }
+
+            let charCode = 0;
+            let charStr = "";
+            if (e.key.length === 1) {
+                charCode = e.key.charCodeAt(0);
+                charStr = e.key;
+            } else if (e.key === 'Enter') {
+                charCode = 13;
+                charStr = "\n";
+            } else {
+                return;
+            }
+
+            e.preventDefault();
+
+            const scr = document.getElementById('terminalScreen');
+            if (charStr === "\n") {
+                scr.innerHTML += "<br>";
+            } else {
+                scr.innerHTML += charStr;
+            }
+            scr.scrollTop = scr.scrollHeight;
+
+            CPU.AX = (CPU.AX & 0xFF00) | (charCode & 0xFF);
+            alteredRegisters.add('AX');
+
+            waitingForKeyInput = false;
+            logCompiler("Captured keypress: '" + (charStr === "\n" ? "Enter" : charStr) + "' (ASCII " + charCode + "). Resuming execution...", "info");
+            document.getElementById('lblEmuState').textContent = autoRunAfterKey ? "RUNNING" : "STOPPED";
+            document.getElementById('lblEmuState').className = autoRunAfterKey ? "text-emerald-400 font-bold animate-pulse" : "text-amber-500 font-bold";
+
+            CPU.IP = nextIPAfterKey;
+            updateWorkspaceDisplays();
+
+            if (autoRunAfterKey) {
+                isRunning = false;
+                runProgram();
+            }
+        });
+
+        // Wire flag event listeners to allow manual click overrides
+        function wireFlagsInteractivity() {
+            ['CF', 'PF', 'AF', 'ZF', 'SF', 'OF', 'TF', 'IF', 'DF'].forEach(f => {
+                const el = document.getElementById(`flag-${f}`);
+                if (el) {
+                    el.classList.add('cursor-pointer', 'hover:border-cyan-850', 'transition-all');
+                    el.addEventListener('click', () => {
+                        CPU.Flags[f] = CPU.Flags[f] === 1 ? 0 : 1;
+                        updateWorkspaceDisplays();
+                        notify(`Manually toggled flag ${f} to ${CPU.Flags[f]}`);
+                        logCompiler(`Flags Register: Manually toggled ${f} &rarr; ${CPU.Flags[f]}`, "info");
+                    });
+                }
+            });
+        }
+
+        // Initialize Emu8086 Drag coordinates and event listeners on Load
+        window.onload = function () {
+            // Make windows draggable
+            ['terminalWindow', 'stackWindow', 'variablesWindow', 'flagsWindow', 'auxWindow', 'calculatorWindow'].forEach(id => {
+                makeDraggable(id);
+            });
+            
+            // Wire listeners
+            wireRegisterInputs();
+            wireFlagsInteractivity();
+            
+            // Load add practical default
+            loadPracticalTemplate('add16');
+            compileCode();
+        }
+    </script>
+</body>
+
+</html>

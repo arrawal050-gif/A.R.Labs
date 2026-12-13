@@ -1,0 +1,86 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Why can't we transmit baseband audio signals directly without modulation?",
+    "start_ms": 0,
+    "end_ms": 6216
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: There are three major bottlenecks: Antenna Height: Since optimum antenna size L is approximately lambda over 4 equals c over 4f, a 3 kHz baseband signal would require a 25 km high antenna. Radiation Power: Radiated power P is proportional to (l over lambda) raised to the power of 2. Low frequency yields extremely long wavelengths, meaning almost all power is lost as heat. Frequency Multiplexing: Without modulation, multiple transmissions would share the same band, overlapping and jamming each other completely. Hinglish Concept: Imagine ek paper plane ko bina kisi weight ke phekna. Woh direct hawa mein gir jayega. Lekin agar hum use ek heavy patthar (carrier signal) se bandh kar phekenge (modulate karenge), toh woh asani se target tak pahunch jayega. Patthar sirf carry karne ke liye hai! Target par jaakar hum paper ko unwrap kar lete hain (demodulation).",
+    "start_ms": 7216,
+    "end_ms": 72040
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is the physical significance of the modulation index, and what happens when it exceeds 1?",
+    "start_ms": 73540,
+    "end_ms": 80716
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The modulation index m equals A m over A c defines the depth of modulation or how deeply the carrier amplitude varies. When m > 1, it is called Overmodulation. During overmodulation, the carrier amplitude falls below zero, causing 180 minus degree phase reversals. The modulated envelope crashes and dips, making simple envelope (diode) detectors output a severely clipped and distorted audio signal. Hinglish Concept: Modulation index humein batata hai ki kitna \"depth\" hai signal mein. Agar m > 1 ho gaya, toh continuous signal zero line ke niche jaakar negative side mein overlap karne lagega (Envelope Crash). Receiver ke pass jab hum standard diode lagayenge, toh woh dynamic values decode nahi kar payega aur continuous aawaz cut minus cut ke aayegi (harmonic distortion).",
+    "start_ms": 81716,
+    "end_ms": 140804
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Why do we shift from Standard AM to DSB minus SC and SSB minus SC modulation?",
+    "start_ms": 142304,
+    "end_ms": 150392
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: To improve power and bandwidth efficiency: Power Efficiency: In standard AM, the carrier consumes at least 66.7% of total power but contains no message. By suppressing the carrier in DSB minus SC, we save 100% of the carrier power. Bandwidth Efficiency: Both sidebands contain identical information. In SSB minus SC, we suppress the carrier and filter out one sideband, saving 50% bandwidth and reducing the channel space to exactly f m. Hinglish Concept: Agar hum standard AM signal bhej rahe hain, toh hum carrier ke bade dabba (shipping container) ko bhejne mein fuzool fuel (power) waste kar rahe hain jabki actual watch (message) bohot choti hai. DSB minus SC mein hum dabba bacha lete hain. SSB minus SC mein aur smart bante hain: watch ki extra extra straps (mirror sidebands) ko bhi hata dete hain taaki shipping charge (bandwidth) aadha ho jaye!",
+    "start_ms": 151392,
+    "end_ms": 218256
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What causes Diagonal Clipping and Ripple distortion in an envelope detector?",
+    "start_ms": 219756,
+    "end_ms": 225876
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The RC time constant controls the capacitor's discharge rate. It must satisfy: 1 over f c is much less than RC is much less than 1 over f m. Diagonal Clipping (RC is too large): The capacitor discharges too slowly. When the carrier envelope drops fast, the capacitor voltage cannot keep up and cuts across the wave diagonally, causing clipping. Ripple Distortion (RC is too small): The capacitor discharges too quickly between carrier peaks, causing high minus frequency spikes and ripples in the output signal. Hinglish Concept: Capacitor ko message signal ke envelope ki dhaal par slide karna hota hai. Agar humne bohot bada RC value chuna, toh capacitor bohot dheere niche utrega, jabki envelope fast utar jayega. Is mismatch ki wajah se ek diagonal straight line ban jati hai, jo message signal ke fast fluctuations ko duba deti hai.",
+    "start_ms": 226876,
+    "end_ms": 286780
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Why can't we use an envelope detector for DSB minus SC and SSB minus SC signals?",
+    "start_ms": 288280,
+    "end_ms": 296080
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: An envelope detector depends on a strong, continuous carrier to trace a clear signal envelope. Because DSB minus SC and SSB minus SC suppress the carrier, the signal's zero minus crossings shift, and phase reversals occur. Consequently, the envelope no longer represents the original message. To decode suppressed minus carrier signals, we must use Coherent Detection, which uses a local oscillator at the receiver that is perfectly synchronized in frequency and phase with the transmitter's carrier. Hinglish Concept: Bina carrier ke humari wave zero line ko baar minus baar cross karti hai. Humara normal diode (envelope detector) sirf simple positive fluctuations ko trace karta hai, isliye bina dabba (carrier) ke signal decode karte hi noise ban jayega. Humein receiver end par exact same speed wala generator (Coherent Detector) lagana hoga jo signal ke phases se perfectly sync ho.",
+    "start_ms": 297080,
+    "end_ms": 359672
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: Why is VSB preferred over SSB for video signal transmission in Television?",
+    "start_ms": 361172,
+    "end_ms": 367724
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Video signals contain high frequencies (representing fine details) and extremely low frequencies close to 0 Hz (representing background brightness). To use SSB, we would need to filter out one entire sideband starting exactly at 0 Hz from the carrier. Creating a hardware filter with such an incredibly sharp cutoff is physically impossible. VSB solves this by allowing a small \"vestige\" (trace) of the unwanted sideband to pass, making filter design easy and practical while saving significant bandwidth. Hinglish Concept: Agar hum video ke liye perfect SSB filter banayenge, toh low minus frequency components cut jayenge, aur video screen black and distorted dikhegi. Real filters ki deewar thodi sloped hoti hai. VSB isi filter slop ko balance karta hai—thoda sa vestige pass hone deta hai taaki design practical ho aur bandwidth bhi kam se kam lage (around 5.5 MHz instead of 10 MHz).",
+    "start_ms": 368724,
+    "end_ms": 433884
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: How do you calculate the modulation index (m) practically using a CRO?",
+    "start_ms": 435384,
+    "end_ms": 441552
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: During the lab session on a CRO, we measure the maximum peak minus to minus peak amplitude (V_ max ) of the AM envelope and the minimum peak minus to minus peak amplitude (V_ min ). We then apply the formula: m equals \\frac V_ max minus V_ min V_ max plus V_ min Hinglish Concept: CRO screen par standard sinusoid AM signal dhyan se dekhna. Uski upper profile ki sabse unchi unchai V_ max hai aur sabse dabi hui nichli amplitude V_ min hai. Is formula se, bina components ke direct raw values se practical calculation asan ho jati hai.",
+    "start_ms": 442552,
+    "end_ms": 487072
+  }
+]

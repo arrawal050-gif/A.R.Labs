@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit I: Exam-Focused Revision Hub
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank & Step-by-Step Proofs.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="unit1detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">DETAILED STUDY</a>
+                <a href="unit1viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+                <a href="unit1experiment.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-purple-400 transition-all">LAB BENCH</a>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Carrier Frequency Identification Trap:</strong> In the equation \(\cos(4\pi \times 10^5 t)\), students often write \(f_c = 4\pi \times 10^5\text{ Hz}\) or \(f_c = 4 \times 10^5\text{ Hz}\). Always extract by equating to \(2\pi f_c t\): \(2\pi f_c = 4\pi \times 10^5 \implies f_c = 2 \times 10^5\text{ Hz} = 200\text{ kHz}\).</li>
+                    <li><strong class="text-rose-300">Antenna Size vs. Wavelength Wording:</strong> Don't confuse physical antenna height with wavelength! Wavelength is \(\lambda = c/f\). The optimal antenna height is a fraction of it, typically \(\lambda/4\). Specifying \(\lambda\) instead of \(\lambda/4\) will result in lost marks.</li>
+                    <li><strong class="text-rose-300">Modulo-2 Signs in Suppressed Carrier Blocks:</strong> Always make sure to write the multiplier operation as an analog product modulator (\(m(t) \cdot c(t)\)), rather than digital exclusive-or (\(\oplus\)) operations.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Need of Amplitude Modulation (Q1A from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(A) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1(A): Explain the need for Amplitude Modulation (AM) in communication systems.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>Direct transmission of raw analog baseband signals (such as human voice, \(20\text{ Hz}\) to \(20\text{ kHz}\)) is highly impractical. Modulation is essential due to the following three physical requirements:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs">
+                        <ul class="space-y-2 list-decimal list-inside text-slate-400">
+                            <li><strong class="text-white">Practicability of Antenna Height (\(L\)):</strong> Efficient radiation requires antenna height \(L \approx \lambda/4 = c/4f\). For a \(3\text{ kHz}\) signal, \(L = 25\text{ km}\) (absurd). Shifting to a \(1\text{ MHz}\) carrier reduces \(L\) to \(75\text{ meters}\) (buildable).</li>
+                            <li><strong class="text-white">Multiplexing capabilities (Avoiding Signal Mixing):</strong> If multiple stations transmit baseband signals directly over the air, they will occupy the same audio spectrum, causing severe interference and crosstalk. Modulation translates different channels to distinct high-frequency carrier bands (Frequency Division Multiplexing).</li>
+                            <li><strong class="text-white">Effective Power Radiation:</strong> The power radiated by an antenna increases dramatically with decreasing wavelength: \(P \propto (l/\lambda)^2\). Higher carrier frequencies correspond to shorter wavelengths, maximizing radiation power efficiency.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Seedha baseband audio signal hawa mein door tak nahi ja sakta kyunki uski frequency bohot low hai. Agar bina modulation ke bhejenge toh antenna 25 km lamba banana padega (jo ki impossible hai). Aur saare stations ki frequencies aapas mein takra kar mix ho jayengi. Modulation se har signal ko apna ek unique high-frequency address (carrier band) mil jata hai!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: Modulation Index & Significance (Q1B from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(B) [3 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1(B): Define modulation index and discuss its significance in AM.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p><strong>Definition:</strong> The modulation index (\(m\) or \(\mu\)) of an amplitude-modulated wave is defined as the ratio of the peak amplitude of the modulating message signal (\(A_m\)) to the peak amplitude of the unmodulated carrier wave (\(A_c\)):</p>
+                    <p class="text-center font-bold text-slate-100">$$m = \frac{A_m}{A_c}$$</p>
+                    
+                    <p><strong>Significance and Boundaries:</strong> It dictates the depth of modulation and determines the envelope integrity of the modulated wave:</p>
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <ul class="space-y-3">
+                            <li><strong class="text-white">1. Under-modulation (\(m < 1\)):</strong> The envelope of the modulated carrier stays strictly above the zero reference axis at all times. Signal detection is perfectly linear, and a simple envelope detector (diode) can recover the message without distortion.</li>
+                            <li><strong class="text-white">2. Critical modulation (\(m = 1\)):</strong> The envelope's minimum value reaches exactly zero. This represents the maximum permissible modulation depth, yielding the highest possible sideband power and transmission efficiency (\(\eta_{\max} = 33.3\%\)) without causing distortion.</li>
+                            <li><strong class="text-white">3. Over-modulation (\(m > 1\)):</strong> The envelope crosses the zero axis, causing 180-degree phase reversals in the carrier wave. The envelope is clipped and distorted, making standard non-coherent diode envelope detectors recover a highly distorted audio signal.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Modulation index humein batata hai ki wave kitni gehri modulated hui hai. Agar \(m > 1\) ho gaya, toh message signal carrier ko over-modulate karke zero line ke par duba dega (envelope collapse). Receiver par diode lagane par audio cut-cut ke aayegi aur distorted sound milega. Isiliye humesha under-modulation (\(m < 1\)) hi use kiya jata hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: SVVV Dec 2024 Exam Single-Tone Numerical (Q1C from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(C) [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1(C): An amplitude modulated wave equation is given by:
+                        $$S(t) = 20 [1 + 0.8 \cos(2\pi \times 10^3 t)] \cos(4\pi \times 10^5 t)$$
+                        Find the carrier power, total sideband power, and bandwidth of the AM wave (assume \(R = 1\ \Omega\)).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Full Step-by-Step Numerical Solution:</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs">
+                        <span class="text-rose-400 font-bold block uppercase">1. STEP 1: Compare with the standard single-tone AM wave equation:</span>
+                        <p class="text-slate-400">The standard single-tone AM equation is:</p>
+                        <p class="text-center text-slate-100 font-bold">$$S(t) = A_c [1 + m \cos(2\pi f_m t)] \cos(2\pi f_c t)$$</p>
+                        <p>Our given equation is:</p>
+                        <p class="text-center text-slate-100 font-bold">$$S(t) = 20 [1 + 0.8 \cos(2\pi \times 10^3 t)] \cos(4\pi \times 10^5 t)$$</p>
+                        
+                        <p class="text-slate-450 mt-2">By comparison, we extract the parameters:</p>
+                        <ul class="list-disc list-inside space-y-1 pl-4 text-slate-400">
+                            <li>Carrier amplitude: \(A_c = 20\text{ V}\)</li>
+                            <li>Modulation index: \(m = 0.8\)</li>
+                            <li>Modulating frequency term: \(2\pi f_m t = 2\pi \times 10^3 t \implies f_m = 10^3\text{ Hz} = 1\text{ kHz}\)</li>
+                            <li>Carrier frequency term: \(2\pi f_c t = 4\pi \times 10^5 t \implies f_c = 2 \times 10^5\text{ Hz} = 200\text{ kHz}\)</li>
+                        </ul>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">2. STEP 2: Calculate the Carrier Power (\(P_c\)):</span>
+                        <p class="text-slate-400">Assuming load resistance \(R = 1\ \Omega\):</p>
+                        <p class="text-center font-bold text-slate-100">$$P_c = \frac{A_c^2}{2R} = \frac{20^2}{2 \times 1} = \frac{400}{2} = 200\text{ Watts}$$</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">3. STEP 3: Calculate the Total Sideband Power (\(P_{\text{sb}}\)):</span>
+                        <p class="text-slate-400">The combined power of Upper and Lower Sidebands is:</p>
+                        <p class="text-center font-bold text-slate-100">$$P_{\text{sb}} = P_c \cdot \frac{m^2}{2}$$</p>
+                        <p class="text-center font-bold text-slate-100">$$P_{\text{sb}} = 200 \times \frac{(0.8)^2}{2} = 200 \times \frac{0.64}{2} = 100 \times 0.64 = 64\text{ Watts}$$</p>
+                        <p class="text-slate-500 italic">(Individual sidebands USB & LSB each consume: \(P_{\text{USB}} = P_{\text{LSB}} = \frac{P_{\text{sb}}}{2} = 32\text{ W}\))</p>
+
+                        <span class="text-rose-400 font-bold block uppercase pt-3">4. STEP 4: Calculate the Bandwidth (\(BW\)):</span>
+                        <p class="text-slate-400">The bandwidth of standard AM is twice the modulating frequency:</p>
+                        <p class="text-center font-bold text-cyan-400">$$BW = 2 f_m = 2 \times 1\text{ kHz} = 2\text{ kHz} \quad (\text{or } 2000\text{ Hz})$$</p>
+                        
+                        <div class="border-t border-slate-800 pt-3 text-slate-300">
+                            <strong>Additional check: Total Power (\(P_t\))</strong> is:
+                            $$P_t = P_c + P_{\text{sb}} = 200 + 64 = 264\text{ W}$$
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Yeh exact question paper ka numerical hai. Isme \(2\pi f_c t\) ko \(4\pi \times 10^5 t\) se compare karte waqt galti se \(f_c = 400\text{ kHz}\) mat likhna, \(2\pi\) factor se divide karke \(f_c = 200\text{ kHz}\) hi aana chahiye. Step size calculations aur powers ko paper mein clearly steps me box karna.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: DSB-SC Generation & Detection (Q1C OR from PYQ) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">Q1(C) OR [6 MARKS]</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1(C) OR: Describe the process of generating a Double Sideband Suppressed Carrier (DSB-SC) signal and discuss a method for its detection.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Answer Plan:</p>
+                    <p>Explain generation via Ring Modulator, show its active diode-switching states, and describe Coherent Detection along with synchronization using a Costas Loop.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <span class="text-cyan-400 font-bold block mb-1">PART 1: GENERATION OF DSB-SC (RING MODULATOR)</span>
+                            <p>
+                                A Ring Modulator uses four matched diodes configured in a closed loop (ring) tied between two center-tapped transformers.
+                                <br>
+                                • <strong>Positive Carrier Half-Cycle:</strong> Outer diodes conduct while inner ones are cut off, passing the message \(m(t)\) with positive polarity.
+                                <br>
+                                • <strong>Negative Carrier Half-Cycle:</strong> Outer diodes are cut off while inner ones conduct, passing \(m(t)\) with reversed polarity.
+                                <br>
+                                This acts as a multiplier: \(s(t) = m(t) \cdot \text{sgn}(\cos(\omega_c t))\). Filtering out the higher harmonics leaves the pure DSB-SC signal: \(s(t) = A_c m(t) \cos(\omega_c t)\).
+                            </p>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-3">
+                            <span class="text-cyan-400 font-bold block mb-1">PART 2: DETECTION METHOD (COHERENT DETECTOR)</span>
+                            <p>
+                                Standard envelope detectors fail on DSB-SC because the phase reverses whenever \(m(t)\) crosses zero. We must use a <strong>Coherent Detector</strong>:
+                                <br>
+                                1. Multiply the received signal \(s(t)\) by a locally generated carrier synchronized in phase and frequency: \(v(t) = \cos(\omega_c t)\).
+                                <br>
+                                2. Product output is: 
+                                $$e(t) = s(t) \cdot \cos(\omega_c t) = A_c m(t) \cos^2(\omega_c t) = \frac{A_c m(t)}{2} [1 + \cos(2\omega_c t)]$$
+                                3. Passing this through a Low Pass Filter removes the high-frequency \(2\omega_c\) components, recovering the clean message signal:
+                                <span class="text-cyan-300 font-bold block text-center">$$v_{\text{out}}(t) = \frac{A_c m(t)}{2}$$</span>
+                            </p>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-3">
+                            <span class="text-purple-400 font-bold block mb-1">PART 3: COSTAS LOOP FOR LOCAL SYNCHRONIZATION</span>
+                            <p>
+                                If the local oscillator has a phase error \(\phi\), the demodulated output is scaled by \(\cos(\phi)\). If \(\phi = \pi/2\), the signal drops to zero (null effect). 
+                                To prevent this, a <strong>Costas Loop</strong> uses two parallel branches (In-phase & Quadrature) with phase detectors. The error voltage from multiplying the outputs is fed back into a VCO to lock the phase, ensuring perfect local carrier synchronization.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-cyan-950/20 rounded-xl border border-cyan-900/40 text-xs font-mono-tech text-cyan-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> DSB-SC generation ke liye Ring Modulator ka diagram zaroor banana (diode bridge ring). Detection ke liye explain karna ki diode detector bina carrier ke fail ho jata hai. Isliye humein <strong class="text-white">Coherent Detector</strong> chahiye jisme local carrier transmitter ke exact sync mein ghoome. Sync error ko lock karne ke liye hum **Costas Loop** use karte hain!
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: SSB Phase Shift Generation Method (From MST / Syllabus) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">MID-SEM HIGH YIELD</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain the generation of Single Sideband (SSB-SC) signal using the Phase-Shift Method.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Answer Plan:</p>
+                    <p>Explain the architecture of the Phase-Shift Method, write the mathematical equations for the dual multiplier branches, and show how addition/subtraction selects the USB or LSB component.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs">
+                        <span class="text-purple-400 font-bold block uppercase">PHASE-SHIFT MATHEMATICAL SYSTEM FORMULATION:</span>
+                        <p>The phase-shift modulator uses two parallel DSB-SC product modulators. One path is fed with direct signals, while the other is phase-shifted by 90 degrees using Hilbert transform networks:</p>
+                        <p>1. Let the message signal be \(m(t) = A_m \cos(\omega_m t)\) and its 90-degree phase-shifted version be \(\hat{m}(t) = A_m \sin(\omega_m t)\).</p>
+                        <p>2. Let the carrier be \(c(t) = A_c \cos(\omega_c t)\) and its 90-degree phase-shifted version be \(\hat{c}(t) = A_c \sin(\omega_c t)\).</p>
+                        <p>3. Upper Path Product: \(v_1(t) = m(t) \cdot c(t) = A_c A_m \cos(\omega_m t) \cos(\omega_c t)\)</p>
+                        <p>4. Lower Path Product: \(v_2(t) = \hat{m}(t) \cdot \hat{c}(t) = A_c A_m \sin(\omega_m t) \sin(\omega_c t)\)</p>
+                        <p>5. Adding or subtracting the two branch outputs yields:</p>
+                        <p class="text-center font-bold text-slate-100">$$s(t) = v_1(t) \mp v_2(t) = A_c A_m [\cos(\omega_m t) \cos(\omega_c t) \mp \sin(\omega_m t) \sin(\omega_c t)]$$</p>
+                        <p>6. Applying trigonometric identities, we get the final SSB-SC equations:</p>
+                        <p class="text-center font-bold text-cyan-400 text-xs">$$s(t) = A_c A_m \cos[(\omega_c \pm \omega_m)t]$$</p>
+                        <p class="text-slate-400 italic">where subtraction (-) yields the Upper Sideband (USB) and addition (+) yields the Lower Sideband (LSB).</p>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> SSB generation ke liye Phase-shift method ka block diagram zaroor banana. Do balanced modulators hote hain aur dono mein message aur carrier ko 90-degree phase shift (\(\hat{m}\) aur \(\hat{c}\)) karke bheja jata hai. Dono ke multipliers outputs ko add ya subtract karne par ek sideband cancel ho jata hai aur humein bandwidth save karne wala raw SSB signal mil jata hai!
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE PYQ DYNAMIC SOLVER TOOL -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">AM Equation Master Solver Tool</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter any values for \(A_c\) and \(m\) below to instantly calculate the step-by-step solved mathematical equations for your exam papers.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">CARRIER AMPLITUDE (Ac)</label>
+                        <input id="solveAc" type="number" value="20" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">MODULATION INDEX (m)</label>
+                        <input id="solveM" type="number" value="0.8" step="0.1" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">LOAD RESISTANCE (R)</label>
+                        <input id="solveR" type="number" value="1" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <!-- Solver Output Display card -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-emerald-400 font-bold block uppercase text-[10px] tracking-wider">RESOLVED PYQ ANSWER SHEETS:</span>
+                    <div class="text-slate-400 space-y-2 leading-relaxed">
+                        <div>1. Carrier Power (\(P_c\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$P_c = \frac{A_c^2}{2R} = \frac{\text{<span id="solAcVal">20</span>}^2}{2 \times \text{<span id="solRVal">1</span>}} = \text{<span id="solPcText">200.0</span> Watts}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">2. Total Sideband Power (\(P_{\text{sb}}\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$P_{\text{sb}} = P_c \cdot \frac{m^2}{2} = \text{<span id="solPcRef">200.0</span>} \times \frac{\text{<span id="solMVal">0.8</span>}^2}{2} = \text{<span id="solPsbText">64.0</span> Watts}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">3. Total Transmitted Power (\(P_t\)) calculation:
+                            <span class="text-slate-200 block font-bold">$$P_t = P_c + P_{\text{sb}} = \text{<span id="solPcRef2">200.0</span>} + \text{<span id="solPsbRef">64.0</span>} = \text{<span id="solPtText">264.0</span> Watts}$$</span>
+                        </div>
+                        <div class="border-t border-slate-900/80 pt-2">4. System Transmission Efficiency (\(\eta\)) calculation:
+                            <span class="text-emerald-400 block font-bold">$$\eta = \frac{P_{\text{sb}}}{P_t} = \frac{\text{<span id="solPsbRef2">64.0</span>}}{\text{<span id="solPtRef">264.0</span>}} \times 100\% = \text{<span id="solEffText">24.24</span>\%}$$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 EXAM PREP MODULE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="unit1viva.html" class="hover:underline text-emerald-400">NEXT: VIVA PREPARATION &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // AM Wave Equation Solver Panel Logic
+        const solveAc = document.getElementById('solveAc');
+        const solveM = document.getElementById('solveM');
+        const solveR = document.getElementById('solveR');
+
+        function runAMEquationSolver() {
+            let acVal = parseFloat(solveAc.value) || 20;
+            let mVal = parseFloat(solveM.value) || 0.8;
+            let rVal = parseFloat(solveR.value) || 1;
+
+            // Calculations
+            let pc = (acVal * acVal) / (2 * rVal);
+            let psb = pc * ((mVal * mVal) / 2);
+            let pt = pc + psb;
+            let eff = (psb / pt) * 100;
+
+            // Render text
+            document.getElementById('solAcVal').textContent = acVal;
+            document.getElementById('solRVal').textContent = rVal;
+            document.getElementById('solPcText').textContent = pc.toFixed(1);
+            
+            document.getElementById('solPcRef').textContent = pc.toFixed(1);
+            document.getElementById('solMVal').textContent = mVal;
+            document.getElementById('solPsbText').textContent = psb.toFixed(1);
+
+            document.getElementById('solPcRef2').textContent = pc.toFixed(1);
+            document.getElementById('solPsbRef').textContent = psb.toFixed(1);
+            document.getElementById('solPtText').textContent = pt.toFixed(1);
+
+            document.getElementById('solPsbRef2').textContent = psb.toFixed(1);
+            document.getElementById('solPtRef').textContent = pt.toFixed(1);
+            document.getElementById('solEffText').textContent = eff.toFixed(2);
+        }
+
+        // Add event listeners for inputs
+        [solveAc, solveM, solveR].forEach(input => {
+            input.addEventListener('input', runAMEquationSolver);
+        });
+
+        // Initialize progress tracker at load
+        window.onload = function() {
+            calculateProgress();
+            runAMEquationSolver();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Q1(A): Explain the need for Amplitude Modulation (AM) in communication systems.", "start_ms": 0, "end_ms": 7416}, {"element_id": "a1", "text": "Answer: Direct transmission of raw analog baseband signals (such as human voice, 20 Hz to 20 kHz ) is highly impractical. Modulation is essential due to the following three physical requirements: Practicability of Antenna Height (L): Efficient radiation requires antenna height L is approximately lambda over 4 equals c over 4f. For a 3 kHz signal, L equals 25 km (absurd). Shifting to a 1 MHz carrier reduces L to 75 meters (buildable). Multiplexing capabilities (Avoiding Signal Mixing): If multiple stations transmit baseband signals directly over the air, they will occupy the same audio spectrum, causing severe interference and crosstalk. Modulation translates different channels to distinct high minus frequency carrier bands (Frequency Division Multiplexing). Effective Power Radiation: The power radiated by an antenna increases dramatically with decreasing wavelength: P is proportional to (l over lambda) raised to the power of 2. Higher carrier frequencies correspond to shorter wavelengths, maximizing radiation power efficiency. Hinglish Concept: Seedha baseband audio signal hawa mein door tak nahi ja sakta kyunki uski frequency bohot low hai. Agar bina modulation ke bhejenge toh antenna 25 km lamba banana padega (jo ki impossible hai). Aur saare stations ki frequencies aapas mein takra kar mix ho jayengi. Modulation se har signal ko apna ek unique high minus frequency address (carrier band) mil jata hai!", "start_ms": 8416, "end_ms": 110848}, {"element_id": "q2", "text": "Question 2: Q1(B): Define modulation index and discuss its significance in AM.", "start_ms": 112348, "end_ms": 118948}, {"element_id": "a2", "text": "Answer: Definition: The modulation index (m or mu) of an amplitude minus modulated wave is defined as the ratio of the peak amplitude of the modulating message signal (A m) to the peak amplitude of the unmodulated carrier wave (A c): m equals A m over A c Significance and Boundaries: It dictates the depth of modulation and determines the envelope integrity of the modulated wave: 1. Under minus modulation (m < 1): The envelope of the modulated carrier stays strictly above the zero reference axis at all times. Signal detection is perfectly linear, and a simple envelope detector (diode) can recover the message without distortion. 2. Critical modulation (m equals 1): The envelope's minimum value reaches exactly zero. This represents the maximum permissible modulation depth, yielding the highest possible sideband power and transmission efficiency (eta \\max equals 33.3\\%) without causing distortion. 3. Over minus modulation (m > 1): The envelope crosses the zero axis, causing 180 minus degree phase reversals in the carrier wave. The envelope is clipped and distorted, making standard non minus coherent diode envelope detectors recover a highly distorted audio signal. Hinglish Concept: Modulation index humein batata hai ki wave kitni gehri modulated hui hai. Agar m > 1 ho gaya, toh message signal carrier ko over minus modulate karke zero line ke par duba dega (envelope collapse). Receiver par diode lagane par audio cut minus cut ke aayegi aur distorted sound milega. Isiliye humesha under minus modulation (m < 1) hi use kiya jata hai.", "start_ms": 119948, "end_ms": 234524}, {"element_id": "q3", "text": "Question 3: Q1(C): An amplitude modulated wave equation is given by: S(t) equals 20 [ 1 plus 0.8 \\cos(2pi times 10 raised to the power of 3 t) ] \\cos(4pi times 10 raised to the power of 5 t) Find the carrier power, total sideband power, and bandwidth of the AM wave (assume R equals 1\\ Big Omega).", "start_ms": 236024, "end_ms": 262376}, {"element_id": "a3", "text": "Answer: Full Step minus by minus Step Numerical Solution: 1. STEP 1: Compare with the standard single minus tone AM wave equation: The standard single minus tone AM equation is: S(t) equals A c [ 1 plus m \\cos(2pi f m t) ] \\cos(2pi f c t) Our given equation is: S(t) equals 20 [ 1 plus 0.8 \\cos(2pi times 10 raised to the power of 3 t) ] \\cos(4pi times 10 raised to the power of 5 t) By comparison, we extract the parameters: Carrier amplitude: A c equals 20 V Modulation index: m equals 0.8 Modulating frequency term: 2pi f m t equals 2pi times 10 raised to the power of 3 t \\implies f m equals 10 raised to the power of 3 Hz equals 1 kHz Carrier frequency term: 2pi f c t equals 4pi times 10 raised to the power of 5 t \\implies f c equals 2 times 10 raised to the power of 5 Hz equals 200 kHz 2. STEP 2: Calculate the Carrier Power (P c): Assuming load resistance R equals 1\\ Big Omega: P c equals A c raised to the power of 2 over 2R equals 20 raised to the power of 2 over 2 times 1 equals 400 over 2 equals 200 Watts 3. STEP 3: Calculate the Total Sideband Power (P_ sb ): The combined power of Upper and Lower Sidebands is: P_ sb equals P c times m raised to the power of 2 over 2 P_ sb equals 200 times (0.8) raised to the power of 2 over 2 equals 200 times 0.64 over 2 equals 100 times 0.64 equals 64 Watts (Individual sidebands USB & LSB each consume: P_ USB equals P_ LSB equals \\frac P_ sb 2 equals 32 W ) 4. STEP 4: Calculate the Bandwidth (BW): The bandwidth of standard AM is twice the modulating frequency: BW equals 2 f m equals 2 times 1 kHz equals 2 kHz ( or 2000 Hz ) Additional check: Total Power (P t) is: P t equals P c plus P_ sb equals 200 plus 64 equals 264 W Hinglish Concept: Yeh exact question paper ka numerical hai. Isme 2pi f c t ko 4pi times 10 raised to the power of 5 t se compare karte waqt galti se f c equals 400 kHz mat likhna, 2pi factor se divide karke f c equals 200 kHz hi aana chahiye. Step size calculations aur powers ko paper mein clearly steps me box karna.", "start_ms": 263376, "end_ms": 448320}, {"element_id": "q4", "text": "Question 4: Q1(C) OR: Describe the process of generating a Double Sideband Suppressed Carrier (DSB minus SC) signal and discuss a method for its detection.", "start_ms": 449820, "end_ms": 462036}, {"element_id": "a4", "text": "Answer: Answer Plan: Explain generation via Ring Modulator, show its active diode minus switching states, and describe Coherent Detection along with synchronization using a Costas Loop. PART 1: GENERATION OF DSB minus SC (RING MODULATOR) A Ring Modulator uses four matched diodes configured in a closed loop (ring) tied between two center minus tapped transformers. • Positive Carrier Half minus Cycle: Outer diodes conduct while inner ones are cut off, passing the message m(t) with positive polarity. • Negative Carrier Half minus Cycle: Outer diodes are cut off while inner ones conduct, passing m(t) with reversed polarity. This acts as a multiplier: s(t) equals m(t) times sgn (\\cos(omega c t)). Filtering out the higher harmonics leaves the pure DSB minus SC signal: s(t) equals A c m(t) \\cos(omega c t). PART 2: DETECTION METHOD (COHERENT DETECTOR) Standard envelope detectors fail on DSB minus SC because the phase reverses whenever m(t) crosses zero. We must use a Coherent Detector: 1. Multiply the received signal s(t) by a locally generated carrier synchronized in phase and frequency: v(t) equals \\cos(omega c t). 2. Product output is: e(t) equals s(t) times \\cos(omega c t) equals A c m(t) \\cos raised to the power of 2(omega c t) equals A c m(t) over 2 [ 1 plus \\cos(2omega c t) ] 3. Passing this through a Low Pass Filter removes the high minus frequency 2omega c components, recovering the clean message signal: v_ out (t) equals A c m(t) over 2 PART 3: COSTAS LOOP FOR LOCAL SYNCHRONIZATION If the local oscillator has a phase error phi, the demodulated output is scaled by \\cos(phi). If phi equals pi over 2, the signal drops to zero (null effect). To prevent this, a Costas Loop uses two parallel branches (In minus phase & Quadrature) with phase detectors. The error voltage from multiplying the outputs is fed back into a VCO to lock the phase, ensuring perfect local carrier synchronization. Hinglish Concept: DSB minus SC generation ke liye Ring Modulator ka diagram zaroor banana (diode bridge ring). Detection ke liye explain karna ki diode detector bina carrier ke fail ho jata hai. Isliye humein Coherent Detector chahiye jisme local carrier transmitter ke exact sync mein ghoome. Sync error ko lock karne ke liye hum **Costas Loop** use karte hain!", "start_ms": 463036, "end_ms": 640468}, {"element_id": "q5", "text": "Question 5: Explain the generation of Single Sideband (SSB minus SC) signal using the Phase minus Shift Method.", "start_ms": 641968, "end_ms": 650824}, {"element_id": "a5", "text": "Answer: Answer Plan: Explain the architecture of the Phase minus Shift Method, write the mathematical equations for the dual multiplier branches, and show how addition over subtraction selects the USB or LSB component. PHASE minus SHIFT MATHEMATICAL SYSTEM FORMULATION: The phase minus shift modulator uses two parallel DSB minus SC product modulators. One path is fed with direct signals, while the other is phase minus shifted by 90 degrees using Hilbert transform networks: 1. Let the message signal be m(t) equals A m \\cos(omega m t) and its 90 minus degree phase minus shifted version be \\hat m (t) equals A m \\sin(omega m t). 2. Let the carrier be c(t) equals A c \\cos(omega c t) and its 90 minus degree phase minus shifted version be \\hat c (t) equals A c \\sin(omega c t). 3. Upper Path Product: v 1(t) equals m(t) times c(t) equals A c A m \\cos(omega m t) \\cos(omega c t) 4. Lower Path Product: v 2(t) equals \\hat m (t) times \\hat c (t) equals A c A m \\sin(omega m t) \\sin(omega c t) 5. Adding or subtracting the two branch outputs yields: s(t) equals v 1(t) \\mp v 2(t) equals A c A m [ \\cos(omega m t) \\cos(omega c t) \\mp \\sin(omega m t) \\sin(omega c t) ] 6. Applying trigonometric identities, we get the final SSB minus SC equations: s(t) equals A c A m \\cos [ (omega c plus or minus omega m)t ] where subtraction ( minus ) yields the Upper Sideband (USB) and addition ( plus ) yields the Lower Sideband (LSB). Hinglish Concept: SSB generation ke liye Phase minus shift method ka block diagram zaroor banana. Do balanced modulators hote hain aur dono mein message aur carrier ko 90 minus degree phase shift (\\hat m aur \\hat c ) karke bheja jata hai. Dono ke multipliers outputs ko add ya subtract karne par ek sideband cancel ho jata hai aur humein bandwidth save karne wala raw SSB signal mil jata hai!", "start_ms": 651824, "end_ms": 817400}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

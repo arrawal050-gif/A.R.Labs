@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Exam - Revision Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 relative z-10 animate-fade-in">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-amber-400 mb-1">
+                    <a href="index.html" class="hover:text-amber-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III (FDS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXAM REVISION HUB</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500">
+                    Unit III: Stacks & Queues Exam Workspace
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">SVVV Semester Exam-Aligned Question Bank, Expression Parsing, & Boundary Solvers.</p>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit3detailed.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all hover:scale-105">DETAILED STUDY</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-emerald-400">EXAM READY</span>
+            </div>
+        </header>
+
+        <!-- PROGRESS & SYLLABUS CHECKLIST CONTROLLER -->
+        <section class="mb-10">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-1">Interactive Syllabus Tracker</h3>
+                    <p class="text-xs text-slate-400 font-mono-tech">Mark topics complete as you finish revising to dynamically update your exam readiness index.</p>
+                </div>
+                
+                <!-- Circular progress display -->
+                <div class="flex items-center gap-4">
+                    <div class="relative w-16 h-16 flex items-center justify-center rounded-full bg-slate-950 border-4 border-slate-800 font-mono-tech text-sm font-bold text-amber-400" id="progressText">
+                        0%
+                    </div>
+                    <div class="text-left">
+                        <span class="text-[10px] font-mono-tech text-slate-500 block">EXAM PREP STATUS</span>
+                        <span class="text-xs font-bold font-mono-tech text-slate-200" id="progressLabel">Initializing Telemetry...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRITICAL PITFALLS & EXAM WARNINGS -->
+        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start gap-4">
+            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+            <div class="space-y-2">
+                <h4 class="font-bold text-rose-300 font-mono-tech text-sm uppercase">Common Mistakes Students Make in Exams:</h4>
+                <ul class="list-disc list-inside text-xs text-rose-200/80 space-y-1 leading-relaxed">
+                    <li><strong class="text-rose-300">Operator Precedence in Postfix Tracing:</strong> When converting infix to postfix, ensure you pop operators with *equal or higher* precedence from the stack. For example, if the stack has `*` and you scan `/`, you must pop `*` first since their precedence is equal and left-associative.</li>
+                    <li><strong class="text-rose-300">Linear Queue Memory Waste:</strong> When asked why we prefer a Circular Queue over a Linear Queue, clearly explain the **Index Drift Problem**. In a linear queue, even if spaces are empty at the front, `rear == MAX-1` prevents new insertions, falsely signaling a "Queue Full" state.</li>
+                    <li><strong class="text-rose-300">Modulo Arithmetic for Queue Boundaries:</strong> When writing the algorithms for a Circular Queue, don't just increment. Always use modulo calculations: <code class="text-rose-300">rear = (rear + 1) % MAX</code>. Also, the queue is full when: <code class="text-rose-300">(rear + 1) % MAX == front</code>, NOT when `rear == MAX-1`.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HIGH-YIELD UNIVERSITY QUESTIONS (Q&A FORMAT) -->
+        <main class="space-y-8 mb-10">
+            
+            <!-- Question 1: Stack ADT and Operations (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q1: Define Stack as an Abstract Data Type (ADT). Explain its standard operations and boundary conditions.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(1, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A **Stack** is a linear data structure that operates strictly on the **Last-In-First-Out (LIFO)** principle. It is considered an Abstract Data Type (ADT) because we define its logical behaviors and operations without binding them to any physical implementation (like arrays or linked lists).</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-3 font-mono-tech text-xs text-slate-400">
+                        <ul class="space-y-3">
+                            <li><strong class="text-white">Core Operations:</strong>
+                                <br>&bull; <code class="text-cyan-400">push(data):</code> Inserts an element onto the top of the stack.
+                                <br>&bull; <code class="text-cyan-400">pop():</code> Removes and returns the top-most element of the stack.
+                                <br>&bull; <code class="text-cyan-400">peek() / top():</code> Returns the value of the top-most element without removing it.
+                            </li>
+                            <li><strong class="text-white">Boundary States:</strong>
+                                <br>&bull; <strong class="text-white">Overflow:</strong> Attempting to `push` onto a stack that is already full (\(top = MAX - 1\) in array-based representations).
+                                <br>&bull; <strong class="text-white">Underflow:</strong> Attempting to `pop` or `peek` from an empty stack (\(top = -1\)).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Stack ek linear data structure hai jo <strong class="text-white">LIFO</strong> rule par chalta hai—matlab jo data aakhiri me aayega, wahi sabse pehle nikalega (jaise plate-rack me se sabse upar wali plate pehle nikalte hain). Array implementation me hum ek variable <strong class="text-white">top</strong> rakhte hain jo current element ka index track karta hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 2: DEQUE Types & Comparison (3 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">3 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q2: What is a Double-Ended Queue (DEQUE)? Differentiate between Input-Restricted and Output-Restricted DEQUEs.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(2, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A **Double-Ended Queue (DEQUE)** is a generalized queue structure where insertions and deletions can be performed from both ends (Front and Rear). It can be configured under two restricted variations to match specific execution parameters:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                            <strong class="text-white block">I. Input-Restricted DEQUE:</strong>
+                            <p class="text-slate-400 leading-relaxed">
+                                Insertion is allowed at **only one end** (e.g., Rear), but deletions can be performed from **both ends** (Front and Rear).
+                            </p>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                            <strong class="text-white block">II. Output-Restricted DEQUE:</strong>
+                            <p class="text-slate-400 leading-relaxed">
+                                Deletion is allowed from **only one end** (e.g., Front), but insertions can be performed at **both ends** (Front and Rear).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-amber-950/20 rounded-xl border border-amber-900/40 text-xs font-mono-tech text-amber-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Normal queue me entry peeche se hoti hai aur exit aage se. <strong class="text-white">DEQUE</strong> me dono darwaaze khule hain—insert aur delete dono sides (Front/Rear) se ho sakte hain. Agar aapne rasta band kar diya:
+                        <br>&bull; <strong class="text-white">Input-Restricted:</strong> Entry sirf ek hi side se hogi, par log bahar dono darwaazon se nikal sakte hain.
+                        <br>&bull; <strong class="text-white">Output-Restricted:</strong> Entry dono side se ho sakti hai, par exit sirf ek hi fixed darwaaze se hoga.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 3: Infix to Postfix Algorithmic Trace (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q3: Explain the algorithm to convert an infix expression to a postfix expression using a Stack. Trace the expression \(A + B * C - D / E\).</h2>
+                    </div>
+                    <button onclick="toggleCompleted(3, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Algorithm Rules (Operator Precedence & Stack Rules):</p>
+                    <p class="text-xs text-slate-400">1. Scan the Infix expression from left to right.
+                        <br>2. If an operand is scanned, append it directly to the Postfix output.
+                        <br>3. If a '(' is scanned, push it onto the Stack.
+                        <br>4. If a ')' is scanned, pop and append to the output all operators from the stack until a '(' is encountered. Pop and discard the '('.
+                        <br>5. If an operator is scanned, pop all operators from the stack that have **greater or equal precedence** and append them to the output, then push the scanned operator.
+                    </p>
+                    
+                    <p class="font-bold text-white">Step-by-Step Trace of \(A + B * C - D / E\):</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-center border-collapse text-xs font-mono-tech">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                    <th class="p-2.5">STEP</th>
+                                    <th class="p-2.5">SYMBOL SCANNED</th>
+                                    <th class="p-2.5 text-purple-400">STACK STATE (Top on right)</th>
+                                    <th class="p-2.5 text-cyan-400">POSTFIX EXPRESSION OUTPUT</th>
+                                    <th class="p-2.5 text-left">ACTION / REASONING</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-850 text-slate-400">
+                                <tr><td>1</td><td>A</td><td>(empty)</td><td>A</td><td class="text-left text-[11px]">Operand detected. Append to output.</td></tr>
+                                <tr><td>2</td><td>+</td><td>+</td><td>A</td><td class="text-left text-[11px]">Operator detected. Push onto stack.</td></tr>
+                                <tr><td>3</td><td>B</td><td>+</td><td>AB</td><td class="text-left text-[11px]">Operand detected. Append to output.</td></tr>
+                                <tr><td>4</td><td>*</td><td>+ *</td><td>AB</td><td class="text-left text-[11px]">`*` has higher precedence than `+`. Push onto stack.</td></tr>
+                                <tr><td>5</td><td>C</td><td>+ *</td><td>ABC</td><td class="text-left text-[11px]">Operand detected. Append to output.</td></tr>
+                                <tr><td>6</td><td>-</td><td>-</td><td>ABC*+</td><td class="text-left text-[11px]">`-` has lower/equal precedence than `*` and `+`. Pop both, append to output, then push `-`.</td></tr>
+                                <tr><td>7</td><td>D</td><td>-</td><td>ABC*+D</td><td class="text-left text-[11px]">Operand detected. Append to output.</td></tr>
+                                <tr><td>8</td><td>/</td><td>- /</td><td>ABC*+D</td><td class="text-left text-[11px]">`/` has higher precedence than `-`. Push onto stack.</td></tr>
+                                <tr><td>9</td><td>E</td><td>- /</td><td>ABC*+DE</td><td class="text-left text-[11px]">Operand detected. Append to output.</td></tr>
+                                <tr><td>10</td><td>EOF</td><td>(empty)</td><td>ABC*+DE/-</td><td class="text-left text-[11px]">End of expression. Pop remaining operators (`/` then `-`) and append to output.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Exam me iski table bilkul saf-saf banana! Rule simple hai: variables (A, B, C) ko direct output me daal do. Operators ko Stack me bhejo. Par dhyan rakhna, stack me kisi chote operator ke upar bada operator aa sakta hai (jaise `+` ke upar `*`), par bade operator ke upar chota operator aate hi bada wala pop ho kar output me chala jayega (jaise step 6 me `-` aate hi `*` aur `+` dono pop ho gaye).
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 4: Circular Queue Algorithms (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q4: What is a Circular Queue? Explain how it resolves the drawbacks of a Linear Queue. Write its Enqueue and Dequeue algorithms.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(4, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">Expected Exam Answer:</p>
+                    <p>A **Circular Queue** is an advanced linear queue variant where the last memory slot wraps around to connect directly back to the first slot, forming a continuous logical loop. </p>
+                    <p><strong>Resolving Linear Queue Drawback:</strong> In a linear queue, when elements are dequeued, the `front` pointer moves forward, leaving empty spaces at the beginning of the array. Once `rear` reaches `MAX-1`, the queue flags an **Overflow error**, even though memory slots are free. A circular queue resolves this by wrapping indices around using modulo arithmetic, utilizing all memory locations efficiently.</p>
+                    
+                    <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900/80 space-y-4 font-mono-tech text-xs text-slate-400">
+                        <div>
+                            <strong class="text-cyan-400 block mb-1">1. Enqueue (Insertion) Algorithm:</strong>
+                            <pre class="bg-slate-900 p-2.5 rounded text-emerald-400 leading-relaxed">
+void enqueue(int val) {
+    // Step 1: Check if Queue is full
+    if ((rear + 1) % MAX == front) {
+        cout << "Queue Overflow!" << endl;
+        return;
+    }
+    // Step 2: If queue is empty, initialize pointers
+    if (front == -1) {
+        front = 0;
+        rear = 0;
+    } else {
+        // Step 3: Wrap-around index
+        rear = (rear + 1) % MAX;
+    }
+    queue[rear] = val; // Step 4: Insert data
+}</pre>
+                        </div>
+                        <div class="border-t border-slate-850 pt-3">
+                            <strong class="text-purple-400 block mb-1">2. Dequeue (Deletion) Algorithm:</strong>
+                            <pre class="bg-slate-900 p-2.5 rounded text-emerald-400 leading-relaxed">
+int dequeue() {
+    // Step 1: Check if Queue is empty
+    if (front == -1) {
+        cout << "Queue Underflow!" << endl;
+        return -1;
+    }
+    int val = queue[front]; // Get value
+    
+    // Step 2: If only one element was left, reset pointers
+    if (front == rear) {
+        front = -1;
+        rear = -1;
+    } else {
+        // Step 3: Wrap-around index
+        front = (front + 1) % MAX;
+    }
+    return val;
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-rose-950/20 rounded-xl border border-rose-800/40 text-xs font-mono-tech text-rose-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Linear queue me `front` aur `rear` sirf aage badhte rehte hain, piche khali bachi jagah ka use nahi kar sakte. <strong class="text-white">Circular Queue</strong> me hum index ko aakhiri slot ke baad wapas zero slot par le aate hain mod operation <code class="text-white">% MAX</code> ka use karke. Isse saari memory puri tarah utilize hoti hai.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Question 5: Recursion & Tower of Hanoi (6 Marks) -->
+            <article class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800 flex justify-between items-center flex-wrap gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">6 MARKS</span>
+                        <h2 class="text-sm font-bold text-slate-200 font-mono-tech">Q5: Explain how recursion is implemented by the compiler using activation stack frames. Write a C++ program for the Tower of Hanoi problem.</h2>
+                    </div>
+                    <button onclick="toggleCompleted(5, this)" class="px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400">
+                        MARK REVISED
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm leading-relaxed text-slate-300">
+                    <p class="font-bold text-white">How Compiler Implements Recursion:</p>
+                    <p class="text-xs text-slate-400">When a recursive function calls itself, the compiler cannot execute them concurrently. It uses an internal **system activation stack**:</p>
+                    <ul class="list-disc list-inside space-y-1.5 pl-2 text-xs text-slate-400 font-mono-tech">
+                        <li><strong class="text-white">Prologue Phase:</strong> For each recursive call, the compiler creates an **Activation Record (Stack Frame)** containing local variables, function parameters, and the return instruction address, and pushes it onto the system stack.</li>
+                        <li><strong class="text-white">Epilogue Phase:</strong> When a base condition is met, the function starts returning. The top-most stack frame is popped off, restoring local states and return addresses so execution can continue seamlessly.</li>
+                    </ul>
+
+                    <p class="font-bold text-white mt-4">Tower of Hanoi C++ Program:</p>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs text-emerald-400 overflow-x-auto leading-relaxed">
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Recursive function to solve Tower of Hanoi
+// N = number of disks, src = Source, aux = Auxiliary, dest = Destination
+void towerOfHanoi(int n, char src, char aux, char dest) {
+    if (n == 1) { // Base Condition
+        cout << "Move disk 1 from " << src << " to " << dest << endl;
+        return;
+    }
+    // Step 1: Move top N-1 disks from Source to Auxiliary
+    towerOfHanoi(n - 1, src, dest, aux);
+    
+    // Step 2: Move the remaining largest disk from Source to Destination
+    cout << "Move disk " << n << " from " << src << " to " << dest << endl;
+    
+    // Step 3: Move N-1 disks from Auxiliary to Destination
+    towerOfHanoi(n - 1, aux, src, dest);
+}
+
+int main() {
+    int n = 3; // Let's solve for 3 disks
+    towerOfHanoi(n, 'A', 'B', 'C');
+    return 0;
+}</pre>
+                    </div>
+
+                    <p class="font-bold text-white mt-4">Mathematical Recurrence & Complexity:</p>
+                    <p class="text-xs text-slate-400">The total number of moves \(T(n)\) for \(n\) disks satisfies the recurrence relation:</p>
+                    <p class="text-center font-bold">$$T(n) = 2T(n-1) + 1 \implies O(2^n) \text{ Exponential Time Complexity}$$</p>
+
+                    <!-- Hinglish Explanation Card -->
+                    <div class="p-4 bg-purple-950/20 rounded-xl border border-purple-900/40 text-xs font-mono-tech text-purple-300 leading-relaxed">
+                        <strong>Hinglish Cheat Sheet:</strong> Compiler jab bhi recursion handle karta hai, toh woh memory me ek **Activation Stack** banta hai. Har new self-call par pichle function ka state aur variables stack me save ho jate hain (<strong class="text-white">Prologue</strong>) aur returning ke waqt nikalte jate hain (<strong class="text-white">Epilogue</strong>). Tower of Hanoi me \(N\) disks ko move karne ke liye total moves exponential rate **\(2^n - 1\)** se badhte hain, isiliye 3 disks ke liye total 7 moves lagenge!
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- INTERACTIVE INFIX-TO-POSTFIX PARSER & STACK TRACER -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Infix-to-Postfix Parser & Stack Tracer</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Enter any valid infix expression below (using variables, parentheses, and standard operators `+, -, *, /, ^`) to automatically generate the complete, step-by-step trace table.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="sm:col-span-3 space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">INPUT INFIX EXPRESSION (No spaces between tokens)</label>
+                        <input id="inputInfix" type="text" value="A+B*C-D/E" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 font-bold">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="runInfixParser()" class="w-full py-2 bg-cyan-500 hover:bg-cyan-600 text-black font-bold font-mono-tech text-xs rounded-lg shadow-lg transition-all">
+                            GENERATE TRACE TABLE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Parser Output Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-900/80 bg-slate-950">
+                    <table class="w-full text-center border-collapse text-xs font-mono-tech">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                <th class="p-2.5">STEP</th>
+                                <th class="p-2.5">SYMBOL SCANNED</th>
+                                <th class="p-2.5 text-purple-400">STACK STATE</th>
+                                <th class="p-2.5 text-cyan-400">POSTFIX EXPRESSION OUTPUT</th>
+                                <th class="p-2.5 text-left">ACTION / REASONING</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-850 text-slate-400" id="infixTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CIRCULAR QUEUE SIMULATOR -->
+        <section class="mb-12">
+            <div class="glass-panel p-6 rounded-3xl border border-slate-850 bg-slate-950/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span>
+                    <h3 class="text-sm font-bold text-white font-mono-tech uppercase">Circular Queue Step-by-Step Simulator</h3>
+                </div>
+                <p class="text-xs text-slate-400 font-mono-tech leading-relaxed mb-6">
+                    Syllabus: "Circular Queue & Dequeue". Enqueue and Dequeue elements below to watch how memory cells recycle, and see the pointers wrap around using modulo arithmetic.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="space-y-1 font-mono-tech text-xs">
+                        <label class="text-slate-400 block">ELEMENT TO ENQUEUE</label>
+                        <input id="qElement" type="number" value="10" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400 text-center font-bold">
+                    </div>
+                    <div class="flex items-end gap-2 sm:col-span-3">
+                        <button onclick="simEnqueue()" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-black font-bold font-mono-tech text-xs rounded-lg shadow-md transition-all">
+                            ENQUEUE (Insert)
+                        </button>
+                        <button onclick="simDequeue()" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold font-mono-tech text-xs rounded-lg shadow-md transition-all">
+                            DEQUEUE (Delete)
+                        </button>
+                        <button onclick="simReset()" class="px-3 py-2 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white font-mono-tech text-xs rounded-lg transition-all ml-auto">
+                            RESET QUEUE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual Memory slots -->
+                <div class="grid grid-cols-5 gap-3 w-full max-w-md font-mono-tech text-xs text-center mb-6 mx-auto">
+                    <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-0">
+                        <span class="text-[9px] text-slate-600 block mb-1">Index 0</span>
+                        <span class="font-bold text-slate-500" id="qcVal-0">--</span>
+                    </div>
+                    <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-1">
+                        <span class="text-[9px] text-slate-600 block mb-1">Index 1</span>
+                        <span class="font-bold text-slate-500" id="qcVal-1">--</span>
+                    </div>
+                    <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-2">
+                        <span class="text-[9px] text-slate-600 block mb-1">Index 2</span>
+                        <span class="font-bold text-slate-500" id="qcVal-2">--</span>
+                    </div>
+                    <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-3">
+                        <span class="text-[9px] text-slate-600 block mb-1">Index 3</span>
+                        <span class="font-bold text-slate-500" id="qcVal-3">--</span>
+                    </div>
+                    <div class="p-3 border border-slate-800 rounded-xl relative" id="qc-4">
+                        <span class="text-[9px] text-slate-600 block mb-1">Index 4</span>
+                        <span class="font-bold text-slate-500" id="qcVal-4">--</span>
+                    </div>
+                </div>
+
+                <!-- Pointers readout -->
+                <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900/80 font-mono-tech text-xs space-y-3">
+                    <span class="text-purple-400 font-bold block uppercase text-[10px] tracking-wider">CIRCULAR POINTER TELEMETRY:</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <span class="text-slate-500 block">FRONT POINTER (Index)</span>
+                            <span id="lblQFront" class="text-white font-bold text-sm block mt-1">-1</span>
+                        </div>
+                        <div class="border-t sm:border-t-0 sm:border-l border-slate-900/80 pt-2 sm:pt-0 sm:pl-6">
+                            <span class="text-slate-500 block">REAR POINTER (Index)</span>
+                            <span id="lblQRear" class="text-cyan-400 font-bold text-sm block mt-1">-1</span>
+                        </div>
+                        <div class="border-t sm:border-t-0 sm:border-l border-slate-900/80 pt-2 sm:pt-0 sm:pl-6">
+                            <span class="text-slate-500 block">MATH BOUNDARY STATE</span>
+                            <span id="lblQState" class="text-emerald-400 font-bold text-sm block mt-1">EMPTY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Footer Navigation -->
+        <footer class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 DATA STRUCTURES EXAM HUB</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <span class="text-emerald-400 font-bold">PORTAL ACTIVE ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic checklists calculations engine -->
+    <script>
+        // Array tracks completions (index maps to question ID)
+        const totalItems = 5;
+        const completionStatus = { 1: false, 2: false, 3: false, 4: false, 5: false };
+
+        function toggleCompleted(id, buttonEl) {
+            completionStatus[id] = !completionStatus[id];
+            
+            if (completionStatus[id]) {
+                buttonEl.textContent = "COMPLETED ✓";
+                buttonEl.className = "px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-600 border border-emerald-400 text-[10px] font-mono-tech text-black font-bold";
+            } else {
+                buttonEl.textContent = "MARK REVISED";
+                buttonEl.className = "px-3 py-1 rounded bg-slate-950 hover:bg-slate-900 border border-slate-800 text-[10px] font-mono-tech text-amber-400";
+            }
+
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (completionStatus[i]) completedCount++;
+            }
+
+            let percentage = Math.round((completedCount / totalItems) * 100);
+            
+            // Update UI elements dynamically
+            const progText = document.getElementById('progressText');
+            const progLabel = document.getElementById('progressLabel');
+
+            progText.textContent = percentage + "%";
+            
+            // Adjust coloring configurations based on status
+            if (percentage < 30) {
+                progText.style.borderColor = "#ef4444";
+                progText.style.color = "#ef4444";
+                progLabel.textContent = "Status: Critical Warning Zone ⚠️";
+                progLabel.className = "text-xs font-bold font-mono-tech text-red-400";
+            } else if (percentage < 75) {
+                progText.style.borderColor = "#f59e0b";
+                progText.style.color = "#f59e0b";
+                progLabel.textContent = "Status: Commencing Calibration...";
+                progLabel.className = "text-xs font-bold font-mono-tech text-amber-400";
+            } else {
+                progText.style.borderColor = "#10b981";
+                progText.style.color = "#10b981";
+                progLabel.textContent = "Status: Ready for Transmission! 🚀";
+                progLabel.className = "text-xs font-bold font-mono-tech text-emerald-400";
+            }
+        }
+
+        // --- INFIX TO POSTFIX PARSER ENGINE ---
+        function runInfixParser() {
+            const infix = document.getElementById('inputInfix').value.trim() || "A+B*C-D/E";
+            const tbody = document.getElementById('infixTableBody');
+            tbody.innerHTML = '';
+
+            let stack = [];
+            let result = [];
+            let steps = [];
+            let precedence = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 3 };
+
+            function isAlphanumeric(ch) {
+                return /^[a-zA-Z0-9]+$/.test(ch);
+            }
+
+            for (let i = 0; i < infix.length; i++) {
+                let ch = infix[i];
+                if (ch === ' ') continue;
+
+                if (isAlphanumeric(ch)) {
+                    result.push(ch);
+                    steps.push({
+                        step: steps.length + 1,
+                        symbol: ch,
+                        stack: stack.join(' '),
+                        output: result.join(''),
+                        action: `Operand detected. Append to output.`
+                    });
+                } else if (ch === '(') {
+                    stack.push(ch);
+                    steps.push({
+                        step: steps.length + 1,
+                        symbol: ch,
+                        stack: stack.join(' '),
+                        output: result.join(''),
+                        action: `Left parenthesis detected. Push onto stack.`
+                    });
+                } else if (ch === ')') {
+                    let popped = [];
+                    while (stack.length > 0 && stack[stack.length - 1] !== '(') {
+                        let top = stack.pop();
+                        result.push(top);
+                        popped.push(top);
+                    }
+                    if (stack.length > 0) stack.pop(); // discard '('
+                    steps.push({
+                        step: steps.length + 1,
+                        symbol: ch,
+                        stack: stack.join(' '),
+                        output: result.join(''),
+                        action: `Right parenthesis detected. Pop operators until '(': ${popped.join(', ')}`
+                    });
+                } else {
+                    // Operator
+                    let actionStr = "";
+                    while (
+                        stack.length > 0 &&
+                        stack[stack.length - 1] !== '(' &&
+                        ((precedence[ch] <= precedence[stack[stack.length - 1]] && ch !== '^') || 
+                         (precedence[ch] < precedence[stack[stack.length - 1]] && ch === '^'))
+                    ) {
+                        let top = stack.pop();
+                        result.push(top);
+                        actionStr += `Pop ${top} due to precedence constraint. `;
+                    }
+                    stack.push(ch);
+                    steps.push({
+                        step: steps.length + 1,
+                        symbol: ch,
+                        stack: stack.join(' '),
+                        output: result.join(''),
+                        action: (actionStr ? actionStr + "Then " : "") + `Push scanned operator ${ch} onto stack.`
+                    });
+                }
+            }
+
+            // Pop remaining
+            while (stack.length > 0) {
+                let top = stack.pop();
+                result.push(top);
+                steps.push({
+                    step: steps.length + 1,
+                    symbol: 'End of Input',
+                    stack: stack.join(' '),
+                    output: result.join(''),
+                    action: `End of input reached. Pop remaining operator ${top} to output.`
+                });
+            }
+
+            // Render table
+            steps.forEach(s => {
+                let tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/40 divide-x divide-slate-800/40";
+                tr.innerHTML = `
+                    <td class="p-2 border-b border-slate-800/60 font-bold text-slate-500">${s.step}</td>
+                    <td class="p-2 border-b border-slate-800/60 font-bold text-slate-200">${s.symbol}</td>
+                    <td class="p-2 border-b border-slate-800/60 text-purple-400 font-bold">${s.stack || '(empty)'}</td>
+                    <td class="p-2 border-b border-slate-800/60 text-cyan-400 font-bold text-left">${s.output}</td>
+                    <td class="p-2 border-b border-slate-800/60 text-left text-[11px] text-slate-400">${s.action}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- CIRCULAR QUEUE SIMULATOR ENGINE ---
+        let qArray = [null, null, null, null, null];
+        let qMax = 5;
+        let qFront = -1;
+        let qRear = -1;
+
+        function updateQueueUI() {
+            for (let i = 0; i < qMax; i++) {
+                const cell = document.getElementById(`qc-${i}`);
+                const valNode = document.getElementById(`qcVal-${i}`);
+
+                if (qArray[i] !== null) {
+                    valNode.textContent = qArray[i];
+                    valNode.className = "font-bold text-cyan-400";
+                    cell.className = "p-3 border border-cyan-500 bg-cyan-950/20 rounded-xl relative";
+                } else {
+                    valNode.textContent = "--";
+                    valNode.className = "font-bold text-slate-500";
+                    cell.className = "p-3 border border-slate-800 rounded-xl relative";
+                }
+
+                // Append small pointer tags
+                let indicators = [];
+                if (i === qFront) indicators.push('<span class="text-rose-400">F</span>');
+                if (i === qRear) indicators.push('<span class="text-cyan-400">R</span>');
+
+                // Remove existing pointer tags if any
+                const oldTag = cell.querySelector('.ptr-tag');
+                if (oldTag) cell.removeChild(oldTag);
+
+                if (indicators.length > 0) {
+                    const tag = document.createElement('div');
+                    tag.className = "ptr-tag absolute -bottom-5 left-0 right-0 text-[8px] font-bold text-center space-x-1";
+                    tag.innerHTML = indicators.join('+');
+                    cell.appendChild(tag);
+                }
+            }
+
+            // Sync pointer labels
+            document.getElementById('lblQFront').textContent = qFront;
+            document.getElementById('lblQRear').textContent = qRear;
+
+            // Decides active state
+            const lblState = document.getElementById('lblQState');
+            if (qFront === -1) {
+                lblState.textContent = "EMPTY";
+                lblState.className = "text-amber-500 font-bold text-sm block mt-1";
+            } else if ((qRear + 1) % qMax === qFront) {
+                lblState.textContent = "FULL - OVERFLOW TRIGGER";
+                lblState.className = "text-rose-500 font-bold text-sm block mt-1 animate-pulse";
+            } else {
+                lblState.textContent = "ACTIVE";
+                lblState.className = "text-emerald-400 font-bold text-sm block mt-1";
+            }
+        }
+
+        function simEnqueue() {
+            const valInput = document.getElementById('qElement');
+            let val = parseInt(valInput.value) || 10;
+
+            // Check overflow
+            if ((qRear + 1) % qMax === qFront) {
+                return; // block
+            }
+
+            if (qFront === -1) {
+                qFront = 0; qRear = 0;
+            } else {
+                qRear = (qRear + 1) % qMax;
+            }
+
+            qArray[qRear] = val;
+            updateQueueUI();
+        }
+
+        function simDequeue() {
+            if (qFront === -1) {
+                return; // block underflow
+            }
+
+            qArray[qFront] = null; // empty
+
+            if (qFront === qRear) {
+                qFront = -1; qRear = -1; // reset
+            } else {
+                qFront = (qFront + 1) % qMax;
+            }
+
+            updateQueueUI();
+        }
+
+        function simReset() {
+            qArray = [null, null, null, null, null];
+            qFront = -1; qRear = -1;
+            updateQueueUI();
+        }
+
+        // Initialize solvers on load
+        window.onload = function() {
+            calculateProgress();
+            runInfixParser();
+            updateQueueUI();
+        }
+    </script>
+        <script>window.portalAudioSyncMap = [{"element_id": "q1", "text": "Question 1: Define Stack as an Abstract Data Type (ADT). Explain its standard operations and boundary conditions.", "start_ms": 0, "end_ms": 8688}, {"element_id": "a1", "text": "Answer: A **Stack** is a linear data structure that operates strictly on the **Last minus In minus First minus Out (LIFO)** principle. It is considered an Abstract Data Type (ADT) because we define its logical behaviors and operations without binding them to any physical implementation (like arrays or linked lists). Core Operations: • push(data): Inserts an element onto the top of the stack. • pop(): Removes and returns the top minus most element of the stack. • peek() over top(): Returns the value of the top minus most element without removing it. Boundary States: • Overflow: Attempting to `push` onto a stack that is already full (top equals MAX minus 1 in array minus based representations). • Underflow: Attempting to `pop` or `peek` from an empty stack (top equals minus 1). Hinglish Concept: Stack ek linear data structure hai jo LIFO rule par chalta hai—matlab jo data aakhiri me aayega, wahi sabse pehle nikalega (jaise plate minus rack me se sabse upar wali plate pehle nikalte hain). Array implementation me hum ek variable top rakhte hain jo current element ka index track karta hai.", "start_ms": 9688, "end_ms": 83512}, {"element_id": "q2", "text": "Question 2: What is a Double minus Ended Queue (DEQUE)? Differentiate between Input minus Restricted and Output minus Restricted DEQUEs.", "start_ms": 85012, "end_ms": 94036}, {"element_id": "a2", "text": "Answer: A **Double minus Ended Queue (DEQUE)** is a generalized queue structure where insertions and deletions can be performed from both ends (Front and Rear). It can be configured under two restricted variations to match specific execution parameters: I. Input minus Restricted DEQUE: Insertion is allowed at **only one end** (e.g., Rear), but deletions can be performed from **both ends** (Front and Rear). II. Output minus Restricted DEQUE: Deletion is allowed from **only one end** (e.g., Front), but insertions can be performed at **both ends** (Front and Rear). Hinglish Concept: Normal queue me entry peeche se hoti hai aur exit aage se. DEQUE me dono darwaaze khule hain—insert aur delete dono sides (Front over Rear) se ho sakte hain. Agar aapne rasta band kar diya: • Input minus Restricted: Entry sirf ek hi side se hogi, par log bahar dono darwaazon se nikal sakte hain. • Output minus Restricted: Entry dono side se ho sakti hai, par exit sirf ek hi fixed darwaaze se hoga.", "start_ms": 95036, "end_ms": 165788}, {"element_id": "q3", "text": "Question 3: Explain the algorithm to convert an infix expression to a postfix expression using a Stack. Trace the expression A plus B * C minus D over E.", "start_ms": 167288, "end_ms": 178976}, {"element_id": "a3", "text": "Answer: Algorithm Rules (Operator Precedence & Stack Rules): 1. Scan the Infix expression from left to right. 2. If an operand is scanned, append it directly to the Postfix output. 3. If a '(' is scanned, push it onto the Stack. 4. If a ')' is scanned, pop and append to the output all operators from the stack until a '(' is encountered. Pop and discard the '('. 5. If an operator is scanned, pop all operators from the stack that have **greater or equal precedence** and append them to the output, then push the scanned operator. Step minus by minus Step Trace of A plus B * C minus D over E: STEP SYMBOL SCANNED STACK STATE (Top on right) POSTFIX EXPRESSION OUTPUT ACTION over REASONING 1A(empty)AOperand detected. Append to output. 2 plus plus AOperator detected. Push onto stack. 3B plus ABOperand detected. Append to output. 4* plus *AB`*` has higher precedence than ` plus `. Push onto stack. 5C plus *ABCOperand detected. Append to output. 6 minus minus ABC* plus ` minus ` has lower over equal precedence than `*` and ` plus `. Pop both, append to output, then push ` minus `. 7D minus ABC* plus DOperand detected. Append to output. 8 over minus over ABC* plus D` over ` has higher precedence than ` minus `. Push onto stack. 9E minus over ABC* plus DEOperand detected. Append to output. 10EOF(empty)ABC* plus DE over minus End of expression. Pop remaining operators (` over ` then ` minus `) and append to output. Hinglish Concept: Exam me iski table bilkul saf minus saf banana! Rule simple hai: variables (A, B, C) ko direct output me daal do. Operators ko Stack me bhejo. Par dhyan rakhna, stack me kisi chote operator ke upar bada operator aa sakta hai (jaise ` plus ` ke upar `*`), par bade operator ke upar chota operator aate hi bada wala pop ho kar output me chala jayega (jaise step 6 me ` minus ` aate hi `*` aur ` plus ` dono pop ho gaye).", "start_ms": 179976, "end_ms": 321912}, {"element_id": "q4", "text": "Question 4: What is a Circular Queue? Explain how it resolves the drawbacks of a Linear Queue. Write its Enqueue and Dequeue algorithms.", "start_ms": 323412, "end_ms": 332604}, {"element_id": "a4", "text": "Answer: A **Circular Queue** is an advanced linear queue variant where the last memory slot wraps around to connect directly back to the first slot, forming a continuous logical loop. Resolving Linear Queue Drawback: In a linear queue, when elements are dequeued, the `front` pointer moves forward, leaving empty spaces at the beginning of the array. Once `rear` reaches `MAX minus 1`, the queue flags an **Overflow error**, even though memory slots are free. A circular queue resolves this by wrapping indices around using modulo arithmetic, utilizing all memory locations efficiently. 1. Enqueue (Insertion) Algorithm: void enqueue(int val) over over Step 1: Check if Queue is full if ((rear plus 1) % MAX equals equals front) cout << \"Queue Overflow!\" << endl; return; over over Step 2: If queue is empty, initialize pointers if (front equals equals minus 1) front equals 0; rear equals 0; else over over Step 3: Wrap minus around index rear equals (rear plus 1) % MAX; queue [ rear ] equals val; over over Step 4: Insert data 2. Dequeue (Deletion) Algorithm: int dequeue() over over Step 1: Check if Queue is empty if (front equals equals minus 1) cout << \"Queue Underflow!\" << endl; return minus 1; int val equals queue [ front ] ; over over Get value over over Step 2: If only one element was left, reset pointers if (front equals equals rear) front equals minus 1; rear equals minus 1; else over over Step 3: Wrap minus around index front equals (front plus 1) % MAX; return val; Hinglish Concept: Linear queue me `front` aur `rear` sirf aage badhte rehte hain, piche khali bachi jagah ka use nahi kar sakte. Circular Queue me hum index ko aakhiri slot ke baad wapas zero slot par le aate hain mod operation % MAX ka use karke. Isse saari memory puri tarah utilize hoti hai.", "start_ms": 333604, "end_ms": 463612}, {"element_id": "q5", "text": "Question 5: Explain how recursion is implemented by the compiler using activation stack frames. Write a C plus plus program for the Tower of Hanoi problem.", "start_ms": 465112, "end_ms": 475792}, {"element_id": "a5", "text": "Answer: How Compiler Implements Recursion: When a recursive function calls itself, the compiler cannot execute them concurrently. It uses an internal **system activation stack**: Prologue Phase: For each recursive call, the compiler creates an **Activation Record (Stack Frame)** containing local variables, function parameters, and the return instruction address, and pushes it onto the system stack. Epilogue Phase: When a base condition is met, the function starts returning. The top minus most stack frame is popped off, restoring local states and return addresses so execution can continue seamlessly. Tower of Hanoi C plus plus Program: #include <iostream> using namespace std; over over Recursive function to solve Tower of Hanoi over over N equals number of disks, src equals Source, aux equals Auxiliary, dest equals Destination void towerOfHanoi(int n, char src, char aux, char dest) if (n equals equals 1) over over Base Condition cout << \"Move disk 1 from \" << src << \" to \" << dest << endl; return; over over Step 1: Move top N minus 1 disks from Source to Auxiliary towerOfHanoi(n minus 1, src, dest, aux); over over Step 2: Move the remaining largest disk from Source to Destination cout << \"Move disk \" << n << \" from \" << src << \" to \" << dest << endl; over over Step 3: Move N minus 1 disks from Auxiliary to Destination towerOfHanoi(n minus 1, aux, src, dest); int main() int n equals 3; over over Let's solve for 3 disks towerOfHanoi(n, 'A', 'B', 'C'); return 0; Mathematical Recurrence & Complexity: The total number of moves T(n) for n disks satisfies the recurrence relation: T(n) equals 2T(n minus 1) plus 1 \\implies O(2 raised to the power of n) Exponential Time Complexity Hinglish Concept: Compiler jab bhi recursion handle karta hai, toh woh memory me ek **Activation Stack** banta hai. Har new self minus call par pichle function ka state aur variables stack me save ho jate hain (Prologue) aur returning ke waqt nikalte jate hain (Epilogue). Tower of Hanoi me N disks ko move karne ke liye total moves exponential rate **2 raised to the power of n minus 1** se badhte hain, isiliye 3 disks ke liye total 7 moves lagenge!", "start_ms": 476792, "end_ms": 635672}];</script>
+    <script src="assets/audio-player.js"></script>
+</body>
+</html>

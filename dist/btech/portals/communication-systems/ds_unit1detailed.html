@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Detailed - Data Structures, Arrays & Pointers</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Active nav links */
+        .active-nav {
+            color: #06b6d4 !important;
+            border-color: #06b6d4 !important;
+            background: rgba(6, 182, 212, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT I (DS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit I: Data Structures, Complexity & Memory Address Maps
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Classification, Asymptotic Notations, Multi-Dimensional Array Formulas, Sparse Matrices & Pointer Arithmetic.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit1viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA QUESTIONS</a>
+                <span class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-slate-500">UNIT 1 CONSOLIDATED</span>
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-overview" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 DS Classification</a>
+            <a href="#sec-algo" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Algo & Complexity</a>
+            <a href="#sec-arrays" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Array Operations</a>
+            <a href="#sec-addressing" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Addressing Math</a>
+            <a href="#sec-sparse" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Sparse Matrices</a>
+            <a href="#sec-strings" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Strings & Structs</a>
+            <a href="#sec-pointers" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">7.0 Pointer Memory Maps</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-overview" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 DS Overview & Classification</a>
+                            <a href="#sec-algo" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Algorithms & Complexity</a>
+                            <a href="#sec-arrays" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Array Concepts & Operations</a>
+                            <a href="#sec-addressing" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Memory Addressing Math</a>
+                            <a href="#sec-sparse" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Sparse Matrices</a>
+                            <a href="#sec-strings" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Strings & Array of Structs</a>
+                            <a href="#sec-pointers" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0 Pointers & Memory Maps</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTCS306M<br>
+                        Subject: Data Structures (FDS)<br>
+                        Reference Study Material
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: DS OVERVIEW & CLASSIFICATION -->
+                <section id="sec-overview" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Overview & Classification of Data Structures
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A <strong>Data Structure</strong> is not just data storage. It is a systematic, mathematical model of organizing, managing, and storing data in computer memory so that operations (such as insertion, retrieval, deletion, and searching) can be executed with optimal <strong>time efficiency</strong> (minimum execution steps) and <strong>space efficiency</strong> (minimum memory footprint).
+                        </p>
+                        
+                        <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider text-cyan-400">1.1 Primitive vs Non-Primitive Classification</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Computer architecture categorizes structures based on whether they are directly handled by CPU instructions or constructed programmatically:
+                        </p>
+
+                        <!-- WIDGET 1: CLASSIFICATION EXPLORER -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive Classification Explorer</span>
+                            
+                            <div class="flex flex-wrap gap-2 justify-center border-b border-slate-800 pb-4">
+                                <button onclick="selectDsCategory('primitive')" id="btn-cat-primitive" class="px-3 py-1.5 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-cyan-400 font-bold">Primitive DS</button>
+                                <button onclick="selectDsCategory('linear')" id="btn-cat-linear" class="px-3 py-1.5 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400">Linear Non-Primitive</button>
+                                <button onclick="selectDsCategory('nonlinear')" id="btn-cat-nonlinear" class="px-3 py-1.5 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400">Non-Linear Non-Primitive</button>
+                                <button onclick="selectDsCategory('operations')" id="btn-cat-operations" class="px-3 py-1.5 text-xs font-mono-tech rounded-lg border border-slate-800 bg-slate-900 hover:bg-slate-800 text-slate-400">Core Operations</button>
+                            </div>
+
+                            <!-- Display panel -->
+                            <div id="ds-display-content" class="text-xs text-slate-300 space-y-4 min-h-[160px] leading-relaxed">
+                                <!-- Dynamic JS injection here -->
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Lego Bricks vs Constructed Buildings 🧱🏢</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Data Structures ki classification ko Lego game se samjho:
+                                <br><br>
+                                • <strong>Primitive DS:</strong> Ye hamare standard basic Lego blocks hain—jaise single square brick, single rectangular brick. CPU inhe directly samajhta hai aur inka size constant hota hai (jaise integer ke liye 4 bytes). Inhe hum split nahi kar sakte.
+                                <br><br>
+                                • <strong>Non-Primitive DS:</strong> Ye wo complex models hain jo hum un lego blocks ko jod kar banate hain—jaise ek Lego Car (Array), Lego House (Structure), ya Lego Train (Linked List). Inhe store karne ke liye multiple primitive components ko specific arrangement me coordinate kiya jata hai.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: ALGORITHMS & COMPLEXITY NOTATIONS -->
+                <section id="sec-algo" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Algorithms & Complexity Notations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An <strong>Algorithm</strong> is a finite set of unambiguous, step-by-step instructions that, when executed with a given set of inputs, produces the desired output and terminates.
+                        </p>
+                        
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">2.1 Five Key Characteristics of an Algorithm:</span>
+                            <ul class="space-y-2 list-decimal list-inside">
+                                <li><strong class="text-white">Input:</strong> Should accept zero or more well-defined inputs.</li>
+                                <li><strong class="text-white">Output:</strong> Must produce at least one correct output.</li>
+                                <li><strong class="text-white">Finiteness:</strong> Must terminate after a finite number of execution steps.</li>
+                                <li><strong class="text-white">Definiteness:</strong> Each instruction must be perfectly clear, precise, and unambiguous.</li>
+                                <li><strong class="text-white">Effectiveness:</strong> Steps must be feasible and doable using basic instruction sets on computer hardware.</li>
+                            </ul>
+                        </div>
+
+                        <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider text-cyan-400">2.2 Mathematical Complexity Bounds</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            To analyze programs without hardware bias, we use <strong>Asymptotic Notations</strong> to describe how time or space requirements grow as input size \(N \to \infty\):
+                        </p>
+
+                        <!-- Equations layout -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono-tech text-center">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                <span class="text-cyan-400 font-bold block mb-1">Worst Case: Big-O (\(\mathcal{O}\))</span>
+                                <span class="text-slate-500 block text-[9px] mb-2">Upper Bound / Maximum Limit</span>
+                                <div class="bg-slate-900 p-2.5 rounded border border-slate-800 font-bold">
+                                    $$f(n) \le c \cdot g(n)$$
+                                </div>
+                                <span class="text-slate-400 text-[10px] block mt-2">\(c > 0\), \(n \ge n_0\)</span>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                <span class="text-purple-400 font-bold block mb-1">Best Case: Big-Omega (\(\Omega\))</span>
+                                <span class="text-slate-500 block text-[9px] mb-2">Lower Bound / Minimum Limit</span>
+                                <div class="bg-slate-900 p-2.5 rounded border border-slate-800 font-bold">
+                                    $$f(n) \ge c \cdot g(n)$$
+                                </div>
+                                <span class="text-slate-400 text-[10px] block mt-2">\(c > 0\), \(n \ge n_0\)</span>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                <span class="text-emerald-400 font-bold block mb-1">Average Case: Big-Theta (\(\Theta\))</span>
+                                <span class="text-slate-500 block text-[9px] mb-2">Tight Bound / Exact Fit</span>
+                                <div class="bg-slate-900 p-2.5 rounded border border-slate-800 font-bold">
+                                    $$c_1 g(n) \le f(n) \le c_2 g(n)$$
+                                </div>
+                                <span class="text-slate-400 text-[10px] block mt-2">\(c_1,c_2 > 0\), \(n \ge n_0\)</span>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-cyan-500 bg-cyan-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-cyan-300 font-mono-tech font-bold">Delivery Package Transit Time 📦🚚</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Complexity ki limits ko online package order se samjho:
+                                <br><br>
+                                • <strong>Worst Case (Big-O):</strong> Courier company bolti hai "Max delivery time is 7 days". Isse jaldi aa sakta hai, par iske baad bilkul nahi jayega. Hamari worst-case limit hai \(\mathcal{O}(N)\).
+                                <br><br>
+                                • <strong>Best Case (Big-Omega):</strong> "Minimum delivery time is 1 day". Kitni bhi fast logistics ho, order place karne se deliver hone me kam se kam 1 din lagta hi hai. Ye best-case bound hai \(\Omega(1)\).
+                                <br><br>
+                                • <strong>Average Case (Big-Theta):</strong> "Average delivery time is 3 days". Normal cases me lagbhag 3 din hi lagte hain. Tight average analysis ko hum \(\Theta(N)\) kehte hain.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: ARRAY CONCEPTS & OPERATIONS -->
+                <section id="sec-arrays" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Array Characteristics & Operations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An <strong>Array</strong> is a linear data structure containing elements of the same data type stored in contiguous memory locations.
+                        </p>
+                        
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 font-mono-tech text-xs text-slate-400 space-y-2">
+                            <span class="text-cyan-400 font-bold block uppercase text-[10px] tracking-wider">3.1 Key Characteristics of Arrays:</span>
+                            <ul class="space-y-1 list-disc list-inside">
+                                <li><strong class="text-white">Homogeneous elements:</strong> All elements share the exact same type/byte width.</li>
+                                <li><strong class="text-white">Contiguous Allocation:</strong> Placed sequentially next to each other in physical RAM.</li>
+                                <li><strong class="text-white">Random Access:</strong> Indexing enables computing addresses mathematically in \(O(1)\) time.</li>
+                                <li><strong class="text-white">Static Size:</strong> Allocation must be defined at compile-time (or dynamically, but size remains fixed once created).</li>
+                            </ul>
+                        </div>
+
+                        <!-- WIDGET 2: ARRAY OPERATIONS ANIMATOR -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive Array Operations Animator</span>
+                            
+                            <!-- Array Visual representation -->
+                            <div class="flex justify-center items-center gap-1.5 py-4 overflow-x-auto min-h-[90px]" id="array-visualizer-container">
+                                <!-- JS inserts array cells here -->
+                            </div>
+
+                            <!-- Operation Controls -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs font-mono-tech bg-slate-900/40 p-4 rounded-xl border border-slate-900">
+                                <div class="space-y-1">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">Traversal & Sorting</span>
+                                    <div class="flex gap-1.5">
+                                        <button onclick="triggerTraversal()" class="w-1/2 bg-slate-900 border border-slate-800 text-cyan-400 py-1.5 rounded hover:bg-slate-800">Traverse</button>
+                                        <button onclick="triggerSort()" class="w-1/2 bg-slate-900 border border-slate-800 text-cyan-400 py-1.5 rounded hover:bg-slate-800">Bubble Sort</button>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">Insert (Index, Value)</span>
+                                    <div class="flex gap-1">
+                                        <input type="number" id="insert-idx" value="2" min="0" max="7" class="w-1/3 bg-slate-950 border border-slate-800 text-white rounded text-center font-bold">
+                                        <input type="number" id="insert-val" value="99" class="w-1/3 bg-slate-950 border border-slate-800 text-white rounded text-center font-bold">
+                                        <button onclick="triggerInsert()" class="w-1/3 bg-emerald-500/20 border border-emerald-500 text-emerald-400 rounded py-1 font-bold">Insert</button>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">Delete (Index)</span>
+                                    <div class="flex gap-1">
+                                        <input type="number" id="delete-idx" value="3" min="0" max="7" class="w-1/2 bg-slate-950 border border-slate-800 text-white rounded text-center font-bold">
+                                        <button onclick="triggerDelete()" class="w-1/2 bg-rose-500/20 border border-rose-500 text-rose-400 rounded py-1 font-bold">Delete</button>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-bold">Search (Value)</span>
+                                    <div class="flex gap-1">
+                                        <input type="number" id="search-val" value="31" class="w-1/2 bg-slate-950 border border-slate-800 text-white rounded text-center font-bold">
+                                        <button onclick="triggerSearch()" class="w-1/2 bg-purple-500/20 border border-purple-500 text-purple-400 rounded py-1 font-bold">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Animation Console Output Log -->
+                            <div class="bg-slate-950 border border-slate-900 rounded-lg p-3 h-24 overflow-y-auto font-mono-tech text-[10px] text-slate-400 space-y-1" id="animator-logs">
+                                <span class="text-cyan-500">System initialized. Click any operation above to animate!</span>
+                            </div>
+                        </div>
+
+                        <!-- Array Drawbacks and Limits -->
+                        <div class="space-y-2 text-slate-300 text-sm leading-relaxed">
+                            <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider text-cyan-400">3.2 Drawbacks of Linear Arrays</h3>
+                            <ul class="list-disc list-inside space-y-1 text-xs font-mono-tech text-slate-400">
+                                <li><strong class="text-white">Fixed Allocation Size:</strong> Under-allocating causes memory overflow crashes; over-allocating leads to idle space wastage.</li>
+                                <li><strong class="text-white">Expensive Shifting:</strong> Inserting/Deleting an element at index \(i\) requires shifting up to \(N\) neighboring elements, leading to \(\mathcal{O}(N)\) worst-case time complexity.</li>
+                                <li><strong class="text-white">Memory Fragmentation:</strong> Requires a single contiguous block of space. If physical RAM is highly fragmented, allocation requests will fail even if total free space is sufficient.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: MULTI-DIMENSIONAL ADDRESSING MATHEMATICS -->
+                <section id="sec-addressing" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Memory Addressing Math (1D, 2D, 3D & Multi-Dimensional)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Because physical RAM is purely 1D (sequential), multi-dimensional indices must be mapped to linear offsets. Below is the textbook mathematical derivation for all mapping schemes.
+                        </p>
+
+                        <!-- Math Derivation cards -->
+                        <div class="space-y-4">
+                            <!-- 1D derivation -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block font-mono-tech text-xs">1D Array Offset Math</span>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    For a 1D Array \(A[L_o..H_o]\) where \(L_o\) is the lower bound (e.g. index 0) and each item consumes \(W\) bytes:
+                                </p>
+                                <div class="bg-slate-900/60 p-3 rounded font-bold text-white text-xs text-center border border-slate-800">
+                                    $$\text{Address}(A[i]) = \text{Base} + W \times (i - L_o)$$
+                                </div>
+                            </div>
+
+                            <!-- 2D Row-Major vs Column-Major -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-cyan-400 font-bold block font-mono-tech text-xs">2D Array Offset Math (Grid size: \(M \times N\))</span>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Let array rows range from \([L_r..H_r]\) and columns from \([L_c..H_c]\). The total rows are \(M = H_r - L_r + 1\), and columns are \(N = H_c - L_c + 1\).
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-slate-900/80 p-3 rounded border border-slate-800 space-y-1">
+                                        <span class="text-emerald-400 font-bold block text-[10px]">Row-Major Order (RMO)</span>
+                                        <p class="text-[10px] text-slate-500 mb-2">Stores row-by-row. We skip entire rows of size \(N\):</p>
+                                        <div class="text-center font-bold text-white text-[11px]">
+                                            $$\text{Addr}(A[i][j]) = \text{Base} + W [ (i - L_r) N + (j - L_c) ]$$
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-900/80 p-3 rounded border border-slate-800 space-y-1">
+                                        <span class="text-purple-400 font-bold block text-[10px]">Column-Major Order (CMO)</span>
+                                        <p class="text-[10px] text-slate-500 mb-2">Stores column-by-column. We skip entire columns of size \(M\):</p>
+                                        <div class="text-center font-bold text-white text-[11px]">
+                                            $$\text{Addr}(A[i][j]) = \text{Base} + W [ (j - L_c) M + (i - L_r) ]$$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3D Addressing -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block font-mono-tech text-xs">3D Array Offset Math (Grid size: \(d_1 \times d_2 \times d_3\))</span>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    For a 3D matrix \(A[L_1..H_1][L_2..H_2][L_3..H_3]\) where dimensions are \(d_1\), \(d_2\), \(d_3\):
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-slate-900/80 p-3 rounded border border-slate-800 space-y-1">
+                                        <span class="text-emerald-400 font-bold block text-[10px]">Row-Major Order (RMO - 3D)</span>
+                                        <div class="text-center font-bold text-white text-[11px] py-2">
+                                            $$\text{Addr}(A[i][j][k]) = \text{Base} + W [ (i-L_1)d_2 d_3 + (j-L_2)d_3 + (k-L_3) ]$$
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-900/80 p-3 rounded border border-slate-800 space-y-1">
+                                        <span class="text-purple-400 font-bold block text-[10px]">Column-Major Order (CMO - 3D)</span>
+                                        <div class="text-center font-bold text-white text-[11px] py-2">
+                                            $$\text{Addr}(A[i][j][k]) = \text{Base} + W [ (k-L_3)d_1 d_2 + (j-L_2)d_1 + (i-L_1) ]$$
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WIDGET 3: ADVANCED ARRAY ADDRESS SOLVER & MEMORY MAP -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center font-bold">Interactive Multi-Dimensional Address Solver & RAM Map</span>
+                            
+                            <!-- Input Panel -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-xs font-mono-tech">
+                                <div class="space-y-1">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Array Type</label>
+                                    <select id="addr-type" onchange="updateAddressInputs()" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 font-bold">
+                                        <option value="1d">1D Array</option>
+                                        <option value="2d-rmo" selected>2D Row-Major</option>
+                                        <option value="2d-cmo">2D Col-Major</option>
+                                        <option value="3d-rmo">3D Row-Major</option>
+                                        <option value="3d-cmo">3D Col-Major</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Base Address</label>
+                                    <input type="number" id="addr-base" value="1000" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Word Size W</label>
+                                    <input type="number" id="addr-word" value="4" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold" id="lbl-dim1">Rows M</label>
+                                    <input type="number" id="addr-dim1" value="3" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1" id="box-dim2">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Cols N</label>
+                                    <input type="number" id="addr-dim2" value="4" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1 hidden" id="box-dim3">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Height O</label>
+                                    <input type="number" id="addr-dim3" value="2" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                            </div>
+
+                            <!-- Target coordinates -->
+                            <div class="grid grid-cols-3 md:grid-cols-6 gap-3 text-xs font-mono-tech border-t border-slate-900 pt-3">
+                                <div class="space-y-1">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold" id="lbl-idx1">Index i</label>
+                                    <input type="number" id="addr-idx1" value="2" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1" id="box-idx2">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Index j</label>
+                                    <input type="number" id="addr-idx2" value="1" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="space-y-1 hidden" id="box-idx3">
+                                    <label class="text-slate-500 block text-[9px] uppercase font-bold">Index k</label>
+                                    <input type="number" id="addr-idx3" value="0" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                                </div>
+                                <div class="col-span-3 flex items-end">
+                                    <button onclick="calculateMemoryAddress()" class="w-full bg-cyan-500/20 border border-cyan-500 text-cyan-400 font-bold py-1.5 rounded hover:bg-cyan-500 hover:text-black transition-all">Calculate Address Offset</button>
+                                </div>
+                            </div>
+
+                            <!-- Calculation Result Display -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider">MATHEMATICAL STEP-BY-STEP SOLUTION:</span>
+                                <div class="text-slate-300 leading-relaxed space-y-2 whitespace-pre-wrap" id="addr-formula-steps">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Real-Time RAM Grid Track -->
+                            <div class="space-y-1.5">
+                                <span class="text-slate-500 block text-[9px] uppercase font-mono-tech font-bold text-center">Linear Physical Memory Blocks representation (RAM)</span>
+                                <div class="flex gap-1 flex-wrap justify-center py-2" id="addr-ram-blocks">
+                                    <!-- Generated blocks dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-purple-500 bg-purple-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-purple-300 font-mono-tech font-bold">Book Rack Storage & Carton Boxes 📚📦</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Row-Major vs Column-Major ko bookshelf me books rakhne se samjho:
+                                <br><br>
+                                Imagine karo tumhare paas ek <strong>3 Rows aur 4 Columns (3x4)</strong> ki bookshelf hai. Isme 12 books rakhi hain. Jab hum in books ko nikal kar ek linear carton box (1D storage) me pack karte hain:
+                                <br><br>
+                                • <strong>Row-Major (RMO):</strong> Tum box me pehle bookshelf ki pehli Row ki 4 books rakhte ho, phir doosri Row ki, aur phir teesri Row ki. C/C++ me arrays isi logic se store hote hain.
+                                <br><br>
+                                • <strong>Column-Major (CMO):</strong> Tum box me pehle column-wise pehle column ki 3 books vertical direction me line se pick karke rakhte ho, phir doosre column ki, and so on.
+                                <br><br>
+                                • <strong>3D Array RMO:</strong> Socho multiple books-shelves hain (Depth = \(d_1\)). Har shelf me rows aur columns hain. RMO me hum pehle shelf 0 ko poora pack karte hain (row-by-row), tabhi shelf 1 par switch hote hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: SPARSE MATRICES -->
+                <section id="sec-sparse" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Sparse Matrices & Representations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A <strong>Sparse Matrix</strong> is defined as a matrix where the total number of zero elements is significantly higher than the non-zero elements. Storing a sparse matrix as a dense 2D array wastes enormous memory space.
+                        </p>
+
+                        <!-- Sparse representations explanation -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px]">1. Array (Triplet) Representation</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Stores data in a 2D array with 3 columns: <strong class="text-white">[Row, Column, Value]</strong>.
+                                </p>
+                                <p class="text-slate-500">
+                                    Row 0 contains metadata: total rows, total columns, and total non-zero elements. Subsequent rows record non-zero coordinates and values.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px]">2. Linked List Representation</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Uses node blocks containing: <strong class="text-white">[Row, Col, Val, Next_in_Row, Next_in_Col]</strong>.
+                                </p>
+                                <p class="text-slate-500">
+                                    Eliminates contiguous memory restrictions entirely, storing only non-zero coordinates dynamically at run-time.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WIDGET 4: SPARSE MATRIX TRIPLET CONVERTER -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive Sparse Matrix Triplet Converter</span>
+                            <p class="text-xs text-slate-400 font-mono-tech text-center">Edit the 4x4 matrix below (add non-zero values) and see the generated 3-Tuple table!</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                                <!-- Interactive Grid -->
+                                <div class="space-y-2">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-mono-tech font-bold text-center">Dense 2D Input Grid (4x4)</span>
+                                    <div class="grid grid-cols-4 gap-2 mx-auto max-w-[200px]" id="sparse-input-grid">
+                                        <!-- Javascript generates inputs -->
+                                    </div>
+                                    <button onclick="convertToTripletRepresentation()" class="w-full bg-cyan-500/20 border border-cyan-500 text-cyan-400 py-1 rounded hover:bg-cyan-500 hover:text-black font-mono-tech text-xs font-bold transition-all">Convert to Triplet Representation</button>
+                                </div>
+
+                                <!-- Triplet output table -->
+                                <div class="space-y-2">
+                                    <span class="text-slate-500 block text-[9px] uppercase font-mono-tech font-bold text-center">Triplet (3-Tuple) Array Storage Output</span>
+                                    <div class="overflow-y-auto max-h-[140px] rounded-lg border border-slate-800 bg-slate-950">
+                                        <table class="w-full text-center border-collapse text-[10px] font-mono-tech text-slate-400" id="sparse-triplet-table">
+                                            <thead>
+                                                <tr class="bg-slate-900 text-slate-200 border-b border-slate-800 sticky top-0">
+                                                    <th class="p-1.5">Row</th>
+                                                    <th class="p-1.5">Column</th>
+                                                    <th class="p-1.5">Value</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Dynamic rows inserted -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Memory analytics -->
+                                    <div class="bg-slate-900/60 p-2.5 rounded border border-slate-850 text-[10px] font-mono-tech text-slate-400 leading-relaxed" id="sparse-saving-details">
+                                        <!-- Math summary here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Mostly Empty Classroom Attendance Register 🏫📋</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Sparse Matrix ko ek classroom ki attendance register se samjho:
+                                <br><br>
+                                Imagine karo ek exam hall me 100 benches (10 rows x 10 cols) hain, par exam dene sirf 3 bacche aaye hain.
+                                <br><br>
+                                • <strong>Standard Method (Dense Array):</strong> Tum attendance book me har bench number (1 se 100) likho aur unke aage likho "Seat Empty" ya "Seat Filled". Isse book ke 100 rows waste ho jayenge.
+                                <br><br>
+                                • <strong>Sparse Triplet Method:</strong> Tum pehle page par metadata likh lo—Hall capacity (10x10), total students present (3). Phir uske baad sirf present bacchon ki exact position aur details record karo: <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;[Row 2, Col 3, "Amit"] <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;[Row 5, Col 7, "Sumit"] <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;[Row 8, Col 1, "Rohan"] <br>
+                                Isse tumhare register ka page space aur writing effort dono save ho jayenge!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: STRINGS & ARRAY OF STRUCTURES -->
+                <section id="sec-strings" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Strings & Array of Structures
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-300 leading-relaxed">
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider text-cyan-400">6.1 Character Strings</h3>
+                                <p>
+                                    In C/C++, a <strong>String</strong> is represented as a contiguous array of characters, terminated by a special null character <code>'\0'</code>.
+                                </p>
+                                <p class="text-xs font-mono-tech text-slate-400">
+                                    The compiler allocates characters consecutively in memory, ending with index <code>'\0'</code> (ASCII value 0). For example, <code>"HELLO"</code> occupies 6 bytes of storage rather than 5.
+                                </p>
+                                <div class="bg-slate-950 p-3 rounded-lg border border-slate-900 font-mono-tech text-[10px] text-emerald-400">
+                                    char s[] = "HEY"; // Memory: ['H','E','Y','\0']
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-bold text-slate-200 font-mono-tech uppercase tracking-wider text-cyan-400">6.2 Array of Structures & Padding</h3>
+                                <p>
+                                    A <strong>Structure</strong> groups heterogeneous data fields. When storing arrays of structures, compilers align field members to matching word offsets (usually 4 or 8 bytes) to speed up hardware access:
+                                </p>
+                                <p class="text-xs font-mono-tech text-slate-400">
+                                    This alignment leads to <strong>padding bytes</strong> (empty slot inserts). An array of structs is stored sequentially in memory, with each record maintaining these internal padding offsets.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Struct alignment table diagram -->
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-3">
+                            <span class="text-slate-500 font-bold block font-mono-tech text-[10px] uppercase text-center mb-3">Memory Offset Alignment inside struct Employee</span>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-center border-collapse text-xs font-mono-tech text-slate-400">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-2">Byte 0</th>
+                                            <th class="p-2">Byte 1-3</th>
+                                            <th class="p-2">Byte 4-7</th>
+                                            <th class="p-2">Byte 8</th>
+                                            <th class="p-2">Byte 9-11</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="divide-x divide-slate-850">
+                                            <td class="p-3 text-cyan-400 font-bold bg-slate-900/60">char id;<br>(1 byte)</td>
+                                            <td class="p-3 text-slate-600 bg-slate-950 font-bold italic">Padding Bytes<br>(3 empty bytes)</td>
+                                            <td class="p-3 text-emerald-400 font-bold bg-slate-900/60">int salary;<br>(4 bytes)</td>
+                                            <td class="p-3 text-purple-400 font-bold bg-slate-900/60">char grade;<br>(1 byte)</td>
+                                            <td class="p-3 text-slate-600 bg-slate-950 font-bold italic">Padding Bytes<br>(3 empty bytes)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <span class="text-[10px] font-mono-tech text-slate-500 text-center block">Total struct size = 12 bytes (instead of 6 bytes) due to 4-byte boundaries!</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 7: POINTERS & MEMORY MAP RELATIONSHIPS -->
+                <section id="sec-pointers" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Pointers & Memory Map Relationships
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A <strong>Pointer</strong> is a variable that stores the physical RAM address of another variable. In C/C++, pointers and arrays are fundamentally related, as the array name acts as an alias to its base address.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">Pointers and 1D Arrays</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    The identifier <code>arr</code> behaves like a constant pointer pointing to the first element <code>&arr[0]</code>.
+                                </p>
+                                <ul class="space-y-1 text-slate-500 list-disc list-inside">
+                                    <li>Address of element at index \(i\) is: <code>arr + i</code></li>
+                                    <li>Accessing element value is: <code>*(arr + i) == arr[i]</code></li>
+                                    <li>Pointer increment <code>p++</code> adds <code>sizeof(type)</code> to the address.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">Pointers and 2D Arrays</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    A 2D array is stored as an array of 1D arrays. The expression <code>arr[i][j]</code> compiles to double dereferencing:
+                                </p>
+                                <ul class="space-y-1 text-slate-500 list-disc list-inside">
+                                    <li>Row pointer: <code>arr + i</code></li>
+                                    <li>Row base address: <code>*(arr + i) == &arr[i][0]</code></li>
+                                    <li>Element pointer address: <code>*(arr + i) + j</code></li>
+                                    <li>Element value: <code>*(*(arr + i) + j)</code></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- WIDGET 5: POINTERS & STRUCTURE OFFSET SIMULATOR -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive Pointer Offset Simulator</span>
+                            
+                            <!-- Tab switches -->
+                            <div class="flex justify-center gap-2 border-b border-slate-900 pb-3">
+                                <button onclick="selectPtrTab('1d')" id="ptr-tab-1d" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-cyan-400 font-bold">1D Array Pointer</button>
+                                <button onclick="selectPtrTab('2d')" id="ptr-tab-2d" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">2D Array double dereference</button>
+                                <button onclick="selectPtrTab('string')" id="ptr-tab-string" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">Pointers & Strings</button>
+                                <button onclick="selectPtrTab('struct')" id="ptr-tab-struct" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">Pointer & Structure</button>
+                            </div>
+
+                            <!-- Simulator visual viewport -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 min-h-[140px] text-xs font-mono-tech flex flex-col justify-between" id="ptr-sim-display">
+                                <!-- Dynamic simulator content -->
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Hotel Keycards & Room service instructions 🔑🏨</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Pointers aur structure alignments ko hotel room service se samjho:
+                                <br><br>
+                                • <strong>Pointer to Variable:</strong> Ye kisi room ka exact card keys hai. Isme value nahi, hotel room number (memory address) store hota hai.
+                                <br><br>
+                                • <strong>Pointer Arithmetic:</strong> Agar tum short data type ke array me <code>p++</code> karte ho, to system 2 bytes jump karega. Ye bilkul waisa hi hai jaise bolna "Agla double occupancy room check karo", to direct 2 beds aage jump hoga!
+                                <br><br>
+                                • <strong>Pointer inside Struct:</strong> Hotel corridors me har room ke aage safety padding zone (padding bytes) hota hai taaki luggage crash na ho. Jab hum <code>ptr->marks</code> se marks access karte hain, to compiler offset math calculation karke (Base room code + offset padding) exact door location decode karta hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 1 DATA STRUCTURES DETAILED MODULES</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit1viva.html" class="hover:underline text-emerald-400 font-bold">VIVA Q&A ASSESSMENT &rarr;</a>
+                <span>|</span>
+                <span class="text-rose-400 font-bold">UNIT 1 COMPLETED ✓</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active interactive logic scripts -->
+    <script>
+        // ================= WIDGET 1: CLASSIFICATION DATA =================
+        const dsCategories = {
+            primitive: {
+                title: "Primitive Data Structures",
+                desc: "These are built-in or basic data types that are directly supported by CPU instructions. They store atomic values that cannot be broken down further.",
+                types: [
+                    { name: "int (Integer)", detail: "Stores whole numbers (usually 2 or 4 bytes). e.g., 1024, -45." },
+                    { name: "float (Single Precision)", detail: "Stores decimal fractions (usually 4 bytes). e.g., 3.1415f." },
+                    { name: "char (Character)", detail: "Stores individual ASCII code characters (1 byte). e.g., 'A', '\\n'." },
+                    { name: "pointer", detail: "Stores memory addresses (usually 4 bytes on 32-bit, 8 bytes on 64-bit platforms)." }
+                ],
+                hinglish: "Ye primary building blocks hain jinhe directly machine instructions processing unit manipulate karti hai."
+            },
+            linear: {
+                title: "Linear Non-Primitive Data Structures",
+                desc: "Elements are arranged sequentially. Every element has a unique predecessor (previous) and successor (next) except the boundary items.",
+                types: [
+                    { name: "Array", detail: "Fixed size, contiguous sequence of elements of the same type. Allows random O(1) access." },
+                    { name: "Linked List", detail: "Dynamic structures where elements (nodes) are chained using pointer references." },
+                    { name: "Stack", detail: "LIFO (Last In First Out) insertion/removal model. Operations at a single boundary (top)." },
+                    { name: "Queue", detail: "FIFO (First In First Out) linear model. Insert at rear, delete at front." }
+                ],
+                hinglish: "Bina kisi branches ya parents ke, saare elements ek seedhi line me ek ke baad ek store hote hain."
+            },
+            nonlinear: {
+                title: "Non-Linear Non-Primitive Data Structures",
+                desc: "Elements do not form a sequence. Instead, elements are organized in hierarchy (parent-child) or network structure (graph nodes).",
+                types: [
+                    { name: "Tree (Hierarchical)", detail: "Set of nodes with root nodes pointing to multiple children. No loops or cycles are permitted." },
+                    { name: "Graph (Network)", detail: "Nodes (vertices) connected by channels (edges). Can be cyclic, directed, or weighted." }
+                ],
+                hinglish: "Isme structures linear line me nahi hote, balki aapas me trees ki branches ya web connections ki tarah interconnected hote hain."
+            },
+            operations: {
+                title: "Core Data Structure Operations",
+                desc: "Every data structure supports these primitive mathematical operations for manipulation:",
+                types: [
+                    { name: "Traversing", detail: "Visiting every element of the data structure exactly once to process them." },
+                    { name: "Inserting", detail: "Adding a new element at a specified location inside the structure." },
+                    { name: "Deleting", detail: "Removing an existing element from a specified index position." },
+                    { name: "Searching", detail: "Finding the location of an element within the structure (Linear or Binary search)." },
+                    { name: "Sorting", detail: "Arranging elements in a specific order (ascending or descending)." },
+                    { name: "Merging", detail: "Combining two distinct structures (often pre-sorted) into a single coordinate structure." }
+                ],
+                hinglish: "Ye operations har data structure ke efficiency evaluation (time and space complexity) ke scale hote hain."
+            }
+        };
+
+        function selectDsCategory(catKey) {
+            const cat = dsCategories[catKey];
+            const display = document.getElementById("ds-display-content");
+            
+            // Set buttons active state
+            ['primitive', 'linear', 'nonlinear', 'operations'].forEach(key => {
+                const btn = document.getElementById(`btn-cat-${key}`);
+                if(key === catKey) {
+                    btn.classList.add("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.remove("text-slate-400");
+                } else {
+                    btn.classList.remove("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.add("text-slate-400");
+                }
+            });
+
+            let listHtml = "";
+            cat.types.forEach(t => {
+                listHtml += `
+                    <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-850">
+                        <strong class="text-cyan-400 font-bold block mb-0.5">${t.name}</strong>
+                        <p class="text-slate-400 text-[11px]">${t.detail}</p>
+                    </div>
+                `;
+            });
+
+            display.innerHTML = `
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-1">${cat.title}</h4>
+                    <p class="text-slate-400 text-[11px] mb-3">${cat.desc}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">${listHtml}</div>
+                    <div class="bg-slate-900 p-2.5 rounded border border-slate-800 text-[10px] text-emerald-400">
+                        <strong>Hinglish Summary:</strong> ${cat.hinglish}
+                    </div>
+                </div>
+            `;
+        }
+
+
+        // ================= WIDGET 2: ARRAY ANIMATOR =================
+        let arrData = [15, 32, 45, 9, 64, 21, 50, 0];
+        let arrSize = 7;
+        let animationActive = false;
+
+        function updateArrayVisualizerUI(activeIndex = -1, highlightColor = "bg-cyan-500/20 border-cyan-500 text-cyan-400") {
+            const container = document.getElementById("array-visualizer-container");
+            container.innerHTML = "";
+            
+            for (let i = 0; i < 8; i++) {
+                let valStr = i < arrSize ? arrData[i] : "EMPTY";
+                let isCurrent = (i === activeIndex);
+                let borderClass = i < arrSize 
+                    ? (isCurrent ? highlightColor : "border-slate-700 text-slate-200") 
+                    : "border-slate-800 border-dashed text-slate-600";
+                
+                container.innerHTML += `
+                    <div class="flex flex-col items-center">
+                        <span class="text-[9px] font-mono-tech text-slate-500 mb-0.5">Idx ${i}</span>
+                        <div class="w-11 h-11 flex items-center justify-center border-2 rounded-lg font-bold text-xs font-mono-tech transition-all duration-300 ${borderClass} ${isCurrent ? 'scale-105 shadow-md shadow-cyan-500/10' : 'bg-slate-900/40'}">
+                            ${valStr}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function logAnim(msg, type = "info") {
+            const logs = document.getElementById("animator-logs");
+            let color = "text-slate-400";
+            if (type === "success") color = "text-emerald-400 font-bold";
+            if (type === "error") color = "text-rose-400 font-bold";
+            if (type === "step") color = "text-cyan-400";
+            
+            logs.innerHTML = `<span class="${color}">[${new Date().toLocaleTimeString()}] ${msg}</span><br>` + logs.innerHTML;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function triggerTraversal() {
+            if (animationActive) return;
+            animationActive = true;
+            logAnim("Starting Sequential Array Traversal...", "step");
+            
+            for (let i = 0; i < arrSize; i++) {
+                updateArrayVisualizerUI(i, "bg-cyan-500/30 border-cyan-400 text-cyan-300");
+                logAnim(`Visiting index ${i}, Value: ${arrData[i]}`);
+                await sleep(500);
+            }
+            updateArrayVisualizerUI();
+            logAnim("Array Traversal Completed Successfully!", "success");
+            animationActive = false;
+        }
+
+        async function triggerSort() {
+            if (animationActive) return;
+            animationActive = true;
+            logAnim("Starting Bubble Sort on elements...", "step");
+            
+            let tempArr = [...arrData];
+            for (let i = 0; i < arrSize - 1; i++) {
+                for (let j = 0; j < arrSize - i - 1; j++) {
+                    updateArrayVisualizerUI(j, "bg-amber-500/30 border-amber-400 text-amber-300");
+                    logAnim(`Comparing arr[${j}] (${arrData[j]}) and arr[${j+1}] (${arrData[j+1]})`);
+                    await sleep(400);
+                    
+                    if (arrData[j] > arrData[j+1]) {
+                        logAnim(`Swapping arr[${j}] and arr[${j+1}]`, "step");
+                        let temp = arrData[j];
+                        arrData[j] = arrData[j+1];
+                        arrData[j+1] = temp;
+                        updateArrayVisualizerUI(j+1, "bg-rose-500/30 border-rose-400 text-rose-300");
+                        await sleep(400);
+                    }
+                }
+            }
+            updateArrayVisualizerUI();
+            logAnim("Array Sorted Successfully!", "success");
+            animationActive = false;
+        }
+
+        async function triggerInsert() {
+            if (animationActive) return;
+            const idx = parseInt(document.getElementById("insert-idx").value);
+            const val = parseInt(document.getElementById("insert-val").value);
+
+            if (isNaN(idx) || isNaN(val) || idx < 0 || idx > arrSize) {
+                logAnim("Insertion Index Out of bounds!", "error");
+                return;
+            }
+            if (arrSize >= 8) {
+                logAnim("Array size limit reached! Delete an element first.", "error");
+                return;
+            }
+
+            animationActive = true;
+            logAnim(`Inserting value ${val} at index ${idx}...`, "step");
+            
+            // Shift elements right
+            for (let i = arrSize; i > idx; i--) {
+                updateArrayVisualizerUI(i, "bg-amber-500/30 border-amber-400 text-amber-300");
+                logAnim(`Shifting index ${i-1} (${arrData[i-1]}) to index ${i}`);
+                arrData[i] = arrData[i-1];
+                await sleep(500);
+            }
+            
+            arrData[idx] = val;
+            arrSize++;
+            updateArrayVisualizerUI(idx, "bg-emerald-500/30 border-emerald-400 text-emerald-300");
+            logAnim(`Inserted value ${val} at index ${idx}`, "success");
+            await sleep(500);
+            updateArrayVisualizerUI();
+            animationActive = false;
+        }
+
+        async function triggerDelete() {
+            if (animationActive) return;
+            const idx = parseInt(document.getElementById("delete-idx").value);
+
+            if (isNaN(idx) || idx < 0 || idx >= arrSize) {
+                logAnim("Delete Index Out of bounds!", "error");
+                return;
+            }
+
+            animationActive = true;
+            logAnim(`Deleting element at index ${idx}...`, "step");
+            updateArrayVisualizerUI(idx, "bg-rose-500/30 border-rose-400 text-rose-300");
+            await sleep(500);
+            
+            // Shift left
+            for (let i = idx; i < arrSize - 1; i++) {
+                updateArrayVisualizerUI(i, "bg-amber-500/30 border-amber-400 text-amber-300");
+                logAnim(`Moving index ${i+1} (${arrData[i+1]}) left to index ${i}`);
+                arrData[i] = arrData[i+1];
+                await sleep(500);
+            }
+            
+            arrData[arrSize-1] = 0;
+            arrSize--;
+            updateArrayVisualizerUI();
+            logAnim(`Element deletion at index ${idx} completed!`, "success");
+            animationActive = false;
+        }
+
+        async function triggerSearch() {
+            if (animationActive) return;
+            const val = parseInt(document.getElementById("search-val").value);
+            if (isNaN(val)) return;
+
+            animationActive = true;
+            logAnim(`Searching for value ${val}...`, "step");
+            
+            let found = false;
+            for (let i = 0; i < arrSize; i++) {
+                updateArrayVisualizerUI(i, "bg-amber-500/30 border-amber-400 text-amber-300");
+                logAnim(`Checking index ${i}: Value = ${arrData[i]}`);
+                await sleep(500);
+                
+                if (arrData[i] === val) {
+                    updateArrayVisualizerUI(i, "bg-emerald-500/40 border-emerald-400 text-emerald-300");
+                    logAnim(`Found value ${val} at index ${i}!`, "success");
+                    found = true;
+                    await sleep(800);
+                    break;
+                }
+            }
+            if(!found) {
+                logAnim(`Element ${val} not found in array.`, "error");
+            }
+            updateArrayVisualizerUI();
+            animationActive = false;
+        }
+
+
+        // ================= WIDGET 3: ADDRESSING MATH =================
+        function updateAddressInputs() {
+            const type = document.getElementById("addr-type").value;
+            const lblDim1 = document.getElementById("lbl-dim1");
+            const boxDim2 = document.getElementById("box-dim2");
+            const boxDim3 = document.getElementById("box-dim3");
+            const lblIdx1 = document.getElementById("lbl-idx1");
+            const boxIdx2 = document.getElementById("box-idx2");
+            const boxIdx3 = document.getElementById("box-idx3");
+
+            if (type === "1d") {
+                lblDim1.innerText = "Length Size";
+                boxDim2.classList.add("hidden");
+                boxDim3.classList.add("hidden");
+                lblIdx1.innerText = "Index i";
+                boxIdx2.classList.add("hidden");
+                boxIdx3.classList.add("hidden");
+            } else if (type.startsWith("2d")) {
+                lblDim1.innerText = "Rows M";
+                boxDim2.classList.remove("hidden");
+                boxDim3.classList.add("hidden");
+                lblIdx1.innerText = "Index i";
+                boxIdx2.classList.remove("hidden");
+                boxIdx3.classList.add("hidden");
+            } else if (type.startsWith("3d")) {
+                lblDim1.innerText = "Dim 1 (d1)";
+                boxDim2.classList.remove("hidden");
+                boxDim3.classList.remove("hidden");
+                lblIdx1.innerText = "Index i";
+                boxIdx2.classList.remove("hidden");
+                boxIdx3.classList.remove("hidden");
+            }
+            calculateMemoryAddress();
+        }
+
+        function calculateMemoryAddress() {
+            const type = document.getElementById("addr-type").value;
+            const base = parseInt(document.getElementById("addr-base").value) || 1000;
+            const word = parseInt(document.getElementById("addr-word").value) || 4;
+            const d1 = parseInt(document.getElementById("addr-dim1").value) || 3;
+            const d2 = parseInt(document.getElementById("addr-dim2").value) || 4;
+            const d3 = parseInt(document.getElementById("addr-dim3").value) || 2;
+            const i = parseInt(document.getElementById("addr-idx1").value) || 0;
+            const j = parseInt(document.getElementById("addr-idx2").value) || 0;
+            const k = parseInt(document.getElementById("addr-idx3").value) || 0;
+
+            let solution = "";
+            let physicalAddr = base;
+            let offset = 0;
+            let explanation = "";
+
+            if (type === "1d") {
+                offset = i;
+                physicalAddr = base + word * offset;
+                solution = `Formula: Addr(A[i]) = Base + W * (i - L_o) (Assuming lower bound L_o = 0)
+Substitution: Address = ${base} + ${word} * (${i} - 0)
+Calculation: Address = ${base} + ${word * offset} = ${physicalAddr}`;
+            } else if (type === "2d-rmo") {
+                offset = i * d2 + j;
+                physicalAddr = base + word * offset;
+                solution = `Formula: Addr(A[i][j]) = Base + W * [ i * N + j ] (Assuming row size N = ${d2})
+Substitution: Address = ${base} + ${word} * [ ${i} * ${d2} + ${j} ]
+Calculation: Address = ${base} + ${word} * [ ${i * d2 + j} ] = ${base} + ${word * offset} = ${physicalAddr}`;
+            } else if (type === "2d-cmo") {
+                offset = j * d1 + i;
+                physicalAddr = base + word * offset;
+                solution = `Formula: Addr(A[i][j]) = Base + W * [ j * M + i ] (Assuming column size M = ${d1})
+Substitution: Address = ${base} + ${word} * [ ${j} * ${d1} + ${i} ]
+Calculation: Address = ${base} + ${word} * [ ${j * d1 + i} ] = ${base} + ${word * offset} = ${physicalAddr}`;
+            } else if (type === "3d-rmo") {
+                offset = i * d2 * d3 + j * d3 + k;
+                physicalAddr = base + word * offset;
+                solution = `Formula: Addr(A[i][j][k]) = Base + W * [ i * d2 * d3 + j * d3 + k ] (d2 = ${d2}, d3 = ${d3})
+Substitution: Address = ${base} + ${word} * [ ${i} * ${d2} * ${d3} + ${j} * ${d3} + ${k} ]
+Calculation: Address = ${base} + ${word} * [ ${i * d2 * d3} + ${j * d3} + ${k} ] = ${base} + ${word * offset} = ${physicalAddr}`;
+            } else if (type === "3d-cmo") {
+                offset = k * d1 * d2 + j * d1 + i;
+                physicalAddr = base + word * offset;
+                solution = `Formula: Addr(A[i][j][k]) = Base + W * [ k * d1 * d2 + j * d1 + i ] (d1 = ${d1}, d2 = ${d2})
+Substitution: Address = ${base} + ${word} * [ ${k} * ${d1} * ${d2} + ${j} * ${d1} + ${i} ]
+Calculation: Address = ${base} + ${word} * [ ${k * d1 * d2} + ${j * d1} + ${i} ] = ${base} + ${word * offset} = ${physicalAddr}`;
+            }
+
+            document.getElementById("addr-formula-steps").innerText = solution;
+
+            // Generate memory blocks visualization
+            const ramContainer = document.getElementById("addr-ram-blocks");
+            ramContainer.innerHTML = "";
+            const totalElementsToShow = Math.min(12, type.startsWith("3d") ? d1*d2*d3 : (type.startsWith("2d") ? d1*d2 : d1));
+            
+            for (let cell = 0; cell < totalElementsToShow; cell++) {
+                let cellAddr = base + cell * word;
+                let isActive = (cell === offset);
+                let bgClass = isActive ? "bg-cyan-500 border-cyan-400 text-black font-bold" : "bg-slate-900 border-slate-800 text-slate-400";
+                
+                let coordLabel = "";
+                if (type === "1d") coordLabel = `[${cell}]`;
+                else if (type.startsWith("2d")) {
+                    let r = type === "2d-rmo" ? Math.floor(cell / d2) : cell % d1;
+                    let c = type === "2d-rmo" ? cell % d2 : Math.floor(cell / d1);
+                    coordLabel = `[${r}][${c}]`;
+                } else if (type.startsWith("3d")) {
+                    let totalPageSize = d2 * d3;
+                    let pi = type === "3d-rmo" ? Math.floor(cell / totalPageSize) : cell % d1;
+                    let remaining = type === "3d-rmo" ? cell % totalPageSize : Math.floor(cell / d1);
+                    let pj = type === "3d-rmo" ? Math.floor(remaining / d3) : remaining % d2;
+                    let pk = type === "3d-rmo" ? remaining % d3 : Math.floor(remaining / d2);
+                    coordLabel = `[${pi}][${pj}][${pk}]`;
+                }
+
+                ramContainer.innerHTML += `
+                    <div class="flex flex-col items-center">
+                        <span class="text-[8px] font-mono-tech text-slate-500">${coordLabel}</span>
+                        <div class="px-2 py-1.5 border rounded text-[9px] font-mono-tech text-center ${bgClass}">
+                            ${cellAddr}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+
+        // ================= WIDGET 4: SPARSE MATRIX =================
+        function initSparseGrid() {
+            const grid = document.getElementById("sparse-input-grid");
+            grid.innerHTML = "";
+            // Default values with high density of zeros
+            const defaults = [
+                [0, 5, 0, 0],
+                [0, 0, 0, 8],
+                [3, 0, 0, 0],
+                [0, 0, 0, 0]
+            ];
+
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                    grid.innerHTML += `
+                        <input type="number" id="sparse-${r}-${c}" value="${defaults[r][c]}" class="w-8 h-8 bg-slate-900 border border-slate-800 text-white rounded text-center text-xs font-mono-tech font-bold focus:outline-none focus:border-cyan-400">
+                    `;
+                }
+            }
+            convertToTripletRepresentation();
+        }
+
+        function convertToTripletRepresentation() {
+            const tableBody = document.querySelector("#sparse-triplet-table tbody");
+            const detailBox = document.getElementById("sparse-saving-details");
+            tableBody.innerHTML = "";
+
+            let nonZeroElements = [];
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                    let val = parseInt(document.getElementById(`sparse-${r}-${c}`).value) || 0;
+                    if (val !== 0) {
+                        nonZeroElements.push({ row: r, col: c, val: val });
+                    }
+                }
+            }
+
+            // Insert Row 0 metadata
+            tableBody.innerHTML += `
+                <tr class="bg-cyan-500/10 text-cyan-300 font-bold border-b border-slate-900">
+                    <td class="p-1.5">4 (Rows)</td>
+                    <td class="p-1.5">4 (Columns)</td>
+                    <td class="p-1.5">${nonZeroElements.length} (Non-zeros)</td>
+                </tr>
+            `;
+
+            // Insert coordinates
+            nonZeroElements.forEach(item => {
+                tableBody.innerHTML += `
+                    <tr class="border-b border-slate-900">
+                        <td class="p-1.5">${item.row}</td>
+                        <td class="p-1.5">${item.col}</td>
+                        <td class="p-1.5 text-cyan-400 font-bold">${item.val}</td>
+                    </tr>
+                `;
+            });
+
+            // Memory Analytics
+            const totalCells = 16;
+            const denseSize = totalCells * 4; // 4 bytes per int
+            const tripletSize = (nonZeroElements.length + 1) * 3 * 4; // (K+1) rows, 3 columns, 4 bytes each
+            const savedBytes = denseSize - tripletSize;
+            const savedPercent = ((savedBytes / denseSize) * 100).toFixed(1);
+
+            detailBox.innerHTML = `
+                <strong>Storage analysis (assuming 4 bytes integers):</strong><br>
+                • Dense 2D representation: 4x4 matrix = 16 integers = <strong>${denseSize} Bytes</strong><br>
+                • Triplet Representation: ${nonZeroElements.length + 1} rows x 3 columns = ${ (nonZeroElements.length + 1) * 3 } integers = <strong>${tripletSize} Bytes</strong><br>
+                • Memory optimization status: ${savedBytes >= 0 ? `<span class="text-emerald-400">Saved ${savedBytes} Bytes (${savedPercent}%)</span>` : `<span class="text-rose-400">Wasted ${Math.abs(savedBytes)} Bytes (Triplet not efficient for high density!)</span>`}
+            `;
+        }
+
+
+        // ================= WIDGET 5: POINTER OFFSET SIMULATOR =================
+        let ptr1DIndex = 0;
+        let ptrStringIndex = 0;
+        let currentPtrTab = "1d";
+
+        function selectPtrTab(tabKey) {
+            currentPtrTab = tabKey;
+            ['1d', '2d', 'string', 'struct'].forEach(key => {
+                const btn = document.getElementById(`ptr-tab-${key}`);
+                if(key === tabKey) {
+                    btn.classList.add("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.remove("text-slate-400");
+                } else {
+                    btn.classList.remove("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.add("text-slate-400");
+                }
+            });
+            renderPointerSimulator();
+        }
+
+        function renderPointerSimulator() {
+            const display = document.getElementById("ptr-sim-display");
+            
+            if (currentPtrTab === "1d") {
+                let cellsHtml = "";
+                const data = [10, 20, 30, 40, 50];
+                for(let i=0; i<5; i++) {
+                    let isActive = (i === ptr1DIndex);
+                    let border = isActive ? "border-cyan-500 text-cyan-300 scale-105 shadow" : "border-slate-800 text-slate-400";
+                    cellsHtml += `
+                        <div class="flex flex-col items-center">
+                            <span class="text-[9px] text-slate-500">Addr: ${2000 + i*4}</span>
+                            <div class="w-10 h-10 flex items-center justify-center border-2 rounded ${border} bg-slate-900">
+                                ${data[i]}
+                            </div>
+                            <span class="text-[8px] text-slate-500 mt-0.5">arr[${i}]</span>
+                        </div>
+                    `;
+                }
+                display.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="text-white font-bold text-xs">int arr[5] = {10, 20, 30, 40, 50}; int *p = arr;</h4>
+                                <p class="text-[10px] text-cyan-400 mt-0.5">Pointer Current Address Value: <strong>${2000 + ptr1DIndex*4}</strong> (Points to arr[${ptr1DIndex}] = ${data[ptr1DIndex]})</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="shiftPtr1D(-1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 text-cyan-400 font-bold">p--</button>
+                                <button onclick="shiftPtr1D(1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 text-cyan-400 font-bold">p++</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-2 py-2">${cellsHtml}</div>
+                        <div class="bg-slate-900/60 p-2 rounded text-[10px] text-slate-400 border border-slate-850">
+                            <strong>Pointer arithmetic step:</strong> \`*(p + ${ptr1DIndex})\` translates mathematically to Address \`${2000} + (${ptr1DIndex} * 4)\` = \`${2000 + ptr1DIndex*4}\`.
+                        </div>
+                    </div>
+                `;
+            } else if (currentPtrTab === "2d") {
+                display.innerHTML = `
+                    <div class="space-y-3">
+                        <h4 class="text-white font-bold text-xs">2D Address Dereferencing Math Simulator</h4>
+                        <p class="text-[10px] text-slate-400">For a 2D array <code>int matrix[3][3]</code> at base address 2000:</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 items-center">
+                            <div class="bg-slate-900/60 p-3 rounded border border-slate-850 space-y-2 text-[10px]">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Row coordinate i:</span>
+                                    <input type="range" id="sim-2d-i" min="0" max="2" value="1" oninput="renderPointerSimulator()" class="w-24">
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500">Column coordinate j:</span>
+                                    <input type="range" id="sim-2d-j" min="0" max="2" value="2" oninput="renderPointerSimulator()" class="w-24">
+                                </div>
+                            </div>
+                            
+                            <div class="text-[10px] text-emerald-400 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-900" id="sim-2d-math-output">
+                                <!-- Computed details inserted below -->
+                            </div>
+                        </div>
+                    </div>
+                `;
+                update2DSimMath();
+            } else if (currentPtrTab === "string") {
+                const chars = ['H', 'e', 'l', 'l', 'o', '\\0'];
+                let cellsHtml = "";
+                for(let i=0; i<6; i++) {
+                    let isActive = (i === ptrStringIndex);
+                    let border = isActive ? "border-cyan-500 text-cyan-300 scale-105 shadow" : "border-slate-800 text-slate-400";
+                    cellsHtml += `
+                        <div class="flex flex-col items-center">
+                            <span class="text-[9px] text-slate-500">${3000 + i}</span>
+                            <div class="w-8 h-8 flex items-center justify-center border-2 rounded ${border} bg-slate-900">
+                                '${chars[i]}'
+                            </div>
+                        </div>
+                    `;
+                }
+                display.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="text-white font-bold text-xs">char *str = "Hello";</h4>
+                                <p class="text-[10px] text-cyan-400 mt-0.5">Pointer Current Address: <strong>${3000 + ptrStringIndex}</strong> (Character: '${chars[ptrStringIndex]}')</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="shiftPtrString(-1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 text-cyan-400 font-bold">str--</button>
+                                <button onclick="shiftPtrString(1)" class="px-2 py-1 bg-slate-900 border border-slate-800 rounded hover:bg-slate-800 text-cyan-400 font-bold">str++</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-center gap-2 py-1">${cellsHtml}</div>
+                        <div class="bg-slate-900/60 p-2 rounded text-[10px] text-slate-400 border border-slate-850">
+                            <strong>Note:</strong> Since characters consume exactly 1 byte of storage space, <code>str + index</code> maps step-by-step directly without scaling elements size!
+                        </div>
+                    </div>
+                `;
+            } else if (currentPtrTab === "struct") {
+                display.innerHTML = `
+                    <div class="space-y-3">
+                        <h4 class="text-white font-bold text-xs">struct Student { char roll; int marks; char grade; }</h4>
+                        <p class="text-[10px] text-slate-400">Total struct allocation size = 12 bytes. (Alignment offset padding visible in gray blocks):</p>
+                        
+                        <div class="flex justify-center gap-1 py-3 overflow-x-auto">
+                            <!-- Bytes Blocks -->
+                            <div class="flex flex-col items-center">
+                                <span class="text-[8px] text-slate-500">Byte 0</span>
+                                <div class="px-1.5 py-2 border border-cyan-500 bg-cyan-500/10 text-cyan-400 rounded text-[9px] font-bold">roll (char)</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[8px] text-slate-500">Bytes 1-3</span>
+                                <div class="px-1.5 py-2 border border-slate-800 bg-slate-950 text-slate-600 rounded text-[9px] italic">Padding</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[8px] text-slate-500">Bytes 4-7</span>
+                                <div class="px-1.5 py-2 border border-emerald-500 bg-emerald-500/10 text-emerald-400 rounded text-[9px] font-bold">marks (int)</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[8px] text-slate-500">Byte 8</span>
+                                <div class="px-1.5 py-2 border border-purple-500 bg-purple-500/10 text-purple-400 rounded text-[9px] font-bold">grade (char)</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-[8px] text-slate-500">Bytes 9-11</span>
+                                <div class="px-1.5 py-2 border border-slate-800 bg-slate-950 text-slate-600 rounded text-[9px] italic">Padding</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                            <div class="p-2 bg-slate-900 border border-slate-800 rounded">
+                                <strong class="text-cyan-400 block">&amp;ptr->roll</strong>
+                                Base Address + 0
+                            </div>
+                            <div class="p-2 bg-slate-900 border border-slate-800 rounded">
+                                <strong class="text-emerald-400 block">&amp;ptr->marks</strong>
+                                Base Address + 4
+                            </div>
+                            <div class="p-2 bg-slate-900 border border-slate-800 rounded">
+                                <strong class="text-purple-400 block">&amp;ptr->grade</strong>
+                                Base Address + 8
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function shiftPtr1D(delta) {
+            ptr1DIndex = Math.max(0, Math.min(4, ptr1DIndex + delta));
+            renderPointerSimulator();
+        }
+
+        function shiftPtrString(delta) {
+            ptrStringIndex = Math.max(0, Math.min(5, ptrStringIndex + delta));
+            renderPointerSimulator();
+        }
+
+        function update2DSimMath() {
+            const i = parseInt(document.getElementById("sim-2d-i").value);
+            const j = parseInt(document.getElementById("sim-2d-j").value);
+            const out = document.getElementById("sim-2d-math-output");
+
+            let rowOffset = i * 3 * 4; // i * RowSize * elementSize
+            let colOffset = j * 4;     // j * elementSize
+            let totalAddr = 2000 + rowOffset + colOffset;
+
+            out.innerHTML = `
+                <strong>Double Dereferencing steps of *(*(matrix + ${i}) + ${j}):</strong><br>
+                1. \`matrix + ${i}\` = Row pointer index = 2000 + ${rowOffset} = <strong>${2000 + rowOffset}</strong><br>
+                2. \`*(matrix + ${i})\` = Base of Row ${i} = <strong>${2000 + rowOffset}</strong><br>
+                3. \`*(matrix + ${i}) + ${j}\` = Element Address = ${2000 + rowOffset} + ${colOffset} = <strong>${totalAddr}</strong><br>
+                4. \`*(*(matrix + ${i}) + ${j})\` = Value stored at address <strong>${totalAddr}</strong>
+            `;
+        }
+
+
+        // ================= SYSTEM ONLOAD INITIALIZATION =================
+        window.onload = function() {
+            selectDsCategory('primitive');
+            updateArrayVisualizerUI();
+            updateAddressInputs();
+            initSparseGrid();
+            selectPtrTab('1d');
+        }
+    </script>
+</body>
+</html>

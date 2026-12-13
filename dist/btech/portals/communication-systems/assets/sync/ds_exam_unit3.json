@@ -1,0 +1,62 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Define Stack as an Abstract Data Type (ADT). Explain its standard operations and boundary conditions.",
+    "start_ms": 0,
+    "end_ms": 8688
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: A **Stack** is a linear data structure that operates strictly on the **Last minus In minus First minus Out (LIFO)** principle. It is considered an Abstract Data Type (ADT) because we define its logical behaviors and operations without binding them to any physical implementation (like arrays or linked lists). Core Operations: • push(data): Inserts an element onto the top of the stack. • pop(): Removes and returns the top minus most element of the stack. • peek() over top(): Returns the value of the top minus most element without removing it. Boundary States: • Overflow: Attempting to `push` onto a stack that is already full (top equals MAX minus 1 in array minus based representations). • Underflow: Attempting to `pop` or `peek` from an empty stack (top equals minus 1). Hinglish Concept: Stack ek linear data structure hai jo LIFO rule par chalta hai—matlab jo data aakhiri me aayega, wahi sabse pehle nikalega (jaise plate minus rack me se sabse upar wali plate pehle nikalte hain). Array implementation me hum ek variable top rakhte hain jo current element ka index track karta hai.",
+    "start_ms": 9688,
+    "end_ms": 83512
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is a Double minus Ended Queue (DEQUE)? Differentiate between Input minus Restricted and Output minus Restricted DEQUEs.",
+    "start_ms": 85012,
+    "end_ms": 94036
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: A **Double minus Ended Queue (DEQUE)** is a generalized queue structure where insertions and deletions can be performed from both ends (Front and Rear). It can be configured under two restricted variations to match specific execution parameters: I. Input minus Restricted DEQUE: Insertion is allowed at **only one end** (e.g., Rear), but deletions can be performed from **both ends** (Front and Rear). II. Output minus Restricted DEQUE: Deletion is allowed from **only one end** (e.g., Front), but insertions can be performed at **both ends** (Front and Rear). Hinglish Concept: Normal queue me entry peeche se hoti hai aur exit aage se. DEQUE me dono darwaaze khule hain—insert aur delete dono sides (Front over Rear) se ho sakte hain. Agar aapne rasta band kar diya: • Input minus Restricted: Entry sirf ek hi side se hogi, par log bahar dono darwaazon se nikal sakte hain. • Output minus Restricted: Entry dono side se ho sakti hai, par exit sirf ek hi fixed darwaaze se hoga.",
+    "start_ms": 95036,
+    "end_ms": 165788
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Explain the algorithm to convert an infix expression to a postfix expression using a Stack. Trace the expression A plus B * C minus D over E.",
+    "start_ms": 167288,
+    "end_ms": 178976
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Algorithm Rules (Operator Precedence & Stack Rules): 1. Scan the Infix expression from left to right. 2. If an operand is scanned, append it directly to the Postfix output. 3. If a '(' is scanned, push it onto the Stack. 4. If a ')' is scanned, pop and append to the output all operators from the stack until a '(' is encountered. Pop and discard the '('. 5. If an operator is scanned, pop all operators from the stack that have **greater or equal precedence** and append them to the output, then push the scanned operator. Step minus by minus Step Trace of A plus B * C minus D over E: STEP SYMBOL SCANNED STACK STATE (Top on right) POSTFIX EXPRESSION OUTPUT ACTION over REASONING 1A(empty)AOperand detected. Append to output. 2 plus plus AOperator detected. Push onto stack. 3B plus ABOperand detected. Append to output. 4* plus *AB`*` has higher precedence than ` plus `. Push onto stack. 5C plus *ABCOperand detected. Append to output. 6 minus minus ABC* plus ` minus ` has lower over equal precedence than `*` and ` plus `. Pop both, append to output, then push ` minus `. 7D minus ABC* plus DOperand detected. Append to output. 8 over minus over ABC* plus D` over ` has higher precedence than ` minus `. Push onto stack. 9E minus over ABC* plus DEOperand detected. Append to output. 10EOF(empty)ABC* plus DE over minus End of expression. Pop remaining operators (` over ` then ` minus `) and append to output. Hinglish Concept: Exam me iski table bilkul saf minus saf banana! Rule simple hai: variables (A, B, C) ko direct output me daal do. Operators ko Stack me bhejo. Par dhyan rakhna, stack me kisi chote operator ke upar bada operator aa sakta hai (jaise ` plus ` ke upar `*`), par bade operator ke upar chota operator aate hi bada wala pop ho kar output me chala jayega (jaise step 6 me ` minus ` aate hi `*` aur ` plus ` dono pop ho gaye).",
+    "start_ms": 179976,
+    "end_ms": 321912
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: What is a Circular Queue? Explain how it resolves the drawbacks of a Linear Queue. Write its Enqueue and Dequeue algorithms.",
+    "start_ms": 323412,
+    "end_ms": 332604
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: A **Circular Queue** is an advanced linear queue variant where the last memory slot wraps around to connect directly back to the first slot, forming a continuous logical loop. Resolving Linear Queue Drawback: In a linear queue, when elements are dequeued, the `front` pointer moves forward, leaving empty spaces at the beginning of the array. Once `rear` reaches `MAX minus 1`, the queue flags an **Overflow error**, even though memory slots are free. A circular queue resolves this by wrapping indices around using modulo arithmetic, utilizing all memory locations efficiently. 1. Enqueue (Insertion) Algorithm: void enqueue(int val) over over Step 1: Check if Queue is full if ((rear plus 1) % MAX equals equals front) cout << \"Queue Overflow!\" << endl; return; over over Step 2: If queue is empty, initialize pointers if (front equals equals minus 1) front equals 0; rear equals 0; else over over Step 3: Wrap minus around index rear equals (rear plus 1) % MAX; queue [ rear ] equals val; over over Step 4: Insert data 2. Dequeue (Deletion) Algorithm: int dequeue() over over Step 1: Check if Queue is empty if (front equals equals minus 1) cout << \"Queue Underflow!\" << endl; return minus 1; int val equals queue [ front ] ; over over Get value over over Step 2: If only one element was left, reset pointers if (front equals equals rear) front equals minus 1; rear equals minus 1; else over over Step 3: Wrap minus around index front equals (front plus 1) % MAX; return val; Hinglish Concept: Linear queue me `front` aur `rear` sirf aage badhte rehte hain, piche khali bachi jagah ka use nahi kar sakte. Circular Queue me hum index ko aakhiri slot ke baad wapas zero slot par le aate hain mod operation % MAX ka use karke. Isse saari memory puri tarah utilize hoti hai.",
+    "start_ms": 333604,
+    "end_ms": 463612
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain how recursion is implemented by the compiler using activation stack frames. Write a C plus plus program for the Tower of Hanoi problem.",
+    "start_ms": 465112,
+    "end_ms": 475792
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: How Compiler Implements Recursion: When a recursive function calls itself, the compiler cannot execute them concurrently. It uses an internal **system activation stack**: Prologue Phase: For each recursive call, the compiler creates an **Activation Record (Stack Frame)** containing local variables, function parameters, and the return instruction address, and pushes it onto the system stack. Epilogue Phase: When a base condition is met, the function starts returning. The top minus most stack frame is popped off, restoring local states and return addresses so execution can continue seamlessly. Tower of Hanoi C plus plus Program: #include <iostream> using namespace std; over over Recursive function to solve Tower of Hanoi over over N equals number of disks, src equals Source, aux equals Auxiliary, dest equals Destination void towerOfHanoi(int n, char src, char aux, char dest) if (n equals equals 1) over over Base Condition cout << \"Move disk 1 from \" << src << \" to \" << dest << endl; return; over over Step 1: Move top N minus 1 disks from Source to Auxiliary towerOfHanoi(n minus 1, src, dest, aux); over over Step 2: Move the remaining largest disk from Source to Destination cout << \"Move disk \" << n << \" from \" << src << \" to \" << dest << endl; over over Step 3: Move N minus 1 disks from Auxiliary to Destination towerOfHanoi(n minus 1, aux, src, dest); int main() int n equals 3; over over Let's solve for 3 disks towerOfHanoi(n, 'A', 'B', 'C'); return 0; Mathematical Recurrence & Complexity: The total number of moves T(n) for n disks satisfies the recurrence relation: T(n) equals 2T(n minus 1) plus 1 \\implies O(2 raised to the power of n) Exponential Time Complexity Hinglish Concept: Compiler jab bhi recursion handle karta hai, toh woh memory me ek **Activation Stack** banta hai. Har new self minus call par pichle function ka state aur variables stack me save ho jate hain (Prologue) aur returning ke waqt nikalte jate hain (Epilogue). Tower of Hanoi me N disks ko move karne ke liye total moves exponential rate **2 raised to the power of n minus 1** se badhte hain, isiliye 3 disks ke liye total 7 moves lagenge!",
+    "start_ms": 476792,
+    "end_ms": 635672
+  }
+]

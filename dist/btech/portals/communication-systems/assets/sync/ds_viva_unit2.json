@@ -1,0 +1,146 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What does it mean to call a Linked List an \"Abstract Data Type\" (ADT)?",
+    "start_ms": 0,
+    "end_ms": 5568
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: An **Abstract Data Type (ADT)** is a conceptual definition of a data type that specifies its mathematical properties and operations (like insert, delete, search, isEmpty) without declaring the concrete underlying implementation. Calling a linked list an ADT means we focus on its functional interface—defining how nodes behave during insertions or queries—regardless of whether it is coded in C plus plus using classes over structs or simulated inside static arrays. Hinglish Concept: ADT ka matlab hai sirf operations aur functional specifications ko define karna, bina actual implementation details (code) par dhyan diye. Jaise car ka accelerator speed badhane ke liye hai (interface), par engine ke andar fuel combustion kaise ho raha hai wo user se hidden hai.",
+    "start_ms": 6568,
+    "end_ms": 60664
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Provide a comprehensive runtime complexity comparison between Arrays and Linked Lists.",
+    "start_ms": 62164,
+    "end_ms": 69076
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: The core runtime differences between the two sequential representations are: Random Access: Arrays take Big O(1) time using base index offsets. Linked Lists take Big O(N) because they must traverse nodes sequentially. Insert over Delete (Beginning): Linked Lists take Big O(1) time by updates of pointers. Arrays take Big O(N) because all elements must be shifted. Insert over Delete (End): Arrays take Big O(1) if size boundary is known. Linked Lists take Big O(N) (unless a tail pointer is maintained, which makes it Big O(1)). Memory Overhead: Arrays have zero pointer overhead. Linked lists consume additional memory per node for pointer references (4 or 8 bytes per link). Hinglish Concept: Array me direct index check kar sakte hain Big O(1), par linked list me starting (head) se scan karna padega Big O(N). Wahi doosri taraf, head par insert over delete karna linked list me pointers badal kar instantly Big O(1) ho jata hai, par array me baki saare elements ko aage minus piche shift (Big O(N)) karna padta hai.",
+    "start_ms": 70076,
+    "end_ms": 142724
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What is the difference between Static and Dynamic Memory allocation?",
+    "start_ms": 144224,
+    "end_ms": 149840
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Static Memory Allocation is completed at compile minus time before execution. Memory is allocated on the Stack segment (e.g. standard arrays). Its size is fixed, execution speed is fast, but it cannot adjust to fluctuating dynamic data requirements at runtime. Dynamic Memory Allocation is completed at runtime. Memory is requested on the Heap segment dynamically using commands (e.g., `new`, `malloc`). The size can grow or shrink dynamically, but it requires memory management overhead and careful deallocation. Hinglish Concept: Static allocation program chalne se pehle hi fix size ka card book kar leta hai stack par (jaise standard array). Dynamic allocation run minus time par heap memory area se need ke hisab se space leta hai (jaise pointers nodes creation).",
+    "start_ms": 150840,
+    "end_ms": 204408
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: How do C plus plus operators new over delete differ from C functions malloc() over free()?",
+    "start_ms": 205908,
+    "end_ms": 212988
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Type Safety: `new` is a type minus safe operator. It automatically returns a pointer of the correct type (e.g. `Node*`). `malloc` returns a raw `void*`, requiring explicit typecasting: `(Node*)malloc(...)`. Constructors over Destructors: `new` automatically invokes constructors to initialize objects over structures during instantiation. `delete` automatically calls destructors before releasing memory. `malloc` and `free` do not invoke constructors over destructors, only raw byte allocations. Syntax: `new` calculates byte width internally. `malloc` requires passing byte values using the `sizeof()` function: `malloc(sizeof(Node))`. Hinglish Concept: C plus plus me `new` and `delete` advance operators hain. Inhe data type batane par size khud calculate ho jata hai aur ye class structure variables ke *constructor* ko automatically call kar dete hain. Jabki C ke `malloc` and `free` purane functional approach hain jo constructor initialize nahi karte aur unsafe type cast seek karte hain.",
+    "start_ms": 213988,
+    "end_ms": 282460
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is a Memory Leak? How does it occur, and how do we prevent it in linked lists?",
+    "start_ms": 283960,
+    "end_ms": 290080
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: A Memory Leak occurs when dynamic memory is allocated on the Heap, but the program loses the pointer references to those blocks without deallocating them first. The operating system cannot reclaim this memory, causing RAM usage to escalate. In linked lists, memory leaks commonly happen if you delete a head node or intermediate node without freeing it: head equals head minus >next; over over Leak: old head node is still in heap, lost reference! To prevent this, use temporary tracking pointers to hold the reference, update the list path, and then explicitly free the block: Node* temp equals head; head equals head minus >next; delete temp; over over Prevents leak Hinglish Concept: Agar aapne heap memory book ki par delete call kiya bina pointer values overwrite kar di (jaise direct `head equals head minus >next`), to wo block memory me locked rahega aur references kho jaane se use koi doosra program use nahi kar payega. Isliye pehle temp pointer me address hold karo, fir delete karo.",
+    "start_ms": 291080,
+    "end_ms": 357824
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: What is a Dangling Pointer? Explain with a short C plus plus code snippet.",
+    "start_ms": 359324,
+    "end_ms": 365612
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: A Dangling Pointer is a pointer variable that continues to store the memory address of a heap block that has already been deallocated (freed). Accessing or dereferencing a dangling pointer leads to undefined behavior, memory corruption, or program crash: Node* ptr equals new Node(10); over over Allocated at address 0x24A1 delete ptr; over over Memory freed. ptr is now a DANGLING POINTER! cout << ptr minus >data; over over DANGEROUS! Accessing invalid address. ptr equals NULL; over over Prevention: reset pointer to NULL. Hinglish Concept: Kisi memory location ko free karne ke baad bhi agar hamara pointer usi address ko point karta rahe, to use dangling pointer kehte hain. Is problem se bachne ke liye deallocate karne ke baad turant pointer ko `NULL` set kiya jata hai.",
+    "start_ms": 366612,
+    "end_ms": 424692
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: Why is losing the reference of the \"head\" node catastrophic for a Linked List?",
+    "start_ms": 426192,
+    "end_ms": 432024
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: Unlike arrays, which are stored at a fixed base address with index math, linked list nodes are scattered across the Heap. The only entry point to locate and traverse these nodes is the **head pointer** variable. If the head pointer reference is lost or set to `NULL` without saving the chain path, the entire list chain becomes unreachable. The memory allocated for all nodes remains locked in heap space, resulting in a **severe memory leak**, and the program can no longer access or retrieve the stored data. Hinglish Concept: Kyunki linked list ke saare elements dynamic heap space par bikhre hote hain, isliye poore chain me enter hone ka ek hi door hai—head pointer. Agar head pointer miss ho jaye to poori list chain block ho jati hai aur heap memory leaked ho jati hai kyuki un bikhre nodes ke addresses ab kisi pointer ke paas nahi bache.",
+    "start_ms": 433024,
+    "end_ms": 486280
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: What is a Doubly Linked List (DLL)? Detail its node structure and size overhead.",
+    "start_ms": 487780,
+    "end_ms": 494812
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: A Doubly Linked List (DLL) is a bidirectional sequence of nodes. Each node contains three distinct fields: **data** (payload), **next** pointer (points to successor), and **prev** pointer (points to predecessor). The C plus plus struct definition is: struct DLLNode int data; DLLNode* prev; over over Points to previous node DLLNode* next; over over Points to next node ; DLL allows bidirectional traversal. However, it requires double the link minus pointer memory overhead per node compared to SLL (consuming 16 bytes for pointers on 64 minus bit systems instead of 8 bytes). Hinglish Concept: DLL bidirectional chain hai jisme har node ke paas agle (`next`) aur pichle (`prev`) dono nodes ka address card hota hai. Iska benefit ye hai ki hum backward traverse kar sakte hain, par link maintenance instructions complex ho jati hain aur links space double lagta hai.",
+    "start_ms": 495812,
+    "end_ms": 560204
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is a Circular Linked List (CLL)? How do you detect the loop end during traversal?",
+    "start_ms": 561704,
+    "end_ms": 568328
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: A Circular Linked List (CLL) is a list where the next pointer of the final (tail) node points back to the first (head) node rather than pointing to `NULL`. Since there is no `NULL` boundary, a standard SLL traversal condition like `while (temp ! equals NULL)` will cause an infinite loop. To detect the end, we save the `head` pointer address and terminate when the traversal pointer wraps around to point back to the head: Node* temp equals head; if (head ! equals NULL) do cout << temp minus >data << \" \"; temp equals temp minus >next; while (temp ! equals head); over over Traversal loop terminates when it wraps around to head Hinglish Concept: CLL me end pointer NULL nahi balki starting point head se connect ho jata hai. Loop end check karne ke liye hum check karte hain ki kya hum ghum kar wapas starting head address par to nahi aa gaye. Isme loop structure bypass karne ke liye `do minus while` loop best rehta hai.",
+    "start_ms": 569328,
+    "end_ms": 630648
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: Explain the pointer reassignments required to insert a node at a specific index position in SLL.",
+    "start_ms": 632148,
+    "end_ms": 639756
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: To insert a new node with data X at index pos inside a Singly Linked List: Instantiate the new node: Node* newNode equals new Node(X);. If pos equals 0, update new node next link: newNode minus >next equals head;, then update head: head equals newNode;. Otherwise, traverse list to find node at position (pos minus 1). Let this node be temp. Link the new node forward first: newNode minus >next equals temp minus >next;. Re minus route temp to point to the new node: temp minus >next equals newNode;. Warning: Step 4 must precede Step 5, otherwise the reference to the rest of the list is lost! Hinglish Concept: Kisi position index par data fit karne ke liye pehle uski pichli node (`pos minus 1`) par jump karte hain. Naye node ke link ko aage connect karte hain (`newNode minus >next equals temp minus >next`), fir pichle node ke pointer redirect kar dete hain (`temp minus >next equals newNode`). Sequence inverted nahi hona chahiye, warna links toot jayenge!",
+    "start_ms": 640756,
+    "end_ms": 713548
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: How do you reverse a Singly Linked List iteratively? Explain pointer roles.",
+    "start_ms": 715048,
+    "end_ms": 721192
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: Reversing a Singly Linked List iteratively requires three sliding pointers to update direction rules without losing links: curr: Points to the node currently being reversed. Starts at head. prev: Points to the node before `curr`. Acts as the new target of `curr minus >next`. Starts as NULL. next: Saves the address of the remaining list before reversing links. Starts as NULL. C plus plus Implementation Code: Node* prev equals NULL; Node* curr equals head; Node* next equals NULL; while (curr ! equals NULL) next equals curr minus >next; over over 1. Save next node address curr minus >next equals prev; over over 2. Reverse link direction prev equals curr; over over 3. Slide prev forward curr equals next; over over 4. Slide curr forward head equals prev; over over Reset head pointer Hinglish Concept: Node ke arrows ko reverse karne ke liye three helpers (`prev`, `curr`, `next`) chahiye. Hum pehle next element ka address save karte hain, fir current node ke arrows ko pichli node `prev` par turn kar dete hain. Aur loop chalakar tab tak aage sliding karte hain jab tak pointers tail cross na kar jaye.",
+    "start_ms": 722192,
+    "end_ms": 806984
+  },
+  {
+    "element_id": "q12",
+    "text": "Question 12: How do you divide a Singly Linked List into two equal halves?",
+    "start_ms": 808484,
+    "end_ms": 813332
+  },
+  {
+    "element_id": "a12",
+    "text": "Answer: To divide a Singly Linked List into two equal halves, we use the **Slow and Fast pointer strategy (Tortoise and Hare algorithm)**. We initialize `slow` at `head` and `fast` at `head minus >next`. In a loop, `slow` advances by 1 node (`slow equals slow minus >next`) while `fast` advances by 2 nodes (`fast equals fast minus >next minus >next`). When `fast` reaches the end of the list (NULL), `slow` will point exactly to the midpoint node. We then split the list by: Setting head of second half: head2 equals slow minus >next;. Breaking link of first half: slow minus >next equals NULL;. Head of first half remains head1 equals head;. Hinglish Concept: List split ke liye double minus speed pointer logic use karte hain. Ek pointer (hare) 2 steps jump leta hai aur doosra (tortoise) 1 step leta hai. Jab speed wala end par pahunchega to slow pointer exact half structure par khada hoga. Usi point se link tood dete hain.",
+    "start_ms": 814332,
+    "end_ms": 880140
+  }
+]

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5 Detailed - Information Theory & Coding</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#0f172a',
+                            border: '#334155',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+        }
+        /* Custom range styling */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #020617;
+            border-radius: 9999px;
+            height: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #06b6d4;
+            border-radius: 9999px;
+            height: 16px;
+            width: 16px;
+            box-shadow: 0 0 8px #06b6d4;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Subtle Background Network Grid overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-20 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- Navigation Breadcrumbs Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT V</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
+                    Unit V: Information Theory & Coding
+                </h1>
+            </div>
+            <!-- Quick Hub Links -->
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 text-[10px] font-mono-tech bg-slate-900 border border-slate-800 rounded-lg text-rose-400">UNIT 5 READY</span>
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout with Desktop sticky outline navigator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Column: Sticky Outline Navigator (Desktop Only) -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-8 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">ON-PAGE NAVIGATOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#intro-info" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 Meaning & Metric</a>
+                            <a href="#math-entropy" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Entropy Mathematics</a>
+                            <a href="#telemetry-scope" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Interactive Scope</a>
+                            <a href="#shannon-hartley" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Channel Capacity</a>
+                            <a href="#source-coding" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Huffman Algorithms</a>
+                            <a href="#channel-coding" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Error Control Coding</a>
+                            <a href="#syndrome-decoding" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">7.0 Syndrome Decoders</a>
+                        </nav>
+                    </div>
+
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Notice: Formula derivations render live using mathematical MathJax processing engines.
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Column: Extreme Academic Reads -->
+            <main class="lg:col-span-9 space-y-12">
+                
+                <!-- SECTION 1: MEANING AND MEASURE OF INFORMATION -->
+                <section id="intro-info" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 The Mathematical Measure of Information
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            In common language, we describe "information" as any news, fact, or general knowledge. However, in communication engineering, **Information Theory**—founded by Claude Shannon in his landmark 1948 paper—formalizes information as a strictly mathematical quantity tied directly to **Uncertainty** and **Probability**.
+                        </p>
+
+                        <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-4 text-xs leading-relaxed text-slate-300 font-mono-tech">
+                            <span class="text-cyan-400 font-bold block uppercase">1.1 Logarithmic Self-Information Formula</span>
+                            <p>
+                                The information content \(I(x_i)\) of a discrete message symbol \(x_i\) is inversely proportional to its probability of occurrence \(p_i\). 
+                                If an event is highly certain to occur, its receipt conveys virtually zero information. Conversely, if an event is highly unlikely, its occurrence carries massive surprise and information value:
+                                $$I(x_i) = \log_2\left(\frac{1}{p_i}\right) = -\log_2(p_i) \text{ bits}$$
+                            </p>
+                        </div>
+
+                        <!-- Mathematical Units Comparison -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs">
+                                <span class="text-cyan-400 font-bold block mb-1">BITS / SHANNONS</span>
+                                Calculated using base-2 logarithm:
+                                <div class="my-3 text-center text-sm font-bold text-white">
+                                    \(I(x_i) = \log_2\left(\frac{1}{p_i}\right)\)
+                                </div>
+                                Used universally in computer networks and digital data systems.
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs">
+                                <span class="text-purple-400 font-bold block mb-1">NATS (Natural Units)</span>
+                                Calculated using natural logarithm (base-\(e\)):
+                                <div class="my-3 text-center text-sm font-bold text-white">
+                                    \(I(x_i) = \ln\left(\frac{1}{p_i}\right)\)
+                                </div>
+                                Conversion:
+                                <div class="mt-1 text-center text-slate-400">\(1 \text{ nat} = 1.442 \text{ bits}\)</div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-xs">
+                                <span class="text-rose-400 font-bold block mb-1">HARTLEYS / DECITS</span>
+                                Calculated using base-10 logarithm:
+                                <div class="my-3 text-center text-sm font-bold text-white">
+                                    \(I(x_i) = \log_{10}\left(\frac{1}{p_i}\right)\)
+                                </div>
+                                Conversion:
+                                <div class="mt-1 text-center text-slate-400">\(1 \text{ Hartley} = 3.322 \text{ bits}\)</div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Uncertainty and the Sahara Snowfall ☀️❄️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Maan lo aapka ek dost subah uthkar aapse bolta hai: <strong class="text-white">"Yaar, aaj din mein dhoop (sun) niklegi!"</strong>. Is baat mein aapko koi hairani (surprise) hui? Bilkul nahi! Kyunki dhoop nikalna toh lagbhag pakka (probability \(p \approx 1\)) hai. Isliye is message mein aapke liye **Information lagbhag ZERO** hai.
+                                <br><br>
+                                Lekin agar wahi dost achanak aakar bole: <strong class="text-white">"Yaar, aaj Sahara Desert mein barfbaari (snowfall) ho rahi hai!"</strong>. Ab aap hairan ho jayenge! Kyunki is event ke hone ki probability bohot kam hai (\(p \approx 0\)). Is message mein surprise value (Uncertainty) bohot zyada hai, isliye isme **Information bohot HIGH** hai.
+                                <br><br>
+                                Communication engineering mein hum kahte hain: <strong class="text-cyan-400">Information is directly proportional to Surprise/Uncertainty</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: ENTROPY AND ITS LIMITS -->
+                <section id="math-entropy" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Entropy & Average Information of a Source
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            A single message symbol has individual self-information. A source typically produces a stream of symbols with varying probabilities. To find the average information produced by the source per symbol, we calculate the mathematical expectation—called **Entropy** \(H(X)\).
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-sm">Entropy Formula Derivation</span>
+                            <p>
+                                Let a discrete memoryless source \(X\) produce \(M\) independent symbols \(\{x_1, x_2, \dots, x_M\}\) with probabilities \(\{p_1, p_2, \dots, p_M\}\). The average information is the weighted sum of individual self-informations:
+                                $$H(X) = E[I(x_i)] = \sum_{i=1}^{M} p_i I(x_i)$$
+                                $$H(X) = -\sum_{i=1}^{M} p_i \log_2(p_i) \text{ bits/symbol}$$
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs text-slate-400">
+                            <span class="text-emerald-400 font-bold block uppercase text-sm">Proof: Maximum Entropy occurs when symbols are equiprobable</span>
+                            <p>
+                                **Theorem:** The entropy of an \(M\)-symbol source is maximized when all symbols occur with equal probability: \(p_1 = p_2 = \dots = p_M = \frac{1}{M}\).
+                            </p>
+                            <p>
+                                Let's substitute equal probabilities into the entropy equation:
+                                $$H_{\max}(X) = -\sum_{i=1}^{M} \frac{1}{M} \log_2\left(\frac{1}{M}\right) = -M \left[\frac{1}{M} \left(-\log_2(M)\right)\right] = \log_2(M) \text{ bits/symbol}$$
+                            </p>
+                            <p>
+                                For any other skewed probability distribution, the average uncertainty decreases, resulting in: \(0 \le H(X) \le \log_2(M)\).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: INTERACTIVE TELEMETRY & CALCULATORS SCOPE -->
+                <section id="telemetry-scope" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Interactive Entropy & Channel Capacity Simulator
+                    </h2>
+                    <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden flex flex-col">
+                        
+                        <!-- Panel header -->
+                        <div class="bg-slate-900/90 border-b border-slate-800 px-6 py-4">
+                            <h3 class="text-sm font-bold text-white font-mono-tech flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                                REAL-TIME INFORMATION SOLVER CONSOLE
+                            </h3>
+                            <p class="text-[10px] text-slate-500 font-mono-tech mt-0.5">Vary source probabilities and channel variables to compute entropy and Shannon-Hartley capacity instantly.</p>
+                        </div>
+
+                        <!-- Main Simulator Split-Pane -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 bg-[#020617] divide-y md:divide-y-0 md:divide-x divide-slate-800/80">
+                            
+                            <!-- Part A: Dynamic Entropy Evaluator -->
+                            <div class="p-6 space-y-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[10px] font-mono-tech font-bold text-cyan-400 uppercase tracking-wider">A. Source Entropy Solver</span>
+                                    <span class="text-[9px] font-mono-tech text-slate-500">M = 3 Symbols</span>
+                                </div>
+
+                                <!-- Probability Controls -->
+                                <div class="space-y-4">
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between font-mono-tech text-[10px]">
+                                            <span class="text-slate-400">Probability p1 (Symbol x1)</span>
+                                            <span class="text-cyan-400 font-bold" id="lblP1">0.33</span>
+                                        </div>
+                                        <input id="sliderP1" type="range" min="0" max="100" value="33" class="w-full appearance-none">
+                                    </div>
+
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between font-mono-tech text-[10px]">
+                                            <span class="text-slate-400">Probability p2 (Symbol x2)</span>
+                                            <span class="text-purple-400 font-bold" id="lblP2">0.33</span>
+                                        </div>
+                                        <input id="sliderP2" type="range" min="0" max="100" value="33" class="w-full appearance-none">
+                                    </div>
+
+                                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-900 font-mono-tech text-[10px] text-slate-400 space-y-1">
+                                        <div class="flex justify-between">
+                                            <span>Symbol x3 Probability (p3 = 1 - p1 - p2):</span>
+                                            <span id="lblP3" class="text-emerald-400 font-bold">0.34</span>
+                                        </div>
+                                        <div class="text-[9px] text-rose-400/80 hidden" id="sumError">Warning: Sum of p1 + p2 must not exceed 1.0!</div>
+                                    </div>
+                                </div>
+
+                                <!-- Live Entropy Output display meter -->
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech space-y-2">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-slate-500">Calculated Entropy H(X):</span>
+                                        <span id="outH" class="text-cyan-400 font-bold">1.58 bits/symbol</span>
+                                    </div>
+                                    <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
+                                        <div id="barH" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full transition-all" style="width: 100%;"></div>
+                                    </div>
+                                    <div class="flex justify-between text-[9px] text-slate-600">
+                                        <span>Min: 0.0</span>
+                                        <span>Max (Uniform): log2(3) = 1.585</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Part B: Shannon-Hartley Capacity Evaluator -->
+                            <div class="p-6 space-y-6 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-[10px] font-mono-tech font-bold text-cyan-400 uppercase tracking-wider">B. Shannon-Hartley Channel capacity</span>
+                                        <span class="text-[9px] font-mono-tech text-slate-500">Noisy Channel limits</span>
+                                    </div>
+
+                                    <!-- Sliders -->
+                                    <div class="space-y-4">
+                                        <div class="space-y-1">
+                                            <div class="flex justify-between font-mono-tech text-[10px]">
+                                                <span class="text-slate-400">CHANNEL BANDWIDTH (B)</span>
+                                                <span class="text-cyan-400 font-bold" id="lblB">4.0 kHz</span>
+                                            </div>
+                                            <input id="sliderB" type="range" min="1" max="20" value="4" class="w-full appearance-none">
+                                        </div>
+
+                                        <div class="space-y-1">
+                                            <div class="flex justify-between font-mono-tech text-[10px]">
+                                                <span class="text-slate-400">SIGNAL-TO-NOISE RATIO (S/N in dB)</span>
+                                                <span class="text-purple-400 font-bold" id="lblSNRdB">30 dB</span>
+                                            </div>
+                                            <input id="sliderSNRdB" type="range" min="0" max="40" value="30" class="w-full appearance-none">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Calculated Capacity display -->
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech space-y-2 mt-4">
+                                    <div class="flex justify-between text-[10px] text-slate-500 border-b border-slate-900 pb-1.5 uppercase font-bold">
+                                        <span>CAPACITY PARAMETER</span>
+                                        <span>VALUE</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-slate-400">Absolute Power Ratio (S/N):</span>
+                                        <span id="outSNRRatio" class="text-purple-400 font-bold">1000.0</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs border-t border-slate-900/60 pt-1.5">
+                                        <span class="text-slate-300">Channel Capacity (C):</span>
+                                        <span id="outC" class="text-emerald-400 font-bold text-sm">39.9 kbps</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: SHANNON-HARTLEY CHANNEL CAPACITY -->
+                <section id="shannon-hartley" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 The Shannon-Hartley Theorem & Spectral Efficiency Limits
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Before Claude Shannon published his work in 1948, communications engineers believed that transmitting data faster over a noisy channel inevitably meant accepting a higher rate of bit errors. 
+                            Shannon proved mathematically that this assumption was wrong. He showed that as long as the transmission bit rate is below a certain maximum limit—the **Channel Capacity** \(C\)—it is theoretically possible to transmit data with virtually zero errors, using appropriate error correction coding.
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase text-sm">The Shannon-Hartley Equation</span>
+                            <p>
+                                The maximum error-free transmission capacity \(C\) of a channel of bandwidth \(B\) Hz, corrupted by Additive White Gaussian Noise (AWGN) of average power \(N\) with signal power \(S\), is given by:
+                                $$C = B \log_2\left(1 + \frac{S}{N}\right) \text{ bits/second}$$
+                            </p>
+                        </div>
+
+                        <!-- Danger Trap Box -->
+                        <div class="bg-rose-950/40 border border-rose-800/60 rounded-2xl p-6 flex flex-col md:flex-row items-start gap-4">
+                            <span class="p-3 rounded-xl bg-rose-500/10 text-rose-400 font-bold text-xl select-none">&#9888;</span>
+                            <div class="space-y-2">
+                                <h4 class="font-bold text-rose-300 font-mono-tech text-xs uppercase">CRITICAL EXAMINATION PITFALL: The SNR decibel Trap</h4>
+                                <p class="text-xs text-rose-200/80 leading-relaxed">
+                                    The most common mistake students make in exam numericals is plugging the decibel value directly into Shannon's formula (e.g., writing \(C = B \log_2(1+30)\) when the question states "SNR of 30 dB"). 
+                                    <br><br>
+                                    You **must** convert the decibel value to its absolute power ratio first:
+                                    $$SNR_{\text{dB}} = 10 \log_{10}\left(\frac{S}{N}\right) \implies \frac{S}{N} = 10^{\frac{SNR_{\text{dB}}}{10}}$$
+                                    For a 30 dB SNR: \(\frac{S}{N} = 10^{\frac{30}{10}} = 10^3 = 1000\). The correct calculation is: \(C = B \log_2(1+1000)\).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: SOURCE CODING THEOREMS AND HUFFMAN CODING -->
+                <section id="source-coding" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Source Coding: Huffman & Shannon-Fano Algorithms
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            **Source Coding** is performed at the transmitter to reduce data redundancy, compressing the source output to use the minimum number of binary bits possible. The efficiency of a source code is measured by comparing the average code length to the source entropy.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2 text-xs font-mono-tech text-slate-400">
+                                <span class="text-cyan-400 font-bold block">Average Code Length (\(L\)):</span>
+                                Let symbol \(x_i\) have probability \(p_i\) and be encoded using a binary code of length \(l_i\) bits. The average length is:
+                                $$L = \sum_{i=1}^{M} p_i l_i \text{ bits/symbol}$$
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2 text-xs font-mono-tech text-slate-400">
+                                <span class="text-purple-400 font-bold block">Source Coding Efficiency (\(\eta\)):</span>
+                                Code efficiency is the ratio of minimum theoretical bit rate (Entropy) to the actual average bit rate:
+                                $$\eta = \frac{H(X)}{L} \times 100\%$$
+                                A code is **highly efficient** as \(\eta\) approaches 100%.
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white font-mono-tech">The Huffman Coding Algorithm Guidelines</h3>
+                            <p>To construct a variable-length, minimum-redundancy prefix code, follow these steps:</p>
+                            <ol class="list-decimal list-inside space-y-2 pl-2 text-xs text-slate-400">
+                                <li><strong class="text-white">Sort:</strong> Arrange all source symbols in descending order of their probabilities.</li>
+                                <li><strong class="text-white">Combine:</strong> Merge the two lowest probabilities into a single auxiliary node, summing their probabilities.</li>
+                                <li><strong class="text-white">Repeat:</strong> Sort the new list again, repeating the merge step until only a single root node of probability 1.0 remains.</li>
+                                <li><strong class="text-white">Assign:</strong> Trace backward from the root to each symbol leaf. Assign a binary '0' to one branch and '1' to the other at each split. Read the path from root to leaf to find the final codeword.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-emerald-500 bg-emerald-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-emerald-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-emerald-300 font-mono-tech font-bold">WhatsApp Slangs & Short Codes 📱💬</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Huffman coding bilkul aapke WhatsApp chatting slangs ki tarah kaam karta hai! 
+                                <br><br>
+                                Socho chat karte waqt aap jo words sabse zyada use karte ho (jaise "Oh My God", "By The Way", "Laugh Out Loud"), kya unhe aap poora type karte ho? Nahi! Aap unke liye short codes use karte ho: <strong class="text-white">"OMG"</strong>, <strong class="text-white">"BTW"</strong>, ya <strong class="text-white">"LOL"</strong>. 
+                                <br><br>
+                                Lekin jo word saal mein ek hi baar bolna ho (jaise "Electroencephalography"), uske liye aap koi short code nahi banate, use poora likhte ho.
+                                <br><br>
+                                Huffman coding yahi rules follow karta hai: <strong class="text-cyan-400">High-probability symbols ko chote binary codes</strong> diye jaate hain, aur <strong class="text-cyan-400">low-probability symbols ko lambey codes</strong>. Is simple logic se files compress ho jati hain aur data transfer bandwidth bohot bachti hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: CHANNEL CODING AND ERROR CONTROL -->
+                <section id="channel-coding" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Channel Coding: Systematic Linear Block Codes (LBC)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Unlike source coding (which removes redundancy), **Channel Coding** systematically *adds* redundant parity bits to the information stream. These extra bits help the receiver detect and correct errors caused by noise and interference during transmission over the channel.
+                        </p>
+
+                        <!-- System Block Diagram SVG Representation -->
+                        <div class="bg-slate-950/80 p-6 rounded-xl border border-slate-900">
+                            <p class="text-[10px] font-mono-tech text-cyan-400 text-center uppercase tracking-widest mb-4">COMPLETE HARDWARE DATA PIPELINE</p>
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center text-center font-mono-tech text-xs">
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <span class="font-bold text-white block mb-1">INFO SOURCE</span>
+                                </div>
+                                <div class="text-cyan-400 text-lg hidden md:block">&rarr;</div>
+                                <div class="p-3 bg-cyan-950/40 border border-cyan-800/80 rounded-lg">
+                                    <span class="font-bold text-cyan-400 block mb-1">SOURCE ENCODER</span>
+                                    <span class="text-[9px] text-slate-500">Removes Redundancy (Compresses)</span>
+                                </div>
+                                <div class="text-cyan-400 text-lg hidden md:block">&rarr;</div>
+                                <div class="p-3 bg-purple-950/40 border border-purple-800/80 rounded-lg">
+                                    <span class="font-bold text-purple-400 block mb-1">CHANNEL ENCODER</span>
+                                    <span class="text-[9px] text-slate-500">Adds Redundancy (Protects)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Systematic LBC Formulation -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white font-mono-tech">The Generator Matrix \(G\) & Systematic Codes</h3>
+                            <p>
+                                In an \((n, k)\) linear block code, \(k\) is the number of information bits, and \(n\) is the total length of the transmitted codeword. The number of parity bits added is \(q = n - k\).
+                                In a **Systematic Code**, the codeword consists of the unmodified message bits followed directly by the parity bits:
+                                $$C = [M | P]$$
+                            </p>
+                            
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                                <span class="text-cyan-400 font-bold block uppercase text-xs">The Systematic Generator Matrix [G]</span>
+                                <p>
+                                    Codewords are generated by multiplying the message vector \(M\) (size \(1 \times k\)) by the Generator Matrix \(G\) (size \(k \times n\)):
+                                    $$C = M \cdot G$$
+                                    For a systematic code, the generator matrix \(G\) is structured as:
+                                    $$G = [I_k \mid P]$$
+                                    Where \(I_k\) is a \(k \times k\) Identity Matrix (which copies the message bits directly) and \(P\) is a \(k \times (n-k)\) Parity Generator Matrix.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4 font-mono-tech text-xs text-slate-400">
+                                <span class="text-purple-400 font-bold block uppercase text-xs">The Systematic Parity Check Matrix [H]</span>
+                                <p>
+                                    To verify the integrity of the received vector at the receiver, we use the Parity Check Matrix \(H\) (size \((n-k) \times n\)), structured systematically as:
+                                    $$H = [P^T \mid I_{n-k}]$$
+                                    Where \(P^T\) is the transpose of the parity submatrix, and \(I_{n-k}\) is an \((n-k) \times (n-k)\) Identity Matrix.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: SYNDROME DECODING AND ERROR LIMITS -->
+                <section id="syndrome-decoding" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        7.0 Syndrome Decoding & Error Control Capacity Limits
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Let \(R\) be the received vector at the demodulator. Due to channel noise, the received vector may contain errors: \(R = C \oplus E\), where \(E\) is the binary error vector. 
+                            To check for and correct errors, the receiver calculates the **Syndrome Vector** \(S\) (size \(1 \times (n-k)\)).
+                        </p>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3 font-mono-tech text-xs text-slate-400">
+                            <span class="text-cyan-400 font-bold block uppercase">Syndrome Calculation Proof</span>
+                            <p>
+                                The syndrome vector is calculated by multiplying the received vector \(R\) by the transpose of the Parity Check Matrix \(H^T\):
+                                $$S = R \cdot H^T$$
+                                Since \(R = C \oplus E\), we can substitute:
+                                $$S = (C \oplus E) H^T = C H^T \oplus E H^T$$
+                                Since \(C\) is a valid codeword, it always satisfies \(C H^T = 0\) (modulo-2). This simplifies the syndrome to:
+                                $$S = E \cdot H^T$$
+                                **Conclusion:** The syndrome \(S\) depends strictly on the error vector \(E\), not the transmitted message itself. If \(S = 0\), the received vector is a valid codeword (no detectable errors). If \(S \ne 0\), errors are present.
+                            </p>
+                        </div>
+
+                        <!-- Syndrome Decoder SVG Schematic diagram -->
+                        <div class="bg-slate-950/80 p-6 rounded-xl border border-slate-900 space-y-4">
+                            <p class="text-[10px] font-mono-tech text-cyan-400 text-center uppercase tracking-widest">ERROR CORRECTION PATH: SYNDROME DECODER</p>
+                            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center text-center font-mono-tech text-xs">
+                                <div class="p-3 bg-slate-900 border border-slate-800 rounded-lg">
+                                    <span class="font-bold text-white block mb-1">RECEIVED R</span>
+                                </div>
+                                <div class="text-cyan-400 text-lg hidden md:block">&rarr;</div>
+                                <div class="p-3 bg-cyan-950/40 border border-cyan-800/80 rounded-lg">
+                                    <span class="font-bold text-cyan-400 block mb-1">SYNDROME SOLVER</span>
+                                    <span class="text-[9px] text-slate-500">Computes \(S = R \cdot H^T\)</span>
+                                </div>
+                                <div class="text-cyan-400 text-lg hidden md:block">&rarr;</div>
+                                <div class="p-3 bg-purple-950/40 border border-purple-800/80 rounded-lg">
+                                    <span class="font-bold text-purple-400 block mb-1">LOOKUP TABLE</span>
+                                    <span class="text-[9px] text-slate-500">Maps \(S\) to error pattern \(E\)</span>
+                                </div>
+                            </div>
+                            <p class="text-center text-xs text-slate-500 pt-2 font-mono-tech">Corrected Codeword: \(C = R \oplus E\)</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-white font-mono-tech">Error Detection & Correction Bounds</h3>
+                            <p>The ability of a block code to detect or correct errors depends strictly on its **Minimum Hamming Distance** (\(d_{\min}\)):</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech text-slate-400">
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                    <span class="text-cyan-400 font-bold block mb-2">I. ERROR DETECTION CAPABILITY</span>
+                                    To detect up to \(s\) errors in a transmitted codeword, the minimum distance must satisfy:
+                                    <div class="my-3 text-center text-sm font-bold text-white">
+                                        \(d_{\min} \ge s + 1\)
+                                    </div>
+                                    This ensures no error pattern of \(s\) or fewer bits can convert one valid codeword into another.
+                                </div>
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900">
+                                    <span class="text-purple-400 font-bold block mb-2">II. ERROR CORRECTION CAPABILITY</span>
+                                    To correct up to \(t\) random bit errors in a codeword, the minimum distance must satisfy:
+                                    <div class="my-3 text-center text-sm font-bold text-white">
+                                        \(d_{\min} \ge 2t + 1\)
+                                    </div>
+                                    This ensures the received vector remains closest to the correct transmitted codeword.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-purple-500 bg-purple-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-purple-300 font-mono-tech font-bold">Bubble-wrap & Delicate Glass Transport 📦🍷</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Maan lo aapko ek <strong class="text-white">kaanch ka keemti gilaas (Fragile Data bits)</strong> truck se Indore se Bhopal bhejna hai. Rasta bohot kharab hai aur gaddhe (Noisy Channel) bohot hain. 
+                                <br><br>
+                                Agar aap gilaas ko bina kisi security ke khula bhejenge, toh raste ke jhatkon se woh toot (errors) jayega. Isse bachne ke liye aap gilaas ke upar dher saari <strong class="text-white">Bubble-wrap lapet dete ho (Channel Coding parity bits)</strong>. 
+                                <br><br>
+                                Parity bits lagane se package thoda heavy zaroor ho jata hai (data speed drops), par raste mein agar jhatke lagenge toh bubble wrap damage absorbing shield ban jayega, aur gilaas safely destination par sahi-salamat (no errors) pahunch jayega. Parity check matrix ka kaam receiver end par isi bubble-wrap ko utaar kar check karna hai ki kaanch sahi hai ya nahi.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Sticky Bottom Bar -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 5 DETAILED STUDY ENGINE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:text-cyan-400 transition-colors">&larr; BACK TO HUB</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Telemetry and simulator script hooks -->
+    <script>
+        // Default telemetry values
+        let p1 = 0.33;
+        let p2 = 0.33;
+        let bVal = 4.0;       // Bandwidth in kHz
+        let snrdBVal = 30.0;  // SNR in dB
+
+        // UI Selectors
+        const sliderP1 = document.getElementById('sliderP1');
+        const sliderP2 = document.getElementById('sliderP2');
+        const sliderB = document.getElementById('sliderB');
+        const sliderSNRdB = document.getElementById('sliderSNRdB');
+
+        const lblP1 = document.getElementById('lblP1');
+        const lblP2 = document.getElementById('lblP2');
+        const lblP3 = document.getElementById('lblP3');
+        const lblB = document.getElementById('lblB');
+        const lblSNRdB = document.getElementById('lblSNRdB');
+        const sumError = document.getElementById('sumError');
+
+        const outH = document.getElementById('outH');
+        const barH = document.getElementById('barH');
+        const outSNRRatio = document.getElementById('outSNRRatio');
+        const outC = document.getElementById('outC');
+
+        // Entropy Solver Logic
+        function solveEntropy() {
+            let valP1 = parseInt(sliderP1.value) / 100;
+            let valP2 = parseInt(sliderP2.value) / 100;
+            
+            // Check boundary constraint
+            if (valP1 + valP2 > 1.0) {
+                sumError.classList.remove('hidden');
+                // Auto normalize p2 to match remaining margin
+                valP2 = 1.0 - valP1;
+                sliderP2.value = Math.round(valP2 * 100);
+            } else {
+                sumError.classList.add('hidden');
+            }
+
+            let valP3 = 1.0 - valP1 - valP2;
+            
+            lblP1.textContent = valP1.toFixed(2);
+            lblP2.textContent = valP2.toFixed(2);
+            lblP3.textContent = valP3.toFixed(2);
+
+            // Compute Entropy: H(X) = -sum p_i log2(p_i)
+            let H = 0;
+            [valP1, valP2, valP3].forEach(p => {
+                if (p > 0) {
+                    H += -p * Math.log2(p);
+                }
+            });
+
+            // Display on screen
+            outH.textContent = H.toFixed(3) + " bits/symbol";
+            
+            // Percentage of max entropy log2(3) = 1.585
+            let percentH = (H / 1.585) * 100;
+            barH.style.width = percentH + "%";
+        }
+
+        // Shannon-Hartley Capacity Logic
+        function solveChannelCapacity() {
+            let bHz = parseFloat(sliderB.value) * 1000; // convert kHz to Hz
+            let snrdB = parseFloat(sliderSNRdB.value);
+
+            lblB.textContent = sliderB.value + ".0 kHz";
+            lblSNRdB.textContent = snrdB + " dB";
+
+            // Convert SNR dB to absolute power ratio: S/N = 10^(dB/10)
+            let snrRatio = Math.pow(10, snrdB / 10);
+            outSNRRatio.textContent = snrRatio.toFixed(1);
+
+            // Calculate Capacity C = B * log2(1 + S/N)
+            let C = bHz * Math.log2(1 + snrRatio); // bits/sec
+            
+            if (C >= 1000) {
+                outC.textContent = (C / 1000).toFixed(1) + " kbps";
+            } else {
+                outC.textContent = C.toFixed(0) + " bps";
+            }
+        }
+
+        // Connect slider inputs to active solvers
+        sliderP1.addEventListener('input', solveEntropy);
+        sliderP2.addEventListener('input', solveEntropy);
+        sliderB.addEventListener('input', solveChannelCapacity);
+        sliderSNRdB.addEventListener('input', solveChannelCapacity);
+
+        // Run solvers on initialization
+        window.onload = function() {
+            solveEntropy();
+            solveChannelCapacity();
+        };
+    </script>
+</body>
+</html>

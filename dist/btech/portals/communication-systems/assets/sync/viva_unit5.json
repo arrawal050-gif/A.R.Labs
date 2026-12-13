@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: How do you define self minus information mathematically? What is its relationship with event probability?",
+    "start_ms": 0,
+    "end_ms": 7320
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: The information content I(x i) of a discrete message x i is inversely proportional to its probability of occurrence p(x i) . It is defined mathematically using a logarithmic base of 2 (unit: bits): I(x i) equals \\log 2 less than or equal to ft(1 over p(x i)\\right) equals minus \\log 2 p(x i) Key Properties: If p(x i) equals 1 (certain event), I(x i) equals 0 bits. No new information is gained. If p(x i) equals 0 (impossible event), I(x i) \\to in fty bits. Maximum uncertainty or \"surprise\" occurs. If two events are independent, their joint information is the sum of their individual self minus informations: I(x i y j) equals I(x i) plus I(y j) . Hinglish Concept: Information content seedhe minus seedhe \"surprise element\" par depend karta hai. Agar koi kaam hamesha hota hai (probability equals 1), jaise \"kal subah suraj ugayega\", toh usse koi nayi baat pata nahi chalti (information equals 0). Lekin agar koi aisi cheez ho jaye jiske chance bohot kam the (low probability), jaise \"Indore mein baraf giri\", toh iski information content bohot high hogi kyunki surprise element maximum hai!",
+    "start_ms": 8320,
+    "end_ms": 102208
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is Entropy? Under what condition is it maximized?",
+    "start_ms": 103708,
+    "end_ms": 108796
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: Entropy H(X) is the mathematical expectation (average value) of the self minus information of all symbols emitted by a discrete memoryless source X : H(X) equals E [ I(x i) ] equals minus \\sum i equals 1 raised to the power of M p i \\log 2 p i bits over symbol Maximized Condition: Entropy is maximized when all M symbols are **equiprobable** (i.e., p i equals 1 over M for all i ). Under this condition, the maximum entropy is: H \\max equals \\log 2 M bits over symbol For a binary source ( M equals 2 ), H \\max equals \\log 2(2) equals 1 bit over symbol when p 1 equals p 2 equals 0.5 . Hinglish Concept: Entropy kisi source ki **average uncertainty** hoti hai. Agar humein pehle se hi pata hai ki kaunsa symbol aane wala hai, toh entropy zero hogi. Sabse zyada suspense tab hota hai jab saare symbols ke aane ke chances ekdum barabar hain (p equals 1 over M), isiliye tab source ki average entropy maximum (H \\max equals \\log 2 M) hoti hai.",
+    "start_ms": 109796,
+    "end_ms": 188372
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Define Information Rate ( R ). How is it related to average symbol transmission speed ( r )?",
+    "start_ms": 189872,
+    "end_ms": 197336
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: The **Information Rate ( R )** represents the average amount of information transmitted per unit time (seconds). It is calculated as the product of the average symbol transmission rate ( r , in symbols over sec) and the source entropy ( H , in bits over symbol): R equals r times H bits over second (bps) Physical Significance: Even if a transmitter sends symbols very fast (large r ), the actual information rate R will be low if the symbols carry highly repetitive or redundant data (resulting in low H ). Hinglish Concept: Agar aap ek phone call par bohot tezi se baat kar rahe ho (symbol speed r is high), par aap sirf a minus b minus c minus a minus b minus c hi repeat kar rahe ho, toh aapki baaton ka average message weight (entropy H ) zero ke barabar hoga. Information Rate R tabhi badhega jab aapki baat karne ki speed to tezi ho hi, sath hi har word naya aur unpredictably content minus heavy ho!",
+    "start_ms": 198336,
+    "end_ms": 261312
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: State the Shannon minus Hartley Theorem. Explain the trade minus off between Bandwidth and SNR.",
+    "start_ms": 262812,
+    "end_ms": 270924
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: The **Shannon minus Hartley Theorem** defines the maximum theoretical error minus free data transmission rate (Channel Capacity, C ) over a continuous channel of bandwidth B (Hz) in the presence of additive white Gaussian noise (AWGN) of signal power S and noise power N : C equals B \\log 2 less than or equal to ft(1 plus S over N\\right) bits over second The Bandwidth minus SNR Trade minus off: To maintain a constant channel capacity C , you can swap bandwidth for Signal minus to minus Noise Ratio (SNR): You can transmit data over a narrower bandwidth ( B ) if you increase the signal transmission power to achieve a high SNR. Conversely, you can use low transmission power (low SNR) if you spread the signal over a wider bandwidth ( B ), a technique widely leveraged in spread minus spectrum communication (e.g., CDMA, GPS). Hinglish Concept: Shannon's capacity formula ye batata hai ki kisi bhi noisy channel se maximum kitne speed par bina error ke data bheja ja sakta hai. Isme Bandwidth ( B ) aur S over N (Signal Power to Noise ratio) ka trade minus off hota hai. Agar aapke paas signal power kam hai, toh aap bade bandwidth wali broad signal space use kar lo data bhejney ke liye (CDMA over GPS technique). Aur agar bandwidth kam hai, toh high signal power dalke high SNR ke help se data bhej do!",
+    "start_ms": 271924,
+    "end_ms": 368692
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is the Shannon Limit for a channel with infinite bandwidth? Prove its value.",
+    "start_ms": 370192,
+    "end_ms": 376624
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: It is a common misconception that increasing bandwidth to infinity ( B \\to in fty ) yields infinite channel capacity. According to the Shannon minus Hartley theorem, as B increases, the thermal noise power N equals N 0 B also increases. This establishes a strict physical upper bound known as the **Shannon Limit**: Let's derive this limit using the mathematical identity \\lim x \\to 0 (1 plus x) raised to the power of 1 over x equals e : C equals B \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) Multiply and divide the exponent by S over N 0 B : C equals B times S over N 0 B \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) raised to the power of N 0 B over S equals S over N 0 \\log 2 less than or equal to ft( 1 plus S over N 0 B \\right) raised to the power of N 0 B over S Taking the limit as B \\to in fty , the term S over N 0 B \\to 0 . Therefore: \\lim B \\to in fty C equals S over N 0 \\log 2(e) is approximately 1.44 S over N 0 This proves that the maximum capacity of a channel with infinite bandwidth is strictly capped at ** 1.44 S over N 0 ** bps. Hinglish Concept: Kuch log sochte hain ki bandwidth infinite karne se channel capacity bhi infinite ho jayegi. Par aisa nahi hota! Bandwidth badhane se, raste mein noise power ( N equals N 0 B ) bhi badhti jati hai. Isiliye channel capacity infinite hone ke bajaye ek strict limit par aakar freeze ho jati hai, jise **Shannon Limit** kehte hain aur iski mathematical boundary 1.44 S over N 0 hoti hai.",
+    "start_ms": 377624,
+    "end_ms": 502856
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How do the objectives of Source Coding differ from Channel Coding?",
+    "start_ms": 504356,
+    "end_ms": 509276
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Source coding and Channel coding operate with opposing, complementary objectives within the transmitter pipeline: Source Coding (Goal: Compression): Removes redundant, repetitive data bits from the source to compress the payload. This reduces overall bit rates and saves transmission bandwidth. Key Algorithms: Huffman Coding, Shannon minus Fano, Lempel minus Ziv. Channel Coding (Goal: Error Control): Systematically injects structured, redundant parity bits into the compressed data block. This allows the receiver to detect and correct transmission errors caused by channel noise. Key Algorithms: Linear Block Codes (LBC), Cyclic Codes, Convolutional Codes. Hinglish Concept: • Source Coding (WinRAR zip): Iska kaam hai fuzool space bachana. Yeh data se saare repeated bits nikal kar use tight compress kar deta hai taaki kam bandwidth lage. • Channel Coding (Bubble Wrap): Compressed data noise se jaldi tut sakta hai (corrupt ho sakta hai). Isliye raste mein protection ke liye hum iske upar systematically extra bits lapet dete hain (like wrapping glass with bubble wrap) taaki raste me humare data bits safe rahein aur damage detect ho sake.",
+    "start_ms": 510276,
+    "end_ms": 587364
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: Why is Huffman Coding called a variable minus length prefix code? Why is this property important?",
+    "start_ms": 588864,
+    "end_ms": 596664
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: 1. Variable minus Length: Huffman coding assigns shorter binary codewords to highly probable symbols, and longer codewords to rare symbols. This optimizes compression by minimizing the average codeword length ( L equals \\sum p i l i ). 2. Prefix Property: A code is called a prefix code if **no codeword is a prefix of another valid codeword**. For example, if '01' is a valid codeword, no other codeword in the set can start with '01' (such as '011' or '010'). 3. Importance (Instantaneous Decoding): The prefix property guarantees that the coded bitstream is **uniquely and instantaneously decodable**. The receiver can decode incoming serial bits on the fly without waiting for the entire block or needing extra comma spacer bits between words. Hinglish Concept: Huffman code ko variable minus length isliye bolte hain kyunki jo symbol baar minus baar aata hai (high probability), use hum chota code dete hain, aur jo kabhi minus kabhi aata hai, use bada code. Ise **Prefix Code** isliye kehte hain taaki decoding ke waqt koi confusion na ho. Agar '0' ek symbol ka code hai, toh kisi aur code ki shuruaat '0' se nahi ho sakti (like '01'). Isse receiver binā kisi delay ya gap ke serial stream se directly symbols instantaneously pehchan leta hai!",
+    "start_ms": 597664,
+    "end_ms": 685696
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: What is a systematic Linear Block Code? Explain the structure of its Generator and Parity Check matrices.",
+    "start_ms": 687196,
+    "end_ms": 695044
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: A block code is **systematic** if the generated n minus bit codeword can be partitioned into two distinct segments: the unchanged k minus bit message segment followed directly by the (n minus k) parity check bits: C equals [ M \\mid P ] . To implement this systematically, the Generator ( G ) and Parity Check ( H ) matrices must be structured as follows: Systematic Generator Matrix G (dimension k times n ): Used to encode message M into codeword C equals M times G . Structured as an identity matrix ( I k ) appended with parity submatrix ( P ): G equals [ I k \\mid P ] Systematic Parity Check Matrix H (dimension (n minus k) times n ): Used by the receiver to verify the received vector. Structured as the transpose of the parity submatrix ( P raised to the power of T ) appended with an identity matrix of size (n minus k) : H equals [ P raised to the power of T \\mid I n minus k ] Hinglish Concept: Systematic block code ka matlab hai data bilkul saaf dikhe—pehle k minus bits message hoga, uske baad parity protection bits. Is setup ke liye Generator matrix me pehle Identity matrix ( I k ) lagakar parity submatrix P chipkate hain: G equals [ I \\mid P ] . Parity check matrix H mein iska transposition P raised to the power of T pehle aur Identity matrix baad mein lagate hain: H equals [ P raised to the power of T \\mid I ] .",
+    "start_ms": 696044,
+    "end_ms": 794780
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is the \"Syndrome\" ( S )? How does it detect and localize transmission errors?",
+    "start_ms": 796280,
+    "end_ms": 802544
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: The **Syndrome ( S )** is an (n minus k) minus bit vector computed by the receiver to detect errors in the received codeword vector R equals C \\oplus E (where E is the channel error vector): S equals R times H raised to the power of T (modulo minus 2 arithmetic) Error Detection and Localization Mechanics: 1. Substituting R equals C \\oplus E into the syndrome equation: S equals (C \\oplus E) H raised to the power of T equals C H raised to the power of T \\oplus E H raised to the power of T 2. Because any valid codeword satisfies C H raised to the power of T equals 0 , the syndrome depends strictly on the channel noise error: S equals E times H raised to the power of T 3. If ** S equals 0 **, the received block has no detectable errors. 4. If ** S \\ne 0 **, errors are present. In single minus bit error scenarios, the syndrome vector S matches a specific **column of H (or row of H raised to the power of T )**. The matching row index tells the receiver exactly which bit was flipped, allowing immediate bit correction. Hinglish Concept: Syndrome bilkul medical checkup ke reports jaisa hai. Agar report clear hai ( S equals 0 ), toh data bilkul thik hai. Agar report zero nahi hai ( S \\ne 0 ), toh error (disease) pakka hai. Syndrome ka binary pattern S match karta hai parity check matrix H raised to the power of T ke rows ke sath. Jis row index se report match kar jaye, samajh lo error usi bit me hua hai! Bus use flip (0 ka 1, ya 1 ka 0) kar do aur data disease minus free (corrected) ho jata hai!",
+    "start_ms": 803544,
+    "end_ms": 919152
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: How does the minimum Hamming distance ( d \\min ) of a block code determine its error minus control capability?",
+    "start_ms": 920652,
+    "end_ms": 929604
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: The **minimum Hamming distance ( d \\min )** of a block code is the minimum number of bit differences between any two valid codewords. It strictly limits the error minus control capacity of the code: 1. Error Detection (detect up to s bit errors): To detect up to s random errors per codeword, the minimum distance must satisfy: d \\min greater than or equal to s plus 1 \\implies s less than or equal to d \\min minus 1 2. Error Correction (correct up to t bit errors): To correct up to t random errors per codeword, the minimum distance must satisfy: d \\min greater than or equal to 2t plus 1 \\implies t less than or equal to less than or equal to ft\\lfloor \\frac d \\min minus 1 2 \\right\\rfloor Hinglish Concept: Hamming distance ( d \\min ) ka matlab hai do valid codewords ke beech ka safe gap (difference). • Error Detection ( s ): Agar data check karna hai, toh distance kam se kam s plus 1 honi chahiye taaki corrupted wave kisi valid codeword se na takraye. • Error Correction ( t ): Agar bigda data khud thik karna hai, toh distance kam se kam 2t plus 1 honi chahiye taaki nearest coordinate hamesha single target direction me hi solve ho sake.",
+    "start_ms": 930604,
+    "end_ms": 1018780
+  }
+]

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Detailed - Linked Lists & Dynamic Memory</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT II (DS)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit II: Linked Lists & Dynamic Memory Management
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">ADT specs, Arrays vs Lists, Stack vs Heap, Node Insertion/Deletion models, list Reversal and tortoise-hare Splitting.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="ds_unit2viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all font-bold">VIVA PREP</a>
+                <a href="index.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-cyan-400 transition-all">BACK TO HUB</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-adt" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 List ADT</a>
+            <a href="#sec-memory" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Dynamic Memory</a>
+            <a href="#sec-types" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 List Types</a>
+            <a href="#sec-ops" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 SLL/DLL Operations</a>
+            <a href="#sec-advanced" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Reverse & Split</a>
+            <a href="#sec-playground" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Live Simulator</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-adt" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 List ADT & Array Comparison</a>
+                            <a href="#sec-memory" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Dynamic Allocation & Stack/Heap</a>
+                            <a href="#sec-types" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Types of Linked Lists</a>
+                            <a href="#sec-ops" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Linked List Operations</a>
+                            <a href="#sec-advanced" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Reverse & Split Algorithms</a>
+                            <a href="#sec-playground" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Interactive List Simulator</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTCS306M<br>
+                        Department: CSE/IT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: LINKED LIST AS AN ADT & COMPARISON -->
+                <section id="sec-adt" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Linked List as an Abstract Data Type (ADT) & Array Comparison
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            An <strong>Abstract Data Type (ADT)</strong> is a mathematical model for data types where the data type is defined by its behavior (operations) from the point of view of a user of the data, rather than its concrete physical implementation in code. 
+                        </p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            A <strong>List ADT</strong> defines a sequential structure of elements \(A_1, A_2, \dots, A_n\) supporting operations like insertion, deletion, searching, and traversal. We can implement this ADT using either contiguous memory blocks (Arrays) or non-contiguous linked blocks (Linked Lists).
+                        </p>
+
+                        <!-- WIDGET 1: ADT EXPLORER -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive List ADT Operations Panel</span>
+                            <div class="flex flex-wrap gap-2 justify-center border-b border-slate-900 pb-3">
+                                <button onclick="selectAdtOp('insert')" id="btn-adt-insert" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-cyan-400 font-bold">insert(x, p)</button>
+                                <button onclick="selectAdtOp('delete')" id="btn-adt-delete" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">delete(p)</button>
+                                <button onclick="selectAdtOp('locate')" id="btn-adt-locate" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">locate(x)</button>
+                                <button onclick="selectAdtOp('retrieve')" id="btn-adt-retrieve" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">retrieve(p)</button>
+                                <button onclick="selectAdtOp('isEmpty')" id="btn-adt-isEmpty" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">isEmpty()</button>
+                            </div>
+                            <div id="adt-op-output" class="text-xs text-slate-300 space-y-3 min-h-[140px] leading-relaxed">
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Arrays vs Linked Lists Table -->
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">1.1 Core Comparison: Arrays vs. Linked Lists</h3>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3">Parameter</th>
+                                            <th class="p-3 text-cyan-400">Array (Static Contiguous)</th>
+                                            <th class="p-3 text-purple-400">Linked List (Dynamic Linked)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-850 text-slate-400">
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-2.5 font-bold text-slate-300">Memory Allocation</td>
+                                            <td class="p-2.5 text-cyan-300">Static (size decided at compile-time)</td>
+                                            <td class="p-2.5 text-purple-300">Dynamic (size grows/shrinks at run-time)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-2.5 font-bold text-slate-300">Physical Layout</td>
+                                            <td class="p-2.5 text-cyan-300">Contiguous blocks next to each other</td>
+                                            <td class="p-2.5 text-purple-300">Scattered blocks on Heap, linked via pointers</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-2.5 font-bold text-slate-300">Access Time</td>
+                                            <td class="p-2.5 text-cyan-300">Constant \(\mathcal{O}(1)\) (Random Access)</td>
+                                            <td class="p-2.5 text-purple-300">Linear \(\mathcal{O}(N)\) (Sequential search from head)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-2.5 font-bold text-slate-300">Insert/Delete Time</td>
+                                            <td class="p-2.5 text-cyan-300">Linear \(\mathcal{O}(N)\) (Due to element shifting)</td>
+                                            <td class="p-2.5 text-purple-300">Constant \(\mathcal{O}(1)\) (Re-linking pointer nodes)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-900/20">
+                                            <td class="p-2.5 font-bold text-slate-300">Memory Overhead</td>
+                                            <td class="p-2.5 text-cyan-300">Zero overhead (Saves only raw values)</td>
+                                            <td class="p-2.5 text-purple-300">Pointer bytes overhead per node (4 or 8 bytes)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Restaurant Menu Card & Implementation 📋🍳</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                <strong>ADT (Abstract Data Type)</strong> ko ek restaurant menu card se samjho:
+                                <br><br>
+                                Menu card par likha hota hai "Paneer Masala". Ye interface hai—aapko pata hai aap kya order kar sakte ho aur kya inputs (paisa) dena hai, aur output (dish) kya milegi. Par kitchen ke andar rasoiya use kaise cook karta hai (implementation), wo hidden hota hai.
+                                <br><br>
+                                Isi tarah List ADT bolta hai ki hume `insert`, `delete` operations chahiye. Ab hum use contiguous bench arrays ke through cook karein ya scattered linked nodes pointer chain ke through, user ko isse koi farq nahi padta!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: DYNAMIC MEMORY ALLOCATION & STACK VS HEAP -->
+                <section id="sec-memory" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 Dynamic Memory Allocation & Stack vs. Heap Dynamics
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Linked lists grow at runtime by requesting memory dynamically. To master linked structures, one must understand how variables are divided between the **Stack** and the **Heap** segments in RAM.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech text-slate-400">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] uppercase">I. Stack Segment</span>
+                                <p class="leading-relaxed">
+                                    Holds local variables and function call frames. Allocation is automatic, extremely fast, and adheres to a LIFO execution stack. Scope termination automatically reclaims stack space.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] uppercase">II. Heap Segment</span>
+                                <p class="leading-relaxed">
+                                    A large pool of memory used for dynamic allocation. Programmers explicitly request heap blocks via C++ <code>new</code> (or C <code>malloc</code>). Persists until explicitly deallocated using <code>delete</code> (or C <code>free</code>).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WIDGET 2: STACK VS HEAP ALLOCATION SIMULATOR -->
+                        <div class="bg-slate-950/80 rounded-2xl border border-slate-800 p-5 space-y-4">
+                            <span class="text-emerald-400 font-bold block font-mono-tech text-[10px] uppercase tracking-widest text-center">Interactive Stack vs Heap Allocation Simulator</span>
+                            
+                            <!-- Simulator Workspace Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Stack Frame Box -->
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-850 flex flex-col justify-between min-h-[140px] font-mono-tech text-[11px]">
+                                    <span class="text-cyan-400 font-bold block mb-3 border-b border-slate-800 pb-1">Stack (Local Variables Scope)</span>
+                                    <div class="space-y-2 flex-grow" id="stack-frame-area">
+                                        <div class="text-slate-500 italic">Stack frame empty. Allocate a node to push pointer variables.</div>
+                                    </div>
+                                    <span class="text-[9px] text-slate-500 mt-2">Frame address: 0x7FFF00F2A8B0</span>
+                                </div>
+
+                                <!-- Heap Blocks Box -->
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-850 flex flex-col justify-between min-h-[140px] font-mono-tech text-[11px]">
+                                    <span class="text-purple-400 font-bold block mb-3 border-b border-slate-800 pb-1">Heap (Global dynamic pool)</span>
+                                    <div class="space-y-2 flex-grow" id="heap-pool-area">
+                                        <div class="text-slate-500 italic">Heap empty. No dynamically allocated blocks exist.</div>
+                                    </div>
+                                    <span class="text-[9px] text-slate-500 mt-2">Dynamic space allocator active</span>
+                                </div>
+                            </div>
+
+                            <!-- Simulator Commands -->
+                            <div class="flex flex-wrap gap-2 justify-center border-t border-slate-900 pt-3">
+                                <button onclick="simAllocateNode()" class="px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-cyan-400 font-mono-tech text-[10px] font-bold hover:bg-slate-800">1. Allocate Node (`head = new Node`)</button>
+                                <button onclick="simLeakPointer()" class="px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-rose-400 font-mono-tech text-[10px] font-bold hover:bg-slate-800">2. Leak Pointer (`head = NULL`)</button>
+                                <button onclick="simFreeNode()" class="px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-emerald-400 font-mono-tech text-[10px] font-bold hover:bg-slate-800">3. Free Memory (`delete head`)</button>
+                                <button onclick="simAccessDangling()" class="px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-amber-400 font-mono-tech text-[10px] font-bold hover:bg-slate-800">4. Test Access (`head->data`)</button>
+                            </div>
+
+                            <!-- Simulator Warnings logs -->
+                            <div class="bg-slate-950 border border-slate-900 rounded p-2.5 font-mono-tech text-[10px] text-slate-400" id="sim-memory-logs">
+                                <span class="text-cyan-500">Allocation Simulator ready. Click Step 1 to begin!</span>
+                            </div>
+                        </div>
+
+                        <!-- Core Allocation Errors definitions -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                            <div class="border border-red-500/20 bg-red-950/10 p-4 rounded-xl space-y-2">
+                                <span class="text-rose-400 font-bold block text-[10px] uppercase">⚠️ 1. Memory Leaks</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Occurs when heap memory blocks are allocated but their reference pointers are overwritten or go out of scope without calling <code>delete</code> first. The memory remains locked in RAM, unusable by other programs, leading to performance degradation.
+                                </p>
+                            </div>
+                            <div class="border border-amber-500/20 bg-amber-950/10 p-4 rounded-xl space-y-2">
+                                <span class="text-amber-400 font-bold block text-[10px] uppercase">⚡ 2. Dangling Pointers</span>
+                                <p class="text-slate-400 leading-relaxed">
+                                    Occurs when a pointer still stores the address of a heap block that has already been deallocated (deleted). Attempting to dereference this pointer leads to unpredictable values, memory corruption, or program crashes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-cyan-500 bg-cyan-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-cyan-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-cyan-300 font-mono-tech font-bold">Locker Key vs Wasted Rent Rooms 🗝️🏨</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Stack, Heap aur Memory errors ko hotel room booking analogy se samjho:
+                                <br><br>
+                                • <strong>Stack pointer:</strong> Ye aapke haath me pakdi hui room keycard (pointer variable) hai.
+                                <br><br>
+                                • <strong>Heap block:</strong> Ye wo hotel room (dynamically allocated memory block) hai jo aapne key ke basis par rent kiya hai.
+                                <br><br>
+                                • <strong>Memory Leak:</strong> Socho aapne room book kiya, keycard gum kar di, aur check-out bhi nahi kiya. Ab room locked hai aur hotel use kisi aur ko rent nahi de sakta—isise system ki RAM full ho jati hai!
+                                <br><br>
+                                • <strong>Dangling Pointer:</strong> Aapne room check-out kar diya (delete head), par aapke paas abhi bhi keycard (pointer) par wahi purana room number written hai. Agar aap raat ko ghusne ki koshish karoge to security pakad legi (crash / segmentation fault)!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: TYPES OF LINKED LISTS -->
+                <section id="sec-types" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Types of Linked Lists & C++ Node Definitions
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Linked lists are classified by how nodes reference other nodes. Below are the node structural patterns and standard code representations:
+                        </p>
+
+                        <!-- SLL, DLL, CLL Structural Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono-tech text-xs">
+                            <!-- SLL -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-cyan-400 font-bold block mb-2">1. Singly Linked List (SLL)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4 text-[11px]">
+                                        Unidirectional flow. Each node has one link pointer pointing forward. Last node next is NULL.
+                                    </p>
+                                </div>
+                                <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 overflow-x-auto leading-relaxed">
+struct Node {
+    int data;
+    Node* next;
+};</pre>
+                            </div>
+
+                            <!-- DLL -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-purple-400 font-bold block mb-2">2. Doubly Linked List (DLL)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4 text-[11px]">
+                                        Bidirectional flow. Each node has two link pointers: `next` and `prev`. Easy to traverse backwards.
+                                    </p>
+                                </div>
+                                <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 overflow-x-auto leading-relaxed">
+struct DLLNode {
+    int data;
+    DLLNode* prev;
+    DLLNode* next;
+};</pre>
+                            </div>
+
+                            <!-- CLL -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-emerald-400 font-bold block mb-2">3. Circular Linked List (CLL)</span>
+                                    <p class="text-slate-400 leading-relaxed mb-4 text-[11px]">
+                                        Continuous loop. Last node next pointer connects back to the first node (head). No node points to NULL.
+                                    </p>
+                                </div>
+                                <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 overflow-x-auto leading-relaxed">
+struct Node {
+    int data;
+    Node* next; // Tail points to head
+};</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-purple-500 bg-purple-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-purple-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-purple-300 font-mono-tech font-bold">One-way Street, Two-way highway, Roundabout Circle 🛣️🔄</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                Teeno list designs ko simple traffic analogies se samjho:
+                                <br><br>
+                                • <strong>Singly List (SLL):</strong> Ek target one-way road ki tarah hai. Aap sirf aage ja sakte ho. Agar aap aage nikal gaye aur peeche ki value check karni hai, to reverse gear nahi hai—aapko starting point (head) se poora chakkar laga kar aana padega.
+                                <br><br>
+                                • <strong>Doubly List (DLL):</strong> Do-way highway ki tarah hai. Pointers forward (`next`) aur backward (`prev`) dono side ja sakte hain.
+                                <br><br>
+                                • <strong>Circular List (CLL):</strong> Ek traffic circle (roundabout) ki tarah hai. Isme aakhiri chauraha seedhe pehle wale se connected hota hai, jisse road end (NULL) kabhi nahi hota.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: LINKED LIST OPERATIONS -->
+                <section id="sec-ops" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Linked List Operations & C++ Implementations
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Every node insertion or deletion is a pointer reconfiguration process. Below are the complete algorithms for all three types:
+                        </p>
+
+                        <!-- SLL, DLL, CLL code details tabs -->
+                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-900 space-y-6">
+                            <div class="flex justify-center gap-2 border-b border-slate-900 pb-3">
+                                <button onclick="selectCodeTab('sll')" id="code-tab-sll" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-cyan-400 font-bold">SLL Operations</button>
+                                <button onclick="selectCodeTab('dll')" id="code-tab-dll" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">DLL Operations</button>
+                                <button onclick="selectCodeTab('cll')" id="code-tab-cll" class="px-2.5 py-1 text-xs font-mono-tech border border-slate-800 rounded bg-slate-900 text-slate-400">Circular SLL Operations</button>
+                            </div>
+
+                            <!-- Code Block Workspace Area -->
+                            <div id="ops-code-workspace" class="text-xs font-mono-tech text-emerald-400 leading-relaxed overflow-x-auto min-h-[220px]">
+                                <!-- dynamically populated code content -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: REVERSE & SPLIT ALGORITHMS -->
+                <section id="sec-advanced" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 List Reversal & Splitting Algorithms
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Two of the most frequently asked algorithmic interview tasks for linked lists are **Reversing a Singly Linked List** and **Dividing a Singly Linked List into Two Halves**.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Reversing SLL -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-cyan-400 font-bold block text-xs font-mono-tech">5.1 Reversing a Singly Linked List (Iterative)</span>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Requires three sliding pointers: <code>prev</code> (initially NULL), <code>curr</code> (head), and <code>next</code> (NULL). We iterate through the list, saving the next node, reversing the pointer link, and moving pointers forward.
+                                </p>
+                                <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 overflow-x-auto leading-relaxed">
+void reverseList(Node*& head) {
+    Node* prev = NULL;
+    Node* curr = head;
+    Node* next = NULL;
+    while (curr != NULL) {
+        next = curr->next; // Save next node
+        curr->next = prev; // Reverse current link
+        prev = curr;       // Move prev forward
+        curr = next;       // Move curr forward
+    }
+    head = prev;           // Reset head pointer
+}</pre>
+                            </div>
+
+                            <!-- Splitting SLL -->
+                            <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-3">
+                                <span class="text-purple-400 font-bold block text-xs font-mono-tech">5.2 Divide Singly List into Two Halves</span>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Uses the **slow and fast pointer strategy** (also known as the Tortoise and Hare algorithm). The `slow` pointer moves 1 step while the `fast` pointer moves 2 steps. When `fast` reaches the end, `slow` is at the midpoint.
+                                </p>
+                                <pre class="bg-slate-900 p-2.5 rounded text-[10px] text-emerald-400 overflow-x-auto leading-relaxed">
+void splitList(Node* head, Node*& head1, Node*& head2) {
+    if (head == NULL || head->next == NULL) {
+        head1 = head; head2 = NULL; return;
+    }
+    Node* slow = head;
+    Node* fast = head->next;
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;       // Steps by 1
+        fast = fast->next->next; // Steps by 2
+    }
+    head1 = head;               // First half head
+    head2 = slow->next;         // Second half head
+    slow->next = NULL;          // Break link connection
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Slow & Fast runners track 🏃‍♂️🏃‍♂️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech leading-relaxed">
+                                <strong>Split List (Slow/Fast Pointers)</strong> ko ek running track loop se samjho:
+                                <br><br>
+                                Do runners ek point se bhagna shuru karte hain. <strong>Runner A (Fast)</strong> ki speed 2x hai, aur <strong>Runner B (Slow)</strong> ki speed 1x hai.
+                                <br><br>
+                                Jab fast runner racing track ke end (ya border boundary) par pahunchega, the slow runner exactly track ke <strong>halfway mark (midpoint)</strong> par hoga. Hum wahi se list ko cut (slow->next = NULL) kar dete hain, jisse do equal halves mil jate hain!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: LIVE INTERACTIVE ANIMATOR PLAYGROUND -->
+                <section id="sec-playground" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive Linked List Operations Simulator
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800 bg-slate-950/40">
+                        <p class="text-slate-300 text-xs font-mono-tech mb-6 leading-relaxed">
+                            Configure elements dynamically, select your linked list structure type (Singly, Doubly, or Circular), and run operations (insert, delete, reverse, or split) with real-time pointer animations.
+                        </p>
+
+                        <!-- Simulator config bar -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 font-mono-tech text-xs">
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">List Type Structure</label>
+                                <select id="sim-list-type" onchange="resetSimList()" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 font-bold">
+                                    <option value="sll" selected>Singly Linked List</option>
+                                    <option value="dll">Doubly Linked List</option>
+                                    <option value="cll">Circular Linked List</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Payload Data</label>
+                                <input type="number" id="sim-input-val" value="33" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-slate-500 block text-[9px] uppercase font-bold">Target Position Index</label>
+                                <input type="number" id="sim-input-pos" value="1" min="0" max="6" class="w-full bg-slate-900 border border-slate-800 text-white rounded p-1.5 text-center font-bold">
+                            </div>
+                            <div class="flex items-end gap-1.5">
+                                <button onclick="triggerSimInsert()" class="w-1/2 bg-emerald-500/20 border border-emerald-500 text-emerald-400 font-bold py-1.5 rounded text-[10px]">Insert</button>
+                                <button onclick="triggerSimDelete()" class="w-1/2 bg-rose-500/20 border border-rose-500 text-rose-400 font-bold py-1.5 rounded text-[10px]">Delete</button>
+                            </div>
+                        </div>
+
+                        <!-- Special Action Buttons (Reversing & Splitting SLL only) -->
+                        <div class="flex gap-2 mb-6 font-mono-tech text-xs justify-center border-b border-slate-900 pb-4" id="special-actions-box">
+                            <button onclick="triggerSimReverse()" class="px-3.5 py-1.5 bg-cyan-500/20 border border-cyan-500 text-cyan-400 font-bold rounded">Reverse List (SLL)</button>
+                            <button onclick="triggerSimSplit()" class="px-3.5 py-1.5 bg-purple-500/20 border border-purple-500 text-purple-400 font-bold rounded">Split into Halves (SLL)</button>
+                        </div>
+
+                        <!-- Visual list canvas container -->
+                        <div class="bg-[#030612] border border-slate-900 p-6 rounded-2xl min-h-[160px] flex items-center justify-center overflow-x-auto relative mb-6">
+                            <div class="absolute inset-0 scanlines pointer-events-none opacity-20"></div>
+                            
+                            <!-- Master list element chain -->
+                            <div class="flex flex-wrap items-center gap-y-6 gap-x-2 py-4 z-20" id="sim-canvas-chain">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step code output viewer -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 font-mono-tech text-[10px] text-slate-400 max-h-[160px] overflow-y-auto space-y-1" id="sim-log-viewer">
+                            <span class="text-cyan-400">Simulator initialized. Run any operation above!</span>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT II LINKED LISTS COMPLETED STUDY</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="ds_unit2viva.html" class="hover:underline text-rose-400 font-bold">UNIT II VIVA arena &rarr;</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Active dynamic simulation engine scripts -->
+    <script>
+        // ================= WIDGET 1: ADT INFRA =================
+        const adtOperations = {
+            insert: {
+                sig: "void insert(Element x, Position p);",
+                pre: "The position p must be a valid position in the list (0 <= p <= size), and list should have space available.",
+                post: "Element x is inserted at position p. All subsequent elements are shifted right in terms of rank. Size increments by 1.",
+                hinglish: "Naye element x ko target location p par set karna. SLL case me dynamic pointer reassignments hote hain."
+            },
+            delete: {
+                sig: "void delete(Position p);",
+                pre: "The list is not empty (isEmpty() is false), and position p is valid (0 <= p < size).",
+                post: "Element at position p is removed. Subsequent items shift left. Size decreases by 1.",
+                hinglish: "Position p wale element ko list se delete karna aur block memory free kar dena."
+            },
+            locate: {
+                sig: "Position locate(Element x);",
+                pre: "None.",
+                post: "Returns the position index of the first occurrence of x. Returns size/null if x is not found.",
+                hinglish: "Pure chain me data value x ko search karna aur uska node address ya index return karna."
+            },
+            retrieve: {
+                sig: "Element retrieve(Position p);",
+                pre: "Position p is a valid index in the list (0 <= p < size).",
+                post: "Returns the element stored at position p without modifying the list structure.",
+                hinglish: "Kisi select index location p par kaun sa data payload stored hai use check karna."
+            },
+            isEmpty: {
+                sig: "Boolean isEmpty();",
+                pre: "None.",
+                post: "Returns true if size is 0 (head is NULL), otherwise returns false.",
+                hinglish: "Check karna ki kya list empty hai (head == NULL) ya nodes exist karte hain."
+            }
+        };
+
+        function selectAdtOp(opKey) {
+            const op = adtOperations[opKey];
+            ['insert', 'delete', 'locate', 'retrieve', 'isEmpty'].forEach(key => {
+                const btn = document.getElementById(`btn-adt-${key}`);
+                if (key === opKey) {
+                    btn.classList.add("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.remove("text-slate-400");
+                } else {
+                    btn.classList.remove("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.add("text-slate-400");
+                }
+            });
+
+            document.getElementById("adt-op-output").innerHTML = `
+                <div>
+                    <h4 class="text-white font-bold text-xs">ADT Function: <code class="text-cyan-400 bg-slate-900 px-1 rounded">${op.sig}</code></h4>
+                    <p class="text-[10px] text-slate-400 mt-1"><strong>Pre-Condition:</strong> ${op.pre}</p>
+                    <p class="text-[10px] text-slate-400"><strong>Post-Condition:</strong> ${op.post}</p>
+                    <div class="mt-3 p-2 bg-slate-900 border border-slate-800 text-[10px] text-emerald-400 rounded">
+                        <strong>Hinglish Summary:</strong> ${op.hinglish}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================= WIDGET 2: ALLOCATION SIMULATOR =================
+        let isNodeAllocated = false;
+        let isLeaked = false;
+        let isFreed = false;
+        const stackArea = document.getElementById("stack-frame-area");
+        const heapArea = document.getElementById("heap-pool-area");
+        const memLogs = document.getElementById("sim-memory-logs");
+
+        function updateMemorySimUI() {
+            if (!isNodeAllocated) {
+                stackArea.innerHTML = `<div class="text-slate-500 italic text-[10px]">Stack frame empty.</div>`;
+                heapArea.innerHTML = `<div class="text-slate-500 italic text-[10px]">Heap empty. No blocks.</div>`;
+                return;
+            }
+
+            // Stack variable
+            let stackVarHtml = "";
+            if (isLeaked) {
+                stackVarHtml = `
+                    <div class="p-2 border border-slate-800 bg-slate-950 text-slate-600 rounded text-center">
+                        Node* head = <strong class="text-rose-500">NULL</strong>
+                    </div>
+                `;
+            } else {
+                stackVarHtml = `
+                    <div class="p-2 border border-cyan-500 bg-cyan-500/10 text-cyan-400 rounded text-center animate-pulse">
+                        Node* head = <strong class="text-white">0x09F2</strong>
+                    </div>
+                `;
+            }
+            stackArea.innerHTML = stackVarHtml;
+
+            // Heap variable
+            let heapVarHtml = "";
+            if (isFreed) {
+                heapVarHtml = `
+                    <div class="p-2 border border-dashed border-slate-800 bg-slate-950 text-slate-600 rounded text-center">
+                        Address <strong class="text-slate-700">0x09F2</strong> deallocated (garbage space)
+                    </div>
+                `;
+            } else {
+                let borderClass = isLeaked ? "border-rose-500 bg-rose-500/10 text-rose-400" : "border-purple-500 bg-purple-500/10 text-purple-400";
+                heapVarHtml = `
+                    <div class="p-2.5 border ${borderClass} rounded text-center">
+                        <span class="text-[9px] text-slate-500 block">Address: 0x09F2</span>
+                        <strong>{ data: 45, next: NULL }</strong>
+                    </div>
+                `;
+            }
+            heapArea.innerHTML = heapVarHtml;
+        }
+
+        function logMem(msg, type = "info") {
+            let color = "text-slate-400";
+            if (type === "success") color = "text-emerald-400 font-bold";
+            if (type === "error") color = "text-rose-400 font-bold";
+            if (type === "warning") color = "text-amber-400";
+            memLogs.innerHTML = `<span class="${color}">[${new Date().toLocaleTimeString()}] ${msg}</span>`;
+        }
+
+        function simAllocateNode() {
+            isNodeAllocated = true;
+            isLeaked = false;
+            isFreed = false;
+            updateMemorySimUI();
+            logMem("Allocated 8 bytes on Heap (Address: 0x09F2) linked to stack pointer variable 'head'.", "success");
+        }
+
+        function simLeakPointer() {
+            if (!isNodeAllocated) {
+                logMem("Allocate a node first before trying to overwrite pointers!", "error");
+                return;
+            }
+            if (isFreed) {
+                logMem("Node is already deallocated. Overwriting pointer is safe, no leak.", "info");
+                isLeaked = true;
+                updateMemorySimUI();
+                return;
+            }
+            isLeaked = true;
+            updateMemorySimUI();
+            logMem("WARNING! head pointer overwritten to NULL without calling delete. Heap block 0x09F2 is leaked!", "error");
+        }
+
+        function simFreeNode() {
+            if (!isNodeAllocated) {
+                logMem("No active node to free!", "error");
+                return;
+            }
+            if (isLeaked && !isFreed) {
+                logMem("CRITICAL ERROR: Cannot free memory. Pointer reference lost (head is NULL). Memory leaked permanently!", "error");
+                return;
+            }
+            isFreed = true;
+            updateMemorySimUI();
+            logMem("Called delete head. Heap block at 0x09F2 deallocated successfully.", "success");
+        }
+
+        function simAccessDangling() {
+            if (!isNodeAllocated) {
+                logMem("Pointer 'head' points to nothing. Access triggers segmentation fault.", "error");
+                return;
+            }
+            if (isLeaked) {
+                logMem("Pointer head is NULL. Accessing head->data causes program crash!", "error");
+                return;
+            }
+            if (isFreed) {
+                logMem("DANGLING POINTER DETECTED! head still points to 0x09F2 which is deallocated. Accessing it yields garbage/crashes CPU!", "error");
+                return;
+            }
+            logMem("Access verified! head->data = 45. Safe to read.", "success");
+        }
+
+
+        // ================= WIDGET 3: CODE TABS =================
+        const opCodes = {
+            sll: `// C++ Code for Singly Linked List Operations
+struct Node {
+    int data;
+    Node* next;
+};
+
+// 1. Insertion at middle position
+void insertAtPos(Node*& head, int val, int pos) {
+    Node* newNode = new Node(val);
+    if (pos == 0) {
+        newNode->next = head;
+        head = newNode;
+        return;
+    }
+    Node* temp = head;
+    for (int i = 0; temp != NULL && i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    if (temp == NULL) return; // Out of bounds
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+// 2. Deletion at position
+void deleteAtPos(Node*& head, int pos) {
+    if (head == NULL) return;
+    Node* temp = head;
+    if (pos == 0) {
+        head = head->next;
+        delete temp;
+        return;
+    }
+    for (int i = 0; temp != NULL && i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    if (temp == NULL || temp->next == NULL) return;
+    Node* toDelete = temp->next;
+    temp->next = temp->next->next;
+    delete toDelete;
+}`,
+            dll: `// C++ Code for Doubly Linked List Operations
+struct DLLNode {
+    int data;
+    DLLNode* prev;
+    DLLNode* next;
+};
+
+// 1. Insertion at position
+void insertDLL(DLLNode*& head, int val, int pos) {
+    DLLNode* newNode = new DLLNode(val);
+    if (pos == 0) {
+        newNode->next = head;
+        if (head != NULL) head->prev = newNode;
+        head = newNode;
+        return;
+    }
+    DLLNode* temp = head;
+    for (int i = 0; temp != NULL && i < pos - 1; i++) {
+        temp = temp->next;
+    }
+    if (temp == NULL) return;
+    newNode->next = temp->next;
+    newNode->prev = temp;
+    if (temp->next != NULL) temp->next->prev = newNode;
+    temp->next = newNode;
+}
+
+// 2. Deletion at position
+void deleteDLL(DLLNode*& head, int pos) {
+    if (head == NULL) return;
+    DLLNode* temp = head;
+    if (pos == 0) {
+        head = head->next;
+        if (head != NULL) head->prev = NULL;
+        delete temp;
+        return;
+    }
+    for (int i = 0; temp != NULL && i < pos; i++) {
+        temp = temp->next;
+    }
+    if (temp == NULL) return;
+    if (temp->prev != NULL) temp->prev->next = temp->next;
+    if (temp->next != NULL) temp->next->prev = temp->prev;
+    delete temp;
+}`,
+            cll: `// C++ Code for Circular Linked List Operations (Singly Circular)
+struct Node {
+    int data;
+    Node* next;
+};
+
+// 1. Insert at Head of Circular List
+void insertCLL(Node*& head, int val) {
+    Node* newNode = new Node(val);
+    if (head == NULL) {
+        newNode->next = newNode; // Points to itself
+        head = newNode;
+        return;
+    }
+    Node* temp = head;
+    while (temp->next != head) {
+        temp = temp->next; // Traverse to tail
+    }
+    newNode->next = head;
+    temp->next = newNode;  // Tail points to new node
+    head = newNode;        // Update head
+}
+
+// 2. Delete Head of Circular List
+void deleteCLL(Node*& head) {
+    if (head == NULL) return;
+    Node* temp = head;
+    if (head->next == head) { // Single node
+        delete head;
+        head = NULL;
+        return;
+    }
+    Node* tail = head;
+    while (tail->next != head) {
+        tail = tail->next; // Traverse to tail
+    }
+    tail->next = head->next; // Tail bypasses head
+    head = head->next;       // Advance head
+    delete temp;             // Delete old head
+}`
+        };
+
+        function selectCodeTab(tabKey) {
+            ['sll', 'dll', 'cll'].forEach(key => {
+                const btn = document.getElementById(`code-tab-${key}`);
+                if (key === tabKey) {
+                    btn.classList.add("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.remove("text-slate-400");
+                } else {
+                    btn.classList.remove("text-cyan-400", "font-bold", "border-cyan-400");
+                    btn.classList.add("text-slate-400");
+                }
+            });
+
+            document.getElementById("ops-code-workspace").innerHTML = `
+                <pre class="bg-slate-900 p-4 rounded-xl border border-slate-850 overflow-x-auto leading-relaxed">${opCodes[tabKey]}</pre>
+            `;
+        }
+
+
+        // ================= WIDGET 4: COMPLEX ANIMATOR =================
+        let simList = [
+            { val: 12, addr: "0x1020", next: "0x2040", prev: "NULL" },
+            { val: 45, addr: "0x2040", next: "0x3060", prev: "0x1020" },
+            { val: 25, addr: "0x3060", next: "NULL", prev: "0x2040" }
+        ];
+
+        function resetSimList() {
+            const type = document.getElementById("sim-list-type").value;
+            const specialActions = document.getElementById("special-actions-box");
+
+            if (type === "sll") {
+                simList = [
+                    { val: 12, addr: "0x1020", next: "0x2040", prev: "NULL" },
+                    { val: 45, addr: "0x2040", next: "0x3060", prev: "0x1020" },
+                    { val: 25, addr: "0x3060", next: "NULL", prev: "0x2040" }
+                ];
+                specialActions.classList.remove("hidden");
+            } else if (type === "dll") {
+                simList = [
+                    { val: 15, addr: "0x4010", next: "0x4050", prev: "NULL" },
+                    { val: 88, addr: "0x4050", next: "0x4090", prev: "0x4010" },
+                    { val: 62, addr: "0x4090", next: "NULL", prev: "0x4050" }
+                ];
+                specialActions.classList.add("hidden");
+            } else if (type === "cll") {
+                simList = [
+                    { val: 70, addr: "0x7010", next: "0x7020", prev: "0x7030" },
+                    { val: 40, addr: "0x7020", next: "0x7030", prev: "0x7010" },
+                    { val: 95, addr: "0x7030", next: "0x7010", prev: "0x7020" }
+                ];
+                specialActions.classList.add("hidden");
+            }
+            renderSimListVisuals();
+            logSim("List structures reset. Type selected: " + type.toUpperCase());
+        }
+
+        function renderSimListVisuals() {
+            const container = document.getElementById("sim-canvas-chain");
+            container.innerHTML = "";
+
+            if (simList.length === 0) {
+                container.innerHTML = `<span class="text-slate-500 italic">List points to NULL.</span>`;
+                return;
+            }
+
+            container.innerHTML += `<div class="text-[10px] text-cyan-400 font-bold font-mono-tech mr-1 select-none">head &rarr;</div>`;
+
+            const type = document.getElementById("sim-list-type").value;
+
+            simList.forEach((node, idx) => {
+                let prevField = type === "dll" ? `<span class="text-[8px] text-amber-500">prev: ${node.prev}</span>` : "";
+                let nextStr = node.next;
+                let nextClass = nextStr === "NULL" ? "text-rose-500" : "text-purple-400";
+                
+                // Construct node card
+                container.innerHTML += `
+                    <div class="flex items-center">
+                        <div class="glass-panel p-2.5 rounded-xl border border-purple-500/30 flex flex-col items-center bg-[#070b19] w-28 text-center shadow-lg relative">
+                            <span class="text-[8px] text-slate-500 font-mono-tech">${node.addr}</span>
+                            ${prevField}
+                            <span class="text-xs font-bold text-slate-100 my-1">${node.val}</span>
+                            <span class="text-[8px] ${nextClass} font-mono-tech border-t border-slate-900 pt-1 w-full">next: ${nextStr}</span>
+                        </div>
+                        ${idx === simList.length - 1 ? "" : `
+                            <div class="flex flex-col items-center mx-1 text-purple-400 text-sm select-none">
+                                <span>&rarr;</span>
+                                ${type === 'dll' ? '<span class="text-[10px]">&larr;</span>' : ''}
+                            </div>
+                        `}
+                    </div>
+                `;
+            });
+        }
+
+        function logSim(msg) {
+            const logs = document.getElementById("sim-log-viewer");
+            logs.innerHTML = `<span class="text-slate-400">[${new Date().toLocaleTimeString()}] ${msg}</span><br>` + logs.innerHTML;
+        }
+
+        function triggerSimInsert() {
+            const val = parseInt(document.getElementById("sim-input-val").value) || 33;
+            const pos = parseInt(document.getElementById("sim-input-pos").value);
+            const type = document.getElementById("sim-list-type").value;
+
+            if (pos < 0 || pos > simList.length) {
+                logSim("ERROR: Insert index out of range!");
+                return;
+            }
+
+            let newAddr = generateRandomAddr();
+            let newNode = { val: val, addr: newAddr, next: "NULL", prev: "NULL" };
+
+            if (type === "sll") {
+                if (pos === 0) {
+                    newNode.next = simList.length > 0 ? simList[0].addr : "NULL";
+                    simList.unshift(newNode);
+                } else {
+                    let prevNode = simList[pos - 1];
+                    newNode.next = prevNode.next;
+                    prevNode.next = newAddr;
+                    simList.splice(pos, 0, newNode);
+                }
+            } else if (type === "dll") {
+                if (pos === 0) {
+                    newNode.next = simList.length > 0 ? simList[0].addr : "NULL";
+                    if (simList.length > 0) simList[0].prev = newAddr;
+                    simList.unshift(newNode);
+                } else {
+                    let prevNode = simList[pos - 1];
+                    newNode.next = prevNode.next;
+                    newNode.prev = prevNode.addr;
+                    if (prevNode.next !== "NULL") {
+                        let nextNode = simList.find(n => n.addr === prevNode.next);
+                        if (nextNode) nextNode.prev = newAddr;
+                    }
+                    prevNode.next = newAddr;
+                    simList.splice(pos, 0, newNode);
+                }
+            } else if (type === "cll") {
+                if (pos === 0) {
+                    newNode.next = simList.length > 0 ? simList[0].addr : newAddr;
+                    simList.unshift(newNode);
+                    if (simList.length > 1) {
+                        simList[simList.length - 1].next = newAddr;
+                    }
+                } else {
+                    let prevNode = simList[pos - 1];
+                    newNode.next = prevNode.next;
+                    prevNode.next = newAddr;
+                    simList.splice(pos, 0, newNode);
+                }
+            }
+
+            renderSimListVisuals();
+            logSim(`Successfully inserted value ${val} at index position ${pos}. Allocated address: ${newAddr}.`);
+        }
+
+        function triggerSimDelete() {
+            const pos = parseInt(document.getElementById("sim-input-pos").value);
+            const type = document.getElementById("sim-list-type").value;
+
+            if (simList.length === 0) {
+                logSim("ERROR: List is empty. Nothing to delete!");
+                return;
+            }
+            if (pos < 0 || pos >= simList.length) {
+                logSim("ERROR: Deletion index out of bounds!");
+                return;
+            }
+
+            let deletedNode = simList[pos];
+            let deletedAddr = deletedNode.addr;
+
+            if (type === "sll") {
+                if (pos === 0) {
+                    simList.shift();
+                } else {
+                    simList[pos - 1].next = deletedNode.next;
+                    simList.splice(pos, 1);
+                }
+            } else if (type === "dll") {
+                if (pos === 0) {
+                    simList.shift();
+                    if (simList.length > 0) simList[0].prev = "NULL";
+                } else {
+                    let prevNode = simList[pos - 1];
+                    prevNode.next = deletedNode.next;
+                    if (deletedNode.next !== "NULL") {
+                        let nextNode = simList.find(n => n.addr === deletedNode.next);
+                        if (nextNode) nextNode.prev = prevNode.addr;
+                    }
+                    simList.splice(pos, 1);
+                }
+            } else if (type === "cll") {
+                if (pos === 0) {
+                    if (simList.length === 1) {
+                        simList = [];
+                    } else {
+                        simList.shift();
+                        simList[simList.length - 1].next = simList[0].addr;
+                    }
+                } else {
+                    simList[pos - 1].next = deletedNode.next;
+                    simList.splice(pos, 1);
+                }
+            }
+
+            renderSimListVisuals();
+            logSim(`Successfully deleted element at position ${pos} (Address: ${deletedAddr} freed).`);
+        }
+
+        async function triggerSimReverse() {
+            const type = document.getElementById("sim-list-type").value;
+            if (type !== "sll") return;
+            if (simList.length < 2) return;
+
+            logSim("Starting iterative SLL reversal visualization...");
+            
+            // Build temporary variables simulation
+            let prevAddr = "NULL";
+            for (let i = 0; i < simList.length; i++) {
+                let tempNext = simList[i].next;
+                simList[i].next = prevAddr;
+                logSim(`Step ${i+1}: Node ${simList[i].val} (Addr ${simList[i].addr}) next pointer updated to ${prevAddr}`);
+                prevAddr = simList[i].addr;
+            }
+
+            // Invert the javascript array sequence to represent visual flow
+            simList.reverse();
+            renderSimListVisuals();
+            logSim("List reversed successfully! Head is now at address: " + simList[0].addr, "success");
+        }
+
+        function triggerSimSplit() {
+            const type = document.getElementById("sim-list-type").value;
+            if (type !== "sll") return;
+            if (simList.length < 2) {
+                logSim("List is too short to divide into two equal halves!");
+                return;
+            }
+
+            let mid = Math.ceil(simList.length / 2);
+            logSim(`Tortoise & Hare pointer found midpoint at index ${mid - 1}`);
+
+            let list1 = simList.slice(0, mid);
+            let list2 = simList.slice(mid);
+
+            // Break link
+            list1[list1.length - 1].next = "NULL";
+
+            // Render split output inside log console visually
+            let chain1 = list1.map(n => `[${n.val} | next: ${n.next}]`).join(" -> ");
+            let chain2 = list2.map(n => `[${n.val} | next: ${n.next}]`).join(" -> ");
+
+            logSim(`Split Completed:
+List 1: ${chain1}
+List 2: ${chain2}`);
+
+            // Replace main list with first list for visualizer, showing user the split
+            simList = list1;
+            renderSimListVisuals();
+        }
+
+        // ================= HELPER STUFF =================
+        function generateRandomAddr() {
+            let num = Math.floor(Math.random() * 61440) + 4096;
+            return "0x" + num.toString(16).toUpperCase();
+        }
+
+        window.onload = function() {
+            selectAdtOp('insert');
+            updateMemorySimUI();
+            selectCodeTab('sll');
+            resetSimList();
+        }
+    </script>
+</body>
+</html>

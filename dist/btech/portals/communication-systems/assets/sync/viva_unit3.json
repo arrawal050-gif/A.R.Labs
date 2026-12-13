@@ -1,0 +1,122 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: What are the three fundamental operations required to convert a continuous analog signal into digital data?",
+    "start_ms": 0,
+    "end_ms": 7584
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: The analog minus to minus digital conversion (ADC) process consists of three sequential operations: Sampling: Discretizes the continuous minus time analog signal by taking amplitude readings at uniform time intervals T s. This converts the signal from continuous minus time to discrete minus time. Quantization: Discretizes the continuous minus amplitude values by rounding each sample to the nearest pre minus determined voltage representation level L. This converts the signal from continuous minus amplitude to discrete minus amplitude. Encoding: Maps each of the quantized levels to an n minus bit unique binary sequence (0s and 1s) for digital transmission. Hinglish Concept Samjho: Analog signal ko digital banane ke liye use teen processes se guzarna padta hai: Time ko katna (Sampling), phir Value over Height ko round minus off karna (Quantization), aur aakhiri mein un values ko Binary code 0 aur 1 mein badalna (Encoding). In teenon ke bina digital data nahi ban sakta! Hinglish Concept: Analog signal ko digital banane ke liye use teen processes se guzarna padta hai: Time ko katna (Sampling), phir Value over Height ko round minus off karna (Quantization), aur aakhiri mein un values ko Binary code 0 aur 1 mein badalna (Encoding). In teenon ke bina digital data nahi ban sakta!",
+    "start_ms": 8584,
+    "end_ms": 103024
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: What is Aliasing, and how does oversampling create a Guard Band to prevent it?",
+    "start_ms": 104524,
+    "end_ms": 110788
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: If sampling frequency f s is less than the Nyquist rate (f s < 2f m), adjacent frequency spectra of the sampled signal overlap. High minus frequency components fold back into lower frequency bands, causing irreversible distortion called Aliasing. When we oversample (f s > 2f m), it creates an empty frequency gap between adjacent spectral replicas. This gap is known as a Guard Band: Guard Band equals f s minus 2f m Hz The guard band provides a comfortable transition region, allowing simple, cost minus effective analog low minus pass filters to reconstruct the signal without any overlap distortion. Hinglish Concept Samjho: Agar hum gaadi ko bohot pass minus pass park karenge, toh gaadiyan aapas mein takra jayengi—is takraane ko communication spectrum mein Aliasing bolte hain. Lekin agar hum gaadiyon ke beech khali jagah chhod dein, toh safely unhe nikala ja sakta hai. Wahi khali jagah Guard Band hai! Yeh tabhi milti hai jab hum bare minimum Nyquist rate se zyada speed par sample karte hain. Hinglish Concept: Agar hum gaadi ko bohot pass minus pass park karenge, toh gaadiyan aapas mein takra jayengi—is takraane ko communication spectrum mein Aliasing bolte hain. Lekin agar hum gaadiyon ke beech khali jagah chhod dein, toh safely unhe nikala ja sakta hai. Wahi khali jagah Guard Band hai! Yeh tabhi milti hai jab hum bare minimum Nyquist rate se zyada speed par sample karte hain.",
+    "start_ms": 111788,
+    "end_ms": 214052
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: Differentiate clearly between Natural Sampling and Flat minus Top Sampling.",
+    "start_ms": 215552,
+    "end_ms": 222224
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: Natural Sampling: The amplitude of the sampled pulse follows the exact analog curvature and natural slope of the message signal during its on minus time interval tau. It is easy to filter but harder to design in high minus frequency hardware. Flat minus Top Sampling: The amplitude of each pulse is held completely flat across the interval tau using a sample minus and minus hold circuit. It is easier to process and digitize, but holding the pulse flat introduces high minus frequency roll minus off distortion known as the Aperture Effect, which requires equalizer circuits to correct. Hinglish Concept: Natural sampling mein discrete pulses ke sir (top profile) curve shape mein rehte hain jaise original wave chal rahi thi. Lekin Flat minus top sampling mein, pulse aate hi generator use pakad kar hold kar leta hai, jisse pulse ka sir ekdum seedha (flat) ho jata hai. Flat minus top design karna easy hota hai, par is flat minus hold ki wajah se Aperture Effect ki frequency error aa jati hai jise hatane ke liye Equalizer circuit lagana padta hai.",
+    "start_ms": 223224,
+    "end_ms": 227184
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: How is Quantization Noise defined, and why is its noise power mathematically represented as S raised to the power of 2 over 12?",
+    "start_ms": 228684,
+    "end_ms": 238812
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: Quantization noise is the round minus off error e q introduced when a continuous minus amplitude sample is mapped to the nearest discrete representation step level. The maximum error is half of step size: plus or minus S over 2. Assuming this quantization error is uniformly distributed over the step size interval [ minus S over 2, S over 2 ] , its probability density function (PDF) is a constant 1 over S. The noise power is the variance (mean minus square value) of this error: N q equals in t minus S over 2 raised to the power of S over 2 e q raised to the power of 2 f(e q) de q equals in t minus S over 2 raised to the power of S over 2 e q raised to the power of 2 less than or equal to ft(1 over S\\right) de q equals 1 over 3S less than or equal to ft [ e q raised to the power of 3\\right ] minus S over 2 raised to the power of S over 2 equals S raised to the power of 2 over 12 Hinglish Concept Samjho: Jab hum continuous value ko round minus off karte hain, toh thodi information dhoop ki tarah udd jati hai. Wahi gap humara Quantization Error hai. Agar error uniformly faila hua hai, toh integration solve karke noise ki average power S raised to the power of 2 over 12 nikalti hai. Jitna chota step size (S) hoga, utni hi kam noise power hogi! Hinglish Concept: Jab hum continuous value ko round minus off karte hain, toh thodi information dhoop ki tarah udd jati hai. Wahi gap humara Quantization Error hai. Agar error uniformly faila hua hai, toh integration solve karke noise ki average power S raised to the power of 2 over 12 nikalti hai. Jitna chota step size (S) hoga, utni hi kam noise power hogi!",
+    "start_ms": 239812,
+    "end_ms": 361660
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: Explain the \"6 dB Rule\" in Pulse Code Modulation (PCM).",
+    "start_ms": 363160,
+    "end_ms": 369256
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: For a sinusoidal signal, the Signal minus to minus Quantization Noise Ratio (SQNR) in decibels is modeled by the formula: SQNR_ dB is approximately 1.76 plus 6n dB Where n is the number of encoding bits per sample. From this equation, we see that if we increase the bit minus depth of each sample by 1 bit (n \\to n plus 1), the SQNR increases by exactly: delta SQNR equals 6(n plus 1) minus 6n equals 6 dB This means adding just one extra bit reduces the quantization noise power by a factor of 4, boosting the signal quality by 6 dB . Hinglish Concept Samjho: Isey 6 dB Rule kehte hain. Jab bhi aap coding bit minus depth mein 1 bit badhate ho, toh seedhiyon (quantization levels) ki sankhya doguni (2 times ) ho jati hai. Levels double hone se step size aadha ho jata hai, aur noise power sidha 4 guna kam ho jati hai. Decibel scale mein is reduction ko hum plus 6 dB signal quality boost bolte hain. Hinglish Concept: Isey 6 dB Rule kehte hain. Jab bhi aap coding bit minus depth mein 1 bit badhate ho, toh seedhiyon (quantization levels) ki sankhya doguni (2 times ) ho jati hai. Levels double hone se step size aadha ho jata hai, aur noise power sidha 4 guna kam ho jati hai. Decibel scale mein is reduction ko hum plus 6 dB signal quality boost bolte hain.",
+    "start_ms": 370256,
+    "end_ms": 470648
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: How do Regenerative Repeaters eliminate channel noise in a digital link?",
+    "start_ms": 472148,
+    "end_ms": 477668
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: In analog links, repeaters are simple amplifiers that amplify both the faded signal and the channel noise, degrading SNR over distance. Digital links use Regenerative Repeaters that perform three distinct operations (the 3R Principles): Reshaping (Equalization): Compares the distorted pulses to compensate for high minus frequency transmission losses. Retiming: Extracts a synchronized clock timing signal from the incoming bit transitions to locate the center of each bit. Regeneration (Decision Making): Samples the pulse at the optimum instant and decides whether a '1' or '0' was transmitted, creating a brand new, noise minus free replica of the original digital signal. Hinglish Concept Samjho: Analog communication mein agar aawaz mein shor (noise) aa jaye, toh amplifier use aur bada kar deta hai, shor dur nahi hota. Par digital mein regenerative repeaters signal ko dhyan se dekhte hain aur \"0\" ya \"1\" ka decision lekar, pichle saare shor ko kachre ke dibbe mein phek kar ek naya, saaf pulses wala waveform dobara generate karte hain (3R Principle). Isse noise accumulate nahi ho pati! Hinglish Concept: Analog communication mein agar aawaz mein shor (noise) aa jaye, toh amplifier use aur bada kar deta hai, shor dur nahi hota. Par digital mein regenerative repeaters signal ko dhyan se dekhte hain aur \"0\" ya \"1\" ka decision lekar, pichle saare shor ko kachre ke dibbe mein phek kar ek naya, saaf pulses wala waveform dobara generate karte hain (3R Principle). Isse noise accumulate nahi ho pati!",
+    "start_ms": 478668,
+    "end_ms": 588996
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What are the two primary distortions in Delta Modulation, and why do they form a trade minus off?",
+    "start_ms": 590496,
+    "end_ms": 598128
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: Slope Overload Distortion (Step is too small): Occurs when the input signal m(t) rises faster than the tracker can step up: less than or equal to ft|dm(t) over dt\\right| > delta times f s. The tracker fails to follow the rapid changes, introducing lag. Granular over Idle Noise (Step is too large): Occurs when the input signal m(t) is relatively flat. The modulator is forced to constantly oscillate up and down by plus or minus delta, creating unwanted ripples. Hinglish Concept: Step size (delta) ko bada rakhoge toh steep chadhai (slope) toh cover ho jayegi, par flat raste par system upar minus niche koodta rahega, jise Granular Noise kehte hain. Agar step size ko chota rakhoge toh flat areas smooth ho jayenge, par khadi chadhai par kachhua (tracker) piche chhoot jayega, jise Slope Overload kehte hain. Dono errors ko ek sath standard DM se theek nahi kiya ja sakta!",
+    "start_ms": 599128,
+    "end_ms": 665944
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: How does Adaptive Delta Modulation (ADM) solve the step minus size dilemma of DM?",
+    "start_ms": 667444,
+    "end_ms": 674932
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: If successive bits are identical (e.g., 1, 1, 1 or 0, 0, 0), it indicates the input signal is rising or falling rapidly. The step size increases exponentially to catch up, preventing slope overload. If the output bits alternate between 1 and 0, it indicates the input signal is relatively flat. The step size automatically scales down to a minimum value, suppressing granular oscillations. Hinglish Concept: ADM humara kachhue (tracker) ko smart bana deta hai! Agar kachhua dekhta hai ki pahad ki khadi chadhai (slope) aa gayi hai aur use lagatar upar koodna pad raha hai, toh woh apni koodne ki step size ko badha deta hai taaki jaldi upar pahunch sake. Aur jaise hi flat rasta aata hai, kachhua chote minus chote steps lene lagta hai taaki kood minus kood kar shor na paida ho!",
+    "start_ms": 675932,
+    "end_ms": 733556
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is the need of DPCM over standard PCM, and how does it achieve bandwidth savings?",
+    "start_ms": 735056,
+    "end_ms": 742352
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: In standard PCM, adjacent samples of speech or video signals are highly correlated and contain redundant information. Transmitting these absolute values uses significant, unnecessary bandwidth. DPCM (Differential PCM) uses a prediction filter to predict the next sample's amplitude based on past samples. Instead of transmitting the absolute sample value, the system quantizes and transmits only the **difference (prediction error)** between the actual and predicted values: e(nT s) equals x(nT s) minus \\hat x (nT s) Because this difference is much smaller than the absolute signal amplitude, it requires significantly fewer quantization levels and fewer encoding bits n, reducing the transmission bit rate (R b) and saving channel bandwidth. Hinglish Concept Samjho: Agar hum gaana bhej rahe hain, toh aawaz har microsecond mein achanak se badal nahi jati, dheere minus dheere change hoti hai. Standard PCM mein hum har point ki unchai ka poora binary code bhejte hain, jisse bohot data waste hota hai. DPCM mein hum agle sample ki value ko pehle hi guess (predict) kar lete hain, aur sirf us guess aur actual wave ke beech ka **antar (difference)** transmit karte hain. Chota antar equals chota binary code equals kam bandwidth! Hinglish Concept: Agar hum gaana bhej rahe hain, toh aawaz har microsecond mein achanak se badal nahi jati, dheere minus dheere change hoti hai. Standard PCM mein hum har point ki unchai ka poora binary code bhejte hain, jisse bohot data waste hota hai. DPCM mein hum agle sample ki value ko pehle hi guess (predict) kar lete hain, aur sirf us guess aur actual wave ke beech ka **antar (difference)** transmit karte hain. Chota antar equals chota binary code equals kam bandwidth!",
+    "start_ms": 743352,
+    "end_ms": 868776
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: What is Companding, and why is it crucial for speech signals in telephony?",
+    "start_ms": 870276,
+    "end_ms": 876468
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: EXAMINER EXPECTED ANSWER: Speech signals contain loud, high minus amplitude bursts as well as quiet, low minus amplitude whispers. In a uniform quantizer, step size is constant. This means quiet whispers suffer from a very poor Signal minus to minus Noise Ratio (SQNR) compared to loud sounds. Companding (Compressing plus Expanding) resolves this using non minus uniform quantization: At the Transmitter (Compression): Low minus amplitude signals are boosted while high minus amplitude signals are compressed before quantization. This uses two standard logarithmic standards: mu minus law (used in North America over Japan) and A minus law (used in Europe over India). At the Receiver (Expansion): The reverse logarithmic operation is performed to restore the original relative signal dynamics. This ensures quiet whispers are quantized with smaller, precise steps, providing a constant, high SQNR across all audio levels. Hinglish Concept Samjho: Telephony mein humari baaton mein dheemi aawaz (whisper) aur tezz chillana dono shamil hote hain. Agar seedhiyon (step size) ka size uniform rakhenge, toh whisper par shor (noise) bohot bhaari lagega. Iska ilaaj hai Companding (Compress plus Expand). Hum dheemi aawaz ko compressor se boost kar dete hain aur loud aawaz ko daba dete hain taaki dono ko acchi step accuracy mile, aur baad mein receiver par use unwrap (expand) kar lete hain. Iski standard schemes mu minus law aur A minus law hain. Hinglish Concept: Telephony mein humari baaton mein dheemi aawaz (whisper) aur tezz chillana dono shamil hote hain. Agar seedhiyon (step size) ka size uniform rakhenge, toh whisper par shor (noise) bohot bhaari lagega. Iska ilaaj hai Companding (Compress plus Expand). Hum dheemi aawaz ko compressor se boost kar dete hain aur loud aawaz ko daba dete hain taaki dono ko acchi step accuracy mile, aur baad mein receiver par use unwrap (expand) kar lete hain. Iski standard schemes mu minus law aur A minus law hain.",
+    "start_ms": 877468,
+    "end_ms": 1018180
+  }
+]

@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3 Detailed - 8051 Microcontroller Architecture</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for gorgeous LaTeX formulas -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            dark: '#020617',
+                            panel: '#090d1a',
+                            border: '#1e293b',
+                            neon: '#10b981',
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            accent: '#f43f5e',
+                            slate: '#64748b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Glassmorphic Panel Styles */
+        .glass-panel {
+            background: rgba(9, 13, 26, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Phosphoric scanline overlay */
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-black">
+
+    <!-- Tech Grid Network overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-5 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 relative z-10 flex flex-col min-h-screen">
+        
+        <!-- HEADER DASHBOARD BANNER -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-6 mb-8 gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
+                    <a href="index.html" class="hover:text-cyan-300 transition-colors">DASHBOARD</a>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-500">UNIT III (MPMC)</span>
+                    <span class="text-slate-600">/</span>
+                    <span class="text-slate-300">EXTREME DETAILED READS</span>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-cyan-400 to-indigo-500">
+                    Unit III: 8051 Microcontroller Architecture & Memory
+                </h1>
+                <p class="text-slate-400 text-xs font-mono-tech mt-1">Comparison of MPU vs MCU, 8051 Block Diagrams, Pinouts, RAM maps, and SFR Registers.</p>
+            </div>
+            <!-- Quick Hub Navigation Links -->
+            <div class="flex flex-wrap gap-2">
+                <a href="mp_unit3exam.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-amber-400 transition-all">EXAM REVISION</a>
+                <a href="mp_unit3viva.html" class="px-3 py-1.5 text-xs font-mono-tech bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-lg text-emerald-400 transition-all">VIVA PREP</a>
+            </div>
+        </header>
+
+        <!-- STICKY HORIZONTAL TAB-BAR SELECTOR FOR MOBILE ONLY -->
+        <nav class="lg:hidden sticky top-0 z-40 bg-cyber-dark/95 backdrop-blur-md border-b border-slate-800 mb-6 -mx-4 px-4 overflow-x-auto whitespace-nowrap flex gap-4 scrollbar-none py-3">
+            <a href="#sec-mpu-mcu" class="text-xs font-mono-tech text-cyan-400 font-bold border-b-2 border-cyan-400 pb-1">1.0 MPU vs MCU</a>
+            <a href="#sec-architecture" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">2.0 Architecture</a>
+            <a href="#sec-pin-desc" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">3.0 Pin Layout</a>
+            <a href="#sec-memory" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">4.0 Memory Map</a>
+            <a href="#sec-sfrs" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">5.0 Registers</a>
+            <a href="#sec-explorer" class="text-xs font-mono-tech text-slate-400 hover:text-cyan-300 transition-colors pb-1">6.0 Live Sandbox</a>
+        </nav>
+
+        <!-- MAIN TWO-COLUMN STUDY AREA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- LEFT PANEL: DESKTOP OUTLINE DRAWER -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-6 space-y-4">
+                    <div class="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                        <h4 class="text-xs font-mono-tech text-cyan-400 font-bold mb-4 uppercase tracking-wider">MODULE SELECTOR</h4>
+                        <nav class="space-y-2 text-xs font-mono-tech">
+                            <a href="#sec-mpu-mcu" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">1.0 Microprocessor vs MCU</a>
+                            <a href="#sec-architecture" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">2.0 Internal Architecture</a>
+                            <a href="#sec-pin-desc" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">3.0 Pin Configuration</a>
+                            <a href="#sec-memory" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">4.0 Memory Organization</a>
+                            <a href="#sec-sfrs" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">5.0 Special Function Regs</a>
+                            <a href="#sec-explorer" class="block text-slate-400 hover:text-cyan-300 transition-colors py-1 pl-2 border-l-2 border-slate-800 hover:border-cyan-500">6.0 Interactive Map Sandbox</a>
+                        </nav>
+                    </div>
+                    <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-850 text-[10px] text-slate-500 font-mono-tech leading-relaxed">
+                        Course Code: BTEI401<br>
+                        Department: CSE/IT/EC-IoT<br>
+                        SVVV Indore Reference Notes
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: EXTREME SCHOLARLY READS -->
+            <main class="col-span-1 lg:col-span-9 space-y-12">
+                
+                <!-- MODULE 1: MICROPROCESSOR VS MICROCONTROLLER -->
+                <section id="sec-mpu-mcu" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        1.0 Microprocessor vs Microcontroller (MPU vs MCU)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            To build any embedded system, engineers must choose between a **Microprocessor** (such as the 8086) and a **Microcontroller** (such as the 8051). While they perform similar arithmetic tasks, their hardware architecture is fundamentally different.
+                        </p>
+
+                        <!-- MPU vs MCU Comparative Matrix -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                            <table class="w-full text-left border-collapse text-xs font-mono-tech">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-3">PARAMETER</th>
+                                        <th class="p-3 text-cyan-400">MICROPROCESSOR (e.g., 8086)</th>
+                                        <th class="p-3 text-purple-400">MICROCONTROLLER (e.g., 8051)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-850 text-slate-400">
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-slate-300">Basic Concept</td>
+                                        <td class="p-3 text-cyan-300">A stand-alone CPU on a single silicon chip. Requires external peripherals.</td>
+                                        <td class="p-3 text-purple-300">A complete, self-contained "computer on a chip" with on-chip peripherals.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-slate-300">On-Chip Components</td>
+                                        <td class="p-3 text-cyan-300">Only ALU, Registers, and Timing. No on-chip RAM, ROM, Timers, or Ports.</td>
+                                        <td class="p-3 text-purple-300">Contains CPU, RAM, ROM, I/O Ports, Timers, and Serial Ports on a single IC.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-slate-300">Design Flexibility</td>
+                                        <td class="p-3 text-cyan-300">High. The developer can add any amount of external RAM, ROM, or I/O chips.</td>
+                                        <td class="p-3 text-purple-300">Fixed. The amount of on-chip RAM, ROM, and Ports is set during fabrication.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-slate-300">Cost & Space</td>
+                                        <td class="p-3 text-cyan-300">High cost and larger board space due to multiple external IC connections.</td>
+                                        <td class="p-3 text-purple-300">Low cost, compact board design, requiring virtually zero external helper chips.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-900/20">
+                                        <td class="p-3 font-bold text-slate-300">Power Consumption</td>
+                                        <td class="p-3 text-cyan-300">High. Pulling data over complex external buses wastes power.</td>
+                                        <td class="p-3 text-purple-300">Very low. On-chip buses consume minimal power, supporting idle/sleep states.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Hinglish Concept Card -->
+                        <div class="border-l-4 border-amber-500 bg-amber-950/20 rounded-r-2xl p-6 border border-slate-800/80">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-amber-500 text-black text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded">HINGLISH CONCEPT SAMJHO!</span>
+                                <span class="text-xs text-amber-300 font-mono-tech font-bold">Unfurnished Flat vs Fully-Furnished Hotel Room 🏢🛋️</span>
+                            </div>
+                            <p class="text-slate-300 text-xs leading-relaxed font-mono-tech">
+                                Microprocessor aur Microcontroller ke hardware difference ko is simple analogy se samjho:
+                                <br><br>
+                                • <strong class="text-white">Microprocessor (Unfurnished Flat):</strong> Jab aap ek khali flat rent par lete ho. Flat bade size (versatility) ka hai par usme na bed hai, na fridge, na AC. Aapko dukan se saara <strong class="text-cyan-300">samaan (RAM, ROM, Timers)</strong> alag se lakar connect karna padega. Yeh bada setup hai jo high-performance computers ke liye use hota hai.
+                                <br><br>
+                                • <strong class="text-white">Microcontroller (Fully-Furnished Hotel Room):</strong> Yeh ek ready-to-move-in luxury room hai. Room thoda chota (fixed limits) hai, par usme pehle se hi <strong class="text-purple-400">bed (RAM), almirah (ROM), intercom (Ports), aur wall clock (Timers)</strong> ek hi space mein set hain. Aapko alag se kuch lakar connect karne ki tension nahi hai. Yeh compact, sasta, aur washroom-scale toys, washing machines, ya AC controllers (Embedded Systems) chalane ke liye best hai!
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: INTERNAL ARCHITECTURE OF 8051 -->
+                <section id="sec-architecture" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        2.0 8051 Microcontroller Internal Architecture (Interactive)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 Microcontroller ek <strong>8-bit Harvard architecture</strong> control processor hai jo 1981 mein Intel ne introduce kiya tha. Neeche diye gaye <strong>Interactive Block Diagram</strong> ke kisi bhi functional block par click karke aap uska details mein Hinglish explanation aur execution role check kar sakte hain!
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <!-- Left Column: Interactive SVG Block Diagram -->
+                            <div class="lg:col-span-5 flex justify-center bg-slate-950/40 p-4 rounded-xl border border-slate-900/60 overflow-hidden">
+                                <div class="w-full max-w-[480px]">
+                                    <svg id="svg8051Arch" viewBox="0 0 540 420" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Grid Background -->
+                                        <defs>
+                                            <pattern id="gridPatternArch" width="20" height="20" patternUnits="userSpaceOnUse">
+                                                <rect width="20" height="20" fill="none" />
+                                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.3"/>
+                                            </pattern>
+                                        </defs>
+                                        <rect width="540" height="420" fill="url(#gridPatternArch)" rx="10"/>
+
+                                        <!-- Internal 8-Bit CPU Bus line -->
+                                        <rect x="15" y="75" width="510" height="8" rx="4" fill="#06b6d4" opacity="0.4" />
+                                        <text x="270" y="81" fill="#06b6d4" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" class="pointer-events-none font-bold">8-BIT INTERNAL CPU BUS</text>
+
+                                        <!-- Dynamic Blocks Group -->
+                                        <g id="svg8051ArchBlocks"></g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Component Details Panel -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <!-- Details Card -->
+                                <div id="compDetailsCard8051" class="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4 min-h-[220px] transition-all duration-300 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-indigo-500/10 blur-xl rounded-full pointer-events-none"></div>
+                                    
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <span id="detailCompCategory8051" class="text-xs font-mono-tech text-slate-500 block">CATEGORY --</span>
+                                            <h3 id="detailCompName8051" class="text-xl font-bold text-white tracking-wide">Select a Block</h3>
+                                        </div>
+                                        <span id="detailCompSize8051" class="px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850">
+                                            SIZE: --
+                                        </span>
+                                    </div>
+                                    
+                                    <div id="detailExplanation8051" class="text-slate-300 text-xs leading-relaxed space-y-2 font-mono-tech">
+                                        8051 Architecture diagram ke kisi bhi component (ACC, B Register, ALU, Timers, Internal RAM/ROM, Oscillator, etc.) par click karein aur uski hardware functionality ko details mein Hinglish mein samjhein.
+                                    </div>
+                                </div>
+
+                                <!-- Filter Buttons -->
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                                    <span class="text-[10px] font-mono-tech text-slate-500 font-bold block uppercase tracking-wider mb-2">Filter Blocks by Functional Group</span>
+                                    <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                                        <button onclick="filter8051ArchCategory('ALL')" class="btn-8051-arch-cat active px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all">
+                                            All Blocks
+                                        </button>
+                                        <button onclick="filter8051ArchCategory('Processing')" class="btn-8051-arch-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-cyan-800/40 text-cyan-400 transition-all">
+                                            ALU & CPU Core
+                                        </button>
+                                        <button onclick="filter8051ArchCategory('Registers & Pointers')" class="btn-8051-arch-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-indigo-800/40 text-indigo-400 transition-all">
+                                            Registers & Pointers
+                                        </button>
+                                        <button onclick="filter8051ArchCategory('Memory')" class="btn-8051-arch-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-purple-800/40 text-purple-400 transition-all">
+                                            Memory Blocks
+                                        </button>
+                                        <button onclick="filter8051ArchCategory('Peripherals & I/O')" class="btn-8051-arch-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-800/40 text-emerald-400 transition-all">
+                                            Peripherals & I/O
+                                        </button>
+                                        <button onclick="filter8051ArchCategory('System Control')" class="btn-8051-arch-cat px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-amber-800/40 text-amber-400 transition-all">
+                                            System Control
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core specifications breakdown (Compact) -->
+                        <div class="pt-4 border-t border-slate-800 space-y-4">
+                            <h3 class="text-sm font-bold text-cyan-400 font-mono-tech uppercase">2.1 Standard 8051 Core Hardware Specifications</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono-tech">
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-850/80">
+                                    <strong class="text-white">Processing & Memory:</strong>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
+                                        <li>8-bit ALU core optimized for logical byte & single-bit operations.</li>
+                                        <li>$4\text{ KB}$ internal ROM (Program Memory) & $128\text{ Bytes}$ internal RAM (Data Memory).</li>
+                                        <li>64KB Address space support for external Program Code and Data RAM.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-850/80">
+                                    <strong class="text-white">Peripherals & Controls:</strong>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-400">
+                                        <li>Two 16-bit Timers/Counters (Timer 0 & Timer 1).</li>
+                                        <li>Four 8-bit bidirectional parallel I/O ports (Port 0 to Port 3).</li>
+                                        <li>Full-duplex on-chip serial port transceiver UART.</li>
+                                        <li>5 hardware interrupt sources (2 external, 3 internal).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: PIN DESCRIPTIONS -->
+                <section id="sec-pin-desc" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        3.0 Pin Layout of 40-Pin DIP Package (Interactive)
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            8051 Microcontroller ek standard <strong>40-pin Dual Inline Package (DIP)</strong> IC hai. Pins ko dynamic banaye rakhne ke liye aur external components connect karne ke liye, standard port lines ko alternate functions ke saath design kiya gaya hai. Neeche diye gaye <strong>Interactive Pin Diagram</strong> par click karke aur mode toggles switch karke unhe Hinglish mein deep details mein samjhein!
+                        </p>
+
+                        <!-- Control Dashboard for Pin Diagram -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-950/80 p-4 rounded-xl border border-slate-900">
+                            <!-- Toggle Button for Port/Alternate Mode -->
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-mono-tech text-slate-400 text-[10px]">PIN LABEL MODE:</span>
+                                <div class="inline-flex rounded-lg p-0.5 bg-slate-900 border border-slate-800">
+                                    <button id="togglePortBtn" onclick="setPinMode8051('PORT')" class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold">
+                                        I/O PORT MODE
+                                    </button>
+                                    <button id="toggleAltBtn" onclick="setPinMode8051('ALT')" class="px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white">
+                                        ALTERNATE BUS MODE
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Search Input -->
+                            <div class="relative w-full sm:w-64">
+                                <input type="text" id="pinSearch8051" oninput="filterPins8051()" placeholder="Search Pin (e.g., RST, P3.0, RXD)..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 pl-8 text-xs font-mono-tech text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                                <div class="absolute left-2.5 top-2.5 text-slate-500">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Interactive Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            
+                            <!-- Left Column: Interactive SVG Chip -->
+                            <div class="lg:col-span-5 flex justify-center bg-slate-950/40 p-4 rounded-xl border border-slate-900/60 overflow-hidden">
+                                <div class="w-full max-w-[360px]">
+                                    <svg id="svgChip8051" viewBox="0 0 350 720" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Guidelines and grid background -->
+                                        <path d="M 85 40 H 265 M 85 140 H 265 M 85 240 H 265 M 85 340 H 265 M 85 440 H 265 M 85 540 H 265 M 85 640 H 265 M 175 20 V 700" stroke="#1e293b" stroke-width="1" opacity="0.2" stroke-dasharray="4,4" />
+
+                                        <!-- Chip Body -->
+                                        <rect x="85" y="20" width="180" height="680" rx="12" fill="#090d1a" stroke="#1e293b" stroke-width="3" />
+
+                                        <!-- Top Notch -->
+                                        <path d="M 155 20 A 20 20 0 0 0 195 20 Z" fill="#020617" stroke="#1e293b" stroke-width="2" />
+
+                                        <!-- Internal Branding -->
+                                        <text x="175" y="320" fill="#06b6d4" font-size="14" font-family="'JetBrains Mono', monospace" font-weight="bold" text-anchor="middle" letter-spacing="1">Intel 8051</text>
+                                        <text x="175" y="340" fill="#64748b" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle">8-BIT MCU</text>
+                                        <text id="svg-mode-indicator-8051" x="175" y="380" fill="#cbd5e1" font-size="9" font-family="'JetBrains Mono', monospace" font-weight="bold" text-anchor="middle">PORT MODE ACTIVE</text>
+                                        <circle cx="175" cy="40" r="3" fill="#ef4444" opacity="0.8" />
+
+                                        <!-- Left Side Pins (1 to 20) -->
+                                        <g id="svgLeftPins8051"></g>
+
+                                        <!-- Right Side Pins (21 to 40) -->
+                                        <g id="svgRightPins8051"></g>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Interactive Details Panel -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <!-- Details Card -->
+                                <div id="pinDetailsCard8051" class="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4 min-h-[220px] transition-all duration-300 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 blur-xl rounded-full pointer-events-none"></div>
+
+                                    <div class="flex items-start justify-between">
+                                        <div>
+                                            <span id="detailPinNum8051" class="text-xs font-mono-tech text-slate-500 block">PIN NO. --</span>
+                                            <h3 id="detailPinName8051" class="text-2xl font-bold text-white tracking-wide">Select a Pin</h3>
+                                        </div>
+                                        <span id="detailPinCategory8051" class="px-2.5 py-0.5 rounded text-[10px] font-mono-tech font-bold uppercase tracking-wider bg-slate-900 text-slate-400 border border-slate-850">
+                                            GENERAL
+                                        </span>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4 text-xs font-mono-tech bg-slate-900/40 p-3 rounded-lg border border-slate-850/60">
+                                        <div>
+                                            <span class="text-slate-500 block text-[9px] uppercase">I/O Port Label</span>
+                                            <span id="detailPortLabel8051" class="text-cyan-400 font-bold font-mono-tech text-sm">--</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 block text-[9px] uppercase">Alternate Label</span>
+                                            <span id="detailAltLabel8051" class="text-purple-400 font-bold font-mono-tech text-sm">--</span>
+                                        </div>
+                                    </div>
+
+                                    <div id="detailExplanation8051" class="text-slate-300 text-xs leading-relaxed space-y-2 font-mono-tech">
+                                        8051 IC ke kisi bhi pin par left visual box mein click karein, ya neeche di gayi details table mein filter karke uski technical information Hinglish mein padhein.
+                                    </div>
+                                </div>
+
+                                <!-- Functional Categories Legend -->
+                                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                                    <span class="text-[10px] font-mono-tech text-slate-500 font-bold block uppercase tracking-wider mb-2">Filter Pins By Category</span>
+                                    <div class="flex flex-wrap gap-2 text-xs font-mono-tech">
+                                        <button onclick="filterByCategory8051('ALL')" class="legend-btn-8051 active px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all">
+                                            All Pins
+                                        </button>
+                                        <button onclick="filterByCategory8051('Port 0')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-cyan-800/40 text-cyan-400 hover:border-cyan-500 transition-all">
+                                            Port 0 (AD0-AD7)
+                                        </button>
+                                        <button onclick="filterByCategory8051('Port 1')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-indigo-800/40 text-indigo-400 hover:border-indigo-500 transition-all">
+                                            Port 1 (I/O)
+                                        </button>
+                                        <button onclick="filterByCategory8051('Port 2')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-blue-800/40 text-blue-400 hover:border-blue-500 transition-all">
+                                            Port 2 (A8-A15)
+                                        </button>
+                                        <button onclick="filterByCategory8051('Port 3')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-emerald-800/40 text-emerald-400 hover:border-emerald-500 transition-all">
+                                            Port 3 (Ctrl/Comm)
+                                        </button>
+                                        <button onclick="filterByCategory8051('Control & System')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-amber-800/40 text-amber-400 hover:border-amber-500 transition-all">
+                                            Control & Clock
+                                        </button>
+                                        <button onclick="filterByCategory8051('Power & GND')" class="legend-btn-8051 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-rose-800/40 text-rose-400 hover:border-rose-500 transition-all">
+                                            Power/GND
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- All 40 Pins Detailed Reference List (Accordion/Scroll table) -->
+                        <div class="mt-8 pt-4 border-t border-slate-800/80">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-extrabold text-white font-mono-tech uppercase tracking-wide">
+                                    Complete 40-Pin Hinglish Reference Guide
+                                </h3>
+                                <span class="text-[10px] font-mono-tech text-slate-500">Click any row to sync with the visualizer</span>
+                            </div>
+
+                            <div class="max-h-[500px] overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                                <table class="w-full text-left border-collapse text-xs font-mono-tech text-slate-400">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800 sticky top-0 z-20">
+                                            <th class="p-3 w-16 text-center">PIN</th>
+                                            <th class="p-3 w-32">I/O PORT MODE</th>
+                                            <th class="p-3 w-32">ALTERNATE BUS</th>
+                                            <th class="p-3 w-40">CATEGORY</th>
+                                            <th class="p-3">HINGLISH EXPLANATION & PRACTICAL USE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pinsTableBody8051" class="divide-y divide-slate-800/60">
+                                        <!-- Programmatically populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: MEMORY ORGANIZATION -->
+                <section id="sec-memory" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        4.0 Memory Organization & Compartmentalization
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            Unlike traditional von Neumann architectures, the 8051 uses a **Harvard architecture**, which means it has completely separate physical memory spaces for **Program Code (ROM)** and **User Data (RAM)**.
+                        </p>
+
+                        <!-- Memory Map visual breakdown -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-mono-tech">
+                            <!-- Program Memory -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-cyan-400 font-bold block text-[10px] tracking-wider uppercase">I. Program Memory (ROM) Map</span>
+                                <p class="text-slate-400">Can address up to 64KB of total code space (0000H to FFFFH):</p>
+                                <ul class="space-y-1 text-slate-400 pl-2">
+                                    <li>• <strong class="text-white">Internal ROM:</strong> Address `0000H` to `0FFFH` (first 4KB).</li>
+                                    <li>• <strong class="text-white">External ROM:</strong> Address `1000H` to `FFFFH` (the remaining 60KB).</li>
+                                    <li>• Controlled dynamically by hardware wiring of the \(\overline{EA}\) pin.</li>
+                                </ul>
+                            </div>
+                            <!-- Data Memory -->
+                            <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-900 space-y-2">
+                                <span class="text-purple-400 font-bold block text-[10px] tracking-wider uppercase">II. Data Memory (RAM) Map</span>
+                                <p class="text-slate-400">Consists of up to 64KB external RAM, and 256 bytes of internal data memory partitioned as:</p>
+                                <ul class="space-y-1 text-slate-400 pl-2">
+                                    <li>• <strong class="text-white">Lower 128 Bytes RAM:</strong> Address `00H` to `7FH` (Register banks, Bit-addressable space, and Scratchpad).</li>
+                                    <li>• <strong class="text-white">Upper 128 Bytes SFR:</strong> Address `80H` to `FFH` (Special Function Registers).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Lower 128 Bytes Detailed Partition -->
+                        <div class="space-y-3 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-cyan-400">4.1 Lower 128 Bytes RAM Partition</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The lower 128 bytes are divided into three distinct operational regions:
+                            </p>
+                            <ul class="list-disc pl-6 text-xs text-slate-400 space-y-1.5">
+                                <li><strong class="text-white">Register Banks (00H - 1FH):</strong> Total of 32 bytes divided into 4 Register Banks (Bank 0, Bank 1, Bank 2, Bank 3). Each bank contains eight 8-bit registers named \(R_0 - R_7\). At any instant, only one bank is active (selected via the RS1/RS0 flags in the PSW register).</li>
+                                <li><strong class="text-white">Bit-Addressable RAM (20H - 2FH):</strong> Total of 16 bytes (128 individual bits, addressable from bit index 00H to 7FH). These bits are extremely useful for storing boolean flags or monitoring digital pin states without wasting entire bytes of memory.</li>
+                                <li><strong class="text-white">General-Purpose Scratchpad (30H - 7FH):</strong> Total of 80 bytes used for storing variables or managing stack operations during execution.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: SPECIAL FUNCTION REGISTERS -->
+                <section id="sec-sfrs" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        5.0 Special Function Registers (SFRs) & PSW flag bits
+                    </h2>
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6 text-slate-300 text-sm leading-relaxed">
+                        <p>
+                            The upper 128 bytes of internal data memory (address `80H` to `FFH`) are reserved for **Special Function Registers (SFRs)**. These registers control and monitor on-chip hardware blocks (such as ports, timers, interrupts, and serial communication).
+                        </p>
+
+                        <!-- Core SFRs table -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                            <table class="w-full text-left border-collapse text-xs font-mono-tech text-slate-400">
+                                <thead>
+                                    <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                        <th class="p-2.5">REGISTER</th>
+                                        <th class="p-2.5">ADDRESS</th>
+                                        <th class="p-2.5">PRIMARY FUNCTIONAL ROLE IN 8051</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60">
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-white">ACC (Accumulator)</td>
+                                        <td class="p-2.5">E0H</td>
+                                        <td class="p-2.5">Bit-addressable. The primary register used for all arithmetic and logical operations.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-white">B Register</td>
+                                        <td class="p-2.5">F0H</td>
+                                        <td class="p-2.5">Bit-addressable. Used as an auxiliary register alongside ACC strictly during multiply (`MUL`) and divide (`DIV`) operations.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-white">SP (Stack Pointer)</td>
+                                        <td class="p-2.5">81H</td>
+                                        <td class="p-2.5">Holds the offset pointing to the top of the stack. **Crucial rule:** SP defaults to **07H** after a system reset, which means stack pushes start writing data at address **08H**.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-white">DPTR (Data Pointer)</td>
+                                        <td class="p-2.5">82H, 83H</td>
+                                        <td class="p-2.5">A 16-bit register split into **DPH (Data Pointer High, 83H)** and **DPL (Data Pointer Low, 82H)**. Used to hold 16-bit external memory addresses.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold text-white">Ports P0 - P3</td>
+                                        <td class="p-2.5">80H - B0H</td>
+                                        <td class="p-2.5">Bit-addressable port latches: P0 (80H), P1 (90H), P2 (A0H), and P3 (B0H). Reading or writing these registers directly changes the physical logic states of the I/O pins.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- PSW register flag bits details -->
+                        <div class="space-y-4 pt-4 border-t border-slate-800">
+                            <h3 class="text-sm font-bold text-white font-mono-tech uppercase tracking-wide text-purple-400">5.1 Program Status Word (PSW - Address D0H)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                The **PSW** is an 8-bit flag register that holds key status and control bits. Its bit structure is as follows:
+                            </p>
+                            
+                            <div class="grid grid-cols-8 gap-1 text-center font-mono-tech text-[10px] text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-900">
+                                <div class="p-1.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-400 font-bold">CY<br>(bit 7)</div>
+                                <div class="p-1.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-400 font-bold">AC<br>(bit 6)</div>
+                                <div class="p-1.5 rounded bg-slate-900">F0<br>(bit 5)</div>
+                                <div class="p-1.5 rounded bg-purple-950 border border-purple-850 text-purple-400 font-bold">RS1<br>(bit 4)</div>
+                                <div class="p-1.5 rounded bg-purple-950 border border-purple-850 text-purple-400 font-bold">RS0<br>(bit 3)</div>
+                                <div class="p-1.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-400 font-bold">OV<br>(bit 2)</div>
+                                <div class="p-1.5 rounded bg-slate-900">UD<br>(bit 1)</div>
+                                <div class="p-1.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-400 font-bold">P<br>(bit 0)</div>
+                            </div>
+
+                            <ul class="list-disc pl-6 text-xs text-slate-400 space-y-1.5">
+                                <li><strong class="text-white">CY (Carry Flag - bit 7):</strong> Set to 1 if there is a carry out of bit 7 during arithmetic operations. Also used as the boolean accumulator during bitwise operations.</li>
+                                <li><strong class="text-white">AC (Auxiliary Carry - bit 6):</strong> Set to 1 if there is a carry out of bit 3 to bit 4 during BCD additions.</li>
+                                <li><strong class="text-white">F0 (Flag 0 - bit 5):</strong> A general-purpose user-defined flag for application logic.</li>
+                                <li><strong class="text-white">RS1 & RS0 (Register Bank Select - bits 4, 3):</strong> These control bits select the active register bank from the 4 available banks in lower RAM:
+                                    <div class="mt-1 bg-slate-900 p-2 rounded max-w-xs font-mono-tech text-[10px]">
+                                        - 00: Bank 0 (address 00H - 07H)<br>
+                                        - 01: Bank 1 (address 08H - 0FH)<br>
+                                        - 10: Bank 2 (address 10H - 17H)<br>
+                                        - 11: Bank 3 (address 18H - 1FH)
+                                    </div>
+                                </li>
+                                <li><strong class="text-white">OV (Overflow Flag - bit 2):</strong> Set to 1 during signed arithmetic operations if the result exceeds the capacity of the accumulator.</li>
+                                <li><strong class="text-white">P (Parity Flag - bit 0):</strong> Maintained automatically by the hardware. It is set to 1 if the accumulator (ACC) contains an **odd number of 1s**, ensuring even parity.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 6: INTERACTIVE 8051 MEMORY MAP EXPLORER SANDBOX -->
+                <section id="sec-explorer" class="scroll-mt-6">
+                    <h2 class="text-2xl font-extrabold text-white mb-4 border-l-4 border-cyan-500 pl-3">
+                        6.0 Interactive 8051 Internal RAM & SFR Explorer
+                    </h2>
+                    <div class="glass-panel p-6 rounded-3xl border border-slate-800">
+                        <p class="text-slate-300 text-xs leading-relaxed mb-6 font-mono-tech">
+                            Click any tab below to toggle between **Lower 128 Bytes Internal RAM** and the **Upper 128 Bytes SFR Map**. Click on any memory block or register cell to view its physical address, default properties, and bit-level structures in real-time.
+                        </p>
+
+                        <!-- Sandbox Selector Tabs -->
+                        <div class="flex gap-2 p-1 bg-slate-950 border border-slate-850 rounded-xl mb-6 font-mono-tech text-[10px] uppercase font-bold max-w-sm">
+                            <button id="tabRam" onclick="switchSandboxMode('ram')" class="w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all">Lower 128B RAM</button>
+                            <button id="tabSfr" onclick="switchSandboxMode('sfr')" class="w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all">Upper 128B SFRs</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <!-- Left Grid visualizer (7 cols) -->
+                            <div class="lg:col-span-7 bg-slate-950 p-4 rounded-2xl border border-slate-900 min-h-[300px] flex items-center justify-center">
+                                <!-- RAM View Grid -->
+                                <div id="boxRamGrid" class="w-full grid grid-cols-8 gap-1.5 font-mono-tech text-[10px] text-center">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                                <!-- SFR View blocks -->
+                                <div id="boxSfrGrid" class="w-full hidden grid grid-cols-4 gap-2.5 font-mono-tech text-[10px] text-center">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Right Details Display Panel (5 cols) -->
+                            <div class="lg:col-span-5 p-5 bg-slate-900/30 rounded-2xl border border-slate-850/80 flex flex-col justify-between font-mono-tech text-xs">
+                                <div>
+                                    <span class="text-[9px] font-bold text-slate-500 block uppercase mb-1">DECODER PROPERTY STATUS</span>
+                                    <h4 id="telTitle" class="text-base font-bold text-white mb-2">Register Bank 0</h4>
+                                    <p id="telDesc" class="text-slate-400 leading-relaxed mb-4">
+                                        Lower RAM space reserved for Bank 0 registers (R0 to R7). Addressing starts at 00H and ends at 07H.
+                                    </p>
+                                </div>
+
+                                <!-- Bit Level Explorer Card (Rendered for Bit-Addressable blocks or SFRs) -->
+                                <div class="bg-slate-950 p-4 rounded-xl border border-slate-900" id="bitPanel">
+                                    <span class="text-[8px] text-slate-500 block uppercase font-bold mb-2">Bit-Level Architecture Map</span>
+                                    <div id="bitGrid" class="grid grid-cols-8 gap-1 text-center text-[10px] font-bold">
+                                        <!-- Rendered dynamically -->
+                                    </div>
+                                    <span id="bitNameReadout" class="text-[9px] text-cyan-400 block mt-2 text-center italic">Hover over bit nodes to trace descriptions.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Dynamic Page Footer Navigation -->
+        <footer class="border-t border-slate-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono-tech text-slate-500">
+            <span>UNIT 3 MPMC DETAILED WORKSPACE</span>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:underline text-cyan-400">&larr; BACK TO HUB</a>
+                <span>|</span>
+                <a href="mp_unit3exam.html" class="hover:underline text-purple-400 font-bold">NEXT: EXAM MODULES &rarr;</a>
+        </footer>
+    </div>
+    <script>
+        let sandboxMode = 'ram'; // 'ram' or 'sfr'
+
+        // Lower 128 Bytes RAM Blocks
+        const ramBlocks = [
+            { start: 0x00, end: 0x07, name: "Register Bank 0", label: "Bank 0", color: "bg-cyan-950/40 border-cyan-800 text-cyan-400", desc: "Assigned as Register Bank 0 containing registers R0 to R7. Addressing range is 00H to 07H. After a system reset, this is the active default register bank.", bits: ["R7", "R6", "R5", "R4", "R3", "R2", "R1", "R0"] },
+            { start: 0x08, end: 0x0F, name: "Register Bank 1", label: "Bank 1", color: "bg-cyan-950/20 border-cyan-850 text-cyan-500", desc: "Assigned as Register Bank 1 containing registers R0 to R7. Addressing range is 08H to 0FH. Can be selected by setting RS1=0 and RS0=1 in the PSW register.", bits: ["R7", "R6", "R5", "R4", "R3", "R2", "R1", "R0"] },
+            { start: 0x10, end: 0x17, name: "Register Bank 2", label: "Bank 2", color: "bg-cyan-950/20 border-cyan-850 text-cyan-500", desc: "Assigned as Register Bank 2 containing registers R0 to R7. Addressing range is 10H to 17H. Selected by setting RS1=1 and RS0=0 in the PSW register.", bits: ["R7", "R6", "R5", "R4", "R3", "R2", "R1", "R0"] },
+            { start: 0x18, end: 0x1F, name: "Register Bank 3", label: "Bank 3", color: "bg-cyan-950/20 border-cyan-850 text-cyan-500", desc: "Assigned as Register Bank 3 containing registers R0 to R7. Addressing range is 18H to 1FH. Selected by setting RS1=1 and RS0=1 in the PSW register.", bits: ["R7", "R6", "R5", "R4", "R3", "R2", "R1", "R0"] },
+            { start: 0x20, end: 0x2F, name: "Bit-Addressable RAM", label: "Bit RAM", color: "bg-purple-950/40 border-purple-800 text-purple-400", desc: "16 bytes of bit-addressable RAM (addresses 20H to 2FH). Each bit can be read, written, or logically tested individually from bit-addresses 00H to 7FH, which is incredibly useful for processing boolean flags.", bits: ["Bit 7", "Bit 6", "Bit 5", "Bit 4", "Bit 3", "Bit 2", "Bit 1", "Bit 0"] },
+            { start: 0x30, end: 0x7F, name: "Scratchpad / Stack RAM", label: "Scratchpad", color: "bg-slate-900 border-slate-800 text-slate-400", desc: "80 bytes of general-purpose scratchpad RAM (addresses 30H to 7FH). Commonly used to store dynamic user variables or stack data frames.", bits: ["Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte"] }
+        ];
+
+        // Special Function Registers list (Mapped to 80H to FFH)
+        const sfrBlocks = [
+            { addr: 0x80, name: "Port 0 (P0)", color: "border-slate-800 text-slate-300", desc: "Latch address 80H. Bit-addressable. During external memory accesses, Port 0 multiplexes address/data lines AD0-AD7. Requires external pull-up resistors when used as general-purpose I/O.", bits: ["P0.7", "P0.6", "P0.5", "P0.4", "P0.3", "P0.2", "P0.1", "P0.0"] },
+            { addr: 0x81, name: "Stack Pointer (SP)", color: "border-cyan-800 text-cyan-400 bg-cyan-950/20", desc: "Address 81H. 8-bit register. Holds the offset address of the top of the stack. SP defaults to 07H after system reset, so push operations write starting at address 08H.", bits: ["SP.7", "SP.6", "SP.5", "SP.4", "SP.3", "SP.2", "SP.1", "SP.0"] },
+            { addr: 0x82, name: "Data Pointer Low (DPL)", color: "border-slate-800 text-slate-300", desc: "Address 82H. Holds the lower 8 bits of the 16-bit external memory Data Pointer (DPTR).", bits: ["DPL.7", "DPL.6", "DPL.5", "DPL.4", "DPL.3", "DPL.2", "DPL.1", "DPL.0"] },
+            { addr: 0x83, name: "Data Pointer High (DPH)", color: "border-slate-800 text-slate-300", desc: "Address 83H. Holds the higher 8 bits of the 16-bit external memory Data Pointer (DPTR).", bits: ["DPH.7", "DPH.6", "DPH.5", "DPH.4", "DPH.3", "DPH.2", "DPH.1", "DPH.0"] },
+            { addr: 0x90, name: "Port 1 (P1)", color: "border-slate-800 text-slate-300", desc: "Latch address 90H. Bit-addressable. A general-purpose 8-bit bidirectional port with internal pull-up resistors.", bits: ["P1.7", "P1.6", "P1.5", "P1.4", "P1.3", "P1.2", "P1.1", "P1.0"] },
+            { addr: 0xA0, name: "Port 2 (P2)", color: "border-slate-800 text-slate-300", desc: "Latch address A0H. Bit-addressable. General-purpose 8-bit port. During external memory accesses, Port 2 outputs the higher address byte (A8-A15).", bits: ["P2.7", "P2.6", "P2.5", "P2.4", "P2.3", "P2.2", "P2.1", "P2.0"] },
+            { addr: 0xB0, name: "Port 3 (P3)", color: "border-rose-800 text-rose-400 bg-rose-950/20", desc: "Latch address B0H. Bit-addressable. Each pin of Port 3 has alternate hardware functions: P3.0=RXD, P3.1=TXD, P3.2=INT0, P3.3=INT1, P3.4=T0, P3.5=T1, P3.6=WR, P3.7=RD.", bits: ["RD'", "WR'", "T1", "T0", "INT1'", "INT0'", "TXD", "RXD"] },
+            { addr: 0xD0, name: "Program Status Word (PSW)", color: "border-purple-800 text-purple-400 bg-purple-950/20", desc: "Address D0H. Bit-addressable flag register. Contains CY, AC, F0, RS1, RS0, OV, and P flags. Key for arithmetic status and bank selection.", bits: ["CY", "AC", "F0", "RS1", "RS0", "OV", "UD", "P"] },
+            { addr: 0xE0, name: "Accumulator (ACC)", color: "border-cyan-800 text-cyan-400 bg-cyan-950/20", desc: "Address E0H. Bit-addressable. The primary 8-bit accumulator register used for all standard computational, logical, and data transfer instructions.", bits: ["ACC.7", "ACC.6", "ACC.5", "ACC.4", "ACC.3", "ACC.2", "ACC.1", "ACC.0"] },
+            { addr: 0xF0, name: "B Register", color: "border-purple-800 text-purple-400 bg-purple-950/20", desc: "Address F0H. Bit-addressable. Auxiliary 8-bit math register. Paired with ACC during multiply (MUL) and divide (DIV) operations.", bits: ["B.7", "B.6", "B.5", "B.4", "B.3", "B.2", "B.1", "B.0"] }
+        ];
+
+        function switchSandboxMode(mode) {
+            sandboxMode = mode;
+            const btnRam = document.getElementById('tabRam');
+            const btnSfr = document.getElementById('tabSfr');
+            const boxRam = document.getElementById('boxRamGrid');
+            const boxSfr = document.getElementById('boxSfrGrid');
+
+            if (mode === 'ram') {
+                btnRam.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                btnSfr.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                boxRam.classList.remove('hidden');
+                boxSfr.classList.add('hidden');
+                inspectRamBlock(0); // inspect default Bank 0
+            } else {
+                btnSfr.className = "w-1/2 py-2 rounded-lg bg-cyan-500 text-black shadow-lg transition-all";
+                btnRam.className = "w-1/2 py-2 rounded-lg text-slate-400 hover:text-white transition-all";
+                boxSfr.classList.remove('hidden');
+                boxRam.classList.add('hidden');
+                inspectSfrBlock(7); // inspect default PSW
+            }
+        }
+
+        // Render Lower 128 Bytes RAM Grid
+        function generateRamGrid() {
+            const grid = document.getElementById('boxRamGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            ramBlocks.forEach((block, idx) => {
+                const totalBytes = block.end - block.start + 1;
+                // Represent blocks as clickable group segments
+                grid.innerHTML += `
+                    <button onclick="inspectRamBlock(${idx})" 
+                            class="col-span-8 p-3 rounded-xl border text-left transition-all hover:scale-[1.01] ${block.color}">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-white text-xs">${block.name}</span>
+                            <span class="text-[9px] opacity-60">${block.start.toString(16).toUpperCase().padStart(2, '0')}H - ${block.end.toString(16).toUpperCase().padStart(2, '0')}H</span>
+                        </div>
+                        <p class="opacity-80 text-[9px] line-clamp-1">${block.desc}</p>
+                    </button>
+                `;
+            });
+        }
+
+        // Render Upper SFR Blocks
+        function generateSfrGrid() {
+            const grid = document.getElementById('boxSfrGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            sfrBlocks.forEach((sfr, idx) => {
+                grid.innerHTML += `
+                    <button onclick="inspectSfrBlock(${idx})" 
+                            class="p-4 rounded-xl border text-center transition-all hover:scale-[1.02] bg-slate-900/60 ${sfr.color}">
+                        <span class="font-extrabold block text-xs mb-1">${sfr.name}</span>
+                        <span class="text-[9px] opacity-50 font-mono-tech uppercase">${sfr.addr.toString(16).toUpperCase()}H</span>
+                    </button>
+                `;
+            });
+        }
+
+        function inspectRamBlock(idx) {
+            const b = ramBlocks[idx];
+            document.getElementById('telTitle').textContent = `${b.name} (${b.start.toString(16).toUpperCase().padStart(2, '0')}H - ${b.end.toString(16).toUpperCase().padStart(2, '0')}H)`;
+            document.getElementById('telDesc').textContent = b.desc;
+            renderBitsPanel(b.bits);
+        }
+
+        function inspectSfrBlock(idx) {
+            const s = sfrBlocks[idx];
+            document.getElementById('telTitle').textContent = `${s.name} (${s.addr.toString(16).toUpperCase()}H)`;
+            document.getElementById('telDesc').textContent = s.desc;
+            renderBitsPanel(s.bits);
+        }
+
+        function renderBitsPanel(bitsArray) {
+            const grid = document.getElementById('bitGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            bitsArray.forEach((bit, i) => {
+                const bitNum = 7 - i;
+                grid.innerHTML += `
+                    <div onmouseover="readoutBit('${bit}')" 
+                          class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 font-extrabold cursor-crosshair transition-all hover:bg-cyan-950/40 hover:border-cyan-500 hover:text-cyan-400">
+                        ${bit}<br>
+                        <span class="text-[8px] opacity-40 font-normal">bit ${bitNum}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function readoutBit(name) {
+            const mappings = {
+                // PSW Bit Mappings
+                "CY": "CY (Carry Flag): Set on arithmetic carry/borrow out of bit 7. Acts as the boolean accumulator.",
+                "AC": "AC (Auxiliary Carry): Set on arithmetic carry from bit 3 to bit 4 (BCD addition).",
+                "F0": "F0 (Flag 0): General-purpose user-defined flag for custom software control.",
+                "RS1": "RS1 (Register Select 1): Upper bank select bit. RS1=0: Banks 0/1. RS1=1: Banks 2/3.",
+                "RS0": "RS0 (Register Select 0): Lower bank select bit. RS0=0: Banks 0/2. RS0=1: Banks 1/3.",
+                "OV": "OV (Overflow Flag): Set on signed arithmetic overflows.",
+                "UD": "UD (User Defined): Auxiliary user-defined flag.",
+                "P": "P (Parity Flag): Automatically updated by hardware. Set to 1 if ACC has an odd number of 1s (Even Parity).",
+                
+                // Port 3 Alternate Functions Mappings
+                "RD'": "RD' (P3.7 - Read): Alternate output pin. Read select line for external data memory (RAM).",
+                "WR'": "WR' (P3.6 - Write): Alternate output pin. Write select line for external data memory (RAM).",
+                "T1": "T1 (P3.5 - Timer 1): Alternate input pin. Clock source / event input for Timer 1.",
+                "T0": "T0 (P3.4 - Timer 0): Alternate input pin. Clock source / event input for Timer 0.",
+                "INT1'": "INT1' (P3.3 - Int 1): Alternate input pin. Active-low external interrupt 1 vector.",
+                "INT0'": "INT0' (P3.2 - Int 0): Alternate input pin. Active-low external interrupt 0 vector.",
+                "TXD": "TXD (P3.1 - Serial TX): Alternate output pin. Serial asynchronous data transmitter.",
+                "RXD": "RXD (P3.0 - Serial RX): Alternate input pin. Serial asynchronous data receiver."
+            };
+
+            const readout = document.getElementById('bitNameReadout');
+            if (readout) {
+                readout.textContent = mappings[name] || `Bit Label: ${name} (Standard data lane)`;
+            }
+        }
+
+        // ==========================================
+        // 8051 Interactive Architecture Dashboard Logic
+        // ==========================================
+        let selected8051ArchComp = null;
+        let current8051ArchCategory = 'ALL';
+
+        const colors8051Arch = {
+            "Processing": { fill: "#084e58", stroke: "#06b6d4", text: "#22d3ee" },
+            "Registers & Pointers": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Memory": { fill: "#2e1065", stroke: "#a855f7", text: "#e9d5ff" },
+            "Peripherals & I/O": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "System Control": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" }
+        };
+
+        const components8051 = {
+            "accumulator": {
+                name: "Accumulator (ACC)",
+                size: "8-Bit",
+                category: "Processing",
+                x: 20, y: 15, w: 90, h: 40,
+                hinglish: "<b>Accumulator (ACC) - Address E0H:</b> CPU ka primary calculation register hai. Har arithmetic (ADD, SUB) aur logical (AND, OR) operation ka main input aur output isi register mein load hota hai. Yeh bit-addressable bhi hai."
+            },
+            "b_register": {
+                name: "B Register",
+                size: "8-Bit",
+                category: "Processing",
+                x: 120, y: 15, w: 90, h: 40,
+                hinglish: "<b>B Register - Address F0H:</b> Accumulator ka primary math partner! Yeh register strictly <b>MUL</b> (multiplication) aur <b>DIV</b> (division) operations ke waqt Accumulator ke saath pair-up hokar mathematical logic execute karta hai. Normal operations mein ise general scratchpad register ki tarah bhi use kar sakte ho."
+            },
+            "alu": {
+                name: "Arithmetic Logic Unit",
+                size: "8-Bit",
+                category: "Processing",
+                x: 230, y: 15, w: 90, h: 40,
+                hinglish: "<b>ALU (Arithmetic & Logic Unit):</b> Microcontroller ka calculation core. Yeh Accumulator, B register, aur temporary registers se operands lekar physical logic operations (addition, subtraction, logical AND, OR, XOR) perform karta hai aur final results standard bus par bhejta hai."
+            },
+            "psw": {
+                name: "Program Status Word",
+                size: "8-Bit",
+                category: "Processing",
+                x: 340, y: 15, w: 90, h: 40,
+                hinglish: "<b>PSW (Flag Register) - Address D0H:</b> calculations ka status indicators register. Isme Carry (CY), Auxiliary Carry (AC), Overflow (OV), aur Parity (P) flags hote hain jo hardware code execution state ko follow karte hain. Isme active register bank swap select karne ke liye RS1 aur RS0 control lines bhi hain."
+            },
+            "program_counter": {
+                name: "Program Counter (PC)",
+                size: "16-Bit",
+                category: "Registers & Pointers",
+                x: 20, y: 100, w: 140, h: 32,
+                hinglish: "<b>Program Counter (PC):</b> Code execution pointer. PC hamesha agli fetch hone wali code instruction ka 16-bit ROM address hold karta hai. Iska size 16-bit hai, isliye 8051 microcontroller memory space up to 64KB code block space control kar sakta hai."
+            },
+            "dptr": {
+                name: "Data Pointer (DPTR)",
+                size: "16-Bit",
+                category: "Registers & Pointers",
+                x: 20, y: 142, w: 140, h: 32,
+                hinglish: "<b>Data Pointer (DPTR) - Address 82H/83H:</b> External RAM aur ROM access karne ka bridge pointer. Yeh do independent 8-bit registers (DPH - High Byte aur DPL - Low Byte) se milkar banta hai jo data coordinates coordinate karte hain."
+            },
+            "stack_pointer": {
+                name: "Stack Pointer (SP)",
+                size: "8-Bit",
+                category: "Registers & Pointers",
+                x: 20, y: 184, w: 140, h: 32,
+                hinglish: "<b>Stack Pointer (SP) - Address 81H:</b> Temporary storage stack address monitor register. System boot hone par SP = 07H default loaded hota hai, matlab stack push operations direct address 08H par write hoti hain. Instruction sets PUSH, POP, CALL ke control se increment/decrement hota hai."
+            },
+            "oscillator": {
+                name: "Oscillator & Timing",
+                size: "Clock Logic",
+                category: "System Control",
+                x: 20, y: 236, w: 140, h: 40,
+                hinglish: "<b>Oscillator & Clock Circuit:</b> Microcontroller ki heartbeats generator. XTAL1 aur XTAL2 pins par crystal oscillator aur capacitors connect karne se sinusoidal clock loops banate hain, jo microcontroller ko instructions process karne ka dynamic timing reference dete hain."
+            },
+            "internal_rom": {
+                name: "4KB Internal ROM",
+                size: "4 Kilobytes",
+                category: "Memory",
+                x: 390, y: 100, w: 130, h: 40,
+                hinglish: "<b>Internal ROM (0000H - 0FFFH):</b> Program Memory. Microcontroller ke executable programs, firmware aur code maps is read-only non-volatile space mein register hote hain. External Access (\(\overline{EA}\)) pin setting ke logic se access verify kiya jata hai."
+            },
+            "internal_ram": {
+                name: "128B Internal RAM",
+                size: "128 Bytes",
+                category: "Memory",
+                x: 390, y: 150, w: 130, h: 40,
+                hinglish: "<b>Internal RAM (00H - 7FH):</b> Volatile scratchpad data storage. Register banks (0 to 3), bit-addressable region aur volatile user data variables is area mein instant memory speed se read/write hote hain."
+            },
+            "ports_latches": {
+                name: "Port Latches & Drivers",
+                size: "4 x 8-Bit",
+                category: "Peripherals & I/O",
+                x: 180, y: 100, w: 190, h: 180,
+                hinglish: "<b>Port Latches & Drivers (P0, P1, P2, P3):</b> Physical interfaces buffers. External output control signals ko safely hold karne ke liye P0, P1, P2 aur P3 buffer memory mapping in registers ko control karke I/O lines driving capability adjust karti hai."
+            },
+            "interrupt_logic": {
+                name: "Interrupt Control",
+                size: "5 Sources",
+                category: "Peripherals & I/O",
+                x: 20, y: 310, w: 140, h: 40,
+                hinglish: "<b>Interrupt Control Logic:</b> Microcontroller ka attention redirector. External devices (INT0', INT1') ya timers trigger hone par, yeh normal code execution suspend karke interrupt service handler function call karwa deta hai."
+            },
+            "timers": {
+                name: "Timer 0 & Timer 1",
+                size: "2 x 16-Bit",
+                category: "Peripherals & I/O",
+                x: 180, y: 310, w: 160, h: 40,
+                hinglish: "<b>Timers / Counters (T0 & T1):</b> Delay synthesis aur event counters. Har timer 16-bit register logic (TH0+TL0 aur TH1+TL1) par clock inputs trace karta hai. Serial baud rate, software calculations delay aur ticks counting isi system control se verify hoti hai."
+            },
+            "serial_port": {
+                name: "UART Serial Port",
+                size: "Serial Logic",
+                category: "Peripherals & I/O",
+                x: 360, y: 310, w: 160, h: 40,
+                hinglish: "<b>Serial UART Port:</b> Serial asynchronous data communication pipeline. Baud rate logic map ho jane par, yeh serial data bits receiver RXD aur transmitter TXD pins par stream loading coordinate karta hai."
+            }
+        };
+
+        function select8051ArchComp(key) {
+            selected8051ArchComp = key;
+            const comp = components8051[key];
+            if (!comp) return;
+            
+            document.getElementById('detailCompCategory8051').textContent = `CATEGORY: ${comp.category.toUpperCase()}`;
+            document.getElementById('detailCompName8051').textContent = comp.name;
+            document.getElementById('detailCompSize8051').textContent = `SIZE: ${comp.size}`;
+            document.getElementById('detailExplanation8051').innerHTML = comp.hinglish;
+
+            draw8051ArchBlocks();
+        }
+
+        function filter8051ArchCategory(category) {
+            current8051ArchCategory = category;
+            
+            const buttons = document.querySelectorAll('.btn-8051-arch-cat');
+            buttons.forEach(btn => {
+                const btnText = btn.textContent.trim().toLowerCase();
+                const targetText = category === 'ALL' ? 'all blocks' : category.toLowerCase();
+                if (btnText === targetText) {
+                    btn.classList.add('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.remove('bg-slate-900', 'border-slate-800');
+                } else {
+                    btn.classList.remove('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.add('bg-slate-900', 'border-slate-800');
+                }
+            });
+
+            draw8051ArchBlocks();
+        }
+
+        function style8051ArchRect(rect, key, isSelected, dim) {
+            const comp = components8051[key];
+            const catColors = colors8051Arch[comp.category];
+            
+            if (isSelected) {
+                rect.setAttribute('fill', '#ffffff');
+                rect.setAttribute('stroke', '#06b6d4');
+                rect.setAttribute('stroke-width', '2.5');
+            } else {
+                rect.setAttribute('fill', catColors.fill);
+                rect.setAttribute('stroke', catColors.stroke);
+                rect.setAttribute('stroke-width', '1.2');
+                if (dim) {
+                    rect.setAttribute('opacity', '0.2');
+                } else {
+                    rect.setAttribute('opacity', '1.0');
+                }
+            }
+        }
+
+        function draw8051ArchBlocks() {
+            const group = document.getElementById('svg8051ArchBlocks');
+            if (!group) return;
+            group.innerHTML = '';
+
+            Object.keys(components8051).forEach(key => {
+                const comp = components8051[key];
+                const isSelected = (key === selected8051ArchComp);
+                const isMatchingCategory = (current8051ArchCategory === 'ALL' || comp.category === current8051ArchCategory);
+                const dim = !isMatchingCategory;
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('id', `rect-8051-${key}`);
+                rect.setAttribute('x', comp.x);
+                rect.setAttribute('y', comp.y);
+                rect.setAttribute('width', comp.w);
+                rect.setAttribute('height', comp.h);
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                rect.addEventListener('click', () => select8051ArchComp(key));
+                group.appendChild(rect);
+
+                style8051ArchRect(rect, key, isSelected, dim);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', comp.x + comp.w / 2);
+                text.setAttribute('y', comp.y + comp.h / 2 + 3);
+                text.setAttribute('fill', isSelected ? '#000000' : '#cbd5e1');
+                text.setAttribute('font-size', '8');
+                text.setAttribute('font-family', "'JetBrains Mono', monospace");
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('class', 'pointer-events-none font-bold');
+                text.textContent = comp.name;
+                
+                if (dim) {
+                    text.setAttribute('opacity', '0.2');
+                } else {
+                    text.setAttribute('opacity', '1.0');
+                }
+                
+                group.appendChild(text);
+            });
+        }
+
+        // ==========================================
+        // 8051 Interactive Pins Dashboard Logic
+        // ==========================================
+        let currentPinMode8051 = 'PORT';
+        let selectedPin8051 = null;
+        let currentCategory8051 = 'ALL';
+
+        const colors8051Pin = {
+            "Power & GND": { fill: "#3f1a1a", stroke: "#ef4444", text: "#f43f5e" },
+            "Port 0": { fill: "#084e58", stroke: "#06b6d4", text: "#22d3ee" },
+            "Port 1": { fill: "#1e1b4b", stroke: "#6366f1", text: "#a5b4fc" },
+            "Port 2": { fill: "#1e293b", stroke: "#3b82f6", text: "#60a5fa" },
+            "Port 3": { fill: "#064e3b", stroke: "#10b981", text: "#34d399" },
+            "Control & System": { fill: "#451a03", stroke: "#f59e0b", text: "#fbbf24" }
+        };
+
+        const pinsData8051 = {
+            1: { name: "P1.0", category: "Port 1", portLabel: "P1.0", altLabel: "P1.0", hinglish: "<b>P1.0 (Port 1 Pin 0):</b> Port 1 ka pehla general-purpose input/output pin hai. Default internal pull-up resistor ke sath design kiya gaya hai." },
+            2: { name: "P1.1", category: "Port 1", portLabel: "P1.1", altLabel: "P1.1", hinglish: "<b>P1.1 (Port 1 Pin 1):</b> General-purpose bidirectional line. Logic 1 write karne par yeh as an input sensor reading setup ho jata hai." },
+            3: { name: "P1.2", category: "Port 1", portLabel: "P1.2", altLabel: "P1.2", hinglish: "<b>P1.2 (Port 1 Pin 2):</b> General bidirectional digital pin. LEDs control ya basic switches connect karne ke liye ready buffer register block." },
+            4: { name: "P1.3", category: "Port 1", portLabel: "P1.3", altLabel: "P1.3", hinglish: "<b>P1.3 (Port 1 Pin 3):</b> Standard digital I/O line, standard internal pull-up resistor protection ke sath operational." },
+            5: { name: "P1.4", category: "Port 1", portLabel: "P1.4", altLabel: "P1.4", hinglish: "<b>P1.4 (Port 1 Pin 4):</b> General-purpose I/O line. Standard power up default high (+5V) register level." },
+            6: { name: "P1.5", category: "Port 1", portLabel: "P1.5", altLabel: "P1.5", hinglish: "<b>P1.5 (Port 1 Pin 5):</b> Bidirectional general port line, direct software configurations mapping support karta hai." },
+            7: { name: "P1.6", category: "Port 1", portLabel: "P1.6", altLabel: "P1.6", hinglish: "<b>P1.6 (Port 1 Pin 6):</b> Port 1 line 6. Internal feedback loops registers pull up voltage line." },
+            8: { name: "P1.7", category: "Port 1", portLabel: "P1.7", altLabel: "P1.7", hinglish: "<b>P1.7 (Port 1 Pin 7):</b> Port 1 ka highest order bit General I/O line, dynamic timing coordination ke liye ready pin." },
+            9: { name: "RST", category: "Control & System", portLabel: "RST", altLabel: "RST", hinglish: "<b>RST (Reset Input):</b> Microcontroller ko system default settings par reboot karne ka active-high pin. Agar is line par kam se kam 2 machine cycles (24 crystal clock periods) tak positive voltage check kiya jaye, toh CPU direct address 0000H se instruction execution start karta hai." },
+            10: { name: "P3.0", category: "Port 3", portLabel: "P3.0", altLabel: "RXD", hinglish: "<b>P3.0 / RXD (Serial Receiver Data Input):</b> Multi-function pin. General mode mein Port 3 pin 0, alternate mode mein fully asynchronous serial communications stream input lane." },
+            11: { name: "P3.1", category: "Port 3", portLabel: "P3.1", altLabel: "TXD", hinglish: "<b>P3.1 / TXD (Serial Transmitter Data Output):</b> Serial communication block output buffer line. Serial communication serial bytes data blocks is pipeline se load hokar system bus outside lines par travel karte hain." },
+            12: { name: "P3.2", category: "Port 3", portLabel: "P3.2", altLabel: "INT0'", hinglish: "<b>P3.2 / INT0' (External Interrupt 0):</b> Active-low interrupt line. External trigger logic (keys, sensors) is pin ko low tie karke normal operations sequence break karke directly ISR type handler invoke karwa sakti hain." },
+            13: { name: "P3.3", category: "Port 3", portLabel: "P3.3", altLabel: "INT1'", hinglish: "<b>P3.3 / INT1' (External Interrupt 1):</b> Second external active-low interrupt receiver coordinate control pin." },
+            14: { name: "P3.4", category: "Port 3", portLabel: "P3.4", altLabel: "T0", hinglish: "<b>P3.4 / T0 (Timer 0 External Counter Input):</b> Counter block 0 clock source line. External hardware pulses (sensor events, speed checks) is pin par direct feed kiye jate hain aur Counter 0 ticks calculate karta hai." },
+            15: { name: "P3.5", category: "Port 3", portLabel: "P3.5", altLabel: "T1", hinglish: "<b>P3.5 / T1 (Timer 1 External Counter Input):</b> Timer/Counter 1 ke liye external clock event pulse track pin coordinate." },
+            16: { name: "P3.6", category: "Port 3", portLabel: "P3.6", altLabel: "WR'", hinglish: "<b>P3.6 / WR' (External Write Strobe):</b> Active-low output controller. External data memory (RAM) chips par bytes write karte waqt CPU is pin ko Low tie karke memory write switch lock setup karta hai." },
+            17: { name: "P3.7", category: "Port 3", portLabel: "P3.7", altLabel: "RD'", hinglish: "<b>P3.7 / RD' (External Read Strobe):</b> Active-low read control output. External memory (RAM) chip select control lines coordinate karne ke liye Low active check output stream generator." },
+            18: { name: "XTAL2", category: "Control & System", portLabel: "XTAL2", altLabel: "XTAL2", hinglish: "<b>XTAL2 (Crystal Output):</b> Internal clock generator circuit return output. Quartz crystal loop stability control point feedback path." },
+            19: { name: "XTAL1", category: "Control & System", portLabel: "XTAL1", altLabel: "XTAL1", hinglish: "<b>XTAL1 (Crystal Input):</b> System clock oscillator inputs line. Quartz crystal (general labs mein 11.0592 MHz) XTAL1 aur XTAL2 ke and connect hokar system speed synchronize clock coordinate cycles generate karta hai." },
+            20: { name: "GND", category: "Power & GND", portLabel: "GND", altLabel: "GND", hinglish: "<b>GND (Ground - 0V Reference):</b> Chip circuitry safety aur data logic baseline stability ke liye negative power terminal grounding coordinate point." },
+            21: { name: "P2.0", category: "Port 2", portLabel: "P2.0", altLabel: "A8", hinglish: "<b>P2.0 / A8 (Port 2 Pin 0 / Address Bit 8):</b> General mode general-purpose digital pin. Jab external memory fetch coordination shuru hota hai, tab A8 higher address bus coordinate output karta hai." },
+            22: { name: "P2.1", category: "Port 2", portLabel: "P2.1", altLabel: "A9", hinglish: "<b>P2.1 / A9 (Address Bit A9):</b> External memory control map 16-bit address line higher-order address 9 output generator." },
+            23: { name: "P2.2", category: "Port 2", portLabel: "P2.2", altLabel: "A10", hinglish: "<b>P2.2 / A10 (Address Bit A10):</b> Address path higher order bit output memory space selections code parameter." },
+            24: { name: "P2.3", category: "Port 2", portLabel: "P2.3", altLabel: "A11", hinglish: "<b>P2.3 / A11 (Address Bit A11):</b> 16-bit address coordinates line code generator pin." },
+            25: { name: "P2.4", category: "Port 2", portLabel: "P2.4", altLabel: "A12", hinglish: "<b>P2.4 / A12 (Address Bit A12):</b> Memory address segment line parameter interface." },
+            26: { name: "P2.5", category: "Port 2", portLabel: "P2.5", altLabel: "A13", hinglish: "<b>P2.5 / A13 (Address Bit A13):</b> Higher address line selection mapping bit control." },
+            27: { name: "P2.6", category: "Port 2", portLabel: "P2.6", altLabel: "A14", hinglish: "<b>P2.6 / A14 (Address Bit A14):</b> External address memory space segment line register 14." },
+            28: { name: "P2.7", category: "Port 2", portLabel: "P2.7", altLabel: "A15", hinglish: "<b>P2.7 / A15 (Address Bit A15):</b> Highest bit of 16-bit address bus pointer output code during external memory reads/writes." },
+            29: { name: "PSEN'", category: "Control & System", portLabel: "PSEN'", altLabel: "PSEN'", hinglish: "<b>PSEN' (Program Store Enable):</b> Active-low output code fetch selector. Jab controller external ROM memory chip se code read execution kar raha hota hai, toh har cycle check sequence is line ko Low karke external ROM chips output coordinate lines enable karta hai." },
+            30: { name: "ALE", category: "Control & System", portLabel: "ALE", altLabel: "ALE/PROG'", hinglish: "<b>ALE / PROG' (Address Latch Enable):</b> Active-high pulse signal. Port 0 address/data lines AD0-AD7 ko demultiplex karne ke liye Latch control. Programming modes mein PROG write inputs verify karta hai." },
+            31: { name: "EA'", category: "Control & System", portLabel: "EA'", altLabel: "EA'/VPP", hinglish: "<b>EA' / VPP (External Access):</b> Program memory selector configuration input pin. EA = High (+5V) ties internal 4KB ROM logic. EA = Low (0V) ignores internal memory block and forces execution exclusively from external memory ROM structures." },
+            32: { name: "P0.7", category: "Port 0", portLabel: "P0.7", altLabel: "AD7", hinglish: "<b>P0.7 / AD7 (Multiplexed Address/Data 7):</b> Port 0 highest bit. T1 clock cycle address line A7, baaki cycles mein bidirectional data line D7. Open-drain structure hai, isliye basic output mode use ke liye external pull-up resistors require karta hai." },
+            33: { name: "P0.6", category: "Port 0", portLabel: "P0.6", altLabel: "AD6", hinglish: "<b>P0.6 / AD6 (Multiplexed Address/Data 6):</b> Multiplexed address bit A6/data D6 coordinate transceiver pin." },
+            34: { name: "P0.5", category: "Port 0", portLabel: "P0.5", altLabel: "AD5", hinglish: "<b>P0.5 / AD5 (Multiplexed Address/Data 5):</b> Multiplexed lower byte address-data bus channel segment." },
+            35: { name: "P0.4", category: "Port 0", portLabel: "P0.4", altLabel: "AD4", hinglish: "<b>P0.4 / AD4 (Multiplexed Address/Data 4):</b> Multiplexed low-byte address lines code parameters data interface." },
+            36: { name: "P0.3", category: "Port 0", portLabel: "P0.3", altLabel: "AD3", hinglish: "<b>P0.3 / AD3 (Multiplexed Address/Data 3):</b> Low byte data transceiver/address output coordinate 3." },
+            37: { name: "P0.2", category: "Port 0", portLabel: "P0.2", altLabel: "AD2", hinglish: "<b>P0.2 / AD2 (Multiplexed Address/Data 2):</b> Multiplexed data line 2/address line A2 selector coordinate pin." },
+            38: { name: "P0.1", category: "Port 0", portLabel: "P0.1", altLabel: "AD1", hinglish: "<b>P0.1 / AD1 (Multiplexed Address/Data 1):</b> Lower address line bit 1 / data 1 multiplexed pathway." },
+            39: { name: "P0.0", category: "Port 0", portLabel: "P0.0", altLabel: "AD0", hinglish: "<b>P0.0 / AD0 (Multiplexed Address/Data 0):</b> Least Significant Bit multiplexed bus line (Address bit A0 / Data bit D0). ALE pulse coordinator logic maps AD demux." },
+            40: { name: "VCC", category: "Power & GND", portLabel: "VCC", altLabel: "VCC", hinglish: "<b>VCC (+5V Power Input):</b> standard positive DC source input pin interface. Microcontroller system logic power loops ko active supply tie karne ke liye standard voltage supply terminal." }
+        };
+
+        function stylePin8051(i, isSelected = false, dim = false) {
+            const rect = document.getElementById(`svg-pin-rect-8051-${i}`);
+            if (!rect) return;
+            const pin = pinsData8051[i];
+            const catColor = colors8051Pin[pin.category];
+
+            if (isSelected) {
+                rect.setAttribute('fill', '#ffffff');
+                rect.setAttribute('stroke', '#06b6d4');
+                rect.setAttribute('stroke-width', '2.5');
+            } else {
+                rect.setAttribute('fill', catColor.fill);
+                rect.setAttribute('stroke', catColor.stroke);
+                rect.setAttribute('stroke-width', '1.2');
+                if (dim) {
+                    rect.setAttribute('opacity', '0.2');
+                } else {
+                    rect.setAttribute('opacity', '1.0');
+                }
+            }
+
+            const labelText = document.getElementById(`svg-pin-lbl-8051-${i}`);
+            if (labelText) {
+                if (dim) {
+                    labelText.setAttribute('opacity', '0.2');
+                } else {
+                    labelText.setAttribute('opacity', '1.0');
+                }
+            }
+        }
+
+        function updateSvgLabels8051() {
+            for (let i = 1; i <= 40; i++) {
+                const lblEl = document.getElementById(`svg-pin-lbl-8051-${i}`);
+                if (!lblEl) continue;
+                const pin = pinsData8051[i];
+                lblEl.textContent = currentPinMode8051 === 'PORT' ? pin.portLabel : pin.altLabel;
+            }
+
+            const indicator = document.getElementById('svg-mode-indicator-8051');
+            if (indicator) {
+                if (currentPinMode8051 === 'PORT') {
+                    indicator.textContent = 'PORT MODE ACTIVE';
+                    indicator.setAttribute('fill', '#22d3ee');
+                } else {
+                    indicator.textContent = 'ALT MODE ACTIVE';
+                    indicator.setAttribute('fill', '#c084fc');
+                }
+            }
+        }
+
+        function initTable8051() {
+            const tbody = document.getElementById('pinsTableBody8051');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            for (let i = 1; i <= 40; i++) {
+                const pin = pinsData8051[i];
+                const row = document.createElement('tr');
+                row.setAttribute('id', `table-row-8051-${i}`);
+                row.setAttribute('class', 'hover:bg-slate-900/60 cursor-pointer transition-colors duration-150');
+                row.addEventListener('click', () => selectPin8051(i));
+
+                row.innerHTML = `
+                    <td class="p-3 text-center font-bold text-white bg-slate-950/20">${i}</td>
+                    <td class="p-3 font-bold text-cyan-400">${pin.portLabel}</td>
+                    <td class="p-3 font-bold text-purple-400">${pin.altLabel}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[9px] font-bold" style="background-color: ${colors8051Pin[pin.category].fill}; border: 1px solid ${colors8051Pin[pin.category].stroke}; color: ${colors8051Pin[pin.category].text}">${pin.category}</span></td>
+                    <td class="p-3 text-slate-300 leading-relaxed font-mono-tech">${pin.hinglish}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function selectPin8051(pinNum) {
+            selectedPin8051 = pinNum;
+            const pin = pinsData8051[pinNum];
+            if (!pin) return;
+
+            // Update Details Card
+            document.getElementById('detailPinNum8051').textContent = `PIN NO. ${pinNum}`;
+            document.getElementById('detailPinName8051').textContent = currentPinMode8051 === 'PORT' ? pin.portLabel : pin.altLabel;
+
+            const catBadge = document.getElementById('detailPinCategory8051');
+            if (catBadge) {
+                catBadge.textContent = pin.category;
+                catBadge.style.backgroundColor = colors8051Pin[pin.category].fill;
+                catBadge.style.borderColor = colors8051Pin[pin.category].stroke;
+                catBadge.style.color = colors8051Pin[pin.category].text;
+            }
+
+            document.getElementById('detailPortLabel8051').textContent = pin.portLabel;
+            document.getElementById('detailAltLabel8051').textContent = pin.altLabel;
+            document.getElementById('detailExplanation8051').innerHTML = pin.hinglish;
+
+            // Style pins in SVG
+            const searchVal = document.getElementById('pinSearch8051').value.toLowerCase();
+            for (let i = 1; i <= 40; i++) {
+                const isSel = (i === pinNum);
+                const matchesSearch = isPinMatchingSearch8051(i, searchVal);
+                const matchesCategory = (currentCategory8051 === 'ALL' || pinsData8051[i].category === currentCategory8051);
+                const shouldDim = !matchesSearch || !matchesCategory;
+
+                stylePin8051(i, isSel, shouldDim);
+            }
+
+            // Highlight table row
+            for (let i = 1; i <= 40; i++) {
+                const row = document.getElementById(`table-row-8051-${i}`);
+                if (!row) continue;
+                if (i === pinNum) {
+                    row.classList.add('bg-slate-900', 'border-y', 'border-cyan-500/50');
+                    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    row.classList.remove('bg-slate-900', 'border-y', 'border-cyan-500/50');
+                }
+            }
+        }
+
+        function isPinMatchingSearch8051(i, query) {
+            if (!query) return true;
+            const pin = pinsData8051[i];
+            return pin.name.toLowerCase().includes(query) ||
+                pin.portLabel.toLowerCase().includes(query) ||
+                pin.altLabel.toLowerCase().includes(query) ||
+                pin.category.toLowerCase().includes(query) ||
+                pin.hinglish.toLowerCase().includes(query);
+        }
+
+        function filterPins8051() {
+            const searchVal = document.getElementById('pinSearch8051').value.toLowerCase();
+
+            for (let i = 1; i <= 40; i++) {
+                const matchesSearch = isPinMatchingSearch8051(i, searchVal);
+                const matchesCategory = (currentCategory8051 === 'ALL' || pinsData8051[i].category === currentCategory8051);
+                const shouldDim = !matchesSearch || !matchesCategory;
+                const isSel = (i === selectedPin8051);
+
+                stylePin8051(i, isSel, shouldDim);
+
+                const row = document.getElementById(`table-row-8051-${i}`);
+                if (row) {
+                    if (shouldDim) {
+                        row.classList.add('hidden');
+                    } else {
+                        row.classList.remove('hidden');
+                    }
+                }
+            }
+        }
+
+        function filterByCategory8051(category) {
+            currentCategory8051 = category;
+
+            const buttons = document.querySelectorAll('.legend-btn-8051');
+            buttons.forEach(btn => {
+                const btnText = btn.textContent.trim().toLowerCase();
+                const cleanCat = category.toLowerCase();
+                
+                // match button names
+                let isMatch = false;
+                if (cleanCat === 'all' && btnText === 'all pins') isMatch = true;
+                else if (cleanCat === 'port 0' && btnText.includes('port 0')) isMatch = true;
+                else if (cleanCat === 'port 1' && btnText.includes('port 1')) isMatch = true;
+                else if (cleanCat === 'port 2' && btnText.includes('port 2')) isMatch = true;
+                else if (cleanCat === 'port 3' && btnText.includes('port 3')) isMatch = true;
+                else if (cleanCat === 'control & system' && btnText.includes('control & clock')) isMatch = true;
+                else if (cleanCat === 'power & gnd' && btnText.includes('power/gnd')) isMatch = true;
+
+                if (isMatch) {
+                    btn.classList.add('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.remove('bg-slate-900', 'border-slate-800');
+                } else {
+                    btn.classList.remove('active', 'bg-cyan-950/40', 'border-cyan-500');
+                    btn.classList.add('bg-slate-900', 'border-slate-800');
+                }
+            });
+
+            filterPins8051();
+        }
+
+        function setPinMode8051(mode) {
+            currentPinMode8051 = mode;
+
+            const portBtn = document.getElementById('togglePortBtn');
+            const altBtn = document.getElementById('toggleAltBtn');
+
+            if (mode === 'PORT') {
+                portBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-cyan-500 text-black font-bold";
+                altBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+            } else {
+                altBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all bg-purple-500 text-black font-bold";
+                portBtn.className = "px-3 py-1 text-xs font-mono-tech rounded-md transition-all text-slate-400 hover:text-white";
+            }
+
+            updateSvgLabels8051();
+
+            if (selectedPin8051) {
+                const pin = pinsData8051[selectedPin8051];
+                document.getElementById('detailPinName8051').textContent = mode === 'PORT' ? pin.portLabel : pin.altLabel;
+            }
+        }
+
+        function initInteractivePins8051() {
+            const leftPinsGroup = document.getElementById('svgLeftPins8051');
+            if (leftPinsGroup) {
+                leftPinsGroup.innerHTML = '';
+                for (let i = 1; i <= 20; i++) {
+                    const y = 35 + (i - 1) * 33;
+
+                    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    wire.setAttribute('x', '20');
+                    wire.setAttribute('y', (y + 7).toString());
+                    wire.setAttribute('width', '15');
+                    wire.setAttribute('height', '6');
+                    wire.setAttribute('fill', '#94a3b8');
+                    wire.setAttribute('opacity', '0.5');
+                    leftPinsGroup.appendChild(wire);
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('id', `svg-pin-rect-8051-${i}`);
+                    rect.setAttribute('x', '30');
+                    rect.setAttribute('y', y.toString());
+                    rect.setAttribute('width', '55');
+                    rect.setAttribute('height', '20');
+                    rect.setAttribute('rx', '3');
+                    rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                    rect.addEventListener('click', () => selectPin8051(i));
+                    leftPinsGroup.appendChild(rect);
+
+                    const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    numText.setAttribute('x', '36');
+                    numText.setAttribute('y', (y + 13).toString());
+                    numText.setAttribute('fill', '#cbd5e1');
+                    numText.setAttribute('font-size', '8');
+                    numText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    numText.setAttribute('class', 'pointer-events-none');
+                    numText.textContent = i;
+                    leftPinsGroup.appendChild(numText);
+
+                    const labelText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    labelText.setAttribute('id', `svg-pin-lbl-8051-${i}`);
+                    labelText.setAttribute('x', '95');
+                    labelText.setAttribute('y', (y + 13).toString());
+                    labelText.setAttribute('fill', '#cbd5e1');
+                    labelText.setAttribute('font-size', '8');
+                    labelText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    labelText.setAttribute('class', 'pointer-events-none font-bold');
+                    labelText.textContent = pinsData8051[i].name;
+                    leftPinsGroup.appendChild(labelText);
+                }
+            }
+
+            const rightPinsGroup = document.getElementById('svgRightPins8051');
+            if (rightPinsGroup) {
+                rightPinsGroup.innerHTML = '';
+                for (let i = 21; i <= 40; i++) {
+                    const rowIndex = 40 - i;
+                    const y = 35 + rowIndex * 33;
+
+                    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    wire.setAttribute('x', '315');
+                    wire.setAttribute('y', (y + 7).toString());
+                    wire.setAttribute('width', '15');
+                    wire.setAttribute('height', '6');
+                    wire.setAttribute('fill', '#94a3b8');
+                    wire.setAttribute('opacity', '0.5');
+                    rightPinsGroup.appendChild(wire);
+
+                    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    rect.setAttribute('id', `svg-pin-rect-8051-${i}`);
+                    rect.setAttribute('x', '265');
+                    rect.setAttribute('y', y.toString());
+                    rect.setAttribute('width', '55');
+                    rect.setAttribute('height', '20');
+                    rect.setAttribute('rx', '3');
+                    rect.setAttribute('class', 'cursor-pointer transition-all duration-150');
+                    rect.addEventListener('click', () => selectPin8051(i));
+                    rightPinsGroup.appendChild(rect);
+
+                    const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    numText.setAttribute('x', '314');
+                    numText.setAttribute('y', (y + 13).toString());
+                    numText.setAttribute('fill', '#cbd5e1');
+                    numText.setAttribute('font-size', '8');
+                    numText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    numText.setAttribute('text-anchor', 'end');
+                    numText.setAttribute('class', 'pointer-events-none');
+                    numText.textContent = i;
+                    rightPinsGroup.appendChild(numText);
+
+                    const labelText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    labelText.setAttribute('id', `svg-pin-lbl-8051-${i}`);
+                    labelText.setAttribute('x', '255');
+                    labelText.setAttribute('y', (y + 13).toString());
+                    labelText.setAttribute('fill', '#cbd5e1');
+                    labelText.setAttribute('font-size', '8');
+                    labelText.setAttribute('font-family', "'JetBrains Mono', monospace");
+                    labelText.setAttribute('text-anchor', 'end');
+                    labelText.setAttribute('class', 'pointer-events-none font-bold');
+                    labelText.textContent = pinsData8051[i].name;
+                    rightPinsGroup.appendChild(labelText);
+                }
+            }
+
+            for (let i = 1; i <= 40; i++) {
+                stylePin8051(i, false, false);
+            }
+            initTable8051();
+            updateSvgLabels8051();
+        }
+
+        // Initialize on start
+        window.onload = function() {
+            // Memory Map sandbox
+            generateRamGrid();
+            generateSfrGrid();
+            switchSandboxMode('ram');
+
+            // 8051 Interactive Dashboards
+            draw8051ArchBlocks();
+            initInteractivePins8051();
+        };
+    </script>
+</body>
+</html>

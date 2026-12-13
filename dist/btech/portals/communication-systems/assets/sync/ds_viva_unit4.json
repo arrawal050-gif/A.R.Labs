@@ -1,0 +1,146 @@
+[
+  {
+    "element_id": "q1",
+    "text": "Question 1: Contrast a Binary Tree with a General Tree. How does LCRS algorithm conversion work?",
+    "start_ms": 0,
+    "end_ms": 7128
+  },
+  {
+    "element_id": "a1",
+    "text": "Answer: A **General Tree** is a hierarchical structure where any node can have an arbitrary number of child subtrees. A **Binary Tree** restricts every node to a maximum of two child nodes (Left and Right). To represent a general tree inside a binary configuration, we use the **Left minus Child Right minus Sibling (LCRS)** algorithm: The **left child pointer** of a node points to its actual first child (eldest child) in the general tree. The **right child pointer** points to its immediate horizontal sibling on the same level in the general tree. Hinglish Concept: General tree me pita (parent) ke kitne bhi bacche ho sakte hain, par computer binary tree me maximum do hi paths handle kar sakta hai. Isliye hum leftmost child ko left branch par lagate hain, aur baaki sabhi siblings (bhai minus behen) ko ek minus dusre ke right pointers par link kar dete hain.",
+    "start_ms": 8128,
+    "end_ms": 65896
+  },
+  {
+    "element_id": "q2",
+    "text": "Question 2: Explain the array representation of a Binary Tree. What are its space compromises?",
+    "start_ms": 67396,
+    "end_ms": 74188
+  },
+  {
+    "element_id": "a2",
+    "text": "Answer: In a sequential array representation of a binary tree, nodes are stored in a 1D array. For any node stored at index i (0 minus indexed): Left child is stored at index: 2i plus 1 Right child is stored at index: 2i plus 2 Parent is located at index: \\lfloor (i minus 1) over 2 \\rfloor **Compromises:** For perfect or complete binary trees, this is highly space minus efficient (no pointer overhead). However, for skewed trees, it wastes massive memory because empty slots are filled with NULL placeholders, causing exponential space wastage: Big O(2 raised to the power of h) size where h is height. Hinglish Concept: Array representation me root node index 0 par baithta hai. Kisi bhi node i ka left child 2i plus 1 par aur right 2i plus 2 par hota hai. Complete tree me toh theek hai, par agar tree tilted (skewed) ho toh array me bohot saare indexes khali (NULL) rakhne padenge, jisse memory waste ho jati hai.",
+    "start_ms": 75188,
+    "end_ms": 143108
+  },
+  {
+    "element_id": "q3",
+    "text": "Question 3: What is an Expression Tree? Detail what its traversals represent.",
+    "start_ms": 144608,
+    "end_ms": 150320
+  },
+  {
+    "element_id": "a3",
+    "text": "Answer: An **Expression Tree** is a binary tree representation of an arithmetic equation. In this tree: Internal nodes represent **operators** (like plus , minus , times , over ). Leaf nodes represent **operands** (variables or constants). Traversing the tree yields equivalent mathematical notations: **Inorder Traversal** yields: Infix notation (requires brackets for precedence). **Preorder Traversal** yields: Prefix notation. **Postorder Traversal** yields: Postfix notation. Hinglish Concept: Expression tree mathematical equations ko store karta hai. Beech wale operators nodes hote hain aur leaf nodes variables ya numbers hote hain. Iska preorder scan prefix, inorder infix (brackets wala) aur postorder postfix expression print karta hai.",
+    "start_ms": 151320,
+    "end_ms": 203232
+  },
+  {
+    "element_id": "q4",
+    "text": "Question 4: Explain the three node deletion cases in a Binary Search Tree (BST).",
+    "start_ms": 204732,
+    "end_ms": 211068
+  },
+  {
+    "element_id": "a4",
+    "text": "Answer: Deleting a node from a BST requires maintaining the BST sorted property: Left < Root < Right . There are three cases: Case 1: Node is a Leaf (0 children): Disconnect the node from its parent and free its memory. Case 2: Node has One Child: Bypass the node by linking its parent pointer directly to its single child. Case 3: Node has Two Children: Find the **Inorder Successor** (smallest key in the right subtree) or the **Inorder Predecessor** (largest key in the left subtree). Copy its key value to the target node, then recursively delete the successor over predecessor node (which is guaranteed to fall under Case 1 or Case 2). Hinglish Concept: BST deletion me teen cases hote hain. Case 1: Leaf node ko direct delete kar do. Case 2: 1 child wale node ko hatakar uske bache ko seedhe dada (parent) se connect kar do. Case 3: 2 children wale node ko hatane ke liye uski jagah right side ke sabse chote element (inorder successor) ko rakh dete hain, fir use niche se delete karte hain.",
+    "start_ms": 212068,
+    "end_ms": 284716
+  },
+  {
+    "element_id": "q5",
+    "text": "Question 5: What is an AVL Tree? Explain Balance Factor and rotation classifications.",
+    "start_ms": 286216,
+    "end_ms": 293104
+  },
+  {
+    "element_id": "a5",
+    "text": "Answer: An **AVL Tree** is a self minus balancing binary search tree. For balance, every node must satisfy the height balance condition: BF equals Height ( Left ) minus Height ( Right ) in \\ minus 1, 0, 1\\ If |BF| greater than or equal to 2, the tree is imbalanced. Balance is restored using: **LL (Left minus Left) Imbalance:** Imbalance in left child's left subtree. Resolved by a **Single Right Rotation**. **RR (Right minus Right) Imbalance:** Imbalance in right child's right subtree. Resolved by a **Single Left Rotation**. **LR (Left minus Right) Imbalance:** Imbalance in left child's right subtree. Resolved by a **Double Rotation** (Left rotation on left child, then Right rotation on parent). **RL (Right minus Left) Imbalance:** Imbalance in right child's left subtree. Resolved by a **Double Rotation** (Right rotation on right child, then Left rotation on parent). Hinglish Concept: AVL tree ek balance tarazu (scale) ki tarah hai. Har node par left aur right subtree ki height ka difference (Balance Factor) 1 se bada nahi hona chahiye. Jab BF unstable (2 ya minus 2) ho jata hai, tab LL over RR (Single) ya LR over RL (Double) rotations laga kar tree ko wapas balance karte hain.",
+    "start_ms": 294104,
+    "end_ms": 385592
+  },
+  {
+    "element_id": "q6",
+    "text": "Question 6: Contrast B minus Trees with B plus Trees. Why are B plus Trees preferred for database indexes?",
+    "start_ms": 387092,
+    "end_ms": 394940
+  },
+  {
+    "element_id": "a6",
+    "text": "Answer: Both are balanced multi minus way search trees of order m, but they differ in data storage: **B minus Tree:** Storing both search keys and data records in both internal and leaf nodes. **B plus Tree:** Actual data records are stored **strictly in leaf nodes**. Internal nodes contain only keys to guide search routing. **Why B plus Tree is preferred for DB Indexing:** 1. Because internal nodes don't store data, they can hold more keys, increasing branching factor and reducing tree height (fewer disk reads). 2. Leaf nodes are linked in a sequential doubly linked list, enabling highly efficient linear range scans and sequential database indexing. Hinglish Concept: B minus Tree me key aur data har node par mil sakte hain. B plus Tree me sara main data sirf sabse neeche leaf nodes me hota hai aur baaki nodes index card ki tarah rasta dikhate hain. B plus Tree ki leaves linked list se judi hoti hain jisse sequential data scan karna bohot fast ho jata hai.",
+    "start_ms": 395940,
+    "end_ms": 460356
+  },
+  {
+    "element_id": "q7",
+    "text": "Question 7: What is a 2 minus 3 Tree? Explain how it maintains balance during node insertions.",
+    "start_ms": 461856,
+    "end_ms": 468864
+  },
+  {
+    "element_id": "a7",
+    "text": "Answer: A **2 minus 3 Tree** is a self minus balancing search tree where each internal node has either 2 children (2 minus node with 1 key) or 3 children (3 minus node with 2 keys). All leaf nodes reside at the exact same depth level. **Balance Insertion:** If an insertion causes a leaf node to exceed 2 keys (creating a temporary 4 minus node with 3 keys), the node **splits**. The middle key is promoted to the parent node, and the left and right keys split into two separate 2 minus nodes. If the parent is also full, the split propagates recursively upwards toward the root. Hinglish Concept: 2 minus 3 Tree ek high minus balanced tree hai jiske sabhi patte (leaves) ek hi level par hote hain. Jab kisi block me limit (2 keys) se zyada data insert ho jata hai (overflow), toh middle value upar parent block me bhej di jaati hai aur baki do values alag minus alag akele blocks ban jaati hain.",
+    "start_ms": 469864,
+    "end_ms": 533584
+  },
+  {
+    "element_id": "q8",
+    "text": "Question 8: Differentiate between Adjacency Matrix and Adjacency List graph representations.",
+    "start_ms": 535084,
+    "end_ms": 541972
+  },
+  {
+    "element_id": "a8",
+    "text": "Answer: Adjacency Matrix: A 2D array of size V times V where M [ i ] [ j ] equals 1 if an edge connects i and j, else 0. Space complexity is Big O(V raised to the power of 2). Searching for an edge connection is extremely fast: Big O(1). Best for **dense graphs**. Adjacency List: An array of linked lists of size V, where index i points to a list of neighbors of vertex i. Space complexity is Big O(V plus E). Edge lookup takes Big O( degree (v)). Best for **sparse graphs**. Hinglish Concept: **Matrix** ek bada square grid hai jisme vertices connect hain ya nahi, 0 over 1 se store hota hai. **List** me har node apne neighbors ki ek chain linked list banata hai. Dense graphs me matrix best hai, par sparse graphs (kam edges) me memory bachaane ke liye list representation preferred hai.",
+    "start_ms": 542972,
+    "end_ms": 601868
+  },
+  {
+    "element_id": "q9",
+    "text": "Question 9: What is an Incidence Matrix? Contrast it with an Adjacency Matrix.",
+    "start_ms": 603368,
+    "end_ms": 609224
+  },
+  {
+    "element_id": "a9",
+    "text": "Answer: While an Adjacency Matrix represents connections between vertices (V times V), an **Incidence Matrix** represents connections between **vertices and edges** (V times E). In an Incidence Matrix M of size V times E: For Undirected Graphs: M [ i ] [ j ] equals 1 if vertex v i is connected to edge e j, else 0. For Directed Graphs: M [ i ] [ j ] equals 1 if edge e j leaves vertex v i, and minus 1 if edge e j enters vertex v i (marking direction). Hinglish Concept: Adjacency matrix nodes to nodes ka relation btata hai. Incidence matrix nodes to edges ka table hai. Rows nodes hoti hain aur columns edges. Directed graphs me start node ko ` plus 1` aur dest node ko ` minus 1` likhte hain direction trace karne ke liye.",
+    "start_ms": 610224,
+    "end_ms": 663648
+  },
+  {
+    "element_id": "q10",
+    "text": "Question 10: Contrast DFS and BFS graph traversals in terms of stack over queue roles, complexity.",
+    "start_ms": 665148,
+    "end_ms": 672948
+  },
+  {
+    "element_id": "a10",
+    "text": "Answer: BFS (Breadth minus First Search): Level minus by minus level traversal. Uses a **Queue** (FIFO) data structure. Ideal for finding shortest path in unweighted graphs. Time complexity is Big O(V plus E). DFS (Depth minus First Search): Deep branch exploration first, then backtrack. Uses a **Stack** (LIFO) or recursive call stack. Ideal for topological sorting and cycle detection. Time complexity is Big O(V plus E). Both algorithms use a `visited` boolean array to prevent infinite looping in cyclic graph networks. Hinglish Concept: BFS level minus by minus level neighborhood check karta hai aur Queue helper use karta hai. DFS direct gehrai (depth) me deep minus dive karta hai aur stack ya recursive calls use karta hai. Dono me cycle se bachne ke liye `visited` array maintain kiya jata hai.",
+    "start_ms": 673948,
+    "end_ms": 731740
+  },
+  {
+    "element_id": "q11",
+    "text": "Question 11: What is a Spanning Tree? How many edges must it contain for a graph with V vertices?",
+    "start_ms": 733240,
+    "end_ms": 739864
+  },
+  {
+    "element_id": "a11",
+    "text": "Answer: A **Spanning Tree** of a connected, undirected graph G is a subgraph that is a tree (contains no cycles) and connects (spans) all vertices of the graph. For any connected graph containing V vertices: The spanning tree must contain exactly **V minus 1 edges**. If it has fewer than V minus 1 edges, it will be disconnected. If it has more than V minus 1 edges (specifically V or more), it will contain at least one closed loop (cycle), violating tree properties. Hinglish Concept: Spanning tree ek aesa connected subgraph hai jisme koi cycle (closed loop) nahi hota aur graph ke saare nodes link hote hain. Agar graph me total 5 cities (vertices) hain, toh road network (edges) exact 4 honi chahiye. Agar 5 edges ki toh pakka circular loop ban jayega!",
+    "start_ms": 740864,
+    "end_ms": 795680
+  },
+  {
+    "element_id": "q12",
+    "text": "Question 12: Contrast Prim's and Kruskal's algorithms for finding Minimum Cost Spanning Tree (MST).",
+    "start_ms": 797180,
+    "end_ms": 804404
+  },
+  {
+    "element_id": "a12",
+    "text": "Answer: Both are greedy algorithms used to construct a Minimum Cost Spanning Tree (MST), but their approaches differ: Prim's Algorithm (Vertex minus based): Starts from a root vertex and grows the tree by adding the minimum weight edge connecting a visited vertex to an unvisited vertex. Best suited for **dense graphs** (time complexity is Big O(E \\log V)). Kruskal's Algorithm (Edge minus based): Sorts all edges globally in ascending order of weights. Greedily adds edges one by one unless it creates a cycle (detected using Disjoint Set Union minus DSU). Best suited for **sparse graphs** (time complexity is Big O(E \\log E)). Hinglish Concept: Prim's node minus based hai; ek point se road network badhana start karta hai aur har step me side ki sasti road pick karta hai. Kruskal's edge minus based hai; pure graph ki sabhi edges ko saste se mehnge order me sort karke direct uthata jata hai jab tak cycle na bane. Sparse graph me Kruskal's aur dense me Prim's optimal hai.",
+    "start_ms": 805404,
+    "end_ms": 872244
+  }
+]

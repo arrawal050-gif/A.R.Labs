@@ -5,6 +5,8 @@
   "rewrites": [
     { "source": "/naag", "destination": "/naag.html" },
     { "source": "/docs", "destination": "/docs.html" },
-    { "source": "/playground", "destination": "/playground.html" }
+    { "source": "/playground", "destination": "/playground.html" },
+    { "source": "/btech", "destination": "/btech/index.html" },
+    { "source": "/btech/", "destination": "/btech/index.html" }
   ]
 }

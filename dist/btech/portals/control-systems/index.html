@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Control Systems Exam Prep — 21 High-Yield Topics (Hinglish + Exam Ready)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f8fafc, #0b1120);
+      --surface: light-dark(#ffffff, #111827);
+      --surface-alt: light-dark(#f1f5f9, #1e293b);
+      --border: light-dark(#e2e8f0, #293548);
+      --text: light-dark(#0f172a, #e2e8f0);
+      --muted: light-dark(#475569, #94a3b8);
+      --accent: light-dark(#2563eb, #60a5fa);
+      --accent-soft: light-dark(#eff6ff, #172554);
+      --hinglish-bg: light-dark(#fffbeb, #271f0b);
+      --hinglish-border: light-dark(#f59e0b, #d97706);
+      --math-bg: light-dark(#f8fafc, #0f172a);
+      --good: light-dark(#15803d, #4ade80);
+      --good-bg: light-dark(#f0fdf4, #052e16);
+      --warn: light-dark(#b45309, #fbbf24);
+      --bad: light-dark(#b91c1c, #f87171);
+      --svg-bg: light-dark(#ffffff, #0f172a);
+      --svg-stroke: light-dark(#1e293b, #cbd5e1);
+      --svg-grid: light-dark(#e2e8f0, #1e293b);
+      --shadow: light-dark(0 1px 3px rgba(15,23,42,.08), 0 1px 3px rgba(0,0,0,.4));
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand h1 { font-size: 1.05rem; margin: 0; font-weight: 700; }
+    .brand .subtitle { font-size: 0.78rem; color: var(--muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-btn { display: none; }
+    .progress-pill {
+      font-size: 0.78rem; font-weight: 700;
+      padding: 0.3rem 0.65rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 1rem;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+    .search-box {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-item {
+      display: flex; align-items: center; gap: 0.45rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.82rem;
+      transition: background 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-alt); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .nav-item a {
+      flex: 1; color: inherit; text-decoration: none;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .nav-num {
+      font-family: ui-monospace, monospace; font-size: 0.74rem;
+      color: var(--muted); min-width: 1.5rem;
+    }
+    .rev-check { accent-color: var(--good); cursor: pointer; }
+
+    /* Main Content */
+    .main {
+      padding: 1.5rem 2rem 4rem;
+      min-width: 0;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Topic Card */
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 74px;
+    }
+    .topic-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; padding-bottom: 0.85rem; margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .topic-title { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
+    .topic-badge {
+      font-size: 0.75rem; font-weight: 700; padding: 0.22rem 0.6rem;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    }
+    .marks-badge {
+      font-size: 0.75rem; font-weight: 600; padding: 0.22rem 0.6rem;
+      border-radius: 999px; background: var(--surface-alt); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .hinglish-box {
+      background: var(--hinglish-bg);
+      border-left: 4px solid var(--hinglish-border);
+      padding: 0.8rem 1rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.85rem 0;
+      font-size: 0.93rem;
+    }
+    .hinglish-box strong { color: var(--warn); }
+
+    .formula-box {
+      background: var(--math-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.85rem 1.05rem;
+      margin: 0.75rem 0;
+      font-size: 0.98rem;
+      overflow-x: auto;
+    }
+    .eq-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.25rem 0; }
+    .eq-label { font-family: system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); }
+
+    h3 { font-size: 1.02rem; margin: 1.1rem 0 0.45rem; color: var(--accent); }
+    ul, ol { margin: 0.4rem 0 0.8rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.3rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.85rem 0; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.88rem;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    /* SVG Figures */
+    .fig-wrap {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.85rem;
+      margin: 0.9rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .fig-wrap svg { max-width: 100%; height: auto; display: inline-block; }
+    .fig-caption { font-size: 0.8rem; color: var(--muted); margin-top: 0.45rem; }
+
+    /* Collapsible Numericals */
+    details.numerical {
+      margin: 0.9rem 0;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    details.numerical summary {
+      padding: 0.7rem 1rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--accent);
+    }
+    details.numerical[open] summary { border-bottom: 1px solid var(--border); }
+    .num-body {
+      padding: 0.95rem 1.1rem;
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+    .ans-pill {
+      display: inline-block;
+      background: var(--good-bg); color: var(--good);
+      border: 1px solid var(--good);
+      padding: 0.15rem 0.55rem; border-radius: 0.35rem;
+      font-weight: 700; font-size: 0.86rem; margin-top: 0.35rem;
+    }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed; left: 0; top: 58px; width: 290px; z-index: 50;
+        transform: translateX(-100%); transition: transform 0.2s ease;
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main { padding: 1rem 1rem 3rem; }
+    }
+
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      .layout { display: block; }
+      .topic-card { break-inside: avoid; box-shadow: none; }
+      details.numerical { open: true; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn menu-btn" id="menuBtn" aria-label="Toggle topics menu">☰ Topics</button>
+      <div>
+        <h1>Control Systems Exam Portal</h1>
+        <div class="subtitle">21 Mandatory Topics · Hinglish + Exam-Ready English · Verified from Notes &amp; D'Azzo</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="progress-pill" id="progressPill">0 / 21 Revised</span>
+      <button class="btn" id="expandAllBtn" type="button">Expand All Numericals</button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme: Auto</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <input type="search" class="search-box" id="topicSearch" placeholder="Search 21 topics (e.g. Bode, Routh, PID)..." aria-label="Search topics">
+      <ul class="nav-list" id="navList">
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t1"><span class="nav-num">01</span><a href="#t1">Open-Loop &amp; Closed-Loop</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t2"><span class="nav-num">02</span><a href="#t2">Transfer Function &amp; Poles/Zeros</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t3"><span class="nav-num">03</span><a href="#t3">BDR vs. SFG (Mason's Formula)</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t4"><span class="nav-num">04</span><a href="#t4">Steady-State Error (ess)</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t5"><span class="nav-num">05</span><a href="#t5">Standard Test Signals</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t6"><span class="nav-num">06</span><a href="#t6">Time-Domain Specs &amp; Numericals</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t7"><span class="nav-num">07</span><a href="#t7">First-Order System Derivation</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t8"><span class="nav-num">08</span><a href="#t8">Step Response &amp; Damping Cases</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t9"><span class="nav-num">09</span><a href="#t9">Meaning of Stability &amp; S-Plane</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t10"><span class="nav-num">10</span><a href="#t10">Limitations of R-H Criterion</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t11"><span class="nav-num">11</span><a href="#t11">Root Locus Procedure &amp; Plots</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t12"><span class="nav-num">12</span><a href="#t12">Routh-Hurwitz Numericals</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t13"><span class="nav-num">13</span><a href="#t13">R-H Stability Condition</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t14"><span class="nav-num">14</span><a href="#t14">Gain Margin &amp; Phase Margin</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t15"><span class="nav-num">15</span><a href="#t15">Nyquist Stability Criterion</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t16"><span class="nav-num">16</span><a href="#t16">Lead, Lag &amp; Lag-Lead Compensation</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t17"><span class="nav-num">17</span><a href="#t17">Bode Plot (Theory + 6M Numerical)</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t18"><span class="nav-num">18</span><a href="#t18">State-Space Representation</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t19"><span class="nav-num">19</span><a href="#t19">Controllability &amp; Observability</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t20"><span class="nav-num">20</span><a href="#t20">Advantages of State-Space</a></li>
+        <li class="nav-item"><input type="checkbox" class="rev-check" data-id="t21"><span class="nav-num">21</span><a href="#t21">P, PI, PD &amp; PID Controllers</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <h2>Kal ke Exam ka Complete Gameplan (3-Mark &amp; 6-Mark Ready)</h2>
+        <p>Har topic mein pehle <strong>Hinglish intuition</strong> hai taaki concept 2 minute mein dimaag mein baith jaaye, phir <strong>exact English definitions, equations, diagrams, aur solved numericals</strong> hain jinhe aap directly university answer sheet mein likh sakte hain. Handwritten notes ki saari sign/calculation mistakes ko D'Azzo (5th Ed.) se cross-verify karke fix kiya gaya hai.</p>
+      </section>
+
+      <!-- TOPIC 1 -->
+      <article class="topic-card" id="t1">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 01</span> Open-Loop &amp; Closed-Loop Control Systems</h2>
+          <span class="marks-badge">3-Mark / 6-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> <b>Open-Loop</b> ek "blind" system hai — jaise bina timer/sensor wali toaster ya traffic light jo fixed time pe chalti hai, output kya aa raha hai usse koi matlab nahi. <b>Closed-Loop</b> ek "smart" system hai — jaise AC ya geyser thermostat: yeh output ko wapas measure karta hai (feedback), desired value se compare karta hai, aur agar error hai toh khud ko correct karta hai.
+        </div>
+
+        <h3>1. Definitions (Exam Ready)</h3>
+        <ul>
+          <li><strong>Open-Loop Control System (Non-Feedback):</strong> A control system in which the control action is totally independent of the output of the system. No feedback path exists from output to input.</li>
+          <li><strong>Closed-Loop Control System (Feedback):</strong> A control system in which the control action is somehow dependent on the output. The output is measured via a feedback element and compared with the reference input to generate an actuating error signal.</li>
+        </ul>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 760 210" width="720" height="198" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <!-- Open Loop -->
+            <text x="20" y="25" fill="var(--accent)" font-size="13" font-weight="700">(a) Open-Loop Control System</text>
+            <line x1="25" y1="55" x2="115" y2="55" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="30" y="47" fill="var(--text)" font-size="12">Input R(s)</text>
+            <rect x="118" y="35" width="130" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="183" y="59" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Controller</text>
+            <line x1="248" y1="55" x2="315" y2="55" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <rect x="318" y="35" width="150" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="393" y="59" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Plant / Process G(s)</text>
+            <line x1="468" y1="55" x2="575" y2="55" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="485" y="47" fill="var(--text)" font-size="12">Output C(s)</text>
+
+            <!-- Closed Loop -->
+            <text x="20" y="108" fill="var(--accent)" font-size="13" font-weight="700">(b) Closed-Loop (Feedback) Control System</text>
+            <line x1="25" y1="140" x2="110" y2="140" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="30" y="132" fill="var(--text)" font-size="12">R(s)</text>
+            <circle cx="125" cy="140" r="13" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="98" y="133" fill="var(--text)" font-size="12">+</text>
+            <text x="112" y="164" fill="var(--text)" font-size="13">−</text>
+            <line x1="138" y1="140" x2="210" y2="140" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="150" y="132" fill="var(--text)" font-size="12">E(s)</text>
+            <rect x="213" y="120" width="160" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="293" y="144" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Forward Path G(s)</text>
+            <line x1="373" y1="140" x2="500" y2="140" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="455" y="132" fill="var(--text)" font-size="12">C(s)</text>
+            <!-- Feedback -->
+            <polyline points="430,140 430,190 350,190" fill="none" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <rect x="235" y="172" width="112" height="34" rx="6" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="291" y="193" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Feedback H(s)</text>
+            <polyline points="235,190 125,190 125,155" fill="none" stroke="var(--svg-stroke)" stroke-width="2" marker-end="url(#arr1)"/>
+            <text x="155" y="183" fill="var(--text)" font-size="11">B(s) = H(s)C(s)</text>
+          </svg>
+          <div class="fig-caption">Fig 1.1: Block diagrams of Open-Loop and Closed-Loop Control Systems</div>
+        </div>
+
+        <h3>2. Key Differences (Exam Table)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Open-Loop System</th><th>Closed-Loop System</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Feedback</strong></td><td>Absent</td><td>Present (usually negative feedback)</td></tr>
+              <tr><td><strong>Accuracy</strong></td><td>Less accurate (depends on calibration)</td><td>Highly accurate (error is continuously corrected)</td></tr>
+              <tr><td><strong>Disturbance Effect</strong></td><td>Highly sensitive to external disturbances &amp; parameter variations</td><td>Less sensitive; automatically rejects disturbances</td></tr>
+              <tr><td><strong>Stability</strong></td><td>Generally stable</td><td>May become unstable if gain is too high (oscillations)</td></tr>
+              <tr><td><strong>Cost &amp; Complexity</strong></td><td>Simple construction, economical, easy maintenance</td><td>Complex, expensive (needs sensors &amp; comparators)</td></tr>
+              <tr><td><strong>Bandwidth</strong></td><td>Narrower bandwidth</td><td>Wider bandwidth (faster response)</td></tr>
+              <tr><td><strong>Examples</strong></td><td>Traffic light timer, electric toaster, washing machine (timer-based)</td><td>AC thermostat, cruise control, automatic voltage regulator (AVR)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Advantages &amp; Disadvantages</h3>
+        <ul>
+          <li><strong>Open-Loop Advantages:</strong> Simple, cheap, easy to build, no stability problem. <strong>Disadvantages:</strong> Inaccurate, unreliable under disturbances, needs frequent recalibration.</li>
+          <li><strong>Closed-Loop Advantages:</strong> High accuracy, reduced sensitivity to parameter variations, rejects external noise/disturbances, wider bandwidth. <strong>Disadvantages:</strong> Costly, complex, risk of instability (oscillations) at high gain.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 2 -->
+      <article class="topic-card" id="t2">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 02</span> Transfer Function (T.F.), Poles, Zeros &amp; DC Gain</h2>
+          <span class="marks-badge">3-Mark Theory + Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Transfer Function system ka "mathematical fingerprint" hai. Time domain mein differential equations solve karna mushkil hota hai, isliye hum Laplace Transform leke <code>Output / Input</code> ratio nikalte hain — bas condition yeh hai ki system shuru mein bilkul relaxed ho (all initial conditions = 0). <b>Poles</b> batate hain system stable hai ya nahi, aur <b>DC Gain</b> batata hai steady-state (<code>s = 0</code>) pe output input ka kitna guna hoga.
+        </div>
+
+        <h3>1. Definition &amp; Assumptions</h3>
+        <p>The <strong>Transfer Function</strong> of a Linear Time-Invariant (LTI) system is defined as the ratio of the Laplace Transform of the output variable $C(s)$ to the Laplace Transform of the input variable $R(s)$, under the assumption that <strong>all initial conditions are zero</strong>.</p>
+        <div class="formula-box">
+          <div class="eq-row"><span>$\text{T.F.} = G(s) = \left.\frac{C(s)}{R(s)}\right|_{\text{initial cond.}=0} = \frac{b_0 s^m + b_1 s^{m-1} + \dots + b_m}{a_0 s^n + a_1 s^{n-1} + \dots + a_n}$</span><span class="eq-label">($m \le n$ for physical systems)</span></div>
+        </div>
+        <ul>
+          <li><strong>Initial Condition Assumption:</strong> Initial energy stored in inductors ($i_L(0)=0$) and capacitors ($v_C(0)=0$) is assumed zero.</li>
+          <li><strong>Applicability:</strong> Applicable <em>only</em> to <strong>LTI (Linear Time-Invariant)</strong>, single-input single-output (SISO) systems. (For MIMO/non-zero initial conditions, use State-Space).</li>
+        </ul>
+
+        <h3>2. Poles, Zeros &amp; DC Gain</h3>
+        <p>Factored Pole-Zero form: <strong>G(s) = K · ∏(s − zᵢ) / ∏(s − pⱼ)</strong>, where <strong>K</strong> is the gain factor.</p>
+        <ul>
+          <li><strong>Zeros (○):</strong> Roots of the numerator polynomial $N(s) = 0$. At $s = z_i$, $G(s) = 0$.</li>
+          <li><strong>Poles (×):</strong> Roots of the denominator polynomial $D(s) = 0$ (characteristic equation). At $s = p_j$, $G(s) = \infty$. Poles govern system stability and transient response.</li>
+          <li><strong>Simple vs. Multiple:</strong> Non-coincident poles/zeros are <em>simple</em>; coincident (repeated) ones are <em>multiple</em>. Complex poles/zeros always occur in conjugate pairs.</li>
+          <li><strong>DC Gain:</strong> Steady-state gain for a constant (DC) input, obtained by putting <strong>s = 0</strong> in the transfer function: <strong>DC Gain = G(0) = lim<sub>s→0</sub> G(s)</strong>.</li>
+        </ul>
+
+        <details class="numerical">
+          <summary>Solved Exam Numericals (From Handwritten Notes) <span>Click to Expand</span></summary>
+          <div class="num-body">
+            <p><strong>Q1. Find the DC Gain of the system whose T.F. is $G(s) = \frac{4}{s^2 + 7s + 13}$.</strong></p>
+            <p><strong>Solution:</strong> Substitute $s = 0$ in $G(s)$:</p>
+            <p>$\text{DC Gain} = G(0) = \frac{4}{0^2 + 7(0) + 13} = \frac{4}{13} \approx 0.3077$</p>
+            <span class="ans-pill">DC Gain = 4/13</span>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Q2. Find the poles, zeros, and gain factor for $G(s) = \frac{(s+2)(s+4)}{s(s+3)(s+5)(s+2-j4)(s+2+j4)}$.</strong></p>
+            <ul>
+              <li><strong>Zeros:</strong> $s = -2, -4$ (2 real zeros)</li>
+              <li><strong>Poles:</strong> $s = 0, -3, -5, -2+j4, -2-j4$ (3 real poles, 1 complex conjugate pair)</li>
+              <li>Note: $(s+2-j4)(s+2+j4) = (s+2)^2 + 4^2 = s^2 + 4s + 20$.</li>
+            </ul>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Q3. For $G(s) = \frac{1}{2} \frac{(s^2+4)(1+2.5s)}{(s^2+2)(1+0.5s)}$, find poles and zeros.</strong></p>
+            <ul>
+              <li><strong>Zeros:</strong> $s^2 + 4 = 0 \implies s = \pm j2$; and $1 + 2.5s = 0 \implies s = -1/2.5 = -0.4$.</li>
+              <li><strong>Poles:</strong> $s^2 + 2 = 0 \implies s = \pm j\sqrt{2} \approx \pm j1.414$; and $1 + 0.5s = 0 \implies s = -1/0.5 = -2$.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 3 -->
+      <article class="topic-card" id="t3">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 03</span> Block Diagram Reduction (BDR) vs. Signal Flow Graph (SFG)</h2>
+          <span class="marks-badge">3-Mark Rules + 6-Mark Numericals</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Bade control system ka overall Transfer Function $C(s)/R(s)$ nikalne ke 2 tareeke hain: <b>BDR</b> mein hum blocks ko step-by-step merge/shift karte hain (thoda lamba aur error-prone hai complex loops mein), jabki <b>SFG + Mason's Gain Formula</b> ek direct shortcut formula hai jo nodes aur branches se seedha ek line mein answer de deta hai! Exam mein agar method specify na ho, toh SFG (Mason's Gain Formula) sabse fast aur safe hai.
+        </div>
+
+        <h3>1. Essential Block Diagram Reduction (BDR) Rules</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Rule</th><th>Original Configuration</th><th>Equivalent Reduced Form</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Cascade (Series)</strong></td><td>Blocks $G_1(s), G_2(s)$ in series</td><td>Single block $G_1(s) \cdot G_2(s)$</td></tr>
+              <tr><td><strong>2. Parallel</strong></td><td>Blocks $G_1(s), G_2(s)$ with same input summed at output</td><td>Single block $G_1(s) \pm G_2(s)$</td></tr>
+              <tr><td><strong>3. Feedback Loop</strong></td><td>Forward $G(s)$, feedback $H(s)$ (negative / positive)</td><td>$\frac{G(s)}{1 + G(s)H(s)}$ (for −ve) or $\frac{G(s)}{1 - G(s)H(s)}$ (for +ve)</td></tr>
+              <tr><td><strong>4. Shift Take-off Point: Ahead of Block</strong></td><td>Take-off before $G(s)$ moved to after $G(s)$</td><td>Insert $\frac{1}{G(s)}$ in the take-off branch</td></tr>
+              <tr><td><strong>5. Shift Take-off Point: Behind Block</strong></td><td>Take-off after $G(s)$ moved to before $G(s)$</td><td>Insert $G(s)$ in the take-off branch</td></tr>
+              <tr><td><strong>6. Shift Summing Point: Ahead of Block</strong></td><td>Summing point before $G(s)$ moved to after $G(s)$</td><td>Insert $G(s)$ in the incoming branch</td></tr>
+              <tr><td><strong>7. Shift Summing Point: Behind Block</strong></td><td>Summing point after $G(s)$ moved to before $G(s)$</td><td>Insert $\frac{1}{G(s)}$ in the incoming branch</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Signal Flow Graph (SFG) &amp; Mason's Gain Formula</h3>
+        <p>SFG represents system equations using <strong>nodes</strong> (variables/summing points) and <strong>directed branches</strong> (transmittances/gains). Signal travels only in the arrow direction.</p>
+        <div class="formula-box">
+          <div class="eq-row"><span><strong>Mason's Gain Formula:</strong> $T = \frac{C(s)}{R(s)} = \frac{\sum_{k=1}^{N} P_k \Delta_k}{\Delta}$</span></div>
+          <div class="eq-row"><span><strong>Graph Determinant:</strong> $\Delta = 1 - \sum L_i + \sum (L_i L_j)_{\text{non-touching}} - \sum (L_i L_j L_k)_{\text{non-touching}} + \dots$</span></div>
+        </div>
+        <ul>
+          <li>$P_k$ = Gain of $k$-th <strong>forward path</strong> (from input node $R$ to output node $C$ without repeating any node).</li>
+          <li>$L_i$ = Loop gain of $i$-th <strong>individual feedback loop</strong>.</li>
+          <li>$\Delta_k$ = <strong>Path factor</strong> for $k$-th forward path = $\Delta$ evaluated after removing all loops that touch path $P_k$.</li>
+        </ul>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical 1: Example 4.4.8 (From Textbook PDF 165413) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <div class="fig-wrap">
+              <svg viewBox="0 0 700 185" width="660" height="175" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arr3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+                  </marker>
+                </defs>
+                <!-- Nodes -->
+                <text x="20" y="95" fill="var(--text)" font-size="13" font-weight="700">R</text>
+                <circle cx="45" cy="90" r="4" fill="var(--accent)"/>
+                <circle cx="145" cy="90" r="4" fill="var(--accent)"/>
+                <circle cx="285" cy="90" r="4" fill="var(--accent)"/>
+                <circle cx="435" cy="90" r="4" fill="var(--accent)"/>
+                <circle cx="565" cy="90" r="4" fill="var(--accent)"/>
+                <circle cx="655" cy="90" r="4" fill="var(--accent)"/>
+                <text x="668" y="95" fill="var(--text)" font-size="13" font-weight="700">C</text>
+
+                <!-- Main forward edges -->
+                <line x1="49" y1="90" x2="139" y2="90" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="95" y="82" text-anchor="middle" fill="var(--text)" font-size="12">G₁</text>
+                <line x1="149" y1="90" x2="279" y2="90" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="215" y="82" text-anchor="middle" fill="var(--text)" font-size="12">G₂</text>
+                <line x1="289" y1="90" x2="429" y2="90" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="360" y="82" text-anchor="middle" fill="var(--text)" font-size="12">G₄</text>
+                <line x1="439" y1="90" x2="559" y2="90" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="500" y="82" text-anchor="middle" fill="var(--text)" font-size="12">1</text>
+                <line x1="569" y1="90" x2="649" y2="90" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="610" y="82" text-anchor="middle" fill="var(--text)" font-size="12">1</text>
+
+                <!-- G3 top bypass -->
+                <path d="M 45 86 Q 305 5 565 86" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="305" y="34" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">G₃</text>
+
+                <!-- G5 parallel with G4 -->
+                <path d="M 285 94 Q 360 135 435 94" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3a)"/>
+                <text x="360" y="127" text-anchor="middle" fill="var(--text)" font-size="12">G₅</text>
+
+                <!-- -H1 loop around G4 -->
+                <path d="M 435 86 Q 360 50 285 86" fill="none" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#arr3a)"/>
+                <text x="360" y="59" text-anchor="middle" fill="var(--bad)" font-size="12">−H₁</text>
+
+                <!-- -H2 outer loop -->
+                <path d="M 565 94 Q 355 182 145 94" fill="none" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#arr3a)"/>
+                <text x="355" y="168" text-anchor="middle" fill="var(--bad)" font-size="12">−H₂</text>
+              </svg>
+              <div class="fig-caption">Signal Flow Graph for Example 4.4.8 (from PDF Gallery 165413)</div>
+            </div>
+            <ol>
+              <li><strong>Forward Paths ($N=3$):</strong>
+                <ul>
+                  <li>$P_1 = G_1 G_2 G_4$ (all loops touch $P_1 \implies \Delta_1 = 1$)</li>
+                  <li>$P_2 = G_1 G_2 G_5$ (all loops touch $P_2 \implies \Delta_2 = 1$)</li>
+                  <li>$P_3 = G_3$ (loop $L_1 = -G_4 H_1$ does <em>not</em> touch $P_3 \implies \Delta_3 = 1 - L_1 = 1 + G_4 H_1$)</li>
+                </ul>
+              </li>
+              <li><strong>Individual Loops:</strong>
+                <ul>
+                  <li>$L_1 = -G_4 H_1$</li>
+                  <li>$L_2 = -G_2 G_4 H_2$</li>
+                  <li>$L_3 = -G_2 G_5 H_2$</li>
+                </ul>
+                All three loops share nodes, so there are <strong>no non-touching loops</strong>.
+              </li>
+              <li><strong>Graph Determinant:</strong> $\Delta = 1 - (L_1 + L_2 + L_3) = 1 + G_4 H_1 + G_2 G_4 H_2 + G_2 G_5 H_2$</li>
+              <li><strong>Overall Transfer Function:</strong>
+                <div class="formula-box">$\frac{C(s)}{R(s)} = \frac{P_1\Delta_1 + P_2\Delta_2 + P_3\Delta_3}{\Delta} = \frac{G_1 G_2 G_4 + G_1 G_2 G_5 + G_3(1 + G_4 H_1)}{1 + G_4 H_1 + G_2 G_4 H_2 + G_2 G_5 H_2}$</div>
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="numerical">
+          <summary>Solved Exam Numerical 2: Example 4.4.7 (From Textbook PDF 165413) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Given SFG (Fig 4.4.7(a)):</strong> Forward paths from $R$ to $C$: $P_1 = G_1 G_3 G_4$ and $P_2 = G_1(-G_2) = -G_1 G_2$. Two inner feedback junctions with gain $-1$ and outer feedback $H_1$.</p>
+            <ol>
+              <li><strong>Individual Loop Gains (5 loops):</strong>
+                <ul>
+                  <li>$L_1 = G_3 G_4 (-1) = -G_3 G_4$</li>
+                  <li>$L_2 = G_1 G_3 H_1 (-1) = -G_1 G_3 H_1$</li>
+                  <li>$L_3 = G_1 G_3 H_1 (-1) = -G_1 G_3 H_1$</li>
+                  <li>$L_4 = G_1 (-G_2)(-1) G_3 H_1 (-1) = -G_1 G_2 G_3 H_1$</li>
+                  <li>$L_5 = G_1 (-G_2)(-1) G_3 H_1 (-1) = -G_1 G_2 G_3 H_1$</li>
+                </ul>
+              </li>
+              <li><strong>No non-touching loops</strong> $\implies \Delta = 1 - \sum_{i=1}^5 L_i = 1 + G_3 G_4 + 2G_1 G_3 H_1 + 2G_1 G_2 G_3 H_1$.</li>
+              <li><strong>Path Factors:</strong> All loops touch $P_1$ and $P_2 \implies \Delta_1 = 1$, $\Delta_2 = 1$.</li>
+              <li><strong>Overall T.F.:</strong>
+                <div class="formula-box">$\frac{C(s)}{R(s)} = \frac{G_1 G_3 G_4 - G_1 G_2}{1 + G_3 G_4 + 2G_1 G_3 H_1 + 2G_1 G_2 G_3 H_1}$</div>
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical 3: Step-by-Step Block Diagram Reduction (From Handwritten Notes) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. Reduce the following block diagram using BDR rules (take-off point shifting, parallel &amp; feedback reduction) to find $\frac{C(s)}{R(s)}$.</strong></p>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 660 175" width="620" height="164" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arr3bdr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+                  </marker>
+                </defs>
+                <text x="15" y="92" fill="var(--text)" font-size="12" font-weight="700">R(s)</text>
+                <line x1="42" y1="88" x2="88" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <circle cx="100" cy="88" r="11" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="78" y="81" fill="var(--text)" font-size="11">+</text>
+                <text x="88" y="109" fill="var(--text)" font-size="12">−</text>
+                <line x1="111" y1="88" x2="152" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <rect x="155" y="70" width="54" height="36" rx="5" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="182" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">G₁</text>
+                <line x1="209" y1="88" x2="255" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <circle cx="268" cy="88" r="11" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="246" y="81" fill="var(--text)" font-size="11">+</text>
+                <text x="256" y="109" fill="var(--text)" font-size="12">−</text>
+                <line x1="279" y1="88" x2="345" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <rect x="348" y="70" width="54" height="36" rx="5" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="375" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">G₂</text>
+                <!-- G3 parallel -->
+                <polyline points="310,88 310,32 345,32" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <rect x="348" y="14" width="54" height="34" rx="5" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <text x="375" y="35" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">G₃</text>
+                <polyline points="402,32 480,32 480,75" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <text x="488" y="70" fill="var(--text)" font-size="11">+</text>
+                <line x1="402" y1="88" x2="467" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <text x="456" y="81" fill="var(--text)" font-size="11">+</text>
+                <circle cx="480" cy="88" r="11" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+                <line x1="491" y1="88" x2="610" y2="88" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr3bdr)"/>
+                <text x="595" y="80" fill="var(--text)" font-size="12" font-weight="700">C(s)</text>
+                <!-- Unity feedback from C(s) to summing 2 -->
+                <polyline points="555,88 555,128 268,128 268,101" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr3bdr)"/>
+                <!-- H1 feedback from after G2 to summing 1 -->
+                <polyline points="435,88 435,155 315,155" fill="none" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#arr3bdr)"/>
+                <rect x="255" y="139" width="56" height="30" rx="5" fill="var(--surface-alt)" stroke="var(--bad)" stroke-width="1.6"/>
+                <text x="283" y="158" text-anchor="middle" fill="var(--bad)" font-size="12" font-weight="600">H₁</text>
+                <polyline points="255,155 100,155 100,101" fill="none" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#arr3bdr)"/>
+              </svg>
+              <div class="fig-caption">Original Block Diagram for Step-by-Step BDR</div>
+            </div>
+            <ol>
+              <li><strong>Step 1 — Shift Take-off Point of $H_1$ (from after $G_2$ to before $G_2$):</strong> Moving a take-off point behind block $G_2$ multiplies the branch by $G_2$. So $H_1 \to H_1 G_2$.</li>
+              <li><strong>Step 2 — Combine Parallel Blocks ($G_2 \parallel G_3$):</strong> Both feed the output summing junction with $+$ signs, giving a single block $(G_2 + G_3)$.</li>
+              <li><strong>Step 3 — Shift Take-off Point of $H_1 G_2$ (to after $(G_2+G_3)$):</strong> Moving it ahead of $(G_2+G_3)$ divides the branch by $(G_2+G_3)$, giving feedback block $\frac{H_1 G_2}{G_2 + G_3}$.</li>
+              <li><strong>Step 4 — Eliminate Inner Unity-Feedback Loop around $(G_2+G_3)$:</strong>
+                $$\text{Inner Loop T.F.} = \frac{G_2 + G_3}{1 + (G_2 + G_3)(1)} = \frac{G_2 + G_3}{1 + G_2 + G_3}$$
+              </li>
+              <li><strong>Step 5 — Cascade with $G_1$:</strong> Forward path becomes $\frac{G_1(G_2 + G_3)}{1 + G_2 + G_3}$.</li>
+              <li><strong>Step 6 — Eliminate Outer Feedback Loop with $H_{\text{eq}} = \frac{H_1 G_2}{G_2 + G_3}$:</strong>
+                $$\frac{C(s)}{R(s)} = \frac{\frac{G_1(G_2 + G_3)}{1 + G_2 + G_3}}{1 + \frac{G_1(G_2 + G_3)}{1 + G_2 + G_3} \cdot \frac{H_1 G_2}{G_2 + G_3}} = \frac{G_1 G_2 + G_1 G_3}{1 + G_2 + G_3 + G_1 G_2 H_1}$$
+              </li>
+            </ol>
+            <span class="ans-pill">C(s)/R(s) = (G₁G₂ + G₁G₃) / (1 + G₂ + G₃ + G₁G₂H₁)</span>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 4 -->
+      <article class="topic-card" id="t4">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 04</span> Steady-State Error ($e_{ss}$), System Type &amp; Error Constants</h2>
+          <span class="marks-badge">3-Mark / 6-Mark</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Jab transient khatam ho jaata hai ($t \to \infty$), toh output aur desired input ke beech jo permanent gap bachta hai usse <b>Steady-State Error ($e_{ss}$)</b> kehte hain. Yeh 2 cheezon pe depend karta hai: (1) Input signal kaisa hai (Step, Ramp, ya Parabolic), aur (2) Open-loop T.F. $G(s)H(s)$ mein origin ($s=0$) pe kitne poles hain — yaani <b>System Type ($N$)</b>. Jitna zyada Type ($N$), utna kam steady-state error!
+        </div>
+
+        <h3>1. Key Formulas</h3>
+        <p>For a unity feedback system ($H(s)=1$), error $E(s) = \frac{R(s)}{1 + G(s)H(s)}$. By Final Value Theorem:</p>
+        <div class="formula-box">
+          <div class="eq-row"><span><strong>Steady-State Error:</strong> $e_{ss} = \lim_{t \to \infty} e(t) = \lim_{s \to 0} \frac{s R(s)}{1 + G(s)H(s)}$</span></div>
+          <div class="eq-row"><span><strong>Position Error Constant (Step):</strong> $K_p = \lim_{s \to 0} G(s)H(s) \implies e_{ss} = \frac{1}{1 + K_p}$</span></div>
+          <div class="eq-row"><span><strong>Velocity Error Constant (Ramp):</strong> $K_v = \lim_{s \to 0} s\,G(s)H(s) \implies e_{ss} = \frac{1}{K_v}$</span></div>
+          <div class="eq-row"><span><strong>Acceleration Error Constant (Parabolic):</strong> $K_a = \lim_{s \to 0} s^2 G(s)H(s) \implies e_{ss} = \frac{1}{K_a}$</span></div>
+        </div>
+        <p><strong>System Type ($N$):</strong> Number of poles at the origin ($s^N$ in the denominator of $G(s)H(s)$):
+        $G(s)H(s) = \frac{K(1+sT_a)(1+sT_b)\dots}{s^N(1+sT_1)(1+sT_2)\dots}$. $N=0 \implies$ Type 0; $N=1 \implies$ Type 1; $N=2 \implies$ Type 2.</p>
+
+        <h3>2. Summary Error Table (Must Memorize for Exam!)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>System Type</th><th>Unit Step $u(t)$ ($1/s$)</th><th>Unit Ramp $t u(t)$ ($1/s^2$)</th><th>Unit Parabolic $\frac{t^2}{2}u(t)$ ($1/s^3$)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Type 0 ($N=0$)</strong></td><td>$K_p = K$, &nbsp;$e_{ss} = \frac{1}{1+K}$</td><td>$K_v = 0$, &nbsp;$e_{ss} = \infty$</td><td>$K_a = 0$, &nbsp;$e_{ss} = \infty$</td></tr>
+              <tr><td><strong>Type 1 ($N=1$)</strong></td><td>$K_p = \infty$, &nbsp;$e_{ss} = 0$</td><td>$K_v = K$, &nbsp;$e_{ss} = \frac{1}{K}$</td><td>$K_a = 0$, &nbsp;$e_{ss} = \infty$</td></tr>
+              <tr><td><strong>Type 2 ($N=2$)</strong></td><td>$K_p = \infty$, &nbsp;$e_{ss} = 0$</td><td>$K_v = \infty$, &nbsp;$e_{ss} = 0$</td><td>$K_a = K$, &nbsp;$e_{ss} = \frac{1}{K}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical: Phase Lead Compensator Design <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. Design a passive RC Phase Lead Compensator that provides a maximum phase lead $\phi_m = 30^\circ$ at frequency $\omega_m = 10\text{ rad/s}$. Find $\alpha$, $T$, $G_c(s)$, and circuit values $R_1, R_2$ assuming $C = 10\,\mu\text{F}$.</strong></p>
+            <ol>
+              <li><strong>Find Attenuation Factor ($\alpha$):</strong>
+                $$\sin\phi_m = \frac{1 - \alpha}{1 + \alpha} \implies \sin 30^\circ = 0.5 = \frac{1 - \alpha}{1 + \alpha} \implies 1 + \alpha = 2 - 2\alpha \implies \mathbf{\alpha = \frac{1}{3} \approx 0.333}$$
+              </li>
+              <li><strong>Find Time Constant ($T$):</strong>
+                $$\omega_m = \frac{1}{\sqrt{\alpha}\,T} \implies 10 = \frac{1}{\sqrt{1/3}\,T} \implies T = \frac{\sqrt{3}}{10} = \mathbf{0.1732\text{ s}}$$
+              </li>
+              <li><strong>Compensator Transfer Function:</strong>
+                $$G_c(s) = \frac{\alpha(1 + sT)}{1 + s\alpha T} = \frac{0.333(1 + 0.1732s)}{1 + 0.0577s}$$
+                (Corner frequencies: zero at $\omega = \frac{1}{T} = 5.77\text{ rad/s}$, pole at $\omega = \frac{1}{\alpha T} = 17.32\text{ rad/s}$.)
+              </li>
+              <li><strong>RC Component Values ($C = 10\,\mu\text{F} = 10^{-5}\text{ F}$):</strong>
+                <ul>
+                  <li>$T = R_1 C \implies R_1 = \frac{0.1732}{10^{-5}} = \mathbf{17.32\text{ k}\Omega}$</li>
+                  <li>$\alpha = \frac{R_2}{R_1 + R_2} = \frac{1}{3} \implies R_2 = \frac{R_1}{2} = \mathbf{8.66\text{ k}\Omega}$</li>
+                </ul>
+              </li>
+            </ol>
+            <span class="ans-pill">α = 1/3, T = 0.1732 s, R₁ = 17.32 kΩ, R₂ = 8.66 kΩ</span>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 5 -->
+      <article class="topic-card" id="t5">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 05</span> Types of Standard Test Signals</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Real life mein inputs random hote hain, isliye system ko test karne ke liye 4 standard mathematical signals use karte hain: <b>Impulse</b> (achanak jhatka), <b>Step</b> (achanak constant ON, jaise switch dabana — displacement), <b>Ramp</b> (dheere-dheere constant speed se badhna — velocity), aur <b>Parabolic</b> (tez speed badhna — acceleration).
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Test Signal</th><th>Time Equation $r(t)$ ($t \ge 0$)</th><th>Laplace Transform $R(s)$</th><th>Physical Significance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Unit Impulse</strong></td><td>$\delta(t) = \infty$ at $t=0$, $\int \delta(t)dt = 1$</td><td>$1$</td><td>Sudden shock / instantaneous disturbance</td></tr>
+              <tr><td><strong>2. Unit Step</strong></td><td>$u(t) = 1$ ($t \ge 0$), $0$ ($t &lt; 0$)</td><td>$\frac{1}{s}$</td><td>Sudden constant command (Position / Displacement)</td></tr>
+              <tr><td><strong>3. Unit Ramp</strong></td><td>$r(t) = t \cdot u(t)$ ($t \ge 0$)</td><td>$\frac{1}{s^2}$</td><td>Constant rate of change (Velocity input)</td></tr>
+              <tr><td><strong>4. Unit Parabolic</strong></td><td>$r(t) = \frac{t^2}{2} u(t)$ ($t \ge 0$)</td><td>$\frac{1}{s^3}$</td><td>Constant acceleration input</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 740 155" width="700" height="148" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <!-- Impulse -->
+            <g transform="translate(20,15)">
+              <line x1="20" y1="100" x2="150" y2="100" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="20" y1="100" x2="20" y2="10" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="22" y1="100" x2="22" y2="25" stroke="var(--accent)" stroke-width="3" marker-end="url(#arr5)"/>
+              <text x="80" y="125" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Impulse δ(t)</text>
+              <text x="32" y="32" fill="var(--accent)" font-size="11">Area = 1</text>
+            </g>
+            <!-- Step -->
+            <g transform="translate(195,15)">
+              <line x1="20" y1="100" x2="150" y2="100" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="20" y1="100" x2="20" y2="10" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <polyline points="20,100 20,40 140,40" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+              <text x="10" y="44" fill="var(--text)" font-size="11">1</text>
+              <text x="80" y="125" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Unit Step u(t)</text>
+            </g>
+            <!-- Ramp -->
+            <g transform="translate(370,15)">
+              <line x1="20" y1="100" x2="150" y2="100" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="20" y1="100" x2="20" y2="10" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="20" y1="100" x2="135" y2="25" stroke="var(--accent)" stroke-width="2.5"/>
+              <text x="85" y="50" fill="var(--accent)" font-size="11">slope = 1</text>
+              <text x="80" y="125" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Unit Ramp t·u(t)</text>
+            </g>
+            <!-- Parabolic -->
+            <g transform="translate(545,15)">
+              <line x1="20" y1="100" x2="150" y2="100" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <line x1="20" y1="100" x2="20" y2="10" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr5)"/>
+              <path d="M 20 100 Q 95 95 135 20" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+              <text x="80" y="125" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Parabolic t²/2</text>
+            </g>
+          </svg>
+          <div class="fig-caption">Fig 5.1: Standard Test Signals — Note: Step = ∫Impulse, Ramp = ∫Step, Parabolic = ∫Ramp</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 6 -->
+      <article class="topic-card" id="t6">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 06</span> Time-Domain Specifications &amp; Numericals (2nd-Order System)</h2>
+          <span class="marks-badge">6-Mark Theory + Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Jab ek underdamped 2nd-order system ko unit step input milta hai, toh output oscillate karke settle hota hai. Exam mein iske 5 parameters pooche jaate hain: <b>$t_d$</b> (aadha rasta 50%), <b>$t_r$</b> (pehli baar 100% pahuncha), <b>$t_p$</b> (sabse upar peak pe), <b>$\%M_p$</b> (kitna upar uchhla), aur <b>$t_s$</b> (kitni der mein shaant/settle hua).
+        </div>
+
+        <h3>1. Standard 2nd-Order Transfer Function</h3>
+        <div class="formula-box">
+          <div class="eq-row"><span>$\frac{C(s)}{R(s)} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$</span><span class="eq-label">$\omega_d = \omega_n\sqrt{1 - \zeta^2}, \quad \theta = \cos^{-1}(\zeta) = \tan^{-1}\!\left(\frac{\sqrt{1-\zeta^2}}{\zeta}\right)$</span></div>
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 680 230" width="640" height="216" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="50" y1="190" x2="640" y2="190" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr6)"/>
+            <line x1="50" y1="190" x2="50" y2="15" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr6)"/>
+            <text x="645" y="194" fill="var(--text)" font-size="12">t</text>
+            <text x="38" y="22" fill="var(--text)" font-size="12">c(t)</text>
+
+            <!-- Steady state & tolerance bands -->
+            <line x1="50" y1="90" x2="620" y2="90" stroke="var(--muted)" stroke-dasharray="5,4" stroke-width="1.4"/>
+            <text x="25" y="94" fill="var(--text)" font-size="12">1.0</text>
+            <line x1="50" y1="140" x2="105" y2="140" stroke="var(--muted)" stroke-dasharray="3,3" stroke-width="1"/>
+            <text x="22" y="144" fill="var(--muted)" font-size="11">0.5</text>
+            <rect x="420" y="84" width="190" height="12" fill="var(--accent)" opacity="0.15"/>
+            <text x="530" y="78" fill="var(--muted)" font-size="11">±2% or ±5% band</text>
+
+            <!-- Underdamped curve -->
+            <path d="M 50 190 C 80 185, 110 105, 138 90 C 158 78, 175 32, 195 32 C 225 32, 250 128, 285 128 C 315 128, 340 72, 370 72 C 400 72, 425 99, 455 98 C 485 97, 515 87, 550 90 L 615 90" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+
+            <!-- Markers: td, tr, tp, ts -->
+            <line x1="102" y1="140" x2="102" y2="190" stroke="var(--muted)" stroke-dasharray="3,3"/>
+            <text x="102" y="206" text-anchor="middle" fill="var(--text)" font-size="12">t<sub>d</sub></text>
+
+            <line x1="138" y1="90" x2="138" y2="190" stroke="var(--muted)" stroke-dasharray="3,3"/>
+            <text x="138" y="206" text-anchor="middle" fill="var(--text)" font-size="12">t<sub>r</sub></text>
+
+            <line x1="195" y1="32" x2="195" y2="190" stroke="var(--bad)" stroke-dasharray="3,3"/>
+            <text x="195" y="206" text-anchor="middle" fill="var(--bad)" font-size="12" font-weight="700">t<sub>p</sub></text>
+            <line x1="195" y1="32" x2="195" y2="90" stroke="var(--bad)" stroke-width="2"/>
+            <text x="203" y="60" fill="var(--bad)" font-size="12" font-weight="700">M<sub>p</sub></text>
+
+            <line x1="455" y1="90" x2="455" y2="190" stroke="var(--good)" stroke-dasharray="3,3"/>
+            <text x="455" y="206" text-anchor="middle" fill="var(--good)" font-size="12" font-weight="700">t<sub>s</sub></text>
+          </svg>
+          <div class="fig-caption">Fig 6.1: Underdamped 2nd-Order Unit Step Response &amp; Time-Domain Specifications</div>
+        </div>
+
+        <h3>2. Formulas of All 5 Specifications</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Specification</th><th>Definition</th><th>Exact Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Delay Time ($t_d$)</strong></td><td>Time to reach <strong>50%</strong> of final value for the first time</td><td>$t_d \approx \frac{1 + 0.7\zeta}{\omega_n}$</td></tr>
+              <tr><td><strong>2. Rise Time ($t_r$)</strong></td><td>Time to reach <strong>100%</strong> of final value (0%→100% for underdamped)</td><td>$t_r = \frac{\pi - \theta}{\omega_d} = \frac{\pi - \tan^{-1}(\sqrt{1-\zeta^2}/\zeta)}{\omega_n\sqrt{1-\zeta^2}}$</td></tr>
+              <tr><td><strong>3. Peak Time ($t_p$)</strong></td><td>Time to reach the <strong>first peak</strong> (maximum overshoot)</td><td>$t_p = \frac{\pi}{\omega_d} = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$</td></tr>
+              <tr><td><strong>4. Max Overshoot ($\%M_p$)</strong></td><td>Normalized difference between peak value &amp; steady-state value</td><td>$\%M_p = e^{-\frac{\zeta\pi}{\sqrt{1-\zeta^2}}} \times 100\%$</td></tr>
+              <tr><td><strong>5. Settling Time ($t_s$)</strong></td><td>Time for response to stay within $\pm 2\%$ or $\pm 5\%$ tolerance band</td><td>$t_s = \frac{4}{\zeta\omega_n}$ (2% band), &nbsp;$t_s = \frac{3}{\zeta\omega_n}$ (5% band)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="numerical">
+          <summary>Solved Exam Numerical: Find ω<sub>n</sub>, ζ, t<sub>r</sub>, t<sub>p</sub>, %M<sub>p</sub>, t<sub>s</sub> <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. A unity feedback system has $G(s) = \frac{25}{s(s+6)}$. Find $\omega_n$, $\zeta$, $\omega_d$, $t_r$, $t_p$, $\%M_p$, and $t_s$ (2% criterion) for a unit step input.</strong></p>
+            <ol>
+              <li><strong>Closed-loop T.F.:</strong> $\frac{C(s)}{R(s)} = \frac{G(s)}{1+G(s)} = \frac{25}{s^2 + 6s + 25}$.</li>
+              <li>Compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$:
+                <ul>
+                  <li>$\omega_n^2 = 25 \implies \mathbf{\omega_n = 5\text{ rad/s}}$</li>
+                  <li>$2\zeta\omega_n = 6 \implies 2\zeta(5) = 6 \implies \mathbf{\zeta = 0.6}$ (Underdamped)</li>
+                </ul>
+              </li>
+              <li>$\omega_d = \omega_n\sqrt{1-\zeta^2} = 5\sqrt{1 - 0.36} = 5(0.8) = \mathbf{4\text{ rad/s}}$</li>
+              <li>$\theta = \cos^{-1}(0.6) = 0.9273\text{ rad}$ ($53.13^\circ$)</li>
+              <li><strong>Rise Time:</strong> $t_r = \frac{\pi - \theta}{\omega_d} = \frac{3.1416 - 0.9273}{4} = \mathbf{0.5536\text{ s}}$</li>
+              <li><strong>Peak Time:</strong> $t_p = \frac{\pi}{\omega_d} = \frac{3.1416}{4} = \mathbf{0.7854\text{ s}}$</li>
+              <li><strong>Max Overshoot:</strong> $\%M_p = e^{-\frac{0.6 \pi}{0.8}} \times 100\% = e^{-2.3562} \times 100\% = \mathbf{9.48\%}$</li>
+              <li><strong>Settling Time (2%):</strong> $t_s = \frac{4}{\zeta\omega_n} = \frac{4}{0.6 \times 5} = \mathbf{1.333\text{ s}}$</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 7 -->
+      <article class="topic-card" id="t7">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 07</span> First-Order System Derivation (Step, Impulse, Ramp) &amp; Time Constant</h2>
+          <span class="marks-badge">6-Mark Derivation</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> First-order system (jaise RC circuit) mein denominator mein $s$ ki highest power $1$ hoti hai: $\frac{C(s)}{R(s)} = \frac{1}{sT + 1}$. Yahan <b>$T$ (Time Constant)</b> sabse important hai — jitna chhota $T$, utna fast system! Unit step input pe $t = T$ par output **63.2%** pahunchta hai, aur $t = 4T$ par **98.2%** (settled) ho jaata hai.
+        </div>
+
+        <p><strong>Standard 1st-Order Closed-Loop T.F.</strong> (from unity feedback $G(s) = \frac{1}{sT}$):
+        $\frac{C(s)}{R(s)} = \frac{1/(sT)}{1 + 1/(sT)} = \frac{1}{sT + 1}$.</p>
+
+        <h3>1. Response for Unit Step Input: $r(t) = u(t) \implies R(s) = \frac{1}{s}$</h3>
+        <div class="formula-box">
+          $C(s) = \frac{1}{s(sT + 1)} = \frac{A}{s} + \frac{B}{sT + 1} \implies A = 1,\; B = -T$<br>
+          $C(s) = \frac{1}{s} - \frac{1}{s + 1/T} \xrightarrow{\mathcal{L}^{-1}} \mathbf{c(t) = 1 - e^{-t/T}}$ &nbsp;$(t \ge 0)$<br>
+          Error: $e(t) = r(t) - c(t) = e^{-t/T} \implies \mathbf{e_{ss} = 0}$
+        </div>
+
+        <h3>2. Response for Unit Impulse Input: $r(t) = \delta(t) \implies R(s) = 1$</h3>
+        <div class="formula-box">
+          $C(s) = \frac{1}{sT + 1} = \frac{1/T}{s + 1/T} \xrightarrow{\mathcal{L}^{-1}} \mathbf{c(t) = \frac{1}{T} e^{-t/T}}$ &nbsp;(decays exponentially to $0$)
+        </div>
+
+        <h3>3. Response for Unit Ramp Input: $r(t) = t \cdot u(t) \implies R(s) = \frac{1}{s^2}$</h3>
+        <div class="formula-box">
+          $C(s) = \frac{1}{s^2(sT + 1)} = \frac{1}{s^2} - \frac{T}{s} + \frac{T^2}{sT + 1} = \frac{1}{s^2} - \frac{T}{s} + \frac{T}{s + 1/T}$<br>
+          $\mathbf{c(t) = t - T + T e^{-t/T}}$ &nbsp;$(t \ge 0)$<br>
+          Error: $e(t) = t - c(t) = T(1 - e^{-t/T}) \implies \mathbf{e_{ss} = \lim_{t \to \infty} e(t) = T}$ (lagging error equals $T$)
+        </div>
+
+        <h3>4. Physical Significance of Time Constant ($T$)</h3>
+        <ul>
+          <li>At $t = T$: $c(T) = 1 - e^{-1} = 1 - 0.368 = \mathbf{0.632}$ (<strong>63.2%</strong> of final value).</li>
+          <li>At $t = 2T$: $86.5\%$; at $t = 3T$: $95\%$ (5% settling band); at $t = 4T$: $1 - e^{-4} = \mathbf{0.982}$ (<strong>98.2%</strong>, 2% settling time $t_s = 4T$).</li>
+          <li>Smaller $T \implies$ faster response; larger $T \implies$ slower response.</li>
+        </ul>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 560 175" width="520" height="162" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <line x1="50" y1="145" x2="520" y2="145" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr7)"/>
+            <line x1="50" y1="145" x2="50" y2="15" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr7)"/>
+            <line x1="50" y1="35" x2="500" y2="35" stroke="var(--muted)" stroke-dasharray="5,4"/>
+            <text x="28" y="39" fill="var(--text)" font-size="12">1.0</text>
+            <path d="M 50 145 Q 110 55, 210 42 T 490 36" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <!-- t = T -->
+            <line x1="130" y1="75" x2="130" y2="145" stroke="var(--bad)" stroke-dasharray="3,3"/>
+            <line x1="50" y1="75" x2="130" y2="75" stroke="var(--bad)" stroke-dasharray="3,3"/>
+            <text x="130" y="162" text-anchor="middle" fill="var(--bad)" font-size="12" font-weight="700">T</text>
+            <text x="14" y="79" fill="var(--bad)" font-size="11">0.632</text>
+            <!-- t = 4T -->
+            <line x1="360" y1="37" x2="360" y2="145" stroke="var(--good)" stroke-dasharray="3,3"/>
+            <text x="360" y="162" text-anchor="middle" fill="var(--good)" font-size="12" font-weight="700">4T (tₛ)</text>
+            <text x="366" y="54" fill="var(--good)" font-size="11">0.982 (98.2%)</text>
+            <text x="526" y="149" fill="var(--text)" font-size="12">t</text>
+            <text x="30" y="20" fill="var(--text)" font-size="12">c(t)</text>
+          </svg>
+          <div class="fig-caption">Fig 7.1: First-Order Unit Step Response showing 63.2% at t = T and 98.2% at t = 4T</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 8 -->
+      <article class="topic-card" id="t8">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 08</span> Step Response for Different Damping Conditions ($\zeta$)</h2>
+          <span class="marks-badge">6-Mark Theory + Graph</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Damping Ratio ($\zeta$) decide karta hai ki 2nd-order system jhatke kha ke settle hoga ya bina oscillation ke smoothly aage badhega. Char cases hote hain: <b>$\zeta = 0$</b> (bina friction ke hamesha jhoolega), <b>$0 &lt; \zeta &lt; 1$</b> (thoda overshoot karke settle hoga — practical systems), <b>$\zeta = 1$</b> (sabse fast bina overshoot ke), aur <b>$\zeta &gt; 1$</b> (bahut slow, sluggish).
+        </div>
+
+        <p>Characteristic equation: $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0 \implies$ Poles: $s_{1,2} = -\zeta\omega_n \pm \omega_n\sqrt{\zeta^2 - 1}$.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Damping Condition</th><th>Pole Locations in S-Plane</th><th>Unit Step Response $c(t)$ ($t \ge 0$)</th><th>Nature of Response</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Undamped ($\zeta = 0$)</strong></td>
+                <td>Imaginary axis: $s = \pm j\omega_n$</td>
+                <td>$c(t) = 1 - \cos(\omega_n t)$</td>
+                <td>Sustained oscillations of constant amplitude (Marginally stable)</td>
+              </tr>
+              <tr>
+                <td><strong>2. Underdamped ($0 &lt; \zeta &lt; 1$)</strong></td>
+                <td>Complex conjugate in LHP: $s = -\zeta\omega_n \pm j\omega_d$</td>
+                <td>$c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}} \sin(\omega_d t + \theta)$</td>
+                <td>Damped oscillations that decay exponentially to $1$</td>
+              </tr>
+              <tr>
+                <td><strong>3. Critically Damped ($\zeta = 1$)</strong></td>
+                <td>Real &amp; equal in LHP: $s_{1,2} = -\omega_n$</td>
+                <td>$c(t) = 1 - e^{-\omega_n t}(1 + \omega_n t)$</td>
+                <td>Fastest response with <strong>zero overshoot</strong></td>
+              </tr>
+              <tr>
+                <td><strong>4. Overdamped ($\zeta &gt; 1$)</strong></td>
+                <td>Real &amp; distinct in LHP: $-\zeta\omega_n \pm \omega_n\sqrt{\zeta^2-1}$</td>
+                <td>$c(t) = 1 - \frac{e^{-(\zeta-\sqrt{\zeta^2-1})\omega_n t}}{2\sqrt{\zeta^2-1}(\zeta-\sqrt{\zeta^2-1})} + \frac{e^{-(\zeta+\sqrt{\zeta^2-1})\omega_n t}}{2\sqrt{\zeta^2-1}(\zeta+\sqrt{\zeta^2-1})}$</td>
+                <td>Sluggish, slow exponential rise with no oscillations</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 600 205" width="560" height="190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <line x1="50" y1="175" x2="560" y2="175" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr8)"/>
+            <line x1="50" y1="175" x2="50" y2="15" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr8)"/>
+            <line x1="50" y1="95" x2="540" y2="95" stroke="var(--muted)" stroke-dasharray="5,4"/>
+            <text x="26" y="99" fill="var(--text)" font-size="12">1.0</text>
+            <text x="26" y="25" fill="var(--text)" font-size="12">2.0</text>
+            <!-- Undamped -->
+            <path d="M 50 175 C 85 175, 95 20, 130 20 C 165 20, 175 175, 210 175 C 245 175, 255 20, 290 20 C 325 20, 335 175, 370 175 C 405 175, 415 20, 450 20 C 485 20, 495 175, 530 175" fill="none" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <!-- Underdamped -->
+            <path d="M 50 175 C 90 170, 120 45, 160 45 C 200 45, 230 120, 270 120 C 310 120, 340 82, 380 82 C 420 82, 460 98, 530 95" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+            <!-- Critically damped -->
+            <path d="M 50 175 C 100 165, 150 98, 250 96 L 530 95" fill="none" stroke="var(--good)" stroke-width="2.4"/>
+            <!-- Overdamped -->
+            <path d="M 50 175 C 130 170, 230 115, 380 100 L 530 96" fill="none" stroke="var(--warn)" stroke-width="2.2"/>
+            <!-- Legend -->
+            <text x="380" y="22" fill="var(--bad)" font-size="11" font-weight="700">- - ζ = 0 (Undamped)</text>
+            <text x="380" y="38" fill="var(--accent)" font-size="11" font-weight="700">── 0 &lt; ζ &lt; 1 (Underdamped)</text>
+            <text x="380" y="54" fill="var(--good)" font-size="11" font-weight="700">── ζ = 1 (Critically Damped)</text>
+            <text x="380" y="70" fill="var(--warn)" font-size="11" font-weight="700">── ζ &gt; 1 (Overdamped)</text>
+          </svg>
+          <div class="fig-caption">Fig 8.1: Comparative Step Response for Undamped, Underdamped, Critically Damped, and Overdamped Systems</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 9 -->
+      <article class="topic-card" id="t9">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 09</span> Meaning of Stability &amp; S-Plane Pole Locations</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Simple rule: agar bounded (finite) input dene par output bhi bounded rahe, toh system <b>BIBO Stable</b> hai. S-plane mein bas poles ki jagah dekho: <b>Left Half Plane (LHP)</b> = Stable (decaying exponential), <b>Imaginary Axis</b> (non-repeated) = Marginally Stable (constant oscillations), aur ek bhi pole <b>Right Half Plane (RHP)</b> mein gaya = Unstable (output $\infty$ ko bhaagega)!
+        </div>
+
+        <ul>
+          <li><strong>BIBO Stability (Bounded-Input Bounded-Output):</strong> A linear time-invariant system is BIBO stable if every bounded input produces a bounded output. Mathematically, impulse response $h(t)$ must be absolutely integrable: $\int_0^\infty |h(t)|dt &lt; \infty$.</li>
+          <li><strong>Absolute Stability:</strong> Qualitative property — simply answers <em>"Is the system stable or unstable?"</em> (yes/no).</li>
+          <li><strong>Relative Stability:</strong> Quantitative measure — answers <em>"How stable is the system?"</em> (measured by distance of poles from $j\omega$-axis, Settling time, Gain Margin, Phase Margin).</li>
+        </ul>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 600 185" width="560" height="172" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="15" width="230" height="150" fill="var(--good)" opacity="0.1"/>
+            <rect x="260" y="15" width="230" height="150" fill="var(--bad)" opacity="0.1"/>
+            <line x1="30" y1="90" x2="490" y2="90" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <line x1="260" y1="15" x2="260" y2="165" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="145" y="34" text-anchor="middle" fill="var(--good)" font-size="12" font-weight="700">LHP (σ &lt; 0): STABLE</text>
+            <text x="375" y="34" text-anchor="middle" fill="var(--bad)" font-size="12" font-weight="700">RHP (σ &gt; 0): UNSTABLE</text>
+            <text x="260" y="178" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">jω-axis (σ = 0): Marginally Stable (if simple poles)</text>
+            <!-- Poles -->
+            <text x="160" y="65" fill="var(--good)" font-size="15" font-weight="700">×</text>
+            <text x="160" y="125" fill="var(--good)" font-size="15" font-weight="700">×</text>
+            <text x="255" y="55" fill="var(--warn)" font-size="15" font-weight="700">×</text>
+            <text x="255" y="135" fill="var(--warn)" font-size="15" font-weight="700">×</text>
+            <text x="350" y="65" fill="var(--bad)" font-size="15" font-weight="700">×</text>
+            <text x="350" y="125" fill="var(--bad)" font-size="15" font-weight="700">×</text>
+          </svg>
+          <div class="fig-caption">Fig 9.1: S-Plane Pole Locations &amp; Stability Regions</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 10 -->
+      <article class="topic-card" id="t10">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 10</span> Limitations of Routh-Hurwitz (R-H) Criterion</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> R-H Criterion ek zabardast shortcut hai bina roots nikale stability check karne ka, par iski kuch clear kamiyan (limitations) hain jo 3-mark mein directly poochhi jaati hain.
+        </div>
+        <ol>
+          <li><strong>Only gives Absolute Stability (No Relative Stability):</strong> It tells whether the system is stable or how many poles are in the RHP, but gives <em>no information</em> about degree of stability (damping ratio $\zeta$, settling time, GM/PM).</li>
+          <li><strong>Exact Pole Locations are Unknown:</strong> It cannot find the exact numerical values of the roots (only detects sign of real parts).</li>
+          <li><strong>Applicable Only to Linear Systems with Polynomial Characteristic Equations:</strong> Fails for systems containing transcendental terms like dead-time/transport lag ($e^{-sT}$), $\sin s$, or nonlinearities.</li>
+          <li><strong>No Direct Guidance for System Design/Compensation:</strong> Does not indicate how to modify/compensate an unstable system to improve transient performance (unlike Root Locus or Bode plots).</li>
+          <li><strong>Valid Only for Real Coefficients:</strong> All coefficients of the characteristic polynomial must be real numbers.</li>
+        </ol>
+      </article>
+
+      <!-- TOPIC 11 -->
+      <article class="topic-card" id="t11">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 11</span> Root Locus Procedure (10 Rules) &amp; Solved Plots</h2>
+          <span class="marks-badge">6-Mark Procedure + 6-Mark Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Root Locus ek graphical map hai jo dikhata hai ki jaise-jaise hum gain <b>$K$ ko $0$ se $\infty$</b> tak badhate hain, closed-loop poles ($1 + G(s)H(s) = 0$ ke roots) S-plane mein kahan-kahan move karte hain. Neeche diye 10 rules step-by-step follow karo, har numerical aaram se solve hoga!
+        </div>
+
+        <h3>1. Angle &amp; Magnitude Conditions</h3>
+        <div class="formula-box">
+          $1 + G(s)H(s) = 0 \implies \mathbf{|G(s)H(s)| = 1}$ (Magnitude Condition) &nbsp;&amp;&nbsp; $\mathbf{\angle G(s)H(s) = \pm(2k + 1)180^\circ}$ (Angle Condition, $k = 0,1,2\dots$)
+        </div>
+
+        <h3>2. Complete 10-Step Plotting Procedure (From Handwritten Notes &amp; PDF 165413)</h3>
+        <ol>
+          <li><strong>Starting Points ($K=0$):</strong> Root locus branches start at the open-loop poles ($P$).</li>
+          <li><strong>Ending Points ($K=\infty$):</strong> Branches terminate either at finite open-loop zeros ($Z$) or at infinity ($P - Z$ branches).</li>
+          <li><strong>Number of Branches ($N$):</strong> $N = P$ if $P \ge Z$; $N = Z$ if $Z &gt; P$. (Usually $N = P$).</li>
+          <li><strong>Symmetry:</strong> Always symmetrical about the real axis ($\sigma$-axis).</li>
+          <li><strong>Existence on Real Axis:</strong> A point on the real axis lies on the root locus if the total number of open-loop poles + zeros to its <strong>right</strong> is <strong>ODD</strong>.</li>
+          <li><strong>Angle of Asymptotes:</strong> For $P - Z$ branches going to infinity, $\theta_a = \frac{(2k+1)180^\circ}{P - Z}$ where $k = 0, 1, \dots, (P - Z - 1)$.</li>
+          <li><strong>Centroid (Intersection of Asymptotes on Real Axis):</strong> $\sigma_a = \frac{\sum \text{Real parts of Poles} - \sum \text{Real parts of Zeros}}{P - Z}$.</li>
+          <li><strong>Breakaway / Break-in Points:</strong> Solve $\frac{dK}{ds} = 0$ from the characteristic equation $K = -1/[G(s)H(s)]$. Only roots lying on valid real-axis root locus segments are valid.</li>
+          <li><strong>Imaginary Axis ($j\omega$) Crossing:</strong> Apply Routh-Hurwitz criterion to the characteristic equation to find $K_{\text{marginal}}$ and solve the Auxiliary Equation for $s = \pm j\omega$.</li>
+          <li><strong>Angle of Departure ($\phi_d$) &amp; Arrival ($\phi_a$):</strong>
+            <ul>
+              <li>At complex pole: $\phi_d = 180^\circ - (\sum \phi_p - \sum \phi_z)$</li>
+              <li>At complex zero: $\phi_a = 180^\circ - (\sum \phi_z - \sum \phi_p)$</li>
+            </ul>
+          </li>
+        </ol>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical 1: G(s) = K / [s(s+4)], Find K at ζ = 0.707 (From Notes &amp; 165413) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. A unity feedback system has $G(s) = \frac{K}{s(s+4)}$. Sketch the root locus and determine $K$ for $\zeta = 0.707$.</strong></p>
+            <ol>
+              <li><strong>Poles &amp; Zeros:</strong> $P = 2$ at $s = 0, -4$; $Z = 0 \implies N = 2$ branches.</li>
+              <li><strong>Real Axis Segment:</strong> Between $s = 0$ and $s = -4$ (1 pole to the right = odd).</li>
+              <li><strong>Asymptotes:</strong> $P - Z = 2$. Angles: $\frac{(2k+1)180^\circ}{2} = \mathbf{90^\circ, 270^\circ}$. Centroid: $\sigma_a = \frac{0 + (-4)}{2} = \mathbf{-2}$.</li>
+              <li><strong>Breakaway Point:</strong> $s(s+4) + K = 0 \implies K = -(s^2 + 4s)$. $\frac{dK}{ds} = -2s - 4 = 0 \implies \mathbf{s = -2}$ (valid, lies between $0$ and $-4$).</li>
+              <li><strong>Find $K$ for $\zeta = 0.707$:</strong> Damping angle $\theta = \cos^{-1}(0.707) = 45^\circ$. Draw a line at $45^\circ$ from origin in 2nd quadrant. Since the vertical root locus is at $\sigma = -2$, they intersect at $s = -2 + j2$.</li>
+              <li>Apply magnitude condition $|G(s)| = 1$ at $s = -2 + j2$:
+                $K = |s(s+4)| = |(-2+j2)(2+j2)| = |-4 - 4| = \mathbf{8}$.
+              </li>
+            </ol>
+            <span class="ans-pill">K = 8 at s = −2 ± j2</span>
+          </div>
+        </details>
+
+        <details class="numerical">
+          <summary>Solved Exam Numerical 2: G(s) = K / [s(s+1)(s+3)] (From Handwritten Notes) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. Sketch the root locus for $G(s) = \frac{K}{s(s+1)(s+3)}$, $H(s)=1$. Find breakaway point, $K_{\text{marginal}}$, and $j\omega$-crossing.</strong></p>
+            <ol>
+              <li><strong>Poles:</strong> $s = 0, -1, -3$ ($P=3, Z=0 \implies N=3$).</li>
+              <li><strong>Real Axis:</strong> Root locus exists on $[-1, 0]$ and $(-\infty, -3]$.</li>
+              <li><strong>Asymptotes:</strong> Angles $= \frac{(2k+1)180^\circ}{3} = \mathbf{60^\circ, 180^\circ, 300^\circ}$. Centroid: $\sigma_a = \frac{0 - 1 - 3}{3} = \mathbf{-1.33}$.</li>
+              <li><strong>Breakaway Point:</strong> $K = -(s^3 + 4s^2 + 3s) \implies \frac{dK}{ds} = -(3s^2 + 8s + 3) = 0 \implies s = \frac{-8 \pm \sqrt{64 - 36}}{6} = -0.451, -2.215$. Only $\mathbf{s = -0.451}$ lies on $[-1,0]$, so it is the valid breakaway point!</li>
+              <li><strong>$j\omega$-Crossing (R-H Criterion):</strong> Characteristic eq: $s^3 + 4s^2 + 3s + K = 0$.
+                <ul>
+                  <li>$s^3$: $1 \quad 3$ | $s^2$: $4 \quad K$ | $s^1$: $\frac{12-K}{4} \quad 0$ | $s^0$: $K$</li>
+                  <li>For marginal stability: $12 - K = 0 \implies \mathbf{K_{\text{mar}} = 12}$.</li>
+                  <li>Auxiliary Eq: $4s^2 + 12 = 0 \implies s^2 = -3 \implies \mathbf{s = \pm j\sqrt{3} = \pm j1.732}$.</li>
+                </ul>
+              </li>
+            </ol>
+            <div class="fig-wrap">
+              <svg viewBox="0 0 500 220" width="460" height="202" xmlns="http://www.w3.org/2000/svg">
+                <line x1="40" y1="110" x2="460" y2="110" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+                <line x1="360" y1="15" x2="360" y2="205" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+                <!-- Asymptotes from centroid -1.33 (x = 360 - 1.33*60 = 280) -->
+                <line x1="280" y1="110" x2="375" y2="15" stroke="var(--muted)" stroke-dasharray="4,3"/>
+                <line x1="280" y1="110" x2="375" y2="205" stroke="var(--muted)" stroke-dasharray="4,3"/>
+                <!-- Real axis segments -->
+                <line x1="300" y1="110" x2="360" y2="110" stroke="var(--accent)" stroke-width="3"/>
+                <line x1="45" y1="110" x2="180" y2="110" stroke="var(--accent)" stroke-width="3"/>
+                <!-- Curved branches from -0.451 (x=333) through j1.73 (y=110-1.73*35=50) -->
+                <path d="M 333 110 C 333 75, 348 55, 385 20" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+                <path d="M 333 110 C 333 145, 348 165, 385 200" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+                <!-- Poles -->
+                <text x="355" y="115" fill="var(--bad)" font-size="14" font-weight="700">×</text>
+                <text x="295" y="115" fill="var(--bad)" font-size="14" font-weight="700">×</text>
+                <text x="175" y="115" fill="var(--bad)" font-size="14" font-weight="700">×</text>
+                <text x="366" y="125" fill="var(--text)" font-size="11">0</text>
+                <text x="296" y="125" fill="var(--text)" font-size="11">−1</text>
+                <text x="176" y="125" fill="var(--text)" font-size="11">−3</text>
+                <circle cx="333" cy="110" r="3.5" fill="var(--good)"/>
+                <text x="320" y="98" fill="var(--good)" font-size="10">−0.45</text>
+                <circle cx="360" cy="48" r="3.5" fill="var(--warn)"/>
+                <text x="368" y="48" fill="var(--warn)" font-size="10">+j1.73 (K=12)</text>
+              </svg>
+              <div class="fig-caption">Root Locus Plot for G(s) = K / [s(s+1)(s+3)]</div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 12 -->
+      <article class="topic-card" id="t12">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 12</span> Routh-Hurwitz (R-H) Criterion &amp; Special Cases</h2>
+          <span class="marks-badge">6-Mark Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Routh Array banana ekdum mechanical process hai: characteristic equation ke alternate coefficients ko pehli 2 rows mein rakho, phir cross-multiply karke neeche wali rows bharo. Last mein bas <b>1st column</b> dekho — agar ek bhi sign change nahi hua toh system <b>Stable</b>! Jitne sign changes honge, utne poles RHP mein honge (Unstable). Do special cases yaad rakhna: (1) 1st column mein 0 aaye toh $\epsilon$ rakho, (2) Poori row 0 ho jaaye toh upar wali row se Auxiliary Equation $A(s)=0$ banao aur $\frac{dA}{ds}$ se replace karo!
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numericals (All 3 Cases from Handwritten Notes &amp; D'Azzo) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Case A (Normal Stable System — Notes):</strong> $s^3 + 4.5s^2 + 3.5s + 1.5 = 0$</p>
+            <div class="table-wrap">
+              <table>
+                <tr><td>$s^3$</td><td>$1$</td><td>$3.5$</td></tr>
+                <tr><td>$s^2$</td><td>$4.5$</td><td>$1.5$</td></tr>
+                <tr><td>$s^1$</td><td>$\frac{4.5(3.5) - 1(1.5)}{4.5} = 3.167$</td><td>$0$</td></tr>
+                <tr><td>$s^0$</td><td>$1.5$</td><td>$0$</td></tr>
+              </table>
+            </div>
+            <p>All first-column elements ($1, 4.5, 3.167, 1.5$) are positive (0 sign changes) $\implies$ <strong>System is Stable</strong>.</p>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Case B (Special Case 1: Zero in First Column — $\epsilon$-Method from Notes):</strong> $s^5 + s^4 + 2s^3 + 2s^2 + 11s + 10 = 0$</p>
+            <div class="table-wrap">
+              <table>
+                <tr><td>$s^5$</td><td>$1$</td><td>$2$</td><td>$11$</td></tr>
+                <tr><td>$s^4$</td><td>$1$</td><td>$2$</td><td>$10$</td></tr>
+                <tr><td>$s^3$</td><td>$0 \to \mathbf{\epsilon}$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$s^2$</td><td>$\frac{2\epsilon - 1}{\epsilon} \xrightarrow{\epsilon\to 0^+} -\infty$</td><td>$10$</td><td>$0$</td></tr>
+                <tr><td>$s^1$</td><td>$\frac{1(\frac{2\epsilon-1}{\epsilon}) - 10\epsilon}{\frac{2\epsilon-1}{\epsilon}} \xrightarrow{\epsilon\to 0^+} 1$</td><td>$0$</td><td>$0$</td></tr>
+                <tr><td>$s^0$</td><td>$10$</td><td>$0$</td><td>$0$</td></tr>
+              </table>
+            </div>
+            <p>First column signs: $+, +, +, -, +, +$ $\implies$ <strong>2 sign changes</strong> ($+$ to $-$, $-$ to $+$) $\implies$ <strong>Unstable with 2 RHP poles</strong>.</p>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Case C (Special Case 2: Row of All Zeros — Auxiliary Equation from D'Azzo):</strong> $s^5 + s^4 + 2s^3 + 2s^2 + s + 1 = 0$</p>
+            <ul>
+              <li>$s^5$: $1, 2, 1$ &nbsp;|&nbsp; $s^4$: $1, 2, 1$ &nbsp;|&nbsp; $s^3$: $0, 0, 0$ (Row of all zeros!).</li>
+              <li>Form Auxiliary Equation from $s^4$ row: $A(s) = s^4 + 2s^2 + 1 = 0 \implies (s^2+1)^2 = 0 \implies s = \pm j1$ (repeated on $j\omega$-axis).</li>
+              <li>Differentiate: $\frac{dA(s)}{ds} = 4s^3 + 4s$. Replace $s^3$ row with $[4, 4, 0]$ and complete the array.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 13 -->
+      <article class="topic-card" id="t13">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 13</span> R-H Stability Condition (Closed-Loop &amp; Marginal)</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> R-H criterion ka exact statement exam mein 3-4 marks ka aata hai — bas do cheezein crystal clear likhni hain: (1) <b>Necessary condition</b> (saare coefficients positive &amp; non-zero), aur (2) <b>Sufficient condition</b> (first column mein zero sign changes = Stable; row of zeros = Marginal Stability).
+        </div>
+        <ul>
+          <li><strong>Necessary Condition:</strong> For all roots of characteristic equation $1 + G(s)H(s) = 0$ to lie in the LHP, all coefficients $a_0, a_1, \dots, a_n$ must be present (non-zero) and have the <strong>same sign</strong> (usually positive).</li>
+          <li><strong>Necessary &amp; Sufficient Condition for Closed-Loop Stability:</strong> All elements in the <strong>first column of the Routh array must be strictly positive</strong> (same sign, <em>no sign changes</em>).</li>
+          <li><strong>Condition for Unstable System:</strong> The number of roots in the Right Half Plane (RHP) equals the <strong>number of sign changes</strong> in the first column of the Routh array.</li>
+          <li><strong>Condition for Marginal Stability:</strong> A row of all zeros occurs (with no sign changes in the first column), indicating symmetrical roots on the $j\omega$-axis (found by solving the Auxiliary Equation $A(s) = 0$, provided they are non-repeated).</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 14 -->
+      <article class="topic-card" id="t14">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 14</span> Gain Margin (GM) &amp; Phase Margin (PM)</h2>
+          <span class="marks-badge">3-Mark Theory + Formula</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> <b>GM aur PM</b> batate hain ki humara stable system instability (`-1 + j0` point) se kitna door (safe) hai! Socho gaadi cliff ke kinare chal rahi hai: <b>Gain Margin</b> batata hai ki hum gain $K$ ko kitna aur badha sakte hain bina system ko unstable kiye, aur <b>Phase Margin</b> batata hai ki system kitna extra phase lag (delay) jhel sakta hai bina oscillate kiye. Dono positive hone chahiye!
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Parameter</th><th>Definition</th><th>Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gain Crossover Frequency ($\omega_{gc}$)</strong></td>
+                <td>Frequency at which open-loop magnitude $|G(j\omega)H(j\omega)| = 1$ (or $0\text{ dB}$)</td>
+                <td>$|G(j\omega_{gc})H(j\omega_{gc})| = 1$</td>
+              </tr>
+              <tr>
+                <td><strong>Phase Crossover Frequency ($\omega_{pc}$)</strong></td>
+                <td>Frequency at which open-loop phase $\angle G(j\omega)H(j\omega) = -180^\circ$</td>
+                <td>$\angle G(j\omega_{pc})H(j\omega_{pc}) = -180^\circ$</td>
+              </tr>
+              <tr>
+                <td><strong>Gain Margin (GM)</strong></td>
+                <td>Factor by which gain can be increased before instability occurs</td>
+                <td>$\text{GM} = \frac{1}{|G(j\omega_{pc})H(j\omega_{pc})|}$, &nbsp; $\text{GM}_{\text{dB}} = -20\log_{10}|G(j\omega_{pc})H(j\omega_{pc})|$</td>
+              </tr>
+              <tr>
+                <td><strong>Phase Margin (PM)</strong></td>
+                <td>Additional phase lag at $\omega_{gc}$ required to bring system to verge of instability</td>
+                <td>$\text{PM} = 180^\circ + \angle G(j\omega_{gc})H(j\omega_{gc})$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Stability Interpretation</h3>
+        <ul>
+          <li><strong>Stable System:</strong> $\omega_{gc} &lt; \omega_{pc}$ $\implies$ <strong>GM &gt; 0 dB</strong> (linear $&gt; 1$) and <strong>PM &gt; 0°</strong>. (Typical good design: $\text{PM} \approx 30^\circ\text{–}60^\circ$, $\text{GM} \ge 6\text{ dB}$).</li>
+          <li><strong>Marginally Stable:</strong> $\omega_{gc} = \omega_{pc}$ $\implies$ <strong>GM = 0 dB</strong> and <strong>PM = 0°</strong> (plot passes through $-1+j0$).</li>
+          <li><strong>Unstable System:</strong> $\omega_{gc} &gt; \omega_{pc}$ $\implies$ <strong>GM &lt; 0 dB</strong> and <strong>PM &lt; 0°</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 15 -->
+      <article class="topic-card" id="t15">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 15</span> Nyquist Stability Criterion</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Routh-Hurwitz sirf polynomials pe chalta hai, par <b>Nyquist Criterion</b> frequency response ($s = j\omega$) use karke kisi bhi system (even time-delay $e^{-sT}$ wale) ki stability bata deta hai! Ismein hum poore Right Half S-plane ko ek bade D-shape contour (Nyquist Path) se gherte hain aur dekhte hain ki $G(s)H(s)$ plot critical point <b>$(-1 + j0)$</b> ko kitni baar ghoomta (encircle karta) hai.
+        </div>
+
+        <h3>1. Principle of Argument &amp; Formula</h3>
+        <p>If a closed contour in the $s$-plane (enclosing the entire RHP) is mapped through $F(s) = 1 + G(s)H(s)$, then the number of clockwise encirclements of the origin by $F(s)$ equals the number of clockwise encirclements of the critical point <strong>$(-1 + j0)$</strong> by the $G(s)H(s)$ plot:</p>
+        <div class="formula-box">
+          $\mathbf{N = Z - P}$ &nbsp;(or equivalently $\mathbf{Z = N + P}$)
+        </div>
+        <ul>
+          <li><strong>$P$:</strong> Number of open-loop poles of $G(s)H(s)$ inside the RHP (known from $G(s)H(s)$).</li>
+          <li><strong>$Z$:</strong> Number of closed-loop poles of $1 + G(s)H(s) = 0$ inside the RHP (must be <strong>0</strong> for stability!).</li>
+          <li><strong>$N$:</strong> Net number of <strong>clockwise</strong> encirclements of $(-1 + j0)$ by $G(s)H(s)$ plot ($N &gt; 0$ if CW, $N &lt; 0$ if CCW).</li>
+        </ul>
+
+        <h3>2. Stability Conditions</h3>
+        <ul>
+          <li><strong>For Closed-Loop Stability ($Z = 0$):</strong> We need <strong>$N = -P$</strong> (i.e., $P$ counter-clockwise encirclements of $-1+j0$).</li>
+          <li><strong>If Open-Loop System is Stable ($P = 0$):</strong> For closed-loop stability, <strong>$N = 0$</strong> — the Nyquist plot must <em>not</em> encircle $(-1+j0)$.</li>
+        </ul>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 540 165" width="500" height="152" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="85" x2="250" y2="85" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <line x1="160" y1="15" x2="160" y2="155" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <circle cx="90" cy="85" r="4" fill="var(--bad)"/>
+            <text x="85" y="75" text-anchor="middle" fill="var(--bad)" font-size="11" font-weight="700">−1+j0</text>
+            <path d="M 160 85 C 210 85, 220 135, 140 135 C 105 135, 115 95, 160 85" fill="none" stroke="var(--good)" stroke-width="2.2"/>
+            <text x="135" y="152" text-anchor="middle" fill="var(--good)" font-size="11" font-weight="700">Stable (N=0, not encircled)</text>
+
+            <line x1="290" y1="85" x2="520" y2="85" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <line x1="430" y1="15" x2="430" y2="155" stroke="var(--svg-stroke)" stroke-width="1.4"/>
+            <circle cx="370" cy="85" r="4" fill="var(--bad)"/>
+            <text x="370" y="75" text-anchor="middle" fill="var(--bad)" font-size="11" font-weight="700">−1+j0</text>
+            <path d="M 430 85 C 480 85, 490 140, 355 140 C 315 140, 320 45, 390 45 C 420 45, 425 75, 430 85" fill="none" stroke="var(--bad)" stroke-width="2.2"/>
+            <text x="405" y="152" text-anchor="middle" fill="var(--bad)" font-size="11" font-weight="700">Unstable (encircles −1+j0)</text>
+          </svg>
+          <div class="fig-caption">Fig 15.1: Nyquist Encirclement of Critical Point (−1 + j0) for P = 0</div>
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical: Range of K for Stability via Nyquist Criterion <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. A unity feedback system has $G(s)H(s) = \frac{K}{s(s+1)(s+2)}$. Sketch the Nyquist plot and find the range of $K$ ($K &gt; 0$) for closed-loop stability.</strong></p>
+            <ol>
+              <li><strong>Open-Loop RHP Poles ($P$):</strong> Poles are at $s = 0, -1, -2$. None lie in RHP $\implies \mathbf{P = 0}$.</li>
+              <li><strong>Frequency Response ($s = j\omega$):</strong>
+                $$G(j\omega)H(j\omega) = \frac{K}{j\omega(1+j\omega)(2+j\omega)} = \frac{K}{j\omega[(2 - \omega^2) + j3\omega]} = \frac{K}{-3\omega^2 + j\omega(2 - \omega^2)}$$
+              </li>
+              <li><strong>End Points of Polar Plot ($\omega: 0^+ \to \infty$):</strong>
+                <ul>
+                  <li>At $\omega \to 0^+$: $|G(j\omega)H(j\omega)| \to \infty$, $\angle G(j\omega)H(j\omega) = -90^\circ$.</li>
+                  <li>At $\omega \to \infty$: $|G(j\omega)H(j\omega)| \to 0$, $\angle G(j\omega)H(j\omega) = -270^\circ$.</li>
+                </ul>
+              </li>
+              <li><strong>Negative Real-Axis Crossing ($\text{Im} = 0$):</strong>
+                $$\omega(2 - \omega^2) = 0 \implies \omega_{pc} = \sqrt{2}\text{ rad/s}$$
+                Substitute $\omega_{pc} = \sqrt{2}$ into real part:
+                $$\text{Re}\big(G(j\sqrt{2})H(j\sqrt{2})\big) = \frac{K}{-3(\sqrt{2})^2} = \mathbf{-\frac{K}{6}}$$
+              </li>
+              <li><strong>Stability Condition ($Z = N + P = 0 \implies N = 0$):</strong> For $(-1+j0)$ to remain <em>outside</em> the Nyquist encirclement (to the left of the crossing point $-K/6$):
+                $$-\frac{K}{6} &gt; -1 \implies \mathbf{0 &lt; K &lt; 6}$$
+                (If $K &gt; 6$, the plot encircles $-1+j0$ twice clockwise, so $N = 2 \implies Z = 2$ RHP poles, unstable.)
+              </li>
+            </ol>
+            <span class="ans-pill">Stable for 0 &lt; K &lt; 6</span>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 16 -->
+      <article class="topic-card" id="t16">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 16</span> Lead, Lag &amp; Lag-Lead Compensation</h2>
+          <span class="marks-badge">6-Mark Theory + Circuits</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Jab system ka performance theek na ho, toh hum uske saath ek RC network lagate hain jisse <b>Compensator</b> kehte hain:<br>
+          • <b>Phase Lead</b> = High-pass filter jaisa kaam karta hai; yeh system ko <em>fast</em> banata hai (bandwidth badhata hai, overshoot kam karta hai, Phase Margin improve karta hai).<br>
+          • <b>Phase Lag</b> = Low-pass filter jaisa kaam karta hai; yeh high frequencies ko dabata (attenuate) hai aur low-frequency gain badhata hai, jisse <em>steady-state error ($e_{ss}$)</em> kam hota hai aur stability margin maintain rehta hai!<br>
+          • <b>Lag-Lead</b> = Dono ka combo (fast transient + low steady-state error).
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 720 175" width="680" height="165" xmlns="http://www.w3.org/2000/svg">
+            <!-- Lead Network -->
+            <g transform="translate(10,10)">
+              <text x="105" y="15" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">(a) Phase Lead Network</text>
+              <line x1="15" y1="60" x2="60" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="60" y1="40" x2="60" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="60" y1="40" x2="90" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="90" y1="30" x2="90" y2="50" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+              <line x1="97" y1="30" x2="97" y2="50" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+              <line x1="97" y1="40" x2="125" y2="40" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="93" y="25" text-anchor="middle" fill="var(--text)" font-size="11">C</text>
+              <line x1="60" y1="80" x2="75" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="75" y="72" width="35" height="16" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="92" y="84" text-anchor="middle" fill="var(--text)" font-size="10">R₁</text>
+              <line x1="110" y1="80" x2="125" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="125" y1="40" x2="125" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="125" y1="60" x2="195" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="155" y1="60" x2="155" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="147" y="80" width="16" height="32" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="172" y="100" fill="var(--text)" font-size="10">R₂</text>
+              <line x1="155" y1="112" x2="155" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="15" y1="132" x2="195" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="15" y="100" fill="var(--text)" font-size="11">eᵢ</text>
+              <text x="195" y="100" fill="var(--text)" font-size="11">eₒ</text>
+            </g>
+            <!-- Lag Network -->
+            <g transform="translate(245,10)">
+              <text x="105" y="15" text-anchor="middle" fill="var(--good)" font-size="12" font-weight="700">(b) Phase Lag Network</text>
+              <line x1="15" y1="60" x2="65" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="65" y="52" width="38" height="16" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="84" y="64" text-anchor="middle" fill="var(--text)" font-size="10">R₁</text>
+              <line x1="103" y1="60" x2="195" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="145" y1="60" x2="145" y2="75" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="137" y="75" width="16" height="26" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+              <text x="163" y="92" fill="var(--text)" font-size="10">R₂</text>
+              <line x1="145" y1="101" x2="145" y2="112" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="135" y1="112" x2="155" y2="112" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+              <line x1="135" y1="119" x2="155" y2="119" stroke="var(--svg-stroke)" stroke-width="2.2"/>
+              <text x="163" y="119" fill="var(--text)" font-size="10">C</text>
+              <line x1="145" y1="119" x2="145" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="15" y1="132" x2="195" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="15" y="100" fill="var(--text)" font-size="11">eᵢ</text>
+              <text x="195" y="100" fill="var(--text)" font-size="11">eₒ</text>
+            </g>
+            <!-- Lag-Lead Network -->
+            <g transform="translate(480,10)">
+              <text x="115" y="15" text-anchor="middle" fill="var(--warn)" font-size="12" font-weight="700">(c) Lag-Lead Network</text>
+              <line x1="15" y1="60" x2="45" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="45" y1="42" x2="45" y2="78" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="45" y1="42" x2="105" y2="42" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="60" y="34" width="30" height="14" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <text x="75" y="45" text-anchor="middle" fill="var(--text)" font-size="9">R₁</text>
+              <line x1="45" y1="78" x2="70" y2="78" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="70" y1="69" x2="70" y2="87" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <line x1="76" y1="69" x2="76" y2="87" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <line x1="76" y1="78" x2="105" y2="78" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <text x="73" y="98" text-anchor="middle" fill="var(--text)" font-size="9">C₁</text>
+              <line x1="105" y1="42" x2="105" y2="78" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="105" y1="60" x2="205" y2="60" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="155" y1="60" x2="155" y2="75" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <rect x="147" y="75" width="16" height="24" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+              <text x="172" y="90" fill="var(--text)" font-size="9">R₂</text>
+              <line x1="155" y1="99" x2="155" y2="110" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="145" y1="110" x2="165" y2="110" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <line x1="145" y1="116" x2="165" y2="116" stroke="var(--svg-stroke)" stroke-width="2"/>
+              <text x="172" y="116" fill="var(--text)" font-size="9">C₂</text>
+              <line x1="155" y1="116" x2="155" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+              <line x1="15" y1="132" x2="205" y2="132" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            </g>
+          </svg>
+          <div class="fig-caption">Fig 16.1: Passive RC Compensator Circuits (from Handwritten Notes)</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Compensator</th><th>Transfer Function</th><th>Pole-Zero Location</th><th>Effect on Performance</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase Lead</strong><br>($\alpha &lt; 1$)</td>
+                <td>$G_c(s) = \frac{\alpha(1+sT)}{1+s\alpha T}$<br>$\alpha = \frac{R_2}{R_1+R_2} &lt; 1, \; T=R_1 C$<br>$\sin\phi_m = \frac{1-\alpha}{1+\alpha}, \; \omega_m = \frac{1}{\sqrt{\alpha}T}$</td>
+                <td>Zero at $-1/T$ is <strong>closer to origin</strong> than pole at $-1/(\alpha T)$</td>
+                <td>• Increases $\omega_{gc}$ &amp; bandwidth (faster $t_r, t_s$)<br>• Improves Phase Margin &amp; reduces overshoot<br>• May amplify high-freq noise</td>
+              </tr>
+              <tr>
+                <td><strong>Phase Lag</strong><br>($\beta &gt; 1$)</td>
+                <td>$G_c(s) = \frac{1+sT}{1+s\beta T}$<br>$\beta = \frac{R_1+R_2}{R_2} &gt; 1, \; T=R_2 C$</td>
+                <td>Pole at $-1/(\beta T)$ is <strong>closer to origin</strong> than zero at $-1/T$</td>
+                <td>• <strong>Working:</strong> Attenuates high frequencies (lowers $\omega_{gc}$ to achieve safe PM), allowing higher DC gain $K$ at low frequencies.<br>• Drastically <strong>reduces steady-state error ($e_{ss}$)</strong><br>• Slows down transient response slightly</td>
+              </tr>
+              <tr>
+                <td><strong>Lag-Lead</strong><br>($\alpha &lt; 1, \beta &gt; 1$)</td>
+                <td>$G_c(s) = \left(\frac{1+sT_1}{1+s\alpha T_1}\right)\left(\frac{1+sT_2}{1+s\beta T_2}\right)$</td>
+                <td>Combines both lag (near origin) and lead (further left)</td>
+                <td>• Improves <strong>both</strong> transient response (speed, PM) and steady-state accuracy ($e_{ss}$)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical: Phase Lead Compensator Design <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. Design a passive RC Phase Lead Compensator that provides a maximum phase lead $\phi_m = 30^\circ$ at frequency $\omega_m = 10\text{ rad/s}$. Find $\alpha$, $T$, $G_c(s)$, and circuit values $R_1, R_2$ assuming $C = 10\,\mu\text{F}$.</strong></p>
+            <ol>
+              <li><strong>Find Attenuation Factor ($\alpha$):</strong>
+                $$\sin\phi_m = \frac{1 - \alpha}{1 + \alpha} \implies \sin 30^\circ = 0.5 = \frac{1 - \alpha}{1 + \alpha} \implies 1 + \alpha = 2 - 2\alpha \implies \mathbf{\alpha = \frac{1}{3} \approx 0.333}$$
+              </li>
+              <li><strong>Find Time Constant ($T$):</strong>
+                $$\omega_m = \frac{1}{\sqrt{\alpha}\,T} \implies 10 = \frac{1}{\sqrt{1/3}\,T} \implies T = \frac{\sqrt{3}}{10} = \mathbf{0.1732\text{ s}}$$
+              </li>
+              <li><strong>Compensator Transfer Function:</strong>
+                $$G_c(s) = \frac{\alpha(1 + sT)}{1 + s\alpha T} = \frac{0.333(1 + 0.1732s)}{1 + 0.0577s}$$
+                (Corner frequencies: zero at $\omega = \frac{1}{T} = 5.77\text{ rad/s}$, pole at $\omega = \frac{1}{\alpha T} = 17.32\text{ rad/s}$.)
+              </li>
+              <li><strong>RC Component Values ($C = 10\,\mu\text{F} = 10^{-5}\text{ F}$):</strong>
+                <ul>
+                  <li>$T = R_1 C \implies R_1 = \frac{0.1732}{10^{-5}} = \mathbf{17.32\text{ k}\Omega}$</li>
+                  <li>$\alpha = \frac{R_2}{R_1 + R_2} = \frac{1}{3} \implies R_2 = \frac{R_1}{2} = \mathbf{8.66\text{ k}\Omega}$</li>
+                </ul>
+              </li>
+            </ol>
+            <span class="ans-pill">α = 1/3, T = 0.1732 s, R₁ = 17.32 kΩ, R₂ = 8.66 kΩ</span>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 17 -->
+      <article class="topic-card" id="t17">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 17</span> Bode Plot (Theory + 6-Mark Solved Numerical)</h2>
+          <span class="marks-badge">2-Mark Theory + 6-Mark Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Bode Plot mein hum $s = j\omega$ rakh kar 2 graphs banate hain semi-log paper pe (x-axis $\log_{10}\omega$): (1) <b>Magnitude in dB</b> ($20\log_{10}|G(j\omega)H(j\omega)|$) aur (2) <b>Phase Angle in degrees</b>. Asymptotic straight lines draw karna bahut easy hai: har pole pe slope <b>$-20\text{ dB/dec}$</b> ghatta hai, aur har zero pe <b>$+20\text{ dB/dec}$</b> badhta hai!
+        </div>
+
+        <h3>1. Standard Factors &amp; Asymptotic Slopes</h3>
+        <ul>
+          <li><strong>Constant Gain $K$:</strong> Flat line at $20\log_{10} K$ dB; Phase = $0^\circ$.</li>
+          <li><strong>Pole at Origin $(1/j\omega)^N$:</strong> Slope = $-20N\text{ dB/dec}$ passing through $0\text{ dB}$ at $\omega = 1$ (or $20\log_{10} K$ at $\omega=1$); Phase = $-90N^\circ$.</li>
+          <li><strong>Simple Pole $\frac{1}{1 + j\omega T}$:</strong> Corner frequency $\omega_c = \frac{1}{T}$. Slope = $0\text{ dB/dec}$ for $\omega &lt; \omega_c$, and <strong>$-20\text{ dB/dec}$</strong> for $\omega &gt; \omega_c$. Phase = $-\tan^{-1}(\omega T)$.</li>
+          <li><strong>Simple Zero $(1 + j\omega T)$:</strong> Corner frequency $\omega_c = \frac{1}{T}$. Slope changes by <strong>$+20\text{ dB/dec}$</strong> after $\omega_c$. Phase = $+\tan^{-1}(\omega T)$.</li>
+        </ul>
+
+        <details class="numerical" open>
+          <summary>Complete 6-Mark Solved Numerical: G(s)H(s) = 4 / [s(1+0.5s)(1+0.08s)] <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Step 1: Time-Constant Form ($s = j\omega$):</strong></p>
+            <div class="formula-box">$G(j\omega)H(j\omega) = \frac{4}{j\omega(1 + j0.5\omega)(1 + j0.08\omega)}$</div>
+
+            <p><strong>Step 2: Factors &amp; Corner Frequencies Table:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Factor</th><th>Corner Freq ($\omega_c$)</th><th>Slope (dB/dec)</th><th>Net Slope (dB/dec)</th></tr></thead>
+                <tbody>
+                  <tr><td>$\frac{4}{j\omega}$ (Gain + Pole at origin)</td><td>None (passes $20\log_{10}4 = \mathbf{12.04\text{ dB}}$ at $\omega=1$)</td><td>$-20$</td><td>$-20$ (for $\omega &lt; 2$)</td></tr>
+                  <tr><td>$\frac{1}{1 + j0.5\omega}$ (Simple Pole 1)</td><td>$\omega_{c1} = \frac{1}{0.5} = \mathbf{2\text{ rad/s}}$</td><td>$-20$</td><td>$-20 - 20 = \mathbf{-40}$ (for $2 &lt; \omega &lt; 12.5$)</td></tr>
+                  <tr><td>$\frac{1}{1 + j0.08\omega}$ (Simple Pole 2)</td><td>$\omega_{c2} = \frac{1}{0.08} = \mathbf{12.5\text{ rad/s}}$</td><td>$-20$</td><td>$-40 - 20 = \mathbf{-60}$ (for $\omega &gt; 12.5$)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p><strong>Step 3: Magnitude &amp; Phase Table:</strong><br>
+            Phase formula: $\phi(\omega) = -90^\circ - \tan^{-1}(0.5\omega) - \tan^{-1}(0.08\omega)$</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>$\omega$ (rad/s)</th><th>Asymptotic Mag (dB)</th><th>Exact Mag (dB)</th><th>Phase $\phi(\omega)$</th></tr></thead>
+                <tbody>
+                  <tr><td>$0.2$</td><td>$20\log(4/0.2) = \mathbf{26.02}$</td><td>$25.98$</td><td>$-90 - 5.71 - 0.92 = \mathbf{-96.6^\circ}$</td></tr>
+                  <tr><td>$1.0$</td><td>$20\log(4) = \mathbf{12.04}$</td><td>$11.04$</td><td>$-90 - 26.57 - 4.57 = \mathbf{-121.1^\circ}$</td></tr>
+                  <tr><td>$2.0$ ($\omega_{c1}$)</td><td>$12.04 - 20\log(2) = \mathbf{6.02}$</td><td>$2.90$</td><td>$-90 - 45.0 - 9.09 = \mathbf{-144.1^\circ}$</td></tr>
+                  <tr><td>$4.0$</td><td>$6.02 - 40\log(2) = \mathbf{-6.02}$</td><td>$-7.41$</td><td>$-90 - 63.43 - 17.74 = \mathbf{-171.2^\circ}$</td></tr>
+                  <tr><td>$5.0$ ($\omega_{pc}$)</td><td>$-9.90$</td><td>$\mathbf{-11.19}$</td><td>$-90 - 68.20 - 21.80 = \mathbf{-180.0^\circ}$</td></tr>
+                  <tr><td>$12.5$ ($\omega_{c2}$)</td><td>$6.02 - 40\log(6.25) = \mathbf{-25.81}$</td><td>$-28.93$</td><td>$-90 - 80.91 - 45.0 = \mathbf{-215.9^\circ}$</td></tr>
+                  <tr><td>$20.0$</td><td>$-25.81 - 60\log(1.6) = \mathbf{-38.06}$</td><td>$-39.54$</td><td>$-90 - 84.29 - 57.99 = \mathbf{-232.3^\circ}$</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="fig-wrap">
+              <svg viewBox="0 0 640 300" width="600" height="280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Semi-log grid: x from 0.1 to 100 (3 decades: 0.1..1, 1..10, 10..100) -->
+                <!-- x(w) = 60 + (log10(w) + 1) * 180 -->
+                <rect x="60" y="15" width="540" height="130" fill="none" stroke="var(--border)"/>
+                <rect x="60" y="160" width="540" height="110" fill="none" stroke="var(--border)"/>
+                <!-- Decade vertical lines -->
+                <line x1="240" y1="15" x2="240" y2="270" stroke="var(--svg-grid)" stroke-width="1.2"/>
+                <line x1="420" y1="15" x2="420" y2="270" stroke="var(--svg-grid)" stroke-width="1.2"/>
+                <!-- 0 dB line: y_mag = 65 - dB*1.25 -> 0 dB at y=65 -->
+                <line x1="60" y1="65" x2="600" y2="65" stroke="var(--muted)" stroke-dasharray="4,3"/>
+                <text x="20" y="69" fill="var(--text)" font-size="11">0 dB</text>
+                <text x="16" y="32" fill="var(--text)" font-size="11">+30</text>
+                <text x="16" y="118" fill="var(--text)" font-size="11">−40</text>
+                <!-- Asymptotic Mag curve: (0.1,32.04)->(2,6.02)->(12.5,-25.81)->(50,-61.94) -->
+                <!-- w=0.1: x=60, y=65-32*1.25=25 | w=2: x=60+1.301*180=294, y=65-6*1.25=57.5 | w=12.5: x=60+2.097*180=437, y=65+25.8*1.25=97.3 | w=50: x=60+2.699*180=546, y=65+61.9*1.25=142.4 -->
+                <polyline points="60,25 294,57.5 437,97.3 546,142.4" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+                <text x="165" y="35" fill="var(--accent)" font-size="10">−20 dB/dec</text>
+                <text x="355" y="72" fill="var(--accent)" font-size="10">−40 dB/dec</text>
+                <text x="495" y="112" fill="var(--accent)" font-size="10">−60 dB/dec</text>
+                <!-- Phase plot: y_ph = 160 + (-90 - phi)/180 * 100 -> -90 at 160, -180 at 210, -270 at 260 -->
+                <line x1="60" y1="210" x2="600" y2="210" stroke="var(--bad)" stroke-dasharray="4,3"/>
+                <text x="12" y="166" fill="var(--text)" font-size="10">−90°</text>
+                <text x="10" y="214" fill="var(--bad)" font-size="10" font-weight="700">−180°</text>
+                <text x="10" y="264" fill="var(--text)" font-size="10">−270°</text>
+                <!-- Phase points: w=0.1 (-93, y=162), w=1 (-121, y=177), w=2 (-144, y=190), w=5 (-180, y=210, x=366), w=12.5 (-216, y=230, x=437), w=50 (-254, y=251, x=546) -->
+                <polyline points="60,162 240,177 294,190 366,210 437,230 546,251" fill="none" stroke="var(--good)" stroke-width="2.4"/>
+                <!-- w_gc and w_pc markers -->
+                <circle cx="310" cy="65" r="3.5" fill="var(--warn)"/>
+                <text x="312" y="55" fill="var(--warn)" font-size="10" font-weight="700">ωgc ≈ 2.47</text>
+                <circle cx="366" cy="210" r="3.5" fill="var(--bad)"/>
+                <text x="372" y="204" fill="var(--bad)" font-size="10" font-weight="700">ωpc = 5.0</text>
+                <!-- X labels -->
+                <text x="60" y="288" text-anchor="middle" fill="var(--text)" font-size="11">0.1</text>
+                <text x="240" y="288" text-anchor="middle" fill="var(--text)" font-size="11">1</text>
+                <text x="420" y="288" text-anchor="middle" fill="var(--text)" font-size="11">10</text>
+                <text x="600" y="288" text-anchor="middle" fill="var(--text)" font-size="11">100 rad/s</text>
+              </svg>
+              <div class="fig-caption">Fig 17.1: Semi-Log Bode Plot for G(s)H(s) = 4 / [s(1+0.5s)(1+0.08s)]</div>
+            </div>
+
+            <p><strong>Step 4: Crossover Frequencies, GM, PM &amp; Stability:</strong></p>
+            <ul>
+              <li><strong>Phase Crossover Frequency ($\omega_{pc}$):</strong> $-90^\circ - \tan^{-1}(0.5\omega) - \tan^{-1}(0.08\omega) = -180^\circ \implies 0.5\omega \cdot 0.08\omega = 1 \implies \omega_{pc} = \frac{1}{\sqrt{0.04}} = \mathbf{5.0\text{ rad/s}}$.</li>
+              <li><strong>Gain Margin (GM):</strong> At $\omega_{pc}=5$, exact $|G(j5)|_{\text{dB}} = -11.19\text{ dB}$ $\implies \mathbf{\text{GM} = +11.19\text{ dB}}$ (or $3.625$ linear; asymptotic $\approx +9.9\text{ dB}$).</li>
+              <li><strong>Gain Crossover Frequency ($\omega_{gc}$):</strong> Exact $\mathbf{\omega_{gc} = 2.47\text{ rad/s}}$ (asymptotic $\omega_{gc} = 2\sqrt{2} = 2.83\text{ rad/s}$).</li>
+              <li><strong>Phase Margin (PM):</strong> At $\omega_{gc}=2.47$, $\phi = -152.18^\circ \implies \mathbf{\text{PM} = 180^\circ - 152.18^\circ = +27.82^\circ}$.</li>
+            </ul>
+            <span class="ans-pill">GM = +11.19 dB, PM = +27.82° → System is STABLE</span>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 18 -->
+      <article class="topic-card" id="t18">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 18</span> State-Space Representation &amp; State Transition Matrix</h2>
+          <span class="marks-badge">3-Mark / 6-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Classical control (Transfer Function) sirf input aur output dekhta hai — andar kya ho raha hai yeh ignore karta hai. <b>State-Space</b> system ke andar ke minimum variables (<b>State Variables</b>, jaise capacitor voltage $v_C$ aur inductor current $i_L$) ko matrix form mein track karta hai!
+        </div>
+
+        <ul>
+          <li><strong>State Variables ($x_1, x_2, \dots, x_n$):</strong> The smallest set of variables whose values at $t = t_0$, together with the input for $t \ge t_0$, completely determine the future behavior of the system.</li>
+        </ul>
+
+        <div class="formula-box">
+          <div class="eq-row"><span><strong>State Equation:</strong> $\dot{x}(t) = A\,x(t) + B\,u(t)$</span><span class="eq-label">$A$: $n\times n$ System matrix, $B$: $n\times m$ Input matrix</span></div>
+          <div class="eq-row"><span><strong>Output Equation:</strong> $y(t) = C\,x(t) + D\,u(t)$</span><span class="eq-label">$C$: $p\times n$ Output matrix, $D$: $p\times m$ Transmission matrix</span></div>
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 600 175" width="560" height="162" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <line x1="25" y1="80" x2="85" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <text x="35" y="72" fill="var(--text)" font-size="12">u(t)</text>
+            <rect x="88" y="64" width="42" height="32" rx="4" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="109" y="84" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">B</text>
+            <line x1="130" y1="80" x2="175" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <circle cx="190" cy="80" r="12" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="190" y="84" text-anchor="middle" fill="var(--text)" font-size="13">+</text>
+            <line x1="202" y1="80" x2="260" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <text x="230" y="72" fill="var(--text)" font-size="11">ẋ(t)</text>
+            <rect x="263" y="62" width="56" height="36" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="291" y="84" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">∫ dt</text>
+            <line x1="319" y1="80" x2="395" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <text x="355" y="72" fill="var(--text)" font-size="11">x(t)</text>
+            <rect x="398" y="64" width="42" height="32" rx="4" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="419" y="84" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">C</text>
+            <line x1="440" y1="80" x2="485" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <circle cx="500" cy="80" r="12" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="500" y="84" text-anchor="middle" fill="var(--text)" font-size="13">+</text>
+            <line x1="512" y1="80" x2="570" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr18)"/>
+            <text x="545" y="72" fill="var(--text)" font-size="12">y(t)</text>
+            <!-- A feedback -->
+            <polyline points="355,80 355,140 315,140" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6" marker-end="url(#arr18)"/>
+            <rect x="270" y="124" width="42" height="32" rx="4" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="291" y="144" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">A</text>
+            <polyline points="270,140 190,140 190,94" fill="none" stroke="var(--svg-stroke)" stroke-width="1.6" marker-end="url(#arr18)"/>
+            <!-- D feedforward -->
+            <polyline points="55,80 55,25 270,25" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr18)"/>
+            <rect x="273" y="10" width="40" height="28" rx="4" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="293" y="28" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">D</text>
+            <polyline points="313,25 500,25 500,66" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" marker-end="url(#arr18)"/>
+          </svg>
+          <div class="fig-caption">Fig 18.1: State-Space Vector Block Diagram (ẋ = Ax + Bu, y = Cx + Du)</div>
+        </div>
+
+        <h3>State Transition Matrix $\Phi(t) = e^{At}$</h3>
+        <p>Describes how the zero-input state evolves from $x(0)$ to $x(t)$: $x(t) = \Phi(t)x(0)$.</p>
+        <div class="formula-box">
+          1. Infinite Series: $\Phi(t) = e^{At} = I + At + \frac{A^2 t^2}{2!} + \frac{A^3 t^3}{3!} + \dots$<br>
+          2. Laplace Method (Most Used): $\Phi(t) = \mathcal{L}^{-1}\!\left[(sI - A)^{-1}\right]$ &nbsp;(Note: $\Phi(0) = I$)
+        </div>
+      </article>
+
+      <!-- TOPIC 19 -->
+      <article class="topic-card" id="t19">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 19</span> Controllability &amp; Observability (Kalman's Test + Numericals)</h2>
+          <span class="marks-badge">6-Mark Theory + Matrix Numerical</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong><br>
+          • <b>Controllability:</b> Kya hum input $u(t)$ lagakar system ke har state variable ko apni marzi ki state pe le jaa sakte hain? Matrix $Q_c = [B \mid AB \mid \dots \mid A^{n-1}B]$ banao — agar $\det(Q_c) \neq 0$ (full rank $n$), toh <b>Controllable</b>!<br>
+          • <b>Observability:</b> Kya hum sirf output $y(t)$ ko measure karke andar ke saare initial states $x(0)$ ka pata laga sakte hain? Matrix $Q_o = [C^T \mid A^T C^T \mid \dots \mid (A^T)^{n-1}C^T]$ banao — agar $\det(Q_o) \neq 0$ (full rank $n$), toh <b>Observable</b>!
+        </div>
+
+        <div class="formula-box">
+          <strong>Controllability Matrix:</strong> $Q_c = \begin{bmatrix} B &amp; AB &amp; A^2B &amp; \dots &amp; A^{n-1}B \end{bmatrix} \implies$ Controllable iff $\mathbf{\text{rank}(Q_c) = n}$ (or $|Q_c| \neq 0$)<br>
+          <strong>Observability Matrix:</strong> $Q_o = \begin{bmatrix} C^T &amp; A^T C^T &amp; (A^T)^2 C^T &amp; \dots &amp; (A^T)^{n-1} C^T \end{bmatrix} \implies$ Observable iff $\mathbf{\text{rank}(Q_o) = n}$ (or $|Q_o| \neq 0$)
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numericals (2 Controllability Examples from Notes + 1 Observability) <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q1 (From Handwritten Notes):</strong> Check controllability for $\begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \end{bmatrix} = \begin{bmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix} u$.</p>
+            <ul>
+              <li>$A = \begin{bmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}$, $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $n = 2$.</li>
+              <li>$AB = \begin{bmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -2 \\ -1 \end{bmatrix}$.</li>
+              <li>$Q_c = [B \mid AB] = \begin{bmatrix} 1 &amp; -2 \\ 1 &amp; -1 \end{bmatrix} \implies |Q_c| = (1)(-1) - (1)(-2) = -1 + 2 = \mathbf{1 \neq 0}$.</li>
+            </ul>
+            <span class="ans-pill">Rank = 2 → Completely Controllable</span>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Q2 (From Handwritten Notes):</strong> Check controllability for $\dot{x}_1 = x_1 + x_2 + u$, $\dot{x}_2 = -x_2$.</p>
+            <ul>
+              <li>$A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}$, $B = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$.</li>
+              <li>$AB = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$.</li>
+              <li>$Q_c = [B \mid AB] = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} \implies |Q_c| = 1(0) - 0(1) = \mathbf{0}$.</li>
+            </ul>
+            <span class="ans-pill">Rank = 1 &lt; 2 → Uncontrollable</span>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:0.85rem 0;">
+            <p><strong>Q3 (Observability Check):</strong> If $A = \begin{bmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}$ and $C = \begin{bmatrix} 1 &amp; 1 \end{bmatrix}$, check observability.</p>
+            <ul>
+              <li>$C^T = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $A^T C^T = \begin{bmatrix} -2 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -2 \\ -1 \end{bmatrix}$.</li>
+              <li>$Q_o = [C^T \mid A^T C^T] = \begin{bmatrix} 1 &amp; -2 \\ 1 &amp; -1 \end{bmatrix} \implies |Q_o| = 1 \neq 0 \implies$ <strong>Completely Observable</strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </article>
+
+      <!-- TOPIC 20 -->
+      <article class="topic-card" id="t20">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 20</span> Advantages of State-Space Techniques</h2>
+          <span class="marks-badge">3-Mark Theory</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Exam mein poochha jaata hai ki Transfer Function ke muqable State-Space approach kyun better hai — yeh 6 crisp points seedha likh ke aana!
+        </div>
+        <ol>
+          <li><strong>Handles MIMO Systems:</strong> Easily applicable to Multiple-Input Multiple-Output systems (classical T.F. is primarily for SISO).</li>
+          <li><strong>Non-Zero Initial Conditions:</strong> Can include non-zero initial conditions directly (T.F. assumes zero initial conditions).</li>
+          <li><strong>Applicable to Nonlinear &amp; Time-Varying Systems:</strong> Works for both linear/nonlinear and time-variant/time-invariant systems.</li>
+          <li><strong>Time-Domain &amp; Computer-Friendly:</strong> Converts an $n$-th order differential equation into $n$ first-order equations, ideal for numerical/digital computer simulation.</li>
+          <li><strong>Reveals Internal States:</strong> Tracks internal system variables (controllability/observability), whereas T.F. only shows input-output behavior.</li>
+          <li><strong>Optimal Control Design:</strong> Enables modern optimal control design with respect to a given performance index.</li>
+        </ol>
+      </article>
+
+      <!-- TOPIC 21 -->
+      <article class="topic-card" id="t21">
+        <div class="topic-header">
+          <h2 class="topic-title"><span class="topic-badge">Topic 21</span> P, PI, PD, and PID Controllers</h2>
+          <span class="marks-badge">6-Mark Theory + Equations</span>
+        </div>
+        <div class="hinglish-box">
+          <strong>Hinglish Intuition:</strong> Controller error $e(t)$ ko dekh kar plant ko command deta hai:<br>
+          • <b>P (Proportional):</b> Present error dekhta hai — response fast karta hai, par steady-state error ($e_{ss}$) poora zero nahi kar paata.<br>
+          • <b>I (Integral):</b> Past errors ka sum dekhta hai — system ka Type badhakar <b>$e_{ss} \to 0$</b> kar deta hai, par oscillations badha sakta hai.<br>
+          • <b>D (Derivative):</b> Future error ka rate ($de/dt$) dekhta hai — <b>damping ($\zeta$) badhata hai</b> aur overshoot kam karta hai!<br>
+          • <b>PID:</b> Teeno ka best combination (Fast + Zero $e_{ss}$ + Low Overshoot).
+        </div>
+
+        <div class="fig-wrap">
+          <svg viewBox="0 0 640 165" width="600" height="154" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke)"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="80" x2="75" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr21)"/>
+            <text x="25" y="72" fill="var(--text)" font-size="12">R(s)</text>
+            <circle cx="90" cy="80" r="12" fill="var(--surface)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="68" y="73" fill="var(--text)" font-size="11">+</text>
+            <text x="78" y="102" fill="var(--text)" font-size="12">−</text>
+            <line x1="102" y1="80" x2="155" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr21)"/>
+            <text x="125" y="72" fill="var(--text)" font-size="11">E(s)</text>
+            <rect x="158" y="55" width="165" height="50" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="240" y="76" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">PID Controller</text>
+            <text x="240" y="94" text-anchor="middle" fill="var(--text)" font-size="11">Kₚ + Kᵢ/s + Kd·s</text>
+            <line x1="323" y1="80" x2="385" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr21)"/>
+            <rect x="388" y="58" width="125" height="44" rx="6" fill="var(--surface-alt)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="450" y="84" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="600">Plant G(s)</text>
+            <line x1="513" y1="80" x2="600" y2="80" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr21)"/>
+            <text x="565" y="72" fill="var(--text)" font-size="12">C(s)</text>
+            <polyline points="550,80 550,140 90,140 90,94" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#arr21)"/>
+          </svg>
+          <div class="fig-caption">Fig 21.1: Closed-Loop System with PID Controller</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Controller</th><th>Time &amp; Laplace Equation</th><th>Rise Time ($t_r$)</th><th>Overshoot ($M_p$)</th><th>Settling Time ($t_s$)</th><th>Steady-State Error ($e_{ss}$)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P</strong></td>
+                <td>$u(t) = K_p e(t)$<br>$G_c(s) = K_p$</td>
+                <td>Decreases</td>
+                <td>Increases</td>
+                <td>Small change</td>
+                <td>Decreases (never 0 for Type 0)</td>
+              </tr>
+              <tr>
+                <td><strong>PI</strong></td>
+                <td>$u(t) = K_p e(t) + K_i \int e(t)dt$<br>$G_c(s) = K_p + \frac{K_i}{s}$</td>
+                <td>Decreases</td>
+                <td>Increases</td>
+                <td>Increases</td>
+                <td><strong>Eliminated ($e_{ss} \to 0$)</strong> (increases Type by 1)</td>
+              </tr>
+              <tr>
+                <td><strong>PD</strong></td>
+                <td>$u(t) = K_p e(t) + K_d \frac{de(t)}{dt}$<br>$G_c(s) = K_p(1 + sT_d)$<br>$\zeta' = \zeta + \frac{\omega_n T_d}{2}$</td>
+                <td>Small change</td>
+                <td><strong>Decreases</strong> (more damping)</td>
+                <td><strong>Decreases</strong></td>
+                <td>No direct change</td>
+              </tr>
+              <tr>
+                <td><strong>PID</strong></td>
+                <td>$u(t) = K_p e + K_i \int e\,dt + K_d \frac{de}{dt}$<br>$G_c(s) = K_p + \frac{K_i}{s} + K_d s$</td>
+                <td>Decreases</td>
+                <td>Decreases</td>
+                <td>Decreases</td>
+                <td><strong>Eliminated ($e_{ss} \to 0$)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="numerical" open>
+          <summary>Solved Exam Numerical: Phase Lead Compensator Design <span>6 Marks</span></summary>
+          <div class="num-body">
+            <p><strong>Q. Design a passive RC Phase Lead Compensator that provides a maximum phase lead $\phi_m = 30^\circ$ at frequency $\omega_m = 10\text{ rad/s}$. Find $\alpha$, $T$, $G_c(s)$, and circuit values $R_1, R_2$ assuming $C = 10\,\mu\text{F}$.</strong></p>
+            <ol>
+              <li><strong>Find Attenuation Factor ($\alpha$):</strong>
+                $$\sin\phi_m = \frac{1 - \alpha}{1 + \alpha} \implies \sin 30^\circ = 0.5 = \frac{1 - \alpha}{1 + \alpha} \implies 1 + \alpha = 2 - 2\alpha \implies \mathbf{\alpha = \frac{1}{3} \approx 0.333}$$
+              </li>
+              <li><strong>Find Time Constant ($T$):</strong>
+                $$\omega_m = \frac{1}{\sqrt{\alpha}\,T} \implies 10 = \frac{1}{\sqrt{1/3}\,T} \implies T = \frac{\sqrt{3}}{10} = \mathbf{0.1732\text{ s}}$$
+              </li>
+              <li><strong>Compensator Transfer Function:</strong>
+                $$G_c(s) = \frac{\alpha(1 + sT)}{1 + s\alpha T} = \frac{0.333(1 + 0.1732s)}{1 + 0.0577s}$$
+                (Corner frequencies: zero at $\omega = \frac{1}{T} = 5.77\text{ rad/s}$, pole at $\omega = \frac{1}{\alpha T} = 17.32\text{ rad/s}$.)
+              </li>
+              <li><strong>RC Component Values ($C = 10\,\mu\text{F} = 10^{-5}\text{ F}$):</strong>
+                <ul>
+                  <li>$T = R_1 C \implies R_1 = \frac{0.1732}{10^{-5}} = \mathbf{17.32\text{ k}\Omega}$</li>
+                  <li>$\alpha = \frac{R_2}{R_1 + R_2} = \frac{1}{3} \implies R_2 = \frac{R_1}{2} = \mathbf{8.66\text{ k}\Omega}$</li>
+                </ul>
+              </li>
+            </ol>
+            <span class="ans-pill">α = 1/3, T = 0.1732 s, R₁ = 17.32 kΩ, R₂ = 8.66 kΩ</span>
+          </div>
+        </details>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Theme toggle (System -> Light -> Dark)
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById('themeBtn');
+      const labels = { "light dark": "Theme: Auto", "light": "Theme: Light", "dark": "Theme: Dark" };
+      const order = ["light dark", "light", "dark"];
+
+      function applyTheme(val) {
+        meta.content = val;
+        themeBtn.textContent = labels[val] || "Theme: Auto";
+        try {
+          if (val === "light dark") localStorage.removeItem("color-scheme");
+          else localStorage.setItem("color-scheme", val);
+        } catch (e) {}
+      }
+      applyTheme(meta.content || "light dark");
+
+      themeBtn.addEventListener('click', () => {
+        const next = order[(order.indexOf(meta.content) + 1) % order.length];
+        applyTheme(next);
+      });
+
+      // 2. Mobile sidebar toggle
+      const sidebar = document.getElementById('sidebar');
+      document.getElementById('menuBtn').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+      sidebar.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => sidebar.classList.remove('open'));
+      });
+
+      // 3. Topic search filter
+      const searchInput = document.getElementById('topicSearch');
+      const navItems = Array.from(document.querySelectorAll('#navList .nav-item'));
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        navItems.forEach(li => {
+          li.style.display = li.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+        });
+      });
+
+      // 4. Expand / Collapse All Numericals
+      const expandBtn = document.getElementById('expandAllBtn');
+      let allOpen = false;
+      expandBtn.addEventListener('click', () => {
+        allOpen = !allOpen;
+        document.querySelectorAll('details.numerical').forEach(d => d.open = allOpen);
+        expandBtn.textContent = allOpen ? 'Collapse All Numericals' : 'Expand All Numericals';
+      });
+
+      // 5. Revision Progress Tracker (localStorage)
+      const checks = Array.from(document.querySelectorAll('.rev-check'));
+      const pill = document.getElementById('progressPill');
+      function updateProgress() {
+        const done = checks.filter(c => c.checked).length;
+        pill.textContent = `${done} / ${checks.length} Revised`;
+      }
+      checks.forEach(c => {
+        try {
+          if (localStorage.getItem('rev_' + c.dataset.id) === '1') c.checked = true;
+        } catch (e) {}
+        c.addEventListener('change', () => {
+          try { localStorage.setItem('rev_' + c.dataset.id, c.checked ? '1' : '0'); } catch (e) {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      // 6. Active sidebar highlight on scroll
+      const cards = document.querySelectorAll('.topic-card');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navItems.forEach(li => li.classList.remove('active'));
+            const match = document.querySelector(`.nav-item a[href="#${e.target.id}"]`);
+            if (match) match.parentElement.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      cards.forEach(c => observer.observe(c));
+    })();
+  </script>
+</body>
+</html>

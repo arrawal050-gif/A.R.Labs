@@ -2207,12 +2207,12 @@ shuru {
             {
                 "os": "Windows 64-bit",
                 "badge": "WINDOWS · X64 · LATEST",
-                "file": "naag_idle.exe",
-                "btn": "Download naag_idle.exe (64-bit)",
-                "url": "downloads/naag_idle.exe",
-                "note": "Latest Naag Studio IDE (Beginner + Advanced Modes, Hinglish-first, embedded logo).",
-                "size": "1.69 MB",
-                "sha": "66c91d828bc2d69131e027e4de9b2966d3ac0cb672a31f3c740c3e4a6da66d61"
+                "file": "NaagSetup-1.0.0-win64.exe",
+                "btn": "Download Installer .exe (64-bit)",
+                "url": "downloads/NaagSetup-1.0.0-win64.exe",
+                "note": "All-in-One Installer: NVM (.ng + .ngx + 3d_box), Naag Studio, naag-lsp &amp; VS Code / Antigravity extension.",
+                "size": "5.97 MB",
+                "sha": "78a6102c836b241741b0a1ba06827a31ba170c710f55c61bfbd7e5a2645cd8a5"
             },
             {
                 "os": "Windows 32-bit",
@@ -2346,10 +2346,11 @@ shuru {
         }
         h = h + "        </div>\n"
         h = h + "        <div class=\"pcb-glass-card pcb-top-copper p-4 flex flex-wrap items-center justify-between gap-3 reveal\">\n"
-        h = h + "          <span class=\"font-label text-label-sm text-[#D99B52] uppercase\">Direct Windows x64 Portable Bundle &amp; CLI Runtime:</span>\n"
+        h = h + "          <span class=\"font-label text-label-sm text-[#D99B52] uppercase\">Direct Windows x64 Portable Bundle &amp; Standalone Binaries:</span>\n"
         h = h + "          <div class=\"flex flex-wrap items-center gap-3\">\n"
-        h = h + "            <a href=\"downloads/naag-1.0.0-rc.1-win64-portable.zip\" download class=\"px-4 py-2 rounded-full border border-[#D99B52]/50 bg-[#D99B52]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#D99B52] hover:text-[#0F1013] transition-all\">naag-1.0.0-rc.1-win64-portable.zip (3.47 MB)</a>\n"
-        h = h + "            <a href=\"downloads/nvm.exe\" download class=\"px-4 py-2 rounded-full border border-[#4ADE80]/50 bg-[#4ADE80]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#4ADE80] hover:text-[#0F1013] transition-all\">nvm.exe CLI (2.24 MB)</a>\n"
+        h = h + "            <a href=\"downloads/naag_idle.exe\" download class=\"px-4 py-2 rounded-full border border-[#EA580C]/50 bg-[#EA580C]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#EA580C] hover:text-white transition-all\">naag_idle.exe (1.70 MB)</a>\n"
+        h = h + "            <a href=\"downloads/nvm.exe\" download class=\"px-4 py-2 rounded-full border border-[#4ADE80]/50 bg-[#4ADE80]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#4ADE80] hover:text-[#0F1013] transition-all\">nvm.exe CLI (4.62 MB)</a>\n"
+        h = h + "            <a href=\"downloads/naag-1.0.0-rc.1-win64-portable.zip\" download class=\"px-4 py-2 rounded-full border border-[#D99B52]/50 bg-[#D99B52]/10 text-[#F3EFEA] font-label text-label-sm font-bold hover:bg-[#D99B52] hover:text-[#0F1013] transition-all\">naag-1.0.0-rc.1-win64-portable.zip (6.14 MB)</a>\n"
         h = h + "          </div>\n"
         h = h + "        </div>\n"
 
